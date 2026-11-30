@@ -171,8 +171,10 @@ Always try the plugin on a duplicate of a frame. The test frame is
   binding selects that layer.
 - The categories are Migrated, Ready (one target, applied without asking;
   `sure` in the code), Needs check, Manual fix (`byHand`), No
-  equivalent and Inside instances. Ready is
-  blue, since it still has to be applied; only Migrated is green. The info
+  equivalent, Indirect (`indirect`, see [Indirect values](#indirect-values))
+  and Inside instances. Ready is
+  blue, since it still has to be applied; only Migrated is green. Indirect
+  uses the accent colour, which no other category uses. The info
   button next to the legend explains each category in a dialog.
 - The bindings in a row can be filtered by status, with the same names as the
   legend, and by property: colour, typography, spacing, size, corner radius
@@ -181,6 +183,80 @@ Always try the plugin on a duplicate of a frame. The test frame is
   shown; it goes into the change log and the report.
 - Main components in the file are scanned as their own group, shown and
   counted in the health only when you switch them on.
+
+## Indirect values
+
+A variable from another library, or a local one, can alias legacy
+variables, so the layers bound to it still read a legacy library. Figma then
+lists a legacy collection such as `🌗 Color scheme` in the variable modes of
+the layer. Found in Core Components on 2026-11-27: `Header Border`, in the
+collection Internal Helper Variables of the library Internal Helper
+Components, is bound to the colour of the hidden shadows on the
+`eDS Logo [EDS]` instances in `.Component Card [EDS]`, and each of its four
+modes aliases a legacy Semantic variable, which aliases `🌗 Color scheme`.
+Until then the scan counted such a variable as Other libraries, outside the
+health.
+
+- **The scan** (`indirectReach` in `src/plugin/scan/collect.ts`) follows the
+  aliases of every bound variable that is neither legacy nor EDS Beta in
+  every mode of its collection, not only the mode in force, since another
+  mode can reach a legacy variable too. The other collections in a chain
+  take the modes of the layer. It records each mode that reaches a legacy
+  collection, with the steps of the chain, the first legacy variable read on
+  the layer as a bound legacy variable is, the mode in force, whether the
+  variable is in a library (`remote`), and the library's name from
+  `figma.teamLibrary.getAvailableLibraryVariableCollectionsAsync()`. A
+  library that is not enabled in the file is not in that list, so the name
+  can be missing; the window then names the collection.
+- **The category** is Indirect (`classify.ts`, `indirectRecord`), scored,
+  since the file still depends on a legacy library. The proposal for the
+  layer is what the rules propose for the first legacy variable under the
+  mode in force, with the layer's role, kind and context, and each mode gets
+  its own proposal for a re-alias. `reads` lists every legacy collection in
+  the chains, so a legacy mode above the value stays while it does. Inside an
+  instance, a value the instance takes from its main component is Inside
+  instances, with the chain in its reason. `oldKey` is the variable, so
+  Changes lists every use of `Header Border` as one item.
+- **The choices**: nothing is applied until a designer chooses, as for
+  Needs check. Any EDS Beta variable in the picker binds the layer instead,
+  which drops the other library's variable and its modes from the layer.
+  **Re-alias the variable to EDS Beta** (`REALIAS`, on a row only, for a
+  variable in this file whose every legacy mode has a proposal) makes each
+  mode alias the proposal in place of its legacy variable, so every layer
+  that uses the variable changes, also outside the scan; the picker and the
+  Apply confirmation say so, and choosing it on one row chooses it for every
+  row of the variable. **Fix it in the library** (`FIX_IN_LIBRARY`, for a
+  library variable) changes nothing: the row says what the owner of the
+  library has to change, and the value stays Indirect. Review leaves
+  Indirect values out; their rows in Changes and the bulk bar decide them.
+- **Apply and revert**: binding the layer goes through the usual path and
+  change log. A re-alias (`realiasVariable` in `src/plugin/apply/apply.ts`)
+  checks every mode before it writes, reads each one back, and puts back what
+  it wrote when Figma did not keep one. It is logged once per variable, as an
+  `aliases` entry, on a layer in the run that uses it, outside an instance
+  where there is one, so Revert frame on that frame puts the aliases back. A
+  variable in this file that is not published cannot be imported by its key,
+  so the change log keeps its id, and Revert finds it by id.
+- **The safety net** (`src/scan/unexplained.ts`): `resolvedVariableModes`
+  lists every collection a value on the layer or below it reads, alias
+  chains included. An explicit mode lists nothing by itself: `Frame 12` in
+  Core Components sets `color-scheme: dark` and lists no `color-scheme`, and
+  neither do its children (2026-11-27). So after the walk, a layer that
+  lists a legacy collection that no unit on it explains and none of its
+  children lists becomes a unit of its own (`unexplained`): Indirect, with a
+  reason that says the layer reads it through something the plugin does not
+  follow yet, such as a style, and Go to only. A unit explains only what
+  the plugin reports as legacy: a bound legacy variable, or a variable with
+  `indirect`, through the legacy variables of its chains. A legacy mode
+  explains nothing, so a style beside it that reads the same collection is
+  still found, and the mode stays while the style reads it. The scan reads
+  the list only on an entry's root and on the children of a layer that
+  lists a legacy collection.
+
+The variables of a text's typography are not followed into other libraries
+yet. A text whose font size reads a variable from another library that
+aliases a legacy one keeps its typography in Other libraries, and the safety
+net flags the text itself, since that variable explains nothing.
 
 ## The window
 
@@ -315,10 +391,11 @@ target. Choices are kept across scans and in the file.
 
 The window counts **values**: a value is a property bound to a variable, the
 typography of a text or a range, or a mode. The categories are Migrated,
-Ready, Needs check, Manual fix, No equivalent and Inside instances.
+Ready, Needs check, Manual fix, No equivalent, Indirect and Inside instances.
 
-Health is migrated ÷ (migrated + ready + needs check + manual fix + no equivalent + in instance). Variables
-from other libraries and local variables are counted apart and left out.
+Health is migrated ÷ (migrated + ready + needs check + manual fix + no equivalent + indirect + in instance). Variables
+from other libraries and local variables are counted apart and left out,
+unless they alias legacy variables: those are Indirect.
 The plugin API gives no library name for a main component, so the window says
 whether it comes from a library or from this file.
 
@@ -836,8 +913,14 @@ pnpm --filter @equinor/eds-figma-migration-plugin run test:run
   (2026-11-25) that need no Figma: the words of a run's result, the scan a
   result belongs to, the singular for one value, the rows of Typography
   instances told apart, and the reasons Convert gives.
+- `test/indirect.test.ts`: Indirect values, modelled on `Header Border`
+  in Core Components: the classification, the proposal, the chains and
+  `reads`, the counts, the Mapping item, the choices, the report and the
+  fixture format, and the safety net's comparison.
 - `test/plugin/`: the main thread's Revert frame and Convert, against a
-  stand-in for `figma` with only the calls they make. These tests use the
+  stand-in for `figma` with only the calls they make. `indirect.test.ts`
+  there scans an Indirect value and the layer the safety net finds, and
+  applies and reverts a re-alias. These tests use the
   Figma typings, so `tsconfig.plugin.json` types them and `tsconfig.json`
   leaves them out.
 - `test/demo-sample.test.ts`: the fixtures the demo is made from are called
