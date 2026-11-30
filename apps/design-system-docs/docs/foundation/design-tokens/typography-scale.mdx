@@ -78,6 +78,10 @@ That offset is why a header is larger than the label with the same step name. It
 scale itself rather than a multiplier applied on top, so every size is a whole pixel. The
 scale in the earlier beta was calculated, and several of its steps fell between pixels.
 
+The CSS gives font sizes and line heights in rem with a 16px base, so they follow the default font
+size a user sets in the browser. The px values on this page are the values at that default, and
+the whole pixels and the 4px grid are measured there too.
+
 ## Line height comes from spacing
 
 Each line height is a step on a line-height scale, and each step on that scale is an alias of a
@@ -112,7 +116,7 @@ typography.label.md.line-height                 what you use
 
 So every line height is a multiple of 4px, and text sits on the same rhythm as the layout around
 it: a line box and a gap of the same size are the same value. It also makes line heights absolute
-px rather than unitless ratios, which is why neighbouring sizes can share a line box.
+lengths rather than unitless ratios, which is why neighbouring sizes can share a line box.
 
 ## How density works
 

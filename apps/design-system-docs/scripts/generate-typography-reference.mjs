@@ -32,6 +32,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { lengthInPx } from '../../../packages/eds-tokens/scripts/px-to-rem.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const app = join(here, '..')
@@ -190,11 +191,6 @@ function resolve(density, cssName) {
   return /var\(/.test(value) ? null : value
 }
 
-const pxOfCss = (value) => {
-  const match = value?.match(/^(\d+(?:\.\d+)?)px$/)
-  return match ? Number(match[1]) : null
-}
-
 const primitives = readJson('dtcg', 'primitives', 'default.json').primitives
 
 const pxOf = (value) =>
@@ -265,9 +261,13 @@ const pick = (density, key) => {
   return found ?? {}
 }
 
-/** A typography value in px, as a number. */
+/**
+ * A typography value in px, as a number. The bundle gives font sizes and line heights in rem
+ * (#5685, ADR-0031), and these pages show px, so the value is read back to px with the base the
+ * bundle script converted it with.
+ */
 function px(role, step, prop, density) {
-  const value = pxOfCss(
+  const value = lengthInPx(
     resolve(density, typography.get(`${role}.${step}.${prop}`)),
   )
   if (typeof value !== 'number') {
@@ -881,7 +881,7 @@ tables['token-reference'] = [
   'The `next/` paths are temporary for the beta line. Two differences from the CSS form, both easy',
   'to miss:',
   '',
-  '- **The values are unitless numbers, not lengths.** `14`, not `14px`. Add the unit yourself.',
+  '- **The values are unitless numbers in px.** `14` where the CSS has `0.875rem`, so add the unit yourself.',
   '- **The density is part of the file name.** There is no attribute for an object to read, so each',
   '  density has its own file, and you pick one:',
   '',

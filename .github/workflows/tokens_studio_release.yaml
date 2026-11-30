@@ -113,13 +113,17 @@ jobs:
       # color-scheme/light.css in place, so those selector changes are
       # expected in this PR's diff), then
       # concatenate the generated CSS into one committed bundle
-      # (deliberately not minified — ADR-0010). The bundler adds two
+      # (deliberately not minified — ADR-0010). The bundler adds three
       # things of its own: the @layer eds-tokens wrap (ADR-0028 point 6,
-      # #5423) and a generic family (sans-serif, or monospace for mono)
-      # on every --eds-family-* declaration (#5701, #5800), which is why
-      # those lines differ from the export files in this PR's diff. It is appended here rather
-      # than in the export because the TypeScript modules carry the same
-      # value, and React Native's fontFamily takes one family name. Importable on
+      # #5423), a generic family (sans-serif, or monospace for mono)
+      # on every --eds-family-* declaration (#5701, #5800), and rem in
+      # place of px for the spacing primitives and the type-scale font
+      # sizes (#5685, ADR-0031), which is why those lines differ from the
+      # export files in this PR's diff. The fallback and the rem are added
+      # here rather than in the export because the TypeScript modules carry
+      # the same values, and React Native takes one family name and
+      # unitless numbers. A px value the bundler neither converts nor
+      # keeps on purpose fails this step, so no PR opens. Importable on
       # the beta line as @equinor/eds-tokens/next/css/variables.css via
       # the ./next/css/* wildcard publish_tokens.yaml already injects.
       - name: Widen semantic scope and bundle CSS into variables.css
