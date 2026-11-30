@@ -11,9 +11,9 @@ type HealthBarProps = {
 }
 
 /** Categories the legend lists only when they have values: rare ones. */
-const ONLY_WHEN_USED = new Set(['byHand'])
+const ONLY_WHEN_USED = new Set(['byHand', 'indirect'])
 
-/** The categories to list: Manual fix only when a value needs one. */
+/** The categories to list: Manual fix and Indirect only when a value is in them. */
 function listed(counts: Counts) {
   return SCORED_CATEGORIES.filter(
     (category) => !ONLY_WHEN_USED.has(category) || counts[category] > 0,

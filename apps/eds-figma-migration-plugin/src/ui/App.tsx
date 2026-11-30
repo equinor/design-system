@@ -14,6 +14,7 @@ import {
   filterGroups,
   ownChoices,
   readyCount,
+  REALIAS,
   rowChoiceTarget,
   rowCurrent,
   rowKey,
@@ -92,7 +93,13 @@ import type { SelectionInfo } from './components/ScanControls'
 import { send, useFigmaColorScheme, usePluginMessages } from './figma'
 import { reviewItems } from './review'
 import type { ReviewItem } from './review'
-import { modePickerExtra, modePickerNote, rowChoicesNote } from './targets'
+import {
+  indirectPickerExtra,
+  indirectPickerNote,
+  modePickerExtra,
+  modePickerNote,
+  rowChoicesNote,
+} from './targets'
 import { selectionStatus, useSelection } from './selection'
 import type { Selection } from './selection'
 
@@ -405,6 +412,7 @@ function Overview({
             entryNames={entryNames}
             showCounts={showCounts}
             inInstances={totals.inInstance}
+            indirect={totals.indirect}
             onShowInstances={() => onView('instances')}
             tab={changesTab}
             onTab={setChangesTab}
@@ -933,9 +941,13 @@ export function App() {
   const changeRecord = (record: BindingRecord) => {
     const current = effectiveTarget(record, overrides)
     const rowChanged = rowKey(record) in overrides.rows
-    // A legacy mode that waits for values below it offers removing it anyway.
-    const waits = modePickerNote([record.id], blocked)
-    const extra = modePickerExtra([record.id], blocked)
+    // A legacy mode that waits for values below it offers removing it
+    // anyway, and an Indirect value the ways to fix it besides EDS Beta.
+    const indirectNote = indirectPickerNote(record.indirect, false)
+    const waits = modePickerNote([record.id], blocked) || indirectNote
+    const extra =
+      modePickerExtra([record.id], blocked) ??
+      indirectPickerExtra(record.indirect, false)
     setPicker({
       title: record.old ?? record.nodeName,
       description:
@@ -977,8 +989,12 @@ export function App() {
     const own = binding.id in overrides.records
     const rowChanged = row.key in overrides.rows
     const manual = row.outcome === 'byHand'
-    const waits = modePickerNote([binding.id], blocked)
-    const extra = modePickerExtra([binding.id], blocked)
+    const waits =
+      modePickerNote([binding.id], blocked) ||
+      indirectPickerNote(row.indirect, false)
+    const extra =
+      modePickerExtra([binding.id], blocked) ??
+      indirectPickerExtra(row.indirect, false)
     setPicker({
       title: group.old,
       description: manual
@@ -1035,9 +1051,23 @@ export function App() {
     // Legacy modes in the row that wait for values below them: the picker
     // says what they wait for, and offers removing them anyway.
     const ids = target.bindingIds
-    const waitNote = modePickerNote(ids, blocked)
+    // An Indirect row offers the ways to fix it besides EDS Beta on the
+    // layer: a re-alias reaches every row of the variable, so the picker
+    // counts the layers of all of them.
+    const variableRows = mapping.find(
+      (candidate) => candidate.oldKey === group.oldKey,
+    )?.rows ?? [row]
+    const variableLayers = new Set(
+      variableRows.flatMap((each) =>
+        each.bindings.map((binding) => binding.nodeId),
+      ),
+    ).size
+    const waitNote =
+      modePickerNote(ids, blocked) ||
+      indirectPickerNote(row.indirect, true, variableLayers)
     const waits = waitNote ? ` ${waitNote}` : ''
-    const extra = modePickerExtra(ids, blocked)
+    const extra =
+      modePickerExtra(ids, blocked) ?? indirectPickerExtra(row.indirect, true)
     // A Manual fix offers the plugin's fix or Decide later, never another
     // variable: Figma would not take it there.
     const manual = row.outcome === 'byHand'
@@ -1071,7 +1101,16 @@ export function App() {
       // a row with only those has nothing to undo: Undo my change on each
       // value, or Reset choices in the bulk bar, removes them.
       changed: row.key in overrides.rows || back > 0,
-      onSave: (value) => send({ type: 'row-choice', row: target, value }),
+      onSave: (value) => {
+        if (value !== REALIAS) {
+          send({ type: 'row-choice', row: target, value })
+          return
+        }
+        // A re-alias changes the variable, so every row of it gets it.
+        for (const each of variableRows) {
+          send({ type: 'row-choice', row: rowChoiceTarget(each), value })
+        }
+      },
     })
   }
 

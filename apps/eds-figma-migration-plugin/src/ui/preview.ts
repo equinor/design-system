@@ -149,8 +149,26 @@ export function previewLines(preview: RunPreview): string[] {
         'layer inside an instance reset for a Manual fix',
         'layers inside instances reset for Manual fixes',
       ),
+    (preview.realiased?.length ?? 0) > 0 &&
+      count(
+        preview.realiased?.length ?? 0,
+        'variable in this file re-aliased to EDS Beta',
+        'variables in this file re-aliased to EDS Beta',
+      ),
   ]
   return lines.filter((line): line is string => Boolean(line))
+}
+
+/**
+ * What a re-alias does besides the layers the run lists: the variable
+ * changes in this file, so every layer that uses it changes, also outside
+ * the scan. One line per variable, with the layers in the scan that use it.
+ */
+export function realiasLines(preview: RunPreview): string[] {
+  return (preview.realiased ?? []).map(
+    ({ name, layers }) =>
+      `Re-aliasing ${name} changes the variable in this file: the ${count(layers, 'layer', 'layers')} in the scan that use it change, and so does every layer outside the scan that uses it.`,
+  )
 }
 
 /** True when the run changes a layer inside an instance: a value an instance overrides, or a reset. */
@@ -321,9 +339,12 @@ export function applyText(
         : 'This run changes nothing.',
     details: instanceLines(preview),
     lists,
-    notes: context.mainComponents
-      ? [mainComponentsLine(context.mainComponents)]
-      : [],
+    notes: [
+      ...realiasLines(preview),
+      ...(context.mainComponents
+        ? [mainComponentsLine(context.mainComponents)]
+        : []),
+    ],
     footnote: [
       context.later,
       UNDO_LINE,
@@ -490,9 +511,18 @@ export function runSummary(run: Run): string {
         : done.length === 1
           ? done[0]
           : `${done.slice(0, -1).join(', ')} and ${done[done.length - 1]}`
-    const parts = [
-      `${what.charAt(0).toUpperCase()}${what.slice(1)}, on ${count(layers, 'layer', 'layers')}.`,
-    ]
+    const realiased = run.result.realiased ?? []
+    const parts =
+      done.length === 0 && realiased.length > 0
+        ? []
+        : [
+            `${what.charAt(0).toUpperCase()}${what.slice(1)}, on ${count(layers, 'layer', 'layers')}.`,
+          ]
+    if (realiased.length > 0) {
+      parts.push(
+        `Re-aliased ${realiased.length === 1 ? realiased[0] : `${realiased.length} variables`} to EDS Beta in this file, so every layer that uses ${realiased.length === 1 ? 'it' : 'them'} changes.`,
+      )
+    }
     if (modesKept > 0) {
       parts.push(
         `${count(modesKept, 'legacy mode', 'legacy modes')} stay${modesKept === 1 ? 's' : ''} because layers below still use legacy variables.`,

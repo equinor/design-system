@@ -6,6 +6,7 @@
  * proposed target is for. The rule's own words stay available as Details.
  */
 import { CLEAR_MODE } from '../scan/classify'
+import { FIX_IN_LIBRARY, REALIAS } from '../scan/mapping'
 
 /** What a fill named in a reason is, in words. */
 function fillWords(text: string): string {
@@ -69,6 +70,12 @@ function stateWords(name: string): string {
 export function targetMeaning(name: string): string | undefined {
   if (name === CLEAR_MODE) {
     return 'Apply removes it once no value below reads the legacy mode'
+  }
+  if (name === REALIAS) {
+    return 'Apply changes the variable in this file, so every layer that uses it changes, also outside the scan'
+  }
+  if (name === FIX_IN_LIBRARY) {
+    return 'The plugin changes nothing; the row says what the owner of the library has to change'
   }
   const state = stateWords(name)
   if (/^(text|icon)\/on-default\//.test(name)) {

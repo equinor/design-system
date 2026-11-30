@@ -23,10 +23,11 @@ import {
 import { colourDistance, VISIBLE_CHANGE } from '../../mapping/colour-distance'
 import { getNewVariable } from '../../mapping/inventory'
 import { schemesOf } from '../../mapping/scheme'
-import { CLEAR_MODE } from '../../scan/classify'
+import { CLEAR_MODE, indirectLead, libraryAdvice } from '../../scan/classify'
 import {
   bindingOutcome,
   DECIDE_LATER,
+  FIX_IN_LIBRARY,
   isUndecided,
   keptModeText,
   NO_KEPT_MODES,
@@ -61,6 +62,7 @@ import {
   targetLabel,
   unchangedLabel,
 } from '../targets'
+import { IndirectChain } from './IndirectChain'
 import { ResetEffects } from './ResetEffects'
 import { Preview, pxList, valueText } from './VariableList'
 
@@ -223,12 +225,22 @@ function rowCategories(
   return [...counts.entries()].sort((a, b) => b[1] - a[1])
 }
 
+/** True when a value in the row is left to the library (FIX_IN_LIBRARY). */
+function leftToLibrary(row: MappingRow, overrides: Overrides): boolean {
+  return row.bindings.some(
+    (binding) =>
+      bindingOutcome(row, binding, overrides).target === FIX_IN_LIBRARY,
+  )
+}
+
 /**
  * Why a row needs a check, has no equivalent or is a Manual fix, in plain
  * words, while any of its values is undecided or set to Decide later. A
  * Manual fix keeps its "How to fix it" once accepted, since the dialog lists
  * what the reset also removes and sets again. A row of legacy modes the next
  * Apply keeps says what they wait for, also when the run sets a new mode.
+ * An Indirect row says which variable it reads the legacy libraries through
+ * and how, and once left to the library, what the library has to change.
  */
 function rowReason(
   row: MappingRow,
@@ -240,6 +252,10 @@ function rowReason(
   const undecided = row.bindings.some((binding) =>
     isUndecided(bindingOutcome(row, binding, overrides)),
   )
+  if (row.outcome === 'indirect' && row.indirect) {
+    if (leftToLibrary(row, overrides)) return libraryAdvice(row.indirect)
+    return undecided ? indirectLead(row.indirect) : undefined
+  }
   if (row.outcome === 'byHand' && !undecided) {
     return 'Apply resets the layer, and sets again the other changes the reset removes.'
   }
@@ -560,6 +576,7 @@ export function WhyDialog({
   const keptTexts = [
     ...new Set(keptHere.map((entry) => keptModeText(entry.kept))),
   ]
+  const indirect = item?.row.indirect
   return (
     <Dialog
       open={item !== undefined}
@@ -579,7 +596,9 @@ export function WhyDialog({
                   ? 'Why it needs a check'
                   : item.row.outcome === 'byHand'
                     ? 'How to fix it'
-                    : 'No equivalent in the EDS Beta'}
+                    : item.row.outcome === 'indirect'
+                      ? 'Legacy variables read through another variable'
+                      : 'No equivalent in the EDS Beta'}
             </Dialog.Title>
           </Dialog.Header>
           <Dialog.Content>
@@ -611,15 +630,28 @@ export function WhyDialog({
                     : 'Apply sets the new mode, and keeps the legacy one beside it while values below read it. It clears the legacy mode in a later run, once they are changed.'}
                 </p>
               </>
+            ) : indirect ? (
+              <>
+                {leftToLibrary(item.row, overrides) && (
+                  <p>{libraryAdvice(indirect)}</p>
+                )}
+                <IndirectChain indirect={indirect} />
+                <details className="review-details">
+                  <summary>Details</summary>
+                  {item.row.reason}
+                </details>
+              </>
             ) : (
               <p>{plainReason(item.row.reason) ?? item.row.reason}</p>
             )}
-            {keptHere.length === 0 && plainReason(item.row.reason) && (
-              <details className="review-details">
-                <summary>Details</summary>
-                {item.row.reason}
-              </details>
-            )}
+            {keptHere.length === 0 &&
+              !indirect &&
+              plainReason(item.row.reason) && (
+                <details className="review-details">
+                  <summary>Details</summary>
+                  {item.row.reason}
+                </details>
+              )}
             {item.row.outcome === 'byHand' &&
               layersOf(item.row).map((binding, _, layers) => (
                 <ResetEffects
@@ -641,9 +673,11 @@ export function WhyDialog({
             >
               {item.row.outcome === 'byHand' || waiting
                 ? 'Choose what to do'
-                : item.row.outcome === 'none'
-                  ? 'Choose a target'
-                  : 'Change target'}
+                : item.row.outcome === 'indirect'
+                  ? 'Choose how to fix it'
+                  : item.row.outcome === 'none'
+                    ? 'Choose a target'
+                    : 'Change target'}
             </Button>
           </Dialog.Actions>
         </>

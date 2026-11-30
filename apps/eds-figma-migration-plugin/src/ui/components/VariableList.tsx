@@ -263,7 +263,8 @@ export function VariableList({
                   <span className="option-text">
                     <span className="option-label">{item.label}</span>
                     {describe &&
-                      section.title === 'Proposed' &&
+                      (section.title === 'Proposed' ||
+                        section.title === options.extra?.title) &&
                       describe(item.value) && (
                         <span className="option-meaning">
                           {describe(item.value)}

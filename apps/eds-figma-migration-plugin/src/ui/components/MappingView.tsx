@@ -27,6 +27,7 @@ import {
 import { pathBelow } from '../paths'
 import type { Selection } from '../selection'
 import { BindingRow } from './BindingRow'
+import { IndirectChain } from './IndirectChain'
 import {
   bindingTarget,
   ChangeRow,
@@ -56,6 +57,12 @@ type MappingViewProps = {
   showCounts?: boolean
   /** Legacy values inside instances in the scope, which Changes leaves out */
   inInstances?: number
+  /**
+   * Indirect values in the scope. Changes lists every one it can decide on,
+   * so with no rows left they are layers that read a legacy library through
+   * something the plugin does not follow, which have Go to only.
+   */
+  indirect?: number
   /** Where the values listed are, for the count at the end: “in the scope” by default */
   where?: string
   /** Opens the Instances tab, when nothing is left here but values inside instances */
@@ -81,9 +88,15 @@ type MappingViewProps = {
   ) => void
 }
 
-type Status = 'all' | 'sure' | 'check' | 'byHand' | 'none'
+type Status = 'all' | 'sure' | 'check' | 'byHand' | 'none' | 'indirect'
 
-const STATUSES: Exclude<Status, 'all'>[] = ['sure', 'check', 'byHand', 'none']
+const STATUSES: Exclude<Status, 'all'>[] = [
+  'sure',
+  'check',
+  'byHand',
+  'none',
+  'indirect',
+]
 
 /** Sections inside a tab, by what the values are on, as in Figma's Check designs. */
 const SECTION_LABELS: Record<string, string> = {
@@ -135,6 +148,7 @@ export function MappingView({
   selection,
   showCounts = true,
   inInstances = 0,
+  indirect = 0,
   where = 'in the scope',
   onShowInstances,
   tab: tabProp,
@@ -190,10 +204,12 @@ export function MappingView({
   )
 
   if (groups.length === 0 && !typography) {
-    return inInstances > 0 ? (
+    return inInstances > 0 || indirect > 0 ? (
       <div className="components-note">
-        <span className="muted">{nothingLeftText(inInstances, where)}</span>
-        {onShowInstances && (
+        <span className="muted">
+          {nothingLeftText(inInstances, where, indirect)}
+        </span>
+        {onShowInstances && inInstances > 0 && (
           <Button
             size="small"
             variant="secondary"
@@ -378,6 +394,9 @@ export function MappingView({
                           onChangeRow={() => onChangeRow(group, row)}
                           onWhy={() => setWhy(item)}
                         >
+                          {open.has(row.key) && row.indirect && (
+                            <IndirectChain indirect={row.indirect} />
+                          )}
                           {open.has(row.key) && (
                             <ul className="binding-list nested">
                               {row.bindings

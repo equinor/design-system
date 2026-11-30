@@ -108,6 +108,10 @@ export function targetText(
       return record.current ?? ''
     case 'inInstance':
       return 'Not changed inside an instance'
+    case 'indirect':
+      // A read the scan does not follow, which only Figma can change
+      if (record.unexplained) return 'Find it in Figma'
+      return targetLabel(effectiveTarget(record, overrides).target)
     case 'byHand':
       // A Manual fix set to Decide later says so, as it does in Changes.
       return isMappable(record) &&
@@ -239,7 +243,7 @@ function groupSummary(
   const parts = [values(records.length)]
   const held = (record: BindingRecord) =>
     isHeld(categoryOf(record), isKeptWaiting(record.id, kept))
-  for (const category of ['check', 'byHand', 'none'] as const) {
+  for (const category of ['check', 'byHand', 'none', 'indirect'] as const) {
     const count = records.filter(
       (record) => categoryOf(record) === category && !held(record),
     ).length
@@ -538,6 +542,7 @@ export function Inspector({
             selection={selection}
             showCounts={showCounts}
             inInstances={entry.counts.inInstance}
+            indirect={entry.counts.indirect}
             where={isMain ? 'in this main component' : 'in this frame'}
             onSelectOld={(oldKey) =>
               onSelect([

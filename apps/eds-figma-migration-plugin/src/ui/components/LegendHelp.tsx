@@ -26,9 +26,9 @@ export function LegendHelp() {
       <p>
         Health is the share of migrated values among all EDS values in the
         scope: migrated ÷ (migrated + ready + needs check + manual fix + no
-        equivalent + inside instances). Other libraries are left out. A value
-        set to Decide later keeps counting as not migrated, so health reaches
-        100% only when no legacy variable is left.
+        equivalent + indirect + inside instances). Other libraries are left out.
+        A value set to Decide later keeps counting as not migrated, so health
+        reaches 100% only when no legacy variable is left.
       </p>
     </InfoButton>
   )

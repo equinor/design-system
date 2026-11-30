@@ -731,6 +731,13 @@ code {
     --_color: var(--eds-background-non-interactive-neutral-emphasis);
   }
 
+  /* Indirect: a legacy library read through another variable. Accent,
+     since no other category uses it: it is not done (green), not a gap in
+     the tokens (red), and the designer has a choice to make. */
+  &[data-category='indirect'] {
+    --_color: var(--eds-background-non-interactive-accent-emphasis);
+  }
+
   /* Manual fix: work left for the designer in Figma, warning like Needs
      check, drawn as an outline because the plugin will not apply it. */
   &[data-category='byHand'] {
@@ -1488,6 +1495,39 @@ code {
 .binding-list.nested,
 .stack-tight.nested {
   margin-inline-start: var(--eds-spacing-xl);
+}
+
+/* How an Indirect value reads the legacy libraries: each mode's chain down
+   to the legacy variables, in an open row and in the reason dialog. */
+.indirect-chain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eds-spacing-2xs);
+  font-size: var(--eds-typography-body-sm-font-size);
+  line-height: var(--eds-typography-body-sm-line-height);
+
+  & p {
+    margin: 0;
+  }
+
+  .check-row-block > & {
+    margin-block: var(--eds-spacing-2xs);
+    margin-inline-start: var(--eds-spacing-xl);
+  }
+}
+
+.indirect-modes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eds-spacing-3xs);
+  margin: 0;
+  padding-inline-start: var(--eds-spacing-md);
+}
+
+/* A legacy step in the chain says legacy in words, and is set apart by
+   weight rather than colour. */
+.indirect-legacy {
+  font-weight: var(--eds-font-weight-medium);
 }
 
 .mapping-row-block {
