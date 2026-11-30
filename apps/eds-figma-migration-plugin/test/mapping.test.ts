@@ -498,6 +498,7 @@ describe('recount', () => {
         check: 1,
         byHand: 0,
         none: 1,
+        indirect: 0,
         inInstance: 1,
         other: 0,
       },
@@ -517,6 +518,7 @@ describe('recount', () => {
             check: 1,
             byHand: 0,
             none: 1,
+            indirect: 0,
             inInstance: 1,
             other: 0,
           },
@@ -538,6 +540,7 @@ describe('recount', () => {
       check: 0,
       byHand: 0,
       none: 1,
+      indirect: 0,
       inInstance: 1,
       other: 0,
     })

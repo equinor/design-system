@@ -2,7 +2,7 @@
  * Turns the raw units of a scan into records: which category each one is in,
  * and for old variables outside instances, what the rules propose.
  */
-import { literalText } from '../mapping/literal'
+import { literalText, literalValue } from '../mapping/literal'
 import { nearNamesMatch } from '../mapping/role'
 import { isResetTarget, resetTarget, resetVariable } from '../mapping/reset'
 import { propertyLabel } from './labels'
@@ -30,6 +30,9 @@ import type {
 } from '../mapping/types'
 import type {
   BindingRecord,
+  IndirectReach,
+  IndirectRecord,
+  IndirectRecordMode,
   PropertyGroup,
   PropertyRef,
   RawContext,
@@ -66,6 +69,8 @@ export function propertyKey(property: PropertyRef): string {
       return `typography${property.range ? `@${property.range.join('-')}` : ''}`
     case 'mode':
       return `mode:${property.collectionId}`
+    case 'unexplained':
+      return 'unexplained'
   }
 }
 
@@ -127,6 +132,232 @@ export function readsOf(variable: RawVariable): string[] {
       ...(variable.chain ?? []).map((step) => step.collectionKey),
     ]),
   ]
+}
+
+/**
+ * The legacy collections an Indirect value reads: every legacy collection
+ * in its chains, in every mode that reaches one, and what the first legacy
+ * variable of each chain reads as a bound legacy variable does (readsOf). A
+ * legacy mode above the value stays while the value does: clearing a legacy
+ * `🌗 Color scheme` mode above `Header Border` would change what it
+ * resolves to.
+ */
+export function indirectReads(reach: IndirectReach): string[] {
+  const keys = new Set<string>()
+  for (const mode of reach.modes) {
+    for (const step of mode.steps) {
+      if (collectionOrigin(step.collectionKey) === 'old') {
+        keys.add(step.collectionKey)
+      }
+    }
+    for (const key of readsOf(mode.legacy)) keys.add(key)
+  }
+  return [...keys]
+}
+
+/** Where an Indirect value's variable is: its library, or this file. */
+export function indirectSource(indirect: IndirectRecord): string {
+  return indirect.remote
+    ? (indirect.libraryName ?? indirect.variable.collectionName)
+    : `${indirect.variable.collectionName} in this file`
+}
+
+/**
+ * One mode's chain in words: “Header Border (Internal Helper Components,
+ * mode Completed) → Border/Accent/Subtle (Semantic, legacy) → Accent/6
+ * (🌗 Color scheme, legacy)”.
+ */
+export function indirectChainText(
+  indirect: IndirectRecord,
+  mode: IndirectRecordMode,
+): string {
+  const head = `${indirect.variable.name} (${indirectSource(indirect)}, mode ${mode.modeName})`
+  const steps = mode.steps.map(
+    (step) =>
+      `${step.name} (${step.collectionName || 'a collection the plugin cannot read'}${step.legacy ? ', legacy' : ''})`,
+  )
+  return [head, ...steps].join(' → ')
+}
+
+/**
+ * The ways to fix an Indirect value, for its reason, as the picker offers
+ * them: EDS Beta on the layer always; for a library variable, leaving it to
+ * the library; for a variable in this file, a re-alias when every mode that
+ * reaches a legacy variable has an EDS Beta proposal.
+ */
+function indirectChoices(indirect: IndirectRecord): string {
+  const { name, collectionName } = indirect.variable
+  const layer = `bind the layer to EDS Beta, which drops ${name} and the modes of ${collectionName} from the layer`
+  if (indirect.remote) {
+    return `Choose how to fix it: ${layer}, or leave it to ${indirect.libraryName ? `the library ${indirect.libraryName}` : 'its library'}, where the owner changes what each mode aliases.`
+  }
+  return indirect.modes.every((mode) => mode.target !== undefined)
+    ? `Choose how to fix it: ${layer}, or re-alias ${name} to EDS Beta in this file, which changes every layer that uses it.`
+    : `To fix it, ${layer}. The plugin has no EDS Beta proposal for every mode of ${name}, so it cannot re-alias it; change what ${name} aliases in Figma's variables to fix every layer at once.`
+}
+
+/**
+ * What an Indirect value's variable is and how it reaches the legacy
+ * libraries: the variable, where it is, and each mode's chain.
+ */
+export function indirectLead(indirect: IndirectRecord): string {
+  const { name } = indirect.variable
+  const where = indirect.remote
+    ? `a variable from ${indirect.libraryName ?? `the collection ${indirect.variable.collectionName}`}`
+    : 'a variable in this file'
+  const chains = indirect.modes
+    .map((mode) => indirectChainText(indirect, mode))
+    .join('; ')
+  return `${name} is ${where} that aliases legacy variables, so this layer still reads a legacy library. ${indirect.modes.length === 1 ? 'The mode that reaches one' : `The ${indirect.modes.length} modes that reach one`}: ${chains}.`
+}
+
+/**
+ * Why a value is Indirect, for the report and the window: how it reaches
+ * the legacy libraries (indirectLead), the ways to fix it, and the
+ * proposal for the layer with the rule's reason. Without a proposal, the
+ * mode in force reaches no legacy variable.
+ */
+export function indirectReason(
+  indirect: IndirectRecord,
+  proposal?: { target?: string; legacy: string; reason: string },
+): string {
+  const { name } = indirect.variable
+  const why =
+    proposal && `${proposal.reason}${/[.!?]$/.test(proposal.reason) ? '' : '.'}`
+  const layer = !proposal
+    ? `Under the mode in force, ${name} reads no legacy variable, so the plugin proposes no EDS Beta variable for the layer.`
+    : proposal.target
+      ? `For the layer, the plugin proposes ${literalText(proposal.target) ?? proposal.target} in place of ${proposal.legacy}: ${why}`
+      : `The EDS Beta has nothing to propose for the layer in place of ${proposal.legacy}: ${why}`
+  return `${indirectLead(indirect)} ${indirectChoices(indirect)} ${layer}`
+}
+
+/**
+ * What the owner of the library has to change, once a designer leaves an
+ * Indirect value to the library (FIX_IN_LIBRARY): the variable, and for each
+ * mode the legacy variable it aliases, with the plugin's proposal for it.
+ */
+export function libraryAdvice(indirect: IndirectRecord): string {
+  const { name } = indirect.variable
+  const modes = indirect.modes.map((mode) => {
+    const legacy = mode.steps.find((step) => step.legacy)
+    const aliased = legacy
+      ? `the legacy ${legacy.name} (${legacy.collectionName})`
+      : 'a legacy variable'
+    return `in ${mode.modeName} it aliases ${aliased}${mode.target ? `, for which the plugin proposes ${mode.target}` : ''}`
+  })
+  const who = indirect.libraryName
+    ? `the owner of the library ${indirect.libraryName}`
+    : `the owner of the library with ${indirect.variable.collectionName}`
+  return `Left to the library: ask ${who} to change ${name}. ${modes.join('; ').replace(/^./, (first) => first.toUpperCase())}. The value counts as Indirect until the library is changed and the file accepts the update.`
+}
+
+/** Why a layer is Indirect when the scan does not follow how it reads the legacy collections. */
+function unexplainedReason(names: string[]): string {
+  const list =
+    names.length === 1
+      ? `the legacy collection ${names[0]}`
+      : `the legacy collections ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+  return `The layer reads ${list} through something the plugin does not follow yet, such as a style, a gradient, a variable on a component property, or a typography variable from another library that aliases a legacy one. Figma lists ${names.length === 1 ? 'it' : 'them'} on this layer and on none of the layers in it, so the read is on this layer. The plugin cannot change it: go to the layer and find it in Figma.`
+}
+
+type VariableUnitOf = Extract<RawUnit, { unit: 'variable' }>
+
+/**
+ * The record of a variable from another library or a local one that
+ * aliases legacy variables. The proposal for the layer follows the first
+ * legacy variable under the mode in force, through the same rules as a
+ * bound legacy variable, with the layer's role, kind and context. Each mode
+ * that reaches a legacy variable gets its own proposal, which a re-alias
+ * puts in place of that legacy variable. Nothing is applied until a
+ * designer chooses (categoryAfter). Inside an instance, a value the
+ * instance takes from its main component goes to Inside instances, as a
+ * legacy variable there does.
+ */
+function indirectRecord(
+  unit: VariableUnitOf,
+  reach: IndirectReach,
+  base: Omit<BindingRecord, 'category'>,
+): BindingRecord {
+  const { variable } = unit
+  const context = toRoleContext(unit.context)
+  const resolved = reach.modes.map((mode) => ({
+    mode,
+    resolution: resolveVariable({
+      kind: unit.kind,
+      variable: toOldVariable(mode.legacy),
+      context,
+    }),
+  }))
+  const indirect: IndirectRecord = {
+    variable: {
+      id: variable.id,
+      key: variable.key,
+      name: variable.name,
+      collectionName: variable.collectionName,
+    },
+    remote: reach.remote,
+    ...(reach.libraryName ? { libraryName: reach.libraryName } : {}),
+    modes: resolved.map(({ mode, resolution }) => {
+      const target = resolution.candidates[0]
+      return {
+        modeId: mode.modeId,
+        modeName: mode.modeName,
+        ...(mode.modeId === reach.modeInForce
+          ? { inForce: true as const }
+          : {}),
+        steps: mode.steps.map((step) =>
+          collectionOrigin(step.collectionKey) === 'old'
+            ? { ...step, legacy: true as const }
+            : step,
+        ),
+        // A variable can only alias another variable, not a number.
+        ...(target && literalValue(target) === undefined ? { target } : {}),
+      }
+    }),
+  }
+  const inForce = resolved.find(({ mode }) => mode.modeId === reach.modeInForce)
+  const legacy = inForce?.mode.legacy
+  const old = {
+    kind: unit.kind,
+    oldKey: `indirect:${variable.key || variable.id}`,
+    old: variable.name,
+    oldCollection: variable.collectionName,
+    oldVariable: {
+      id: variable.id,
+      key: variable.key,
+      name: variable.name,
+      ...(reach.remote ? {} : { local: true as const }),
+    },
+    reads: indirectReads(reach),
+    // What the layer shows now, from the legacy variable in force
+    ...(legacy?.value !== undefined ? { oldValue: legacy.value } : {}),
+    ...(legacy?.colour !== undefined ? { oldColour: legacy.colour } : {}),
+    indirect,
+  }
+  if (unit.instanceId && !unit.override) {
+    return {
+      ...base,
+      ...old,
+      category: 'inInstance',
+      reason: `The instance takes ${variable.name} from its main component, so it changes there. ${indirectLead(indirect)}`,
+    }
+  }
+  return {
+    ...base,
+    ...old,
+    category: 'indirect',
+    candidates: inForce?.resolution.candidates ?? [],
+    reason: indirectReason(
+      indirect,
+      inForce && {
+        target: inForce.resolution.candidates[0],
+        legacy: inForce.mode.legacy.name,
+        reason: inForce.resolution.reason,
+      },
+    ),
+    rule: 'indirect/alias',
+  }
 }
 
 const LOCKED_FIELD_NAMES: Record<string, string> = {
@@ -238,7 +469,8 @@ function valueAfterReset(record: BindingRecord): string {
     case 'other':
       return record.current ?? ''
     case 'sure':
-    case 'check': {
+    case 'check':
+    case 'indirect': {
       const target = record.candidates?.[0]
       if (!target) return record.old ?? ''
       return literalText(target) ?? target
@@ -327,6 +559,7 @@ export function resetEffectsText(
 export function groupOf(unit: RawUnit): PropertyGroup {
   if (unit.unit === 'typography') return 'typography'
   if (unit.unit === 'mode') return 'modes'
+  if (unit.unit === 'unexplained') return 'other'
   // A number on an effect, such as the blur of a shadow, is grouped with
   // the other effect numbers.
   if (unit.unit === 'value') {
@@ -390,7 +623,9 @@ export function classifyUnit(unit: RawUnit): BindingRecord | null {
       return { ...base, category: 'migrated', current: variable.name }
     }
     if (origin === 'other') {
-      return { ...base, category: 'other', current: describe(variable) }
+      return variable.indirect
+        ? indirectRecord(unit, variable.indirect, base)
+        : { ...base, category: 'other', current: describe(variable) }
     }
     const old = {
       kind: unit.kind,
@@ -543,6 +778,22 @@ export function classifyUnit(unit: RawUnit): BindingRecord | null {
     return null
   }
 
+  if (unit.unit === 'unexplained') {
+    const names = unit.collections.map((collection) => collection.name)
+    return {
+      ...base,
+      // A read inside an instance comes with the main component, as its
+      // other values do, unless the instance overrides it, which the scan
+      // cannot tell for a read it does not follow.
+      category: unit.instanceId ? 'inInstance' : 'indirect',
+      old: names.join(', '),
+      reads: unit.collections.map((collection) => collection.key),
+      unexplained: unit.collections,
+      reason: unexplainedReason(names),
+      rule: 'indirect/unexplained',
+    }
+  }
+
   const origin = collectionOrigin(unit.collectionKey)
   const label = `${unit.collectionName}: ${unit.modeName}`
   if (origin === 'new') return { ...base, category: 'migrated', current: label }
@@ -634,6 +885,8 @@ function bindingCollectionKey(record: BindingRecord): string | undefined {
   if (record.property.type === 'typography') return OLD.density
   if (record.oldKey?.startsWith('typography:')) return OLD.density
   if (record.oldKey?.startsWith('mode:')) return undefined
+  // An Indirect value says what it reads in `reads`.
+  if (record.indirect || record.unexplained) return undefined
   return record.oldKey?.split('/')[0]
 }
 
@@ -700,6 +953,8 @@ export function modeBlockers(
  */
 function staysAsItIs(record: BindingRecord): boolean {
   if (record.category === 'none') return (record.candidates?.length ?? 0) === 0
+  // A read the scan does not follow: nothing in the window changes it.
+  if (record.unexplained) return true
   return ['inInstance', 'byHand'].includes(record.category)
 }
 

@@ -51,6 +51,9 @@ function overrideFields(property: PropertyRef): string[] {
       ]
     case 'mode':
       return ['explicitVariableModes']
+    case 'unexplained':
+      // A read the scan does not follow has no field of its own.
+      return []
   }
 }
 

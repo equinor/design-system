@@ -51,6 +51,7 @@ const entry = (id: string, name: string, nodeIds = [id]): EntrySummary => ({
     check: 0,
     byHand: 0,
     none: 0,
+    indirect: 0,
     inInstance: 0,
     other: 0,
   },

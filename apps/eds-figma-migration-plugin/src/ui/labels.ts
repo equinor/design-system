@@ -7,6 +7,7 @@ import {
   CATEGORY_DESCRIPTIONS as PLUGIN_DESCRIPTIONS,
   CATEGORY_LABELS as PLUGIN_LABELS,
 } from '../scan/labels'
+import { indirectSource } from '../scan/classify'
 import type { MappingGroup, MappingRow } from '../scan/mapping'
 import type { Category, ComponentSource } from '../scan/types'
 
@@ -107,6 +108,9 @@ export function legacyText(group: MappingGroup, row?: MappingRow): string {
     const collection = group.oldCollection.replace(/^[^\p{L}]+/u, '')
     return `${collection}: ${group.old}`
   }
+  // An Indirect row names the variable on the layers and where it is, so
+  // it is not read as a legacy variable.
+  if (row?.indirect) return `${group.old} (${indirectSource(row.indirect)})`
   return group.old
 }
 
@@ -180,10 +184,26 @@ export const SOURCES: Record<
  * nested-instances plan, 2026-11-20). With values left inside instances it
  * says how many and where to find them: "Nothing left to migrate" read as
  * done while a pasted panel component still had 638 legacy values inside
- * instances.
+ * instances. The same goes for layers that read a legacy library through
+ * something the plugin does not follow (Indirect, with Go to only), which
+ * Changes cannot list.
  */
-export function nothingLeftText(inInstances: number, where: string): string {
-  if (inInstances === 0) return `Nothing left to migrate ${where}.`
+export function nothingLeftText(
+  inInstances: number,
+  where: string,
+  unexplained = 0,
+): string {
+  if (inInstances === 0 && unexplained === 0) {
+    return `Nothing left to migrate ${where}.`
+  }
   const one = inInstances === 1
-  return `Nothing left to change ${where}. ${inInstances} legacy value${one ? ' is' : 's are'} left inside instances; the Instances tab shows where to fix ${one ? 'it' : 'them'}.`
+  const instances =
+    inInstances > 0
+      ? ` ${inInstances} legacy value${one ? ' is' : 's are'} left inside instances; the Instances tab shows where to fix ${one ? 'it' : 'them'}.`
+      : ''
+  const reads =
+    unexplained > 0
+      ? ` ${unexplained === 1 ? '1 layer reads' : `${unexplained} layers read`} a legacy library through something the plugin does not follow, such as a style; the frame lists ${unexplained === 1 ? 'it' : 'them'} under Indirect, with Go to.`
+      : ''
+  return `Nothing left to change ${where}.${instances}${reads}`
 }

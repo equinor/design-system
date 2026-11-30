@@ -99,6 +99,9 @@ export const NEW_MODES = {
 
 const newCollectionKeys = new Set(newLibrary.collections.map((c) => c.key))
 
+/** The keys of every collection in EDS Foundation [EDS Beta]. */
+export const NEW_COLLECTION_KEYS: ReadonlySet<string> = newCollectionKeys
+
 const oldCollections = new Map<string, CollectionInfo>()
 for (const library of oldLibraries.libraries) {
   for (const collection of library.collections) {

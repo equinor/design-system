@@ -1,8 +1,9 @@
 /**
  * Applies the Ready changes in a scan: binds the new variables, applies the
- * text styles and sets the new modes, logs every change on its layer, and
- * clears a legacy mode once nothing below it uses a legacy variable. One
- * run is one step in Figma's undo history.
+ * text styles and sets the new modes, re-aliases the variables in this file
+ * a designer chose to re-alias, logs every change on its layer, and clears a
+ * legacy mode once nothing below it uses a legacy variable. One run is one
+ * step in Figma's undo history.
  */
 import { NEW } from '../../mapping/inventory'
 import { literalValue } from '../../mapping/literal'
@@ -16,9 +17,14 @@ import {
 } from '../../scan/apply-plan'
 import type { PlannedChange } from '../../scan/apply-plan'
 import { propertyLabel } from '../../scan/labels'
+import { REALIAS } from '../../scan/mapping'
 import type { Overrides } from '../../scan/mapping'
 import type { BindingRecord } from '../../scan/types'
-import type { LogEntry, LoggedTypographyValues } from '../../shared/changelog'
+import type {
+  LogEntry,
+  LoggedAliases,
+  LoggedTypographyValues,
+} from '../../shared/changelog'
 import { withEffectNumber } from '../../shared/effect-numbers'
 import type { ChangeFailure, ApplyResult } from '../../shared/messages'
 import { appendLog, logIsInherited } from './log'
@@ -164,6 +170,123 @@ function oldVariableLog(record: BindingRecord): LogEntry['old'] {
     type: 'variable',
     key: record.oldVariable.key,
     name: record.oldVariable.name,
+    // A variable in this file, which Revert finds by id
+    ...(record.oldVariable.local ? { id: record.oldVariable.id } : {}),
+  }
+}
+
+/**
+ * Re-aliases a variable in this file (REALIAS): each mode whose chain
+ * reaches a legacy variable aliases the EDS Beta proposal for that legacy
+ * variable instead (IndirectRecordMode.target). Every mode is checked before
+ * anything is written: it still aliases the variable the scan read first,
+ * and the EDS Beta variable has the variable's type, which setValueForMode
+ * needs. Each mode is read back after it is written; when Figma did not
+ * keep one, the modes written so far are put back, so the variable is never
+ * left re-aliased in some modes only. Returns what each mode aliased before
+ * and after, for the change log.
+ */
+export async function realiasVariable(
+  record: BindingRecord,
+  targets: Targets,
+): Promise<{ old: LoggedAliases; new: LoggedAliases }> {
+  const indirect = record.indirect
+  if (!indirect || indirect.remote) {
+    throw new Error('Only a variable in this file can be re-aliased.')
+  }
+  const { name } = indirect.variable
+  const variable = await figma.variables
+    .getVariableByIdAsync(indirect.variable.id)
+    .catch(() => null)
+  if (!variable || variable.remote) {
+    throw new Error(`${name} is no longer a variable in this file. Scan again.`)
+  }
+  if (
+    indirect.modes.length === 0 ||
+    indirect.modes.some((mode) => mode.target === undefined)
+  ) {
+    throw new Error(
+      `The plugin has no EDS Beta variable for every mode of ${name} that aliases a legacy variable, so it cannot re-alias it. Bind the layers to EDS Beta instead.`,
+    )
+  }
+  const planned: {
+    modeId: string
+    modeName: string
+    before: { id: string; key: string; name: string }
+    beta: Variable
+  }[] = []
+  for (const mode of indirect.modes) {
+    const first = mode.steps[0]
+    const now = aliasId(variable.valuesByMode[mode.modeId])
+    if (!first || now !== first.id) {
+      throw new Error(
+        `${name} has changed in ${mode.modeName} since the scan. Scan again.`,
+      )
+    }
+    const target = mode.target as string
+    const beta = await targets.variable(target)
+    if (beta.resolvedType !== variable.resolvedType) {
+      throw new Error(
+        `${target} is not the same type of variable as ${name}, so ${name} cannot alias it. Bind the layers to EDS Beta instead.`,
+      )
+    }
+    const legacy = await figma.variables
+      .getVariableByIdAsync(first.id)
+      .catch(() => null)
+    planned.push({
+      modeId: mode.modeId,
+      modeName: mode.modeName,
+      before: { id: first.id, key: legacy?.key ?? '', name: first.name },
+      beta,
+    })
+  }
+  const written: (typeof planned)[number][] = []
+  try {
+    for (const step of planned) {
+      variable.setValueForMode(
+        step.modeId,
+        figma.variables.createVariableAlias(step.beta),
+      )
+      written.push(step)
+      if (aliasId(variable.valuesByMode[step.modeId]) !== step.beta.id) {
+        throw new Error(
+          `Figma did not keep ${step.beta.name} in ${step.modeName} of ${name}, so the plugin put back what the variable aliased.`,
+        )
+      }
+    }
+  } catch (error) {
+    for (const step of written) {
+      try {
+        variable.setValueForMode(step.modeId, {
+          type: 'VARIABLE_ALIAS',
+          id: step.before.id,
+        })
+      } catch {
+        // Undo with Ctrl or Cmd+Z puts back the rest.
+      }
+    }
+    throw error
+  }
+  const logged = { id: variable.id, key: variable.key, name: variable.name }
+  return {
+    old: {
+      type: 'aliases',
+      variable: logged,
+      modes: planned.map((step) => ({
+        modeId: step.modeId,
+        modeName: step.modeName,
+        alias: step.before,
+      })),
+    },
+    new: {
+      type: 'aliases',
+      variable: logged,
+      modes: planned.map((step) => ({
+        modeId: step.modeId,
+        modeName: step.modeName,
+        alias: { id: step.beta.id, key: step.beta.key, name: step.beta.name },
+      })),
+    },
   }
 }
 
@@ -457,6 +580,7 @@ export async function applyChanges(
   let numbers = 0
   let modeChanges = 0
   let done = 0
+  const realiased: string[] = []
 
   const step = async () => {
     done += 1
@@ -466,8 +590,62 @@ export async function applyChanges(
     }
   }
 
-  const bindings = plan.filter((change) => !isModeChange(change))
+  const bindings = plan.filter(
+    (change) => !isModeChange(change) && change.target !== REALIAS,
+  )
   const modes = plan.filter(isModeChange)
+
+  // Re-aliases first, once per variable for all the values that chose it.
+  // The variable changes, not the layers, so the change is logged once, on
+  // a layer that uses it, outside an instance where there is one, so the
+  // note is not an override. Revert frame on that layer's frame puts the
+  // aliases back.
+  const realiases = new Map<string, PlannedChange[]>()
+  for (const change of plan) {
+    if (change.target !== REALIAS) continue
+    const id = change.record.indirect?.variable.id ?? change.record.id
+    realiases.set(id, [...(realiases.get(id) ?? []), change])
+  }
+  for (const changes of realiases.values()) {
+    const holder =
+      changes.find((change) => !change.record.instanceId) ?? changes[0]
+    try {
+      const found = await node(holder.record.nodeId)
+      if (
+        !found ||
+        found.removed ||
+        found.type === 'PAGE' ||
+        found.type === 'DOCUMENT'
+      ) {
+        throw new Error('The layer is no longer in the file. Scan again.')
+      }
+      const inherited = logIsInherited(found)
+      const aliases = await realiasVariable(holder.record, targets)
+      appendLog(
+        found,
+        {
+          property: holder.record.property,
+          old: aliases.old,
+          new: aliases.new,
+          outcome: holder.outcome,
+          ...(holder.record.rule ? { rule: holder.record.rule } : {}),
+          mappingVersion: MAPPING_VERSION,
+          at,
+        },
+        inherited,
+      )
+      layers.add(found.id)
+      realiased.push(aliases.old.variable.name)
+      for (const change of changes) changed.add(change.record.id)
+    } catch (error) {
+      if (error instanceof Error && error.message === LIBRARY_MISSING) {
+        figma.commitUndo()
+        throw error
+      }
+      for (const change of changes) failed.push(failure(change.record, error))
+    }
+    for (let index = 0; index < changes.length; index++) await step()
+  }
 
   // Layers reset in this run, and the ones whose reset failed: a layer is
   // reset once, for its width and height together.
@@ -577,6 +755,7 @@ export async function applyChanges(
     modesKept,
     resets,
     failedFixes,
+    ...(realiased.length > 0 ? { realiased } : {}),
     failed,
   }
 }

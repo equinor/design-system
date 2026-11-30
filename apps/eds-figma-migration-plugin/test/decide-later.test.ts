@@ -296,7 +296,7 @@ describe('the report', () => {
     expect(report.markdown).toContain('## Decide later (1)')
     expect(report.markdown).not.toContain('Excluded')
     expect(report.markdown).toContain(
-      'Health is migrated ÷ (migrated + ready + needs check + manual fix + no equivalent + in instance).',
+      'Health is migrated ÷ (migrated + ready + needs check + manual fix + no equivalent + indirect + in instance).',
     )
   })
 

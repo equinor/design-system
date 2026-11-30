@@ -6,6 +6,8 @@
  */
 import type { ChainStep, RoleContext, TypographyField } from '../mapping/types'
 import type {
+  CollectionRef,
+  IndirectReach,
   InstanceStep,
   PropertyRef,
   RawTextStyle,
@@ -15,15 +17,21 @@ import type {
 
 type PackedVariable = Omit<
   RawVariable,
-  'chain' | 'resolvedValue' | 'value' | 'colour'
+  'chain' | 'resolvedValue' | 'value' | 'colour' | 'indirect'
 >
 
+/**
+ * A variable as one layer reads it. What depends on the layer, such as the
+ * chain under its modes or the modes of an indirect value, goes with the
+ * reference, not with the variable.
+ */
 type PackedRef = {
   variable: string
   chain?: ChainStep[]
   resolvedValue?: number | string | boolean | null
   value?: number
   colour?: string
+  indirect?: IndirectReach
 }
 
 type PackedNode = {
@@ -74,6 +82,7 @@ type PackedUnit = {
       modeId: string
       modeName: string
     }
+  | { unit: 'unexplained'; collections: CollectionRef[] }
 )
 
 export type PackedFixture = {
@@ -110,13 +119,14 @@ export function packFixture(
   const owners: { id: string; context: Omit<RoleContext, 'fillUnder'> }[] = []
 
   const ref = (variable: RawVariable): PackedRef => {
-    const { chain, resolvedValue, value, colour, ...rest } = variable
+    const { chain, resolvedValue, value, colour, indirect, ...rest } = variable
     variables[variable.id] ??= rest
     const packed: PackedRef = { variable: variable.id }
     if (chain && chain.length > 0) packed.chain = chain
     if (resolvedValue !== undefined) packed.resolvedValue = resolvedValue
     if (value !== undefined) packed.value = value
     if (colour !== undefined) packed.colour = colour
+    if (indirect) packed.indirect = indirect
     return packed
   }
 
@@ -202,6 +212,9 @@ export function packFixture(
     if (unit.unit === 'value') {
       return { ...base, unit: 'value', value: unit.value }
     }
+    if (unit.unit === 'unexplained') {
+      return { ...base, unit: 'unexplained', collections: unit.collections }
+    }
     return {
       ...base,
       unit: 'mode',
@@ -233,6 +246,7 @@ export function unpackFixture(fixture: PackedFixture): RawUnit[] {
       raw.resolvedValue = packed.resolvedValue
     if (packed.value !== undefined) raw.value = packed.value
     if (packed.colour !== undefined) raw.colour = packed.colour
+    if (packed.indirect) raw.indirect = packed.indirect
     return raw
   }
 
@@ -300,6 +314,9 @@ export function unpackFixture(fixture: PackedFixture): RawUnit[] {
     }
     if (unit.unit === 'value') {
       return { ...base, unit: 'value', value: unit.value }
+    }
+    if (unit.unit === 'unexplained') {
+      return { ...base, unit: 'unexplained', collections: unit.collections }
     }
     return {
       ...base,

@@ -31,7 +31,61 @@ export type RawVariable = {
   value?: number
   /** For the window: the colour a legacy variable resolves to on this layer, as #rrggbb or #rrggbbaa */
   colour?: string
+  /**
+   * For a variable from another library or a local one: the modes of its
+   * collection in which it aliases a legacy variable. Missing when no mode
+   * does, which leaves the variable outside the score.
+   */
+  indirect?: IndirectReach
 }
+
+/** One variable in the alias chain of an indirect value, from the first variable the value aliases down. */
+export type IndirectStep = {
+  id: string
+  collectionKey: string
+  collectionName: string
+  name: string
+}
+
+/** A mode of the aliasing variable's collection in which its alias chain reaches a legacy collection. */
+export type IndirectMode = {
+  modeId: string
+  modeName: string
+  /**
+   * The variables the value aliases in this mode, under the modes of the
+   * layer for every other collection, down to a value that is no alias or
+   * to the first `💎 Density` variable
+   */
+  steps: IndirectStep[]
+  /**
+   * The first legacy variable in `steps`, read on the layer as a bound
+   * legacy variable is, so the rules can propose its EDS Beta variable
+   */
+  legacy: RawVariable
+}
+
+/**
+ * How a variable that is neither legacy nor EDS Beta reaches the legacy
+ * libraries. Core Components, 2026-11-27: `Header Border` in Internal Helper
+ * Variables aliases a legacy Semantic variable in each of its four modes,
+ * which aliases `🌗 Color scheme`, so the layers bound to it still read the
+ * legacy libraries.
+ */
+export type IndirectReach = {
+  /** The variable is in a library; only a variable in this file can be re-aliased */
+  remote: boolean
+  /**
+   * The library the variable's collection is published from, from the
+   * libraries Figma lists for the file; missing when it is not listed
+   */
+  libraryName?: string
+  /** Id of the mode of the variable's collection in force on the layer */
+  modeInForce?: string
+  modes: IndirectMode[]
+}
+
+/** A legacy collection, by key and name. */
+export type CollectionRef = { key: string; name: string }
 
 import type { Density } from '../mapping/density'
 import type { ColorScheme } from '../mapping/scheme'
@@ -61,6 +115,8 @@ export type PropertyRef =
   | { type: 'field'; field: string }
   | { type: 'typography'; range?: [number, number] }
   | { type: 'mode'; collectionId: string }
+  /** Legacy collections a layer reads through something the scan does not follow (unit `unexplained`) */
+  | { type: 'unexplained' }
 
 export type RawTextStyle = {
   id: string
@@ -188,6 +244,13 @@ export type RawUnit = {
       modeId: string
       modeName: string
     }
+  /**
+   * Legacy collections the layer lists in `resolvedVariableModes` that no
+   * other unit on it reads, no explicit mode above it sets, and none of its
+   * children lists, so the layer itself reads them through something the
+   * scan does not follow, such as a style (src/scan/unexplained.ts)
+   */
+  | { unit: 'unexplained'; collections: CollectionRef[] }
 )
 
 export type Category =
@@ -202,21 +265,56 @@ export type Category =
    */
   | 'byHand'
   | 'none'
+  /**
+   * Indirect: a variable from another library or a local one that aliases
+   * legacy variables, so the layer still reads a legacy library, or a layer
+   * that reads one through something the scan does not follow. Scored,
+   * since the file still depends on the legacy library. Nothing is applied
+   * until a designer chooses how to fix it.
+   */
+  | 'indirect'
   /** A legacy variable an instance takes from its main component */
   | 'inInstance'
-  /** Bound to another library or to a local variable; left out of the score */
+  /** Bound to another library or to a local variable that reaches no legacy variable; left out of the score */
   | 'other'
 
+/** The scored categories, in the order of the health bar and its legend. */
 export const SCORED_CATEGORIES = [
   'migrated',
   'sure',
   'check',
   'byHand',
   'none',
+  'indirect',
   'inInstance',
 ] as const
 
 export type ScoredCategory = (typeof SCORED_CATEGORIES)[number]
+
+/** One mode of an indirect value's variable that reaches a legacy variable, as the window and the report show it. */
+export type IndirectRecordMode = {
+  modeId: string
+  modeName: string
+  /** The mode in force on the layer, which the proposal for the layer follows */
+  inForce?: true
+  /** The alias chain in this mode, with the legacy steps marked */
+  steps: (IndirectStep & { legacy?: true })[]
+  /**
+   * The EDS Beta variable a re-alias puts in place of the first legacy
+   * variable in this mode, from the rules for this layer; missing when the
+   * rules have none, or only a number without a variable
+   */
+  target?: string
+}
+
+/** What an indirect value reads and how it can be fixed (BindingRecord.indirect). */
+export type IndirectRecord = {
+  /** The variable bound on the layer, from another library or local */
+  variable: { id: string; key: string; name: string; collectionName: string }
+  remote: boolean
+  libraryName?: string
+  modes: IndirectRecordMode[]
+}
 
 export type Counts = Record<ScoredCategory, number> & {
   other: number
@@ -294,8 +392,17 @@ export type BindingRecord = {
    * and every collection in its alias chain.
    */
   reads?: string[]
-  /** The legacy variable, for a binding on a variable; the change log and revert need its key */
-  oldVariable?: { id: string; key: string; name: string }
+  /**
+   * The legacy variable, for a binding on a variable; the change log and
+   * revert need its key. For an indirect value, the variable bound on the
+   * layer, with `local` when it is in this file: a local variable that is
+   * not published cannot be imported by its key, so Revert finds it by id.
+   */
+  oldVariable?: { id: string; key: string; name: string; local?: true }
+  /** For an indirect value: the variable on the layer and its chains into the legacy libraries */
+  indirect?: IndirectRecord
+  /** For a layer that reads legacy collections the scan does not follow: those collections */
+  unexplained?: CollectionRef[]
   /** The legacy typography variables by field, for a text or range */
   oldFields?: Partial<Record<TypographyField, { key: string; name: string }>>
   /** The font of a text or range before the change */
@@ -343,7 +450,7 @@ export type EntrySummary = {
   /** Nodes to select for go-to: the frame itself, or the loose layers */
   nodeIds: string[]
   counts: Counts
-  /** migrated ÷ (migrated + sure + check + none + in instance), or null when there is nothing to score */
+  /** migrated ÷ (migrated + sure + check + manual fix + none + indirect + in instance), or null when there is nothing to score */
   health: number | null
   /** Instances in the entry that still contain old variables */
   oldInstances: number

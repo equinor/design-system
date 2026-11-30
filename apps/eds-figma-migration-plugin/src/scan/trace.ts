@@ -16,6 +16,9 @@ export function unitOrigin(unit: RawUnit): 'legacy' | 'beta' | undefined {
   switch (unit.unit) {
     case 'variable': {
       const origin = collectionOrigin(unit.variable.collectionKey)
+      // A variable from another library that aliases legacy variables is
+      // a legacy value too (Indirect).
+      if (origin === 'other' && unit.variable.indirect) return 'legacy'
       return origin === 'old' ? 'legacy' : origin === 'new' ? 'beta' : undefined
     }
     case 'typography': {
@@ -37,6 +40,8 @@ export function unitOrigin(unit: RawUnit): 'legacy' | 'beta' | undefined {
     case 'value':
       // A number the plugin set in place of a legacy variable: migrated.
       return 'beta'
+    case 'unexplained':
+      return 'legacy'
   }
 }
 

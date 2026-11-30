@@ -16,7 +16,9 @@ import {
   DECIDE_LATER,
   effectiveCategory,
   effectiveTarget,
+  FIX_IN_LIBRARY,
   isMappable,
+  REALIAS,
 } from './mapping'
 import type { KeptModes, Overrides } from './mapping'
 import type { BindingRecord, Category, OldInstance } from './types'
@@ -35,7 +37,7 @@ export type ChangeOutcome =
 
 export type PlannedChange = {
   record: BindingRecord
-  /** A variable or text style name, `collection: mode`, CLEAR_MODE, REMOVE_ANYWAY, or a reset (mapping/reset.ts) */
+  /** A variable or text style name, `collection: mode`, CLEAR_MODE, REMOVE_ANYWAY, REALIAS, or a reset (mapping/reset.ts) */
   target: string
   outcome: ChangeOutcome
 }
@@ -92,11 +94,17 @@ export function isModeChange(change: PlannedChange): boolean {
   return change.record.property.type === 'mode'
 }
 
-/** A binding on a legacy variable, outside a mode: what keeps a legacy mode in place. */
+/**
+ * A binding on a legacy variable, or an Indirect value that reads one
+ * through another variable, outside a mode: what keeps a legacy mode in
+ * place.
+ */
 function isLegacyBinding(record: BindingRecord): boolean {
   return (
     record.property.type !== 'mode' &&
-    ['sure', 'check', 'byHand', 'none', 'inInstance'].includes(record.category)
+    ['sure', 'check', 'byHand', 'none', 'indirect', 'inInstance'].includes(
+      record.category,
+    )
   )
 }
 
@@ -283,6 +291,7 @@ export function waitsFor(
   const undecided: BindingRecord[] = []
   const fixes: BindingRecord[] = []
   const noTarget: BindingRecord[] = []
+  const inLibrary: BindingRecord[] = []
   const fromMain: BindingRecord[] = []
   const mains = new Set<string>()
   const swaps = new Set<string>()
@@ -306,6 +315,15 @@ export function waitsFor(
     } else if (category === 'byHand') fixes.push(holder)
     else if (category === 'none' && (holder.candidates?.length ?? 0) === 0) {
       noTarget.push(holder)
+    } else if (holder.unexplained) {
+      // A read the scan does not follow, which only Figma can change
+      noTarget.push(holder)
+    } else if (
+      category === 'indirect' &&
+      isMappable(holder) &&
+      effectiveTarget(holder, overrides).target === FIX_IN_LIBRARY
+    ) {
+      inLibrary.push(holder)
     } else undecided.push(holder)
   }
   const clauses: string[] = []
@@ -331,6 +349,14 @@ export function waitsFor(
       valuesClause(noTarget, [
         'no longer uses a legacy variable',
         'no longer use legacy variables',
+      ]),
+    )
+  }
+  if (inLibrary.length > 0) {
+    clauses.push(
+      valuesClause(inLibrary, [
+        'is fixed in its library',
+        'are fixed in their libraries',
       ]),
     )
   }
@@ -471,6 +497,12 @@ export type RunPreview = {
   modesKept: KeptModePreview[]
   /** Layers inside instances reset for a Manual fix */
   resets: number
+  /**
+   * Variables in this file the run re-aliases to EDS Beta (REALIAS), each
+   * with how many layers in the scan use it. Every layer that uses one
+   * changes, also outside the scan. Left out when there are none.
+   */
+  realiased?: { name: string; layers: number }[]
   /** Of the changes, values an instance overrides, which change in the instance */
   inInstances: number
   /**
@@ -535,10 +567,25 @@ export function previewRun(
     else preview.fromMain.file += 1
   }
   const reset = new Set<string>()
+  const realiased = new Map<string, { name: string; layers: number }>()
   for (const change of plan) {
     const { record, target } = change
     const keep = kept.get(record.id)
-    if (isModeChange(change)) {
+    if (target === REALIAS) {
+      // One change of the variable, counted once for each value that
+      // chose it, as the Ready count does
+      const variable = record.indirect?.variable
+      if (variable && !realiased.has(variable.id)) {
+        realiased.set(variable.id, {
+          name: variable.name,
+          layers: new Set(
+            records
+              .filter((other) => other.indirect?.variable.id === variable.id)
+              .map((other) => other.nodeId),
+          ).size,
+        })
+      }
+    } else if (isModeChange(change)) {
       const setsMode = parseModeTarget(target) !== null
       if (setsMode) preview.modesSet += 1
       if (keep) {
@@ -576,9 +623,11 @@ export function previewRun(
       preview.variables += 1
     }
     preview.changes += 1
-    if (record.override) preview.inInstances += 1
+    // A re-alias changes the variable, not the layer in the instance.
+    if (record.override && target !== REALIAS) preview.inInstances += 1
   }
   preview.resets = reset.size
+  if (realiased.size > 0) preview.realiased = [...realiased.values()]
   return preview
 }
 

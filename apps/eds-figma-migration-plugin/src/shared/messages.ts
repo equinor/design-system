@@ -70,6 +70,8 @@ export type ApplyResult = {
   resets: number
   /** Manual fixes that failed: their acceptance is withdrawn, so they are Manual fixes again */
   failedFixes: string[]
+  /** Variables in this file re-aliased to EDS Beta (REALIAS), by name; left out when there are none */
+  realiased?: string[]
   failed: ChangeFailure[]
 }
 

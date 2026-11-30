@@ -11,7 +11,13 @@
  */
 import type { BindingKind, Outcome } from '../mapping/types'
 import type { ColorScheme } from '../mapping/scheme'
-import type { BindingRecord, Category, Density, PropertyGroup } from './types'
+import type {
+  BindingRecord,
+  Category,
+  Density,
+  IndirectRecord,
+  PropertyGroup,
+} from './types'
 import type { OverrideChange } from '../shared/messages'
 
 /**
@@ -22,7 +28,25 @@ import type { OverrideChange } from '../shared/messages'
  */
 export const DECIDE_LATER = 'decide-later'
 
-/** A chosen target: a variable, text style, mode, literal or reset, or DECIDE_LATER. */
+/**
+ * A designer's choice for an Indirect value whose variable is in this file:
+ * for each mode of the variable that aliases a legacy variable, alias the
+ * EDS Beta proposal for that legacy variable instead (IndirectRecordMode
+ * target). It changes the variable, so every layer that uses it changes,
+ * also outside the scan. Chosen on a row in Changes, for every row of the
+ * variable, never on a single value.
+ */
+export const REALIAS = 'realias'
+
+/**
+ * A designer's choice for an Indirect value whose variable is in a library:
+ * the plugin changes nothing, and the row names the library, the variable
+ * and what each mode aliases, so the library's owner can change it. The
+ * value stays Indirect, since the file still reads the legacy library.
+ */
+export const FIX_IN_LIBRARY = 'fix-in-library'
+
+/** A chosen target: a variable, text style, mode, literal or reset, REALIAS, FIX_IN_LIBRARY or DECIDE_LATER. */
 export type OverrideValue = string
 
 export type Overrides = {
@@ -111,11 +135,19 @@ export function withChanges(
 }
 
 /** Categories the Mapping view lists: the ones a designer can still decide on. */
-const MAPPED: BindingRecord['category'][] = ['sure', 'check', 'none']
+const MAPPED: BindingRecord['category'][] = [
+  'sure',
+  'check',
+  'none',
+  'indirect',
+]
 
 /**
  * Whether a designer can decide on the binding. A Manual fix counts when the
  * plugin can make it: it is accepted in Review, never applied without that.
+ * An Indirect value counts when the scan knows the variable it reads
+ * through; a layer that reads a legacy collection through something the scan
+ * does not follow has no `oldKey`, and only Go to.
  */
 export function isMappable(record: BindingRecord): boolean {
   if (record.oldKey === undefined) return false
@@ -186,6 +218,8 @@ export function categoryAfter(
   if (target.target === DECIDE_LATER) {
     return category === 'sure' ? 'check' : category
   }
+  // Left to the library's owner: the file still reads the legacy library.
+  if (target.target === FIX_IN_LIBRARY) return category
   return 'sure'
 }
 
@@ -286,8 +320,8 @@ export type MappingBinding = {
 
 export type MappingRow = {
   key: string
-  /** The rule's outcome, or byHand for a Manual fix */
-  outcome: Outcome | 'byHand'
+  /** The rule's outcome, byHand for a Manual fix, or indirect for an Indirect value */
+  outcome: Outcome | 'byHand' | 'indirect'
   proposal?: string
   candidates: string[]
   /** One reason, from the first binding in the row */
@@ -296,6 +330,12 @@ export type MappingRow = {
   rule?: string
   count: number
   kind?: BindingKind
+  /**
+   * For an Indirect row: the variable on the layers and its chains into the
+   * legacy libraries, from the row's first value. A row has one variable,
+   * since a group is one variable.
+   */
+  indirect?: IndirectRecord
   bindings: MappingBinding[]
 }
 
@@ -348,6 +388,7 @@ export function buildMappingGroups(
         rule: record.rule,
         count: 0,
         kind: record.kind,
+        ...(record.indirect ? { indirect: record.indirect } : {}),
         bindings: [],
       }
       rows.set(key, row)

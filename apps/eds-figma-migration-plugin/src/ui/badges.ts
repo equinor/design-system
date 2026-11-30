@@ -11,6 +11,7 @@ export const BADGES: Record<
   check: { tone: 'warning', emphasis: 'medium' },
   byHand: { tone: 'warning', emphasis: 'low' },
   none: { tone: 'danger', emphasis: 'low' },
+  indirect: { tone: 'accent', emphasis: 'low' },
   inInstance: { tone: 'neutral', emphasis: 'low' },
   other: { tone: 'neutral', emphasis: 'low' },
 }

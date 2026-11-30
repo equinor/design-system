@@ -3,6 +3,14 @@
  * every text or text range, and every explicit mode, with the context the
  * rules need. Nothing here classifies or changes anything.
  *
+ * A variable from another library or a local one can alias legacy
+ * variables, so the layers bound to it still read the legacy libraries
+ * (Core Components, 2026-11-27: `Header Border` in Internal Helper Variables
+ * on the hidden shadows of `eDS Logo [EDS]`). Its aliases are followed in
+ * every mode of its collection (indirectReach), and a layer that reads a
+ * legacy collection through something the scan does not follow becomes a
+ * unit of its own (the safety net in walk, src/scan/unexplained.ts).
+ *
  * This module imports no inventory, so it can also be bundled on its own to
  * export the scan of a frame as a test fixture.
  */
@@ -19,6 +27,7 @@ import { LOG_KEY, NAMESPACE } from '../../shared/changelog'
 import { effectNumber } from '../../shared/effect-numbers'
 import { readLog } from '../apply/log'
 import { isOwnedSlotContent } from '../../scan/slots'
+import { unexplainedReads } from '../../scan/unexplained'
 import {
   effectVariableId,
   explicitModeId,
@@ -30,6 +39,10 @@ import {
 } from './overrides'
 import type { SameBinding } from './overrides'
 import type {
+  CollectionRef,
+  IndirectMode,
+  IndirectReach,
+  IndirectStep,
   InstanceStep,
   PropertyRef,
   RawFillUnder,
@@ -49,6 +62,12 @@ export type CollectOptions = {
   densityKey: string
   /** Collection keys of the deprecated libraries; only their variables get an alias chain */
   oldKeys: Set<string>
+  /**
+   * Collection keys of EDS Foundation [EDS Beta], whose variables never
+   * alias a legacy one, so their aliases are not followed. Without it the
+   * scan follows them too, which costs time and finds nothing.
+   */
+  newKeys?: Set<string>
   /** Called every few hundred nodes with the count so far; return true to stop */
   onProgress?: (nodes: number) => boolean | Promise<boolean>
   /** Called for every unit as it is collected, with its layer; for the scan map in the window */
@@ -85,6 +104,13 @@ type WalkState = {
    * the name of the slot
    */
   ownedSlot?: string
+  /**
+   * Read the legacy collections the node lists in `resolvedVariableModes`:
+   * true for an entry's root and for a child of a layer that lists one. A
+   * layer lists what it and the layers below it read, so below a layer that
+   * lists none nothing reads one, and the safety net does not look there.
+   */
+  checkReads: boolean
 }
 
 /** The fields every unit of a node shares. */
@@ -240,6 +266,13 @@ export class Collector {
   >()
   private readonly styles = new Map<string, Promise<RawTextStyle | null>>()
   private readonly chains = new Map<string, Promise<ChainStep[]>>()
+  private readonly aliasChains = new Map<string, Promise<IndirectStep[]>>()
+  /** Every collection a variable reaches through its aliases, in any mode, by variable id */
+  private readonly reaches = new Map<string, Promise<Set<string>>>()
+  /** The legacy collections a layer lists in `resolvedVariableModes`, by node id */
+  private readonly listed = new Map<string, Promise<CollectionRef[]>>()
+  /** Library names by collection key, read once per scan */
+  private libraries?: Promise<Map<string, string>>
   private readonly modeNames = new Map<
     string,
     Promise<Record<string, string>>
@@ -269,6 +302,7 @@ export class Collector {
         // A selection scan can start below a hidden layer.
         hidden: hiddenAbove(root),
         chain: [],
+        checkReads: true,
       })
     }
   }
@@ -372,6 +406,236 @@ export class Collector {
   }
 
   /**
+   * The variables a variable aliases under the given modes, with their
+   * collections' names, down to a value that is no alias or to the first
+   * `💎 Density` variable, as `chain` stops there.
+   */
+  private aliasSteps(
+    variable: Variable,
+    modes: Modes,
+  ): Promise<IndirectStep[]> {
+    const signature = `${variable.id}|${modesSignature(modes)}`
+    let found = this.aliasChains.get(signature)
+    if (!found) {
+      found = (async () => {
+        const steps: IndirectStep[] = []
+        let current = variable
+        for (let depth = 0; depth < 8; depth++) {
+          const collection = await this.collection(current.variableCollectionId)
+          const modeId =
+            modes[current.variableCollectionId] ?? collection?.defaultModeId
+          const values = current.valuesByMode
+          const value =
+            (modeId !== undefined ? values[modeId] : undefined) ??
+            Object.values(values)[0]
+          if (!isAlias(value)) break
+          const next = await this.variable(value.id)
+          if (!next) break
+          const key = await this.collectionKey(next.variableCollectionId)
+          const nextCollection = await this.collection(
+            next.variableCollectionId,
+          )
+          steps.push({
+            id: next.id,
+            collectionKey: key,
+            collectionName: nextCollection?.name ?? '',
+            name: next.name,
+          })
+          if (key === this.options.densityKey) break
+          current = next
+        }
+        return steps
+      })()
+      this.aliasChains.set(signature, found)
+    }
+    return found
+  }
+
+  /**
+   * The library a collection is published from, by its key, from the
+   * libraries Figma lists for the file. A library that is not enabled in
+   * the file is not listed, as the legacy `🌗 Color scheme` is not in Core
+   * Components (2026-11-27), so the name can be missing.
+   */
+  private async libraryName(
+    collectionKey: string,
+  ): Promise<string | undefined> {
+    this.libraries ??= Promise.resolve()
+      .then(() =>
+        figma.teamLibrary.getAvailableLibraryVariableCollectionsAsync(),
+      )
+      .then(
+        (collections) =>
+          new Map(collections.map((found) => [found.key, found.libraryName])),
+      )
+      .catch(() => new Map<string, string>())
+    return (await this.libraries).get(collectionKey)
+  }
+
+  /**
+   * How a variable that is neither legacy nor EDS Beta reaches the legacy
+   * libraries: its aliases are followed in every mode of its collection,
+   * not only the one in force, since another mode can reach a legacy
+   * variable too (each of the four modes of `Header Border` does). The
+   * other collections in a chain take the modes of the layer. Undefined
+   * when no mode reaches a legacy collection.
+   */
+  private async indirectReach(
+    variable: Variable,
+    collectionKey: string,
+    node: SceneNode,
+    modes: Modes,
+  ): Promise<IndirectReach | undefined> {
+    const collectionId = variable.variableCollectionId
+    const collection = await this.collection(collectionId)
+    if (!collection) return undefined
+    const reached: IndirectMode[] = []
+    for (const mode of collection.modes) {
+      const steps = await this.aliasSteps(variable, {
+        ...modes,
+        [collectionId]: mode.modeId,
+      })
+      const first = steps.find((step) =>
+        this.options.oldKeys.has(step.collectionKey),
+      )
+      if (!first) continue
+      const legacy = await this.rawVariable(first.id, node, modes)
+      if (!legacy) continue
+      reached.push({
+        modeId: mode.modeId,
+        modeName: mode.name,
+        steps,
+        legacy,
+      })
+    }
+    if (reached.length === 0) return undefined
+    const libraryName = variable.remote
+      ? await this.libraryName(collectionKey)
+      : undefined
+    return {
+      remote: variable.remote,
+      ...(libraryName ? { libraryName } : {}),
+      modeInForce: modes[collectionId] ?? collection.defaultModeId,
+      modes: reached,
+    }
+  }
+
+  /**
+   * Every collection a variable reaches through its aliases, in any mode,
+   * its own included: what Figma lists in `resolvedVariableModes` for a
+   * layer bound to it. A legacy Semantic colour reaches `🌗 Color scheme`
+   * and through it Color Light and Color Dark.
+   */
+  private reach(id: string): Promise<Set<string>> {
+    let found = this.reaches.get(id)
+    if (!found) {
+      found = (async () => {
+        const keys = new Set<string>()
+        const seen = new Set<string>([id])
+        const queue = [id]
+        // A cap, so a large web of aliases cannot hold up the scan
+        while (queue.length > 0 && seen.size <= 200) {
+          const next = queue.shift()
+          const variable = next ? await this.variable(next) : null
+          if (!variable) continue
+          keys.add(await this.collectionKey(variable.variableCollectionId))
+          for (const value of Object.values(variable.valuesByMode)) {
+            if (isAlias(value) && !seen.has(value.id)) {
+              seen.add(value.id)
+              queue.push(value.id)
+            }
+          }
+        }
+        return keys
+      })()
+      this.reaches.set(id, found)
+    }
+    return found
+  }
+
+  /**
+   * The legacy collections the units of a layer explain, for the safety
+   * net. A unit explains only what the plugin reports as legacy: a bound
+   * legacy variable explains everything it reaches through its aliases, and
+   * a variable with `indirect` what the first legacy variable of each of its
+   * chains reaches, so a chain through `🌗 Color scheme` explains Color Dark
+   * as well as Color Light, as Figma lists both. A variable from another
+   * library without `indirect` explains nothing, since its record is Other
+   * libraries and shows nowhere: a text whose typography variable from
+   * another library aliases a legacy one is then flagged itself. A legacy
+   * mode explains nothing either: Figma lists a collection for reads only,
+   * so a mode on the layer does not hide a style beside it that reads the
+   * same collection. `skipped` are the variables on the typography fields
+   * the units leave out, which count with the typography they belong to.
+   */
+  private async unitReads(
+    units: RawUnit[],
+    skipped: string[],
+  ): Promise<string[]> {
+    const keys = new Set<string>()
+    const add = async (id: string) => {
+      for (const key of await this.reach(id)) {
+        if (this.options.oldKeys.has(key)) keys.add(key)
+      }
+    }
+    const isLegacy = (variable: RawVariable) =>
+      this.options.oldKeys.has(variable.collectionKey)
+    let legacyTypography = false
+    for (const unit of units) {
+      if (unit.unit === 'variable') {
+        if (isLegacy(unit.variable)) await add(unit.variable.id)
+        for (const mode of unit.variable.indirect?.modes ?? []) {
+          await add(mode.legacy.id)
+        }
+      } else if (unit.unit === 'typography') {
+        for (const variable of Object.values(unit.fields)) {
+          if (!isLegacy(variable)) continue
+          legacyTypography = true
+          await add(variable.id)
+        }
+      }
+    }
+    if (legacyTypography) {
+      for (const id of skipped) {
+        const variable = await this.variable(id)
+        const key = variable
+          ? await this.collectionKey(variable.variableCollectionId)
+          : ''
+        if (this.options.oldKeys.has(key)) await add(id)
+      }
+    }
+    return [...keys]
+  }
+
+  /** The legacy collections a layer lists in `resolvedVariableModes`. */
+  private legacyListed(node: SceneNode): Promise<CollectionRef[]> {
+    let found = this.listed.get(node.id)
+    if (!found) {
+      found = (async () => {
+        let resolved: Modes = {}
+        try {
+          resolved =
+            ('resolvedVariableModes' in node
+              ? (node.resolvedVariableModes as Modes | undefined)
+              : undefined) ?? {}
+        } catch {
+          // Not readable on this layer; the safety net leaves it.
+        }
+        const result: CollectionRef[] = []
+        for (const collectionId of Object.keys(resolved)) {
+          const key = await this.collectionKey(collectionId)
+          if (!this.options.oldKeys.has(key)) continue
+          const collection = await this.collection(collectionId)
+          result.push({ key, name: collection?.name ?? key })
+        }
+        return result
+      })()
+      this.listed.set(node.id, found)
+    }
+    return found
+  }
+
+  /**
    * The layer at the same place in the main component: the variable on a
    * field of it, and, when the layer is an instance of another component,
    * the swap a reset would undo.
@@ -437,10 +701,16 @@ export class Collector {
     )
   }
 
+  /**
+   * A variable as the units record it. With `followIndirect`, for a
+   * binding that becomes a unit, a variable that is neither legacy nor EDS
+   * Beta also gets the modes in which it aliases a legacy variable.
+   */
   private async rawVariable(
     id: string,
     node: SceneNode,
     modes: Modes,
+    followIndirect = false,
   ): Promise<RawVariable | undefined> {
     const variable = await this.variable(id)
     if (!variable) return undefined
@@ -485,6 +755,19 @@ export class Collector {
         (step) => step.collectionKey === this.options.densityKey,
       )
       if (!reachesDensity && value !== undefined) raw.resolvedValue = value
+    }
+    if (
+      followIndirect &&
+      !isLegacy &&
+      !this.options.newKeys?.has(collectionKey)
+    ) {
+      const indirect = await this.indirectReach(
+        variable,
+        collectionKey,
+        node,
+        modes,
+      )
+      if (indirect) raw.indirect = indirect
     }
     return raw
   }
@@ -535,7 +818,13 @@ export class Collector {
 
   // --- The walk
 
-  private async walk(node: SceneNode, state: WalkState): Promise<void> {
+  /**
+   * Collects the units of a layer and the layers below it. Returns the
+   * legacy collections the layer lists in `resolvedVariableModes`, so its
+   * parent can tell which of its own reads a child explains; empty when the
+   * layer was not checked.
+   */
+  private async walk(node: SceneNode, state: WalkState): Promise<string[]> {
     if (
       !state.isRoot &&
       !state.inComponent &&
@@ -547,7 +836,11 @@ export class Collector {
         entryId: state.entryId,
         modes: state.modes,
       })
-      return
+      // The component is an entry of its own, where its reads are checked,
+      // so it explains what its parent lists through it.
+      return state.checkReads
+        ? (await this.legacyListed(node)).map((collection) => collection.key)
+        : []
     }
 
     this.nodes += 1
@@ -630,8 +923,14 @@ export class Collector {
       ...(modeHolders.length > 0 ? { modeHolders } : {}),
       ...(hidden ? { hidden: true as const } : {}),
     }
+    // The legacy collections the layer lists, which a value on it or below
+    // it reads, and which its units or its children have to explain
+    // (src/scan/unexplained.ts)
+    const readsHere = state.checkReads ? await this.legacyListed(node) : []
+    const ownUnits: RawUnit[] = []
     const push = (unit: RawUnit) => {
       this.units.push(unit)
+      ownUnits.push(unit)
       this.options.onUnit?.(node, unit)
     }
 
@@ -662,7 +961,7 @@ export class Collector {
     const bound = (node.boundVariables ?? {}) as Record<string, unknown>
     for (const [field, alias] of Object.entries(bound)) {
       if (SKIPPED_FIELDS.has(field) || !isAlias(alias)) continue
-      const variable = await this.rawVariable(alias.id, node, modes)
+      const variable = await this.rawVariable(alias.id, node, modes, true)
       if (!variable) continue
       const property: PropertyRef = { type: 'field', field }
       const override = await owns(
@@ -738,7 +1037,7 @@ export class Collector {
         ) as Record<string, VariableAlias | undefined> | undefined
         for (const [field, alias] of Object.entries(effectBound ?? {})) {
           if (!alias) continue
-          const variable = await this.rawVariable(alias.id, node, modes)
+          const variable = await this.rawVariable(alias.id, node, modes, true)
           if (!variable) continue
           const property: PropertyRef = { type: 'effect', index, field }
           const override = await owns(
@@ -807,11 +1106,13 @@ export class Collector {
     }
 
     // Typography
-    if (node.type === 'TEXT') {
-      await this.typography(node, modes, base, push, owns)
-    }
+    const skippedReads =
+      node.type === 'TEXT'
+        ? await this.typography(node, modes, base, push, owns)
+        : []
 
     // Children
+    const readByChildren = new Set<string>()
     if ('children' in node) {
       const fill = await this.visibleFill(node, modes, own)
       const childState: WalkState = {
@@ -834,9 +1135,10 @@ export class Collector {
         chain,
         // Past an instance, its layers are its own, not the slot's.
         ownedSlot: node.type === 'INSTANCE' ? undefined : state.ownedSlot,
+        checkReads: readsHere.length > 0,
       }
       for (const [index, child] of node.children.entries()) {
-        await this.walk(
+        const below = await this.walk(
           child,
           ownedSlotContent(node, child, instanceRoot)
             ? // Slot content the instance owns is read like the layers of
@@ -854,8 +1156,31 @@ export class Collector {
                 instancePath: instanceRoot ? [...instancePath, index] : [],
               },
         )
+        for (const key of below) readByChildren.add(key)
       }
     }
+
+    // The safety net: a legacy collection the layer lists that neither its
+    // units nor its children explain is read on this layer, through
+    // something the scan does not follow, such as a style.
+    if (readsHere.length > 0) {
+      const unexplained = unexplainedReads({
+        listed: readsHere.map((collection) => collection.key),
+        read: await this.unitReads(ownUnits, skippedReads),
+        children: [...readByChildren],
+      })
+      if (unexplained.length > 0) {
+        push({
+          ...base,
+          unit: 'unexplained',
+          property: { type: 'unexplained' },
+          collections: readsHere.filter((collection) =>
+            unexplained.includes(collection.key),
+          ),
+        })
+      }
+    }
+    return readsHere.map((collection) => collection.key)
   }
 
   /** The instance as a step of the chain its layers record, with its main component's name. */
@@ -891,7 +1216,7 @@ export class Collector {
       const alias =
         paint.type === 'SOLID' ? paint.boundVariables?.color : undefined
       if (!alias) continue
-      const variable = await this.rawVariable(alias.id, node, modes)
+      const variable = await this.rawVariable(alias.id, node, modes, true)
       if (!variable) continue
       const property: PropertyRef = range
         ? { type: 'paint', field, index, range }
@@ -912,13 +1237,20 @@ export class Collector {
     }
   }
 
+  /**
+   * The typography of each text range as a unit. Returns the ids of the
+   * variables on the fields it leaves out of the units, the font style and
+   * the paragraph indent, which the text style replaces with the rest, so
+   * the safety net counts them as read.
+   */
   private async typography(
     node: TextNode,
     modes: Modes,
     base: UnitBase,
     push: (unit: RawUnit) => void,
     owns: Ownership,
-  ): Promise<void> {
+  ): Promise<string[]> {
+    const skipped: string[] = []
     const segments = node.getStyledTextSegments([
       'fontName',
       'fontSize',
@@ -933,7 +1265,9 @@ export class Collector {
         VariableAlias | undefined
       >
       for (const [field, alias] of Object.entries(segmentBound)) {
-        if (!alias || field === 'fontStyle' || field === 'paragraphIndent') {
+        if (!alias) continue
+        if (field === 'fontStyle' || field === 'paragraphIndent') {
+          skipped.push(alias.id)
           continue
         }
         const variable = await this.rawVariable(alias.id, node, modes)
@@ -979,6 +1313,7 @@ export class Collector {
             : {}),
       })
     }
+    return skipped
   }
 
   /** The topmost visible fill of a node, as the fill under its children. */

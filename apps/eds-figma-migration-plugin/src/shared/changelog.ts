@@ -17,7 +17,35 @@ export const NAMESPACE = 'eds_migration'
 /** The key of the change log on each changed layer. */
 export const LOG_KEY = 'log'
 
-export type LoggedVariable = { type: 'variable'; key: string; name: string }
+export type LoggedVariable = {
+  type: 'variable'
+  key: string
+  name: string
+  /**
+   * For a variable in this file, which an Indirect value was bound to: its
+   * id, since a local variable that is not published cannot be imported by
+   * its key. Missing for a library variable.
+   */
+  id?: string
+}
+
+/**
+ * What each mode of a variable in this file aliased, before (`old`) or after
+ * (`new`) a re-alias (REALIAS): the plugin changed the variable, not the
+ * layer, and logs it once, on one layer that uses it, which Revert frame
+ * reads. Each alias has the variable's id and key: the legacy variable it
+ * aliased may be gone from the file once nothing aliases it, and is then
+ * imported again by its key.
+ */
+export type LoggedAliases = {
+  type: 'aliases'
+  variable: { id: string; key: string; name: string }
+  modes: {
+    modeId: string
+    modeName: string
+    alias: { id: string; key: string; name: string }
+  }[]
+}
 
 export type LoggedTypography = {
   type: 'typography'
@@ -110,14 +138,21 @@ export type LoggedNewMode = {
 export type LoggedValue = { type: 'value'; value: number | null }
 
 export type LogEntry = {
+  /** The property on the layer; for a re-alias, the binding of the layer to the variable */
   property: PropertyRef
-  old: LoggedVariable | LoggedTypography | LoggedOldMode | LoggedComponent
+  old:
+    | LoggedVariable
+    | LoggedTypography
+    | LoggedOldMode
+    | LoggedComponent
+    | LoggedAliases
   /** What was bound or set instead; none when a legacy mode was only cleared */
   new:
     | LoggedVariable
     | LoggedTextStyle
     | LoggedNewMode
     | LoggedValue
+    | LoggedAliases
     | { type: 'none' }
   outcome: ChangeOutcome
   /**

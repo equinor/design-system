@@ -3,6 +3,7 @@
  * it into entries (top-level frames, the frames in sections, loose layers and
  * local components), collects the raw units and classifies them.
  */
+import { NEW_COLLECTION_KEYS } from '../../mapping/inventory'
 import { OLD_COLLECTION_KEYS, OLD_DENSITY_KEY } from '../../mapping/old-keys'
 import { MAPPING_VERSION } from '../../mapping/version'
 import { classifyUnits } from '../../scan/classify'
@@ -131,6 +132,7 @@ export async function runScan(
   const collector = new Collector({
     densityKey: OLD_DENSITY_KEY,
     oldKeys: OLD_COLLECTION_KEYS,
+    newKeys: new Set(NEW_COLLECTION_KEYS),
     onProgress: async () => {
       tracer.progress()
       // Gives the window a moment to draw and to send a cancel.
@@ -346,7 +348,7 @@ async function countInstances(
   const legacy = new Set(
     records
       .filter((record) =>
-        ['sure', 'check', 'byHand', 'none', 'inInstance'].includes(
+        ['sure', 'check', 'byHand', 'none', 'indirect', 'inInstance'].includes(
           record.category,
         ),
       )

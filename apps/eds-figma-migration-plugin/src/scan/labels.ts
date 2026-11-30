@@ -49,6 +49,8 @@ export function propertyLabel(property: PropertyRef): string {
       return `Typography${rangeLabel(property.range)}`
     case 'mode':
       return 'Mode'
+    case 'unexplained':
+      return 'Legacy collections'
   }
 }
 
@@ -69,6 +71,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   check: 'Needs check',
   byHand: 'Manual fix',
   none: 'No equivalent',
+  indirect: 'Indirect',
   inInstance: 'In instance',
   other: 'Other libraries',
 }
@@ -92,8 +95,10 @@ export const CATEGORY_DESCRIPTIONS: Record<Category, string> = {
   byHand:
     'A legacy variable an instance overrides where Figma lets nobody change it, in the editor or from a plugin, such as the width or height of an icon inside an instance. The row says how to fix it in Figma, usually by resetting the layer so it takes the variable from its main component again. Apply leaves it, and the report lists it.',
   none: 'A legacy variable the EDS Beta has no token for, such as a stroke width on a padding or a palette colour. It shows a gap in the tokens, and the report lists it. The plugin proposes a stand-in, such as the spacing token with the same px or the nearest colour for the layer, and Apply changes the value only once you choose the stand-in or another target.',
+  indirect:
+    'A variable from another library, or a local one, that aliases legacy variables, so the layer still reads a legacy library. The row shows the chain from the variable down to the legacy variables, for each mode that reaches one. Nothing changes until you choose how to fix it: bind the layer to the EDS Beta variable the plugin proposes, re-alias the variable to EDS Beta when it is in this file, or leave it to the owner of its library. A layer that reads a legacy library through something the plugin does not follow, such as a style, counts here too, with Go to only.',
   inInstance:
     'A legacy variable an instance takes from its main component. The plugin does not change it in the instance, because a change there becomes an override. The plugin migrates variables, not components: swap an instance of a library component to an EDS Beta component in Figma, and its legacy values go with it. A value the instance overrides itself is listed with the other changes.',
   other:
-    'A variable from another library, or a local one. Not counted in the health.',
+    'A variable from another library, or a local one, that does not alias a legacy variable. Not counted in the health.',
 }

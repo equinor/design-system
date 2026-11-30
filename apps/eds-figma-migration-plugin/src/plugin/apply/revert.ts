@@ -1,7 +1,8 @@
 /**
  * Revert frame: reads the change log on every layer in a frame and puts the
- * legacy bindings, typography and modes back, newest change first. A change
- * someone has edited since is left alone and reported.
+ * legacy bindings, typography and modes back, newest change first, and what
+ * a re-aliased variable in this file aliased. A change someone has edited
+ * since is left alone and reported.
  */
 import type { TypographyField } from '../../mapping/types'
 import { propertyLabel } from '../../scan/labels'
@@ -9,8 +10,10 @@ import { indexAmongChildren, outermostInstance } from '../../scan/slots'
 import { LOG_KEY, NAMESPACE } from '../../shared/changelog'
 import type {
   LogEntry,
+  LoggedAliases,
   LoggedComponent,
   LoggedTypography,
+  LoggedVariable,
 } from '../../shared/changelog'
 import type { ChangeFailure, RevertResult } from '../../shared/messages'
 import { expectBound, Fonts, LayerChanged, NotBound } from './apply'
@@ -34,6 +37,76 @@ function legacyVariable(key: string): Promise<Variable> {
     legacyVariables.set(key, found)
   }
   return found
+}
+
+/**
+ * The variable a change replaced: a variable in this file, which an
+ * Indirect value was bound to, by its id, since a local variable that is not
+ * published cannot be imported; any other by its key.
+ */
+async function loggedVariable(old: LoggedVariable): Promise<Variable> {
+  if (!old.id) return legacyVariable(old.key)
+  const local = await figma.variables
+    .getVariableByIdAsync(old.id)
+    .catch(() => null)
+  if (!local) {
+    throw new Error(
+      `${old.name} is no longer in this file, so the binding cannot be put back.`,
+    )
+  }
+  return local
+}
+
+/**
+ * Puts back what each mode of a re-aliased variable aliased (REALIAS, the
+ * `aliases` entry). A mode that already aliases its legacy variable again is
+ * left, so the entry can be reverted twice; a mode that aliases anything
+ * but the EDS Beta variable the plugin set has been changed since, and the
+ * whole variable is left as it is. Each mode is read back after it is set.
+ */
+async function revertAliases(
+  old: LoggedAliases,
+  next: LoggedAliases,
+): Promise<void> {
+  const { name } = old.variable
+  const variable = await figma.variables
+    .getVariableByIdAsync(old.variable.id)
+    .catch(() => null)
+  if (!variable || variable.remote) {
+    throw new Error(
+      `${name} is no longer a variable in this file, so what it aliased cannot be put back.`,
+    )
+  }
+  const back: LoggedAliases['modes'] = []
+  for (const mode of old.modes) {
+    const now = aliasId(variable.valuesByMode[mode.modeId])
+    const nowKey = await variableKey(now)
+    if (now === mode.alias.id || (nowKey && nowKey === mode.alias.key)) {
+      continue
+    }
+    const after = next.modes.find((other) => other.modeId === mode.modeId)
+    if (!after || nowKey !== after.alias.key) {
+      throw new Error(
+        `${name} has changed in ${mode.modeName} since the plugin re-aliased it, so the plugin leaves it as it is.`,
+      )
+    }
+    back.push(mode)
+  }
+  for (const mode of back) {
+    const legacy =
+      (await figma.variables
+        .getVariableByIdAsync(mode.alias.id)
+        .catch(() => null)) ?? (await legacyVariable(mode.alias.key))
+    variable.setValueForMode(
+      mode.modeId,
+      figma.variables.createVariableAlias(legacy),
+    )
+    if (aliasId(variable.valuesByMode[mode.modeId]) !== legacy.id) {
+      throw new Error(
+        `Figma did not put back ${mode.alias.name} in ${mode.modeName} of ${name}.`,
+      )
+    }
+  }
 }
 
 /** The rule of a Manual fix the plugin made by resetting a layer inside an instance (scan/classify.ts). */
@@ -211,6 +284,12 @@ async function revertEntry(
     throw new Error(MANUAL_FIX_NOT_REVERTED)
   }
 
+  if (entry.old.type === 'aliases') {
+    if (entry.new.type !== 'aliases') throw new LayerChanged()
+    await revertAliases(entry.old, entry.new)
+    return
+  }
+
   if (entry.old.type === 'component') {
     // A Typography instance replaced by a text layer: put the instance back
     // where the text is, with its properties, and remove the text.
@@ -325,7 +404,7 @@ async function revertEntry(
       effect && 'boundVariables' in effect ? effect.boundVariables : {}
     ) as Record<string, VariableAlias | undefined> | undefined
     if (!effect || bound?.[property.field]) throw new LayerChanged()
-    const legacy = await legacyVariable(entry.old.key)
+    const legacy = await loggedVariable(entry.old)
     effects[property.index] = figma.variables.setBoundVariableForEffect(
       effect,
       property.field as VariableBindableEffectField,
@@ -348,7 +427,7 @@ async function revertEntry(
     if (aliasId((bindable.boundVariables ?? {})[property.field])) {
       throw new LayerChanged()
     }
-    const legacy = await legacyVariable(entry.old.key)
+    const legacy = await loggedVariable(entry.old)
     bindable.setBoundVariable(
       property.field as VariableBindableNodeField,
       legacy,
@@ -360,7 +439,7 @@ async function revertEntry(
     throw new LayerChanged()
   }
   const expected = entry.new.key
-  const old = await legacyVariable(entry.old.key)
+  const old = await loggedVariable(entry.old)
 
   if (property.type === 'field') {
     const bindable = node as SceneNode & {

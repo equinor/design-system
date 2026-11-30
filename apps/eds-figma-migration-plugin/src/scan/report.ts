@@ -6,6 +6,8 @@ import { CLEAR_VALUE, literalText } from '../mapping/literal'
 import { isResetTarget, resetText } from '../mapping/reset'
 import {
   CLEAR_MODE,
+  indirectChainText,
+  indirectSource,
   manualFixTarget,
   REMOVE_ANYWAY,
   resetEffectsText,
@@ -15,10 +17,12 @@ import {
   DECIDE_LATER,
   effectiveCategory,
   effectiveTarget,
+  FIX_IN_LIBRARY,
   isKeptWaiting,
   isMappable,
   keptModeText,
   NO_KEPT_MODES,
+  REALIAS,
 } from './mapping'
 import type { KeptModes, Overrides } from './mapping'
 import { formatHealth, oldCount } from './summary'
@@ -48,7 +52,21 @@ function targetText(target: string | null): string {
   if (target === REMOVE_ANYWAY) {
     return 'Remove the legacy mode anyway (the values below that read it change)'
   }
+  if (target === REALIAS) return 'Re-alias the variable to EDS Beta'
+  if (target === FIX_IN_LIBRARY) return 'Fix it in the library'
   return target
+}
+
+/** Each mode of an Indirect value that reaches a legacy variable, with its chain, or the reason for a read the scan does not follow. */
+function chainsText(record: BindingRecord): string {
+  const { indirect } = record
+  if (!indirect) return record.reason ?? ''
+  return indirect.modes
+    .map(
+      (mode) =>
+        `${indirectChainText(indirect, mode)}${mode.inForce ? ' (in force on the layer)' : ''}`,
+    )
+    .join('; ')
 }
 
 /**
@@ -130,6 +148,7 @@ export function buildReport(input: ReportInput): Report {
   const check = records.filter((record) => category(record) === 'check')
   const byHand = records.filter((record) => category(record) === 'byHand')
   const none = records.filter((record) => category(record) === 'none')
+  const indirect = records.filter((record) => category(record) === 'indirect')
   // No equivalent is a gap in the EDS Beta tokens, except for a legacy mode
   // the next Apply keeps while values below it read it (Waiting).
   const held = (record: BindingRecord) => isKeptWaiting(record.id, kept)
@@ -184,13 +203,25 @@ export function buildReport(input: ReportInput): Report {
         'Needs check',
         'Manual fix',
         'No equivalent',
+        'Indirect',
         'In instance',
         'Other libraries',
       ],
-      [[t.migrated, t.sure, t.check, t.byHand, t.none, t.inInstance, t.other]],
+      [
+        [
+          t.migrated,
+          t.sure,
+          t.check,
+          t.byHand,
+          t.none,
+          t.indirect,
+          t.inInstance,
+          t.other,
+        ],
+      ],
     ),
     '',
-    'Health is migrated ÷ (migrated + ready + needs check + manual fix + no equivalent + in instance). A value set to Decide later counts as not migrated.',
+    'Health is migrated ÷ (migrated + ready + needs check + manual fix + no equivalent + indirect + in instance). A value set to Decide later counts as not migrated.',
     '',
     `## Frames (${frames.length})`,
     '',
@@ -332,6 +363,42 @@ export function buildReport(input: ReportInput): Report {
         ]
       : []),
     '',
+    `## Indirect (${indirect.length})`,
+    '',
+    indirect.length > 0
+      ? [
+          'Values bound to a variable from another library, or a local one, that aliases legacy variables, so the file still reads a legacy library. Each row names the variable, where it is, and the chain down to the legacy variables for each mode that reaches one, so the owner of the library can change it. A layer that reads a legacy library through something the plugin does not follow says so instead.',
+          '',
+          table(
+            [
+              'Frame',
+              'Layer',
+              'Property',
+              'Variable',
+              'Where',
+              'Chains',
+              'Choice',
+            ],
+            indirect.map((record) => [
+              entries.get(record.entryId)?.name,
+              layerPath(record),
+              propertyLabel(record.property),
+              record.indirect ? record.indirect.variable.name : record.old,
+              record.indirect ? indirectSource(record.indirect) : '',
+              chainsText(record),
+              isMappable(record)
+                ? (() => {
+                    const target = effectiveTarget(record, overrides)
+                    return target.source === 'proposal'
+                      ? `Not decided (proposal for the layer: ${targetText(target.target)})`
+                      : targetText(target.target)
+                  })()
+                : 'Find it in Figma',
+            ]),
+          ),
+        ].join('\n')
+      : 'No value reads a legacy library through another variable.',
+    '',
     `## Decide later (${later.length})`,
     '',
     later.length > 0
@@ -406,7 +473,9 @@ export function buildReport(input: ReportInput): Report {
               : targetText(target.target)
           : record.category === 'byHand'
             ? manualFixTarget(record)
-            : (record.current ?? ''),
+            : record.unexplained
+              ? 'Find it in Figma'
+              : (record.current ?? ''),
         target ? (target.source === 'proposal' ? 'Rule' : 'Designer') : '',
         [reasonText(record), kept[record.id] && keptModeText(kept[record.id])]
           .filter(Boolean)
