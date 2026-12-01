@@ -4,6 +4,10 @@ hide_title: true
 description: 'A graphical presentation of information in a way that makes it easier to understand and process. It is usually interactive and allows for the user to draw their own conclusions about the data.'
 ---
 
+This page gives the general guidelines for showing data in Equinor's interfaces. It explains how a data visualisation differs from an infographic, and then covers dashboards: how to present the data accurately, how to lay out the screen, how to use colour across a dashboard, and how to make each chart clear and not misleading.
+
+The colours for charts are documented on their own page, [Data visualisation](./colour/data-visualisation.mdx) in the Colour section.
+
 ## Infographics
 
 An infographic is very similar to a data visualisation since it too is a graphical presentation of information that is presented in a way that is easy to digest and understand. Infographics are more subjective though by telling a complete and premeditated story which guides the user to a particular conclusion. Refer to the [Equinor Brand Center](https://communicationtoolbox.equinor.com/point/en/equinor/) for guidelines on creating infographics.
