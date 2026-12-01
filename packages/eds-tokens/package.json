@@ -58,6 +58,7 @@
     "check:css:names": "node scripts/assert-no-duplicate-names.mjs",
     "check:css:references": "node scripts/assert-css-references.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "check:code-syntax": "node scripts/assert-code-syntax.mjs",
     "prettier:check": "prettier --check src/",
     "build:variables:color-scheme": "build-color-scheme-variables",
     "build:variables:semantic:static": "build-semantic-static-variables",
