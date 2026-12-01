@@ -275,6 +275,9 @@ describe('pxToRem and lengthInPx', () => {
     ['0.0625rem', 1],
     ['20px', 20],
     ['0rem', 0],
+    ['0', 0],
+    [' 0 ', 0],
+    ['0.0', 0],
   ])('reads %s as %spx', (value, px) => {
     expect(lengthInPx(value)).toBe(px)
   })
@@ -282,6 +285,8 @@ describe('pxToRem and lengthInPx', () => {
   it('returns null for anything but a single length', () => {
     expect(lengthInPx('var(--eds-primitives-spacing-6)')).toBeNull()
     expect(lengthInPx('calc(1rem + 1px)')).toBeNull()
+    expect(lengthInPx('16')).toBeNull()
+    expect(lengthInPx('')).toBeNull()
     expect(lengthInPx(undefined)).toBeNull()
   })
 })

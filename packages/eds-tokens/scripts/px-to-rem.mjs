@@ -48,6 +48,7 @@ const DECLARATION = /(--[\w-]+)(\s*:\s*)([^;{}]*);/g
 const PX_LENGTH = /(?<![\w.-])-?(?:\d+(?:\.\d*)?|\.\d+)px\b/
 const SINGLE_PX_LENGTH = /^(-?(?:\d+(?:\.\d*)?|\.\d+))px$/
 const LENGTH = /^(-?(?:\d+(?:\.\d*)?|\.\d+))(px|rem)$/
+const UNITLESS_ZERO = /^-?(?:0+(?:\.0*)?|\.0+)$/
 const COMMENT = /\/\*[\s\S]*?\*\//g
 
 const matchesAny = (patterns, name) =>
@@ -70,13 +71,16 @@ export function pxToRem(px) {
 }
 
 /**
- * A length from the bundle in px, whether it is written in px or in rem,
- * or null when the value is not a single length.
+ * A length from the bundle in px, whether it is written in px, in rem or
+ * as a unitless 0, or null when the value is not a single length. CSS
+ * accepts a bare 0 as a length, so an export that writes 0 without a
+ * unit still reads as 0px.
  *
  * @param {string | null | undefined} value
  * @returns {number | null}
  */
 export function lengthInPx(value) {
+  if (UNITLESS_ZERO.test(value?.trim() ?? '')) return 0
   const match = value?.trim().match(LENGTH)
   if (!match) return null
   const number = Number(match[1])
