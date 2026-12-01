@@ -36,6 +36,15 @@
  * and step 4 or 5 passes here although its lightness changes direction
  * in dark.
  *
+ * One ladder does this today, and it is deliberate:
+ * `background.interactive.neutral.selected` on accent 3 / 4 / 5 runs
+ * L .47, .30, .45 in dark, so hover is darker than default and pressed
+ * lighter than hover. Design kept it on 2026-12-01, because no other choice
+ * of steps keeps `text.primary` at 4.5:1 and the selected fill visible in
+ * every state. ADR-0016 D5 records the exception. A ladder added later
+ * that crosses the dip has no such decision behind it, so check it by
+ * lightness before accepting it.
+ *
  * It reads the files of the CSS export under `src/tokens/css/` and skips
  * the `variables.css` bundle, like `assert-no-duplicate-names.mjs` and
  * `assert-css-references.mjs`. The bundle concatenates the same files
