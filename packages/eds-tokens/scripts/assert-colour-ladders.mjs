@@ -17,8 +17,10 @@
  *   `background.interactive.accent.selected` skips a step, and
  *   `background.interactive.neutral.selected` is on the accent scale,
  *   which is allowed because all three of its states are. A ladder that
- *   the CSS declares and RULES does not list is checked for step order
- *   too, and named in a warning so that it can be added.
+ *   the CSS declares and RULES does not list gets the state ladder check
+ *   too, without the other rules, and is named in a warning so that it
+ *   can be added. Such a ladder is found by a name that ends in a state
+ *   from STATES other than `default`.
  * - Link roles: `text`, `icon` and `border.interactive.link` resolve to
  *   the same step in every state. The release in #5650 moved
  *   `text.interactive.link.*` one step and left the other two behind.
@@ -239,6 +241,8 @@ const TONE_STEP = new RegExp(
   `^var\\(\\s*--eds-(${TONES.join('|')})-(\\d+)\\s*\\)$`,
 )
 const COLOUR_ROLE = /^--eds-(background|border|text|icon)-/
+/** The role name before a state other than `default`, as in `-hover`. */
+const LADDER_STATE = new RegExp(`^(.+)-(${STATES.slice(1).join('|')})$`)
 const DECLARATION = /(--eds-[\w-]+)\s*:\s*([^;{}]*?)\s*(?=[;}])/g
 
 const declared = await readDeclarations()
@@ -253,7 +257,9 @@ const groups = RULES.flatMap((rule) =>
 )
 
 // State ladders in the CSS that RULES does not list get the ladder check
-// too, so that a ladder added in Tokens Studio is not left unchecked
+// too, so that a ladder added in Tokens Studio is not left unchecked. They
+// are found by their state suffix, so a ladder only counts once its names
+// end in the states of STATES.
 const ladderRule = RULES.find(({ check }) => check === 'ladder')
 const listedLadders = new Set(
   groups
@@ -264,7 +270,7 @@ const unlistedLadders = [
   ...new Set(
     [...declared.keys()]
       .filter((name) => COLOUR_ROLE.test(name))
-      .map((name) => name.match(/^(.+)-(hover|pressed)$/)?.[1])
+      .map((name) => LADDER_STATE.exec(name)?.[1])
       .filter((base) => base !== undefined && !listedLadders.has(base)),
   ),
 ].sort()
@@ -310,7 +316,7 @@ const problemCount =
 
 if (unlistedLadders.length > 0)
   console.warn(
-    `assert-colour-ladders: ${unlistedLadders.length} state ladder(s) in ${SHOWN_DIR} are not in RULES and were checked for step order only. Add them to RULES with the other rules they follow: ${unlistedLadders.join(', ')}`,
+    `assert-colour-ladders: ${unlistedLadders.length} state ladder(s) in ${SHOWN_DIR} are not in RULES, so they got the state ladder check without the link, pair and per-tone rules. Add them to RULES with the other rules they follow: ${unlistedLadders.join(', ')}`,
   )
 
 if (problemCount > 0) {
@@ -414,12 +420,19 @@ function show({ tone, step }) {
   return `${tone}.${step}`
 }
 
+/**
+ * `--css <dir>` is the only option. Any other fails the run, so a typo
+ * such as `--cs <dir>` does not quietly check the committed export.
+ */
 function parseArgs(argv) {
   const out = {}
   for (let i = 0; i < argv.length; i += 2) {
-    const key = argv[i]?.replace(/^--/, '')
-    if (!key || argv[i + 1] === undefined) fail(`missing value for ${argv[i]}`)
-    out[key] = argv[i + 1]
+    if (argv[i] !== '--css')
+      fail(
+        `unknown option ${argv[i]}. Usage: node scripts/assert-colour-ladders.mjs [--css <dir>]`,
+      )
+    if (argv[i + 1] === undefined) fail(`missing value for ${argv[i]}`)
+    out.css = argv[i + 1]
   }
   return out
 }

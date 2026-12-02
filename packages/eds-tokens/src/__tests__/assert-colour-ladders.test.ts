@@ -255,7 +255,9 @@ describe('assert-colour-ladders', () => {
         'semantic/extra.css': ladder([5, 7, 8]),
       })
       expect(inOrder.status).toBe(0)
-      expect(inOrder.stderr).toContain('not in RULES')
+      expect(inOrder.stderr).toContain(
+        'not in RULES, so they got the state ladder check without the link, pair and per-tone rules',
+      )
       expect(inOrder.stderr).toContain(
         '--eds-background-interactive-info-selected',
       )
@@ -350,6 +352,13 @@ describe('assert-colour-ladders', () => {
       const result = run(['--css', 'src/tokens/does-not-exist'])
       expect(result.status).toBe(1)
       expect(result.stderr).toContain('cannot read src/tokens/does-not-exist')
+    })
+
+    it('fails on an unknown option instead of checking the committed export', () => {
+      const result = run(['--cs', 'src/tokens/css'])
+      expect(result.status).toBe(1)
+      expect(result.stderr).toContain('unknown option --cs')
+      expect(result.stdout).toBe('')
     })
 
     it('fails when there are no CSS files', () => {
