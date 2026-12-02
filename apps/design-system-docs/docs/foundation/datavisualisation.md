@@ -64,7 +64,7 @@ It is not recommended to rely on colour alone, since some users can have trouble
 
 #### Chart colour tokens
 
-EDS has a separate group of colour tokens for charts, `data-visualization.*`, with categorical, sequential and diverging ramps. No EDS component uses them. [Data visualisation colours](./colour/data-visualisation.mdx) explains which group and step to use, how the values change between light and dark, and which steps reach enough contrast for lines and markers.
+EDS has a separate group of colour tokens for charts, `data-visualization.*`, with categorical, sequential and diverging ramps. No EDS component uses them. [Data visualisation colours](./colour/data-visualisation.mdx) explains which group and step to use, how the values change between light and dark, and which steps reach enough contrast for lines and markers. It also covers chips, badges and diagram nodes that show a data category.
 
 ### Data visualisation types
 

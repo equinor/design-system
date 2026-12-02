@@ -1,0 +1,258 @@
+/* Categorical colours on interactive objects (data-visualisation.mdx).
+ * CategoricalObjects.tsx sets the category's steps as --_fill-default,
+ * --_fill-hover, --_stroke-default and --_stroke-pressed on each object. */
+
+.dv-object {
+  --_fill: var(--_fill-default);
+  --_stroke: var(--_stroke-default);
+  --_text: var(--eds-text-primary);
+
+  display: inline-grid;
+  place-items: center;
+
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  font-family: var(--eds-font-family-ui);
+  font-size: var(--eds-typography-label-md-font-size);
+  font-weight: var(--eds-font-weight-medium);
+  line-height: var(--eds-typography-label-md-line-height);
+  color: var(--_text);
+
+  background: none;
+}
+
+/* The shape and the label share one grid cell, so the label sits on the shape */
+.dv-object > * {
+  grid-area: 1 / 1;
+}
+
+.dv-object__shape {
+  overflow: visible;
+  display: block;
+}
+
+.dv-object__shape > * {
+  fill: var(--_fill);
+  stroke: var(--_stroke);
+  stroke-width: 1px;
+}
+
+.dv-object__shape rect {
+  rx: var(--eds-corner-radius-rounded);
+}
+
+.dv-object__label {
+  position: relative;
+  padding-inline: var(--eds-spacing-xs);
+  white-space: nowrap;
+}
+
+/* The matrix forces a state with data-state; the diagram uses the pseudo-classes */
+.dv-object[data-state='hover'],
+button.dv-object:hover:not(:disabled) {
+  --_fill: var(--_fill-hover);
+}
+
+.dv-object[data-state='pressed'],
+button.dv-object:active:not(:disabled) {
+  --_fill: var(--_fill-hover);
+  --_stroke: var(--_stroke-pressed);
+}
+
+.dv-object[data-state='focus'],
+button.dv-object:focus-visible {
+  outline: 1px solid var(--eds-border-interactive-focus);
+  outline-offset: 1px;
+}
+
+.dv-object[data-state='disabled'],
+button.dv-object:disabled {
+  --_fill: var(--eds-background-interactive-disabled);
+  --_stroke: var(--eds-border-interactive-disabled);
+  --_text: var(--eds-text-interactive-disabled);
+}
+
+button.dv-object {
+  cursor: pointer;
+}
+
+button.dv-object:disabled {
+  cursor: not-allowed;
+}
+
+/* State matrix. The panel carries the data-color-scheme the toggle picks, so the
+ * surface and the category steps resolve to that scheme. The toggles sit
+ * outside it, in the site's scheme, and follow .dv-toggle on the same page. */
+.dv-objects {
+  display: grid;
+  gap: var(--eds-spacing-sm);
+  margin: var(--eds-spacing-xl) 0 var(--eds-spacing-2xl);
+}
+
+.dv-objects__toggles {
+  display: flex;
+  gap: var(--eds-spacing-xs);
+}
+
+.dv-objects__toggle {
+  cursor: pointer;
+
+  padding: var(--eds-spacing-2xs) var(--eds-spacing-sm);
+  border: 1px solid var(--eds-border-interactive-neutral-muted-default);
+  border-radius: var(--eds-corner-radius-rounded);
+
+  font: inherit;
+  font-size: var(--eds-typography-label-md-font-size);
+  line-height: var(--eds-typography-label-md-line-height);
+  color: var(--eds-text-secondary);
+
+  background: var(--eds-background-surface);
+}
+
+.dv-objects__toggle:hover {
+  border-color: var(--eds-border-interactive-neutral-muted-hover);
+}
+
+.dv-objects__toggle:active {
+  border-color: var(--eds-border-interactive-neutral-muted-pressed);
+}
+
+.dv-objects__toggle[aria-pressed='true'] {
+  color: var(--eds-text-primary);
+  background: var(--eds-background-interactive-neutral-selected-default);
+}
+
+.dv-objects__toggle[aria-pressed='true']:hover {
+  background: var(--eds-background-interactive-neutral-selected-hover);
+}
+
+.dv-objects__toggle[aria-pressed='true']:active {
+  background: var(--eds-background-interactive-neutral-selected-pressed);
+}
+
+.dv-objects__toggle:focus-visible {
+  outline: 1px solid var(--eds-border-interactive-focus);
+  outline-offset: 1px;
+}
+
+/* The toggles name the scheme on screen; the caption names it for screen readers */
+.dv-objects__caption {
+  position: absolute;
+
+  overflow: hidden;
+
+  width: 1px;
+  height: 1px;
+
+  white-space: nowrap;
+
+  clip-path: inset(50%);
+}
+
+.dv-objects__panel {
+  overflow-x: auto;
+
+  padding: var(--eds-spacing-sm) var(--eds-spacing-md);
+  border: 1px solid var(--eds-border-non-interactive-neutral-muted);
+  border-radius: var(--eds-corner-radius-rounded);
+
+  color: var(--eds-text-primary);
+
+  background: var(--eds-background-surface);
+}
+
+.dv-objects__panel table {
+  display: table;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+}
+
+/* Infima stripes every other row and shades the head; the panel is the backdrop here */
+.dv-objects__panel thead,
+.dv-objects__panel tr:nth-child(n) {
+  border: 0;
+  background: none;
+}
+
+.dv-objects__panel th,
+.dv-objects__panel td {
+  padding: var(--eds-spacing-xs) var(--eds-spacing-sm);
+  border: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.dv-objects__panel thead th {
+  font-size: var(--eds-typography-label-md-font-size);
+  font-weight: var(--eds-font-weight-medium);
+  line-height: var(--eds-typography-label-md-line-height);
+  white-space: nowrap;
+}
+
+.dv-objects__panel thead th:first-child,
+.dv-objects__panel tbody th {
+  font-size: var(--eds-typography-label-sm-font-size);
+  font-weight: var(--eds-font-weight-normal);
+  line-height: var(--eds-typography-label-sm-line-height);
+  color: var(--eds-text-secondary);
+  text-align: left;
+}
+
+.dv-objects__token {
+  display: block;
+
+  padding: 0;
+  border: 0;
+
+  font-size: var(--eds-typography-label-sm-font-size);
+  font-weight: var(--eds-font-weight-normal);
+  color: var(--eds-text-secondary);
+
+  background: none;
+}
+
+/* Diagram: fixed coordinates, so a narrow screen scrolls it sideways */
+.dv-diagram {
+  margin: var(--eds-spacing-xl) 0 var(--eds-spacing-2xl);
+}
+
+.dv-diagram__scroll {
+  overflow-x: auto;
+  border: 1px solid var(--eds-border-non-interactive-neutral-muted);
+  border-radius: var(--eds-corner-radius-rounded);
+  background: var(--eds-background-canvas);
+}
+
+.dv-diagram__canvas {
+  position: relative;
+  margin-inline: auto;
+}
+
+.dv-diagram__edges {
+  position: absolute;
+  inset: 0;
+}
+
+.dv-diagram__edges > path {
+  fill: none;
+  stroke: var(--eds-border-non-interactive-neutral-emphasis);
+  stroke-width: 1px;
+}
+
+.dv-diagram__edges marker path {
+  fill: var(--eds-border-non-interactive-neutral-emphasis);
+}
+
+.dv-diagram .dv-object {
+  position: absolute;
+}
+
+.dv-diagram figcaption {
+  margin-top: var(--eds-spacing-xs);
+  font-size: var(--eds-typography-label-sm-font-size);
+  line-height: var(--eds-typography-label-sm-line-height);
+  color: var(--eds-text-secondary);
+}
