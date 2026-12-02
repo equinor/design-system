@@ -19,12 +19,12 @@ Run:
 npx --no-install eds --version
 ```
 
-| Result                                                                        | What to do                                                                                                                                                                                                                                            |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Three lines with versions, `@equinor/eds-core-react` at `3.0.0-beta` or later | Use the CLI for every lookup below.                                                                                                                                                                                                                   |
-| `@equinor/eds-core-react is not installed`                                    | In a monorepo, run the commands from the app that uses EDS, or add `--cwd <folder>`. Otherwise the project has no EDS yet: follow [references/setup.md](references/setup.md), and ask the user before installing anything.                            |
-| `@equinor/eds-core-react` below `3.0.0`                                       | The project uses the Latest version of EDS. This skill covers the Beta: follow the Latest docs at https://eds.equinor.com/docs/components/ and the top-level sections of https://storybook.eds.equinor.com/, and do not upgrade unless the user asks. |
-| The command is not found, or you cannot run commands                          | Use [Without the CLI](#without-the-cli).                                                                                                                                                                                                              |
+| Result                                                                        | What to do                                                                                                                                                                                                                 |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Three lines with versions, `@equinor/eds-core-react` at `3.0.0-beta` or later | Use the CLI for every lookup below.                                                                                                                                                                                        |
+| `@equinor/eds-core-react is not installed`                                    | In a monorepo, run the commands from the app that uses EDS, or add `--cwd <folder>`. Otherwise the project has no EDS yet: follow [references/setup.md](references/setup.md), and ask the user before installing anything. |
+| `@equinor/eds-core-react` below `3.0.0`                                       | The project uses the Latest version of EDS. This skill covers the Beta: follow the Latest docs at https://eds.equinor.com/docs/components/, and do not upgrade unless the user asks.                                       |
+| The command is not found, or you cannot run commands                          | Use [Without the CLI](#without-the-cli).                                                                                                                                                                                   |
 
 If the CSS imports or fonts are missing, see [references/setup.md](references/setup.md).
 
@@ -37,7 +37,7 @@ EDS has two sets of components in `@equinor/eds-core-react`:
 
 If the project so far uses only Latest components, ask the user before adding Beta components. The team decides when to adopt them.
 
-`npx --no-install eds list` shows every Beta component. `npx --no-install eds search <words>` finds components by name, description or props, and can return near matches with other names, so a component is only in Beta if its own name is in the results. Table, Tabs, TopBar, SideBar, Card, Snackbar, Pagination and DatePicker are examples that exist only in Latest today. For a Latest component, follow its documentation at https://eds.equinor.com/docs/components/ and its props in the top-level sections of https://storybook.eds.equinor.com/ (the Beta section is for Beta components).
+`npx --no-install eds list` shows every Beta component. `npx --no-install eds search <words>` finds components by name, description or props, and can return near matches with other names, so a component is only in Beta if its own name is in the results. Table, Tabs, TopBar, SideBar, Card, Snackbar, Pagination and DatePicker are examples that exist only in Latest today. For a Latest component, follow its page in the Latest docs at https://eds.equinor.com/docs/components/, which links to its Storybook page.
 
 ## 3. Look up each component before you use it
 
