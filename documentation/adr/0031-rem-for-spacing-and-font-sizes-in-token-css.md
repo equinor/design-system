@@ -86,8 +86,8 @@ The comparison in #5685 put the choice between Options 2 and 3 down to whether t
 - Good, because the spacing primitive names now read as their rem values: `spacing-125` is `1.25rem`. Names that were rounded, such as `spacing-12` (`0.125rem`), are the exception
 - Bad, because the CSS bundle and the Studio preview show different units for the same token, so the step has to be documented where people compare them
 - Bad, because an app that changes the root font size, for example with `html { font-size: 62.5% }`, scales every EDS spacing and font size with it. The 2.x tokens behaved the same way
-- Bad, because the granular files under `css/*` stay in px unless the script also rewrites them. This is the same gap as the font fallback in #5701, and nothing in the repository imports those files
-- Code that reads values from the bundle and expects px, such as the spacing reference generator in the docs and `eds-cli`, has to read rem
+- Bad, because the granular files under `./next/css/*` stay in px unless the script also rewrites them. This is the same gap as the font fallback in #5701, and nothing in the repository imports those files
+- Neutral: code that reads values from the bundle and expects px, such as the spacing reference generator in the docs and `eds-cli`, has to read rem
 
 ### Confirmation
 
