@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import './dataviz-examples.css'
 import './categorical-objects.css'
 
 /**
@@ -133,16 +134,12 @@ export function CategoricalObjectStates() {
   const [scheme, setScheme] = useState<Scheme>('light')
   return (
     <div className="dv-objects">
-      <div
-        className="dv-objects__toggles"
-        role="group"
-        aria-label="Colour scheme"
-      >
+      <div className="dv-toggles" role="group" aria-label="Colour scheme">
         {SCHEMES.map(({ id, label }) => (
           <button
             key={id}
             type="button"
-            className="dv-objects__toggle"
+            className="dv-toggle"
             aria-pressed={scheme === id}
             onClick={() => setScheme(id)}
           >
@@ -297,25 +294,22 @@ export function CategoricalObjectDiagram() {
               />
             ))}
           </svg>
-          {NODES.map((node) => {
-            const { width, height } = SIZE[node.type.shape]
-            return (
-              <button
-                key={node.id}
-                type="button"
-                className="dv-object"
-                data-shape={node.type.shape}
-                disabled={node.disabled}
-                style={{
-                  ...categoryVars(node.type.category),
-                  left: node.x - width / 2,
-                  top: node.y - height / 2,
-                }}
-              >
-                <ObjectBody shape={node.type.shape} label={node.label} />
-              </button>
-            )
-          })}
+          {NODES.map((node) => (
+            <button
+              key={node.id}
+              type="button"
+              className="dv-object"
+              data-shape={node.type.shape}
+              disabled={node.disabled}
+              style={{
+                ...categoryVars(node.type.category),
+                left: node.x,
+                top: node.y,
+              }}
+            >
+              <ObjectBody shape={node.type.shape} label={node.label} />
+            </button>
+          ))}
         </div>
       </div>
       <figcaption>

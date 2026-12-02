@@ -127,6 +127,12 @@ steps are generated from that base for each scheme: each step moves the base par
 white or black in lightness and reduces its chroma in proportion to the move. The distances are set
 per scheme, so the dark ramp is not the light ramp in reverse.
 
+The formula is in Tokens Studio. The `input/dataviz` set holds the distance of each step and the
+chroma reduction for each scheme, and the `color/light` and `color/dark` sets hold the base colours
+and compute the other steps from them. The palette generator's data visualisation tool computes the
+same ramps, so a change to the inputs can be tried and checked there before it is made in Tokens
+Studio.
+
 No EDS component binds these values. They are for charts, and for an interactive object, such as a
 chip or a node in a diagram, that shows a data category. When such an object is disabled, it uses the
 disabled colours of every other control, steps 2, 4 and 7 of `neutral` in

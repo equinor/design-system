@@ -84,57 +84,10 @@ button.dv-object:disabled {
 
 /* State matrix. The panel carries the data-color-scheme the toggle picks, so the
  * surface and the category steps resolve to that scheme. The toggles sit
- * outside it, in the site's scheme, and follow .dv-toggle on the same page. */
+ * outside it, in the site's scheme, and use .dv-toggles and .dv-toggle from
+ * dataviz-examples.css, so they match the chart toggles on the same page. */
 .dv-objects {
-  display: grid;
-  gap: var(--eds-spacing-sm);
   margin: var(--eds-spacing-xl) 0 var(--eds-spacing-2xl);
-}
-
-.dv-objects__toggles {
-  display: flex;
-  gap: var(--eds-spacing-xs);
-}
-
-.dv-objects__toggle {
-  cursor: pointer;
-
-  padding: var(--eds-spacing-2xs) var(--eds-spacing-sm);
-  border: 1px solid var(--eds-border-interactive-neutral-muted-default);
-  border-radius: var(--eds-corner-radius-rounded);
-
-  font: inherit;
-  font-size: var(--eds-typography-label-md-font-size);
-  line-height: var(--eds-typography-label-md-line-height);
-  color: var(--eds-text-secondary);
-
-  background: var(--eds-background-surface);
-}
-
-.dv-objects__toggle:hover {
-  border-color: var(--eds-border-interactive-neutral-muted-hover);
-}
-
-.dv-objects__toggle:active {
-  border-color: var(--eds-border-interactive-neutral-muted-pressed);
-}
-
-.dv-objects__toggle[aria-pressed='true'] {
-  color: var(--eds-text-primary);
-  background: var(--eds-background-interactive-neutral-selected-default);
-}
-
-.dv-objects__toggle[aria-pressed='true']:hover {
-  background: var(--eds-background-interactive-neutral-selected-hover);
-}
-
-.dv-objects__toggle[aria-pressed='true']:active {
-  background: var(--eds-background-interactive-neutral-selected-pressed);
-}
-
-.dv-objects__toggle:focus-visible {
-  outline: 1px solid var(--eds-border-interactive-focus);
-  outline-offset: 1px;
 }
 
 /* The toggles name the scheme on screen; the caption names it for screen readers */
@@ -246,8 +199,11 @@ button.dv-object:disabled {
   fill: var(--eds-border-non-interactive-neutral-emphasis);
 }
 
+/* Each object is centred on its node, so a label wider than its shape (larger
+ * text or density) spreads to both sides and the shape stays on its connectors */
 .dv-diagram .dv-object {
   position: absolute;
+  translate: -50% -50%;
 }
 
 .dv-diagram figcaption {
