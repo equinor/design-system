@@ -23,6 +23,11 @@
  *
  * - `<text|icon>.on-<level>.<tone>` on the fill of the same level and
  *   tone, in every state of the interactive fills
+ * - `<text|icon>.on-default.<tone>` on `background.canvas` and
+ *   `background.surface`, where the usage page puts a toned foreground
+ *   with no fill behind it, as in the secondary and ghost buttons. Both
+ *   are measured, because the page names both and the canvas gives the
+ *   lower ratio in light
  * - `<text|icon>.primary`, `.secondary` and `.tertiary` on
  *   `background.surface`. The usage page also puts them on
  *   `background.canvas`, but EDS measures against the surface only, as
@@ -366,6 +371,9 @@ function documentedPairs() {
           TARGET,
           level !== 'emphasis',
         )
+      // A toned foreground with no fill behind it takes the default level
+      for (const background of ['background.canvas', 'background.surface'])
+        add(kind, `on-default.${tone}`, background, TARGET, true)
     }
 
     // Measured against the surface only (ADR-0016 Confirmation 5)
