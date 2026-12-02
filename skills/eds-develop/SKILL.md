@@ -1,0 +1,93 @@
+---
+name: eds-develop
+description: Builds and changes product UI with the Equinor Design System (EDS). Picks the right EDS component, looks up its props and the design tokens in the version the project has installed, and follows the EDS rules for styling and accessibility. Use when writing or reviewing UI code that uses @equinor/eds-core-react or @equinor/eds-tokens, when a project uses EDS components such as Button, TextField, Dialog or Table, or when the user asks for an Equinor-styled page, form or component.
+license: MIT
+compatibility: For projects that use @equinor/eds-core-react 3.0.0-beta or later. Uses @equinor/eds-cli 0.1.0 or later when it is installed, and reads the installed package files when it is not.
+---
+
+# Building product UI with EDS
+
+Look up every component, prop and token in the packages the project has installed. Do not write EDS code from memory: most of what you know describes the older EDS components, and the props and token names have changed.
+
+Always run the CLI as `npx --no-install eds`. Without `--no-install`, `npx` can download an unrelated package called `eds` from npm.
+
+## 1. Check the setup
+
+Run:
+
+```sh
+npx --no-install eds --version
+```
+
+| Result                                                                        | What to do                                                                                                                                                                                                                 |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Three lines with versions, `@equinor/eds-core-react` at `3.0.0-beta` or later | Use the CLI for every lookup below.                                                                                                                                                                                        |
+| `@equinor/eds-core-react is not installed`                                    | In a monorepo, run the commands from the app that uses EDS, or add `--cwd <folder>`. Otherwise the project has no EDS yet: follow [references/setup.md](references/setup.md), and ask the user before installing anything. |
+| `@equinor/eds-core-react` below `3.0.0`                                       | The project only has the Latest components. Tell the user, and ask before upgrading to the beta.                                                                                                                           |
+| The command is not found, or you cannot run commands                          | Use [Without the CLI](#without-the-cli).                                                                                                                                                                                   |
+
+If the CSS imports or fonts are missing, see [references/setup.md](references/setup.md).
+
+## 2. Choose the components
+
+EDS has two sets of components in `@equinor/eds-core-react`:
+
+- **Beta**, imported from `@equinor/eds-core-react/next` during the beta. Use a Beta component wherever one exists, with the import line `eds show` prints.
+- **Latest**, imported from `@equinor/eds-core-react`. Use a Latest component only when Beta has no component for the job. Never use the Latest one when a Beta one exists.
+
+`npx --no-install eds list` shows every Beta component. `npx --no-install eds search <words>` finds components by name, description or props, and can return near matches with other names, so a component is only in Beta if its own name is in the results. Table, Tabs, TopBar, SideBar, Card, Snackbar, Pagination and DatePicker are examples that exist only in Latest today. For a Latest component, follow its documentation at https://eds.equinor.com.
+
+## 3. Look up each component before you use it
+
+Look up all the Beta components you need in one call:
+
+```sh
+npx --no-install eds show Button TextField Dialog
+```
+
+It prints the import line, the props with their types and defaults, sub-components, examples, and guidance on usage and accessibility. Use `--section <name>` to print one part: `props`, `examples`, `features`, `usage`, `accessibility`, `related` or `links`.
+
+- Use only the props `eds show` lists, with the values it lists.
+- Beta and Latest components share names but not props. Latest `Button` takes `variant="contained"`, Beta `Button` takes `variant="primary"`. Check every prop against `eds show`, even when it looks familiar.
+- Follow the examples for composition, such as how a field gets its label.
+
+## 4. Style with design tokens
+
+Style through the component props first. Write your own CSS only for layout and for parts of the page that are not EDS components, and use EDS tokens in it:
+
+- **Find tokens with the CLI.** `npx --no-install eds tokens <words>` lists the semantic tokens whose names contain every word, for example `eds tokens spacing` or `eds tokens text secondary`. Use only names it lists. `--all` also shows internal tokens; never use those, and never use primitive or palette names.
+- **No hard-coded values.** No hex, `rgb()` or named colours, and no fixed sizes where a spacing, corner radius or typography token exists.
+- **Text:** `--eds-font-family-ui`, `--eds-font-family-header` or `--eds-font-family-mono`, `--eds-font-weight-normal`, `-medium` or `-bold`, and the size and line height of one role: `--eds-typography-{header,label,body}-{size}-font-size` and `-line-height`. Use `label` for short UI text, `body` for text that wraps and `header` for titles.
+- **Colour scheme and density** are set once on a parent element, usually `<html>`: `data-color-scheme="light"` or `"dark"`, and `data-density="compact"`, `"comfortable"` or `"relaxed"`. Tokens switch value under them. Never write CSS per colour scheme or density, and do not use `light-dark()`.
+- **Do not restyle the inside of EDS components** by targeting their class names. If a prop cannot do what is needed, tell the user.
+- **Overrides:** EDS CSS sits in cascade layers, so ordinary CSS outside a layer takes precedence without `!important`.
+
+## 5. Accessibility
+
+- Read `npx --no-install eds show <Component> --section accessibility` for each component you use, and follow it.
+- Give every form field a visible label, and every icon-only button an `aria-label`.
+- Keep the focus outlines EDS components draw.
+
+## Before you finish
+
+Copy this checklist and tick it off:
+
+```
+- [ ] Ran `eds --version`, or used the fallback without the CLI
+- [ ] Looked up every Beta component with `eds show`, and used only the props it lists
+- [ ] Imported Beta components with the import line `eds show` prints, and used Latest only where Beta has none
+- [ ] Confirmed every `--eds-*` name with `eds tokens`, with no internal or primitive names
+- [ ] No hard-coded colours, spacing or font sizes
+- [ ] The project's type check passes
+```
+
+Then tell the user which components you used, which of them are Latest because Beta has none, and anything you could not do with EDS.
+
+## Without the CLI
+
+When `eds` is not installed or you cannot run commands, read the same data from the installed packages:
+
+- **Components:** `node_modules/@equinor/eds-core-react/build/agent/components.json`. It is large, so search it for `"name": "Button"` rather than reading all of it. Each entry has `name`, `importLine`, `props` (with `name`, `type`, `default` and `description`), `examples` and `guidance`. A component that is not in the file is not in Beta.
+- **Tokens:** `node_modules/@equinor/eds-tokens/src/tokens/css/variables.css`. Use only names that start with `--eds-background-`, `--eds-text-`, `--eds-border-`, `--eds-icon-`, `--eds-spacing-`, `--eds-corner-radius-`, `--eds-typography-`, `--eds-font-family-`, `--eds-font-weight-`, `--eds-elevation-`, `--eds-overlay-` or `--eds-data-visualization-`. The file also holds internal names that are not for use.
+
+Suggest that the user installs the CLI, which gives shorter answers: `npm install --save-dev @equinor/eds-cli`.
