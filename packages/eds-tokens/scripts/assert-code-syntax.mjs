@@ -26,21 +26,23 @@
  * 3. A `WEB` value that differs from the derived one is its own category.
  *    Someone wrote it by hand, possibly on purpose, so it needs a decision
  *    from a person rather than a rewrite. It still fails the run.
+ *    Tokens with the same name in several sets, such as `scheme/light` and
+ *    `scheme/dark` or the three `density/*` sets, are one Figma variable
+ *    with a mode per set, and a variable has one code syntax. This rule
+ *    also makes their values agree, because each must equal the same
+ *    derived value, so a separate check for agreement would only report
+ *    the same mistake a second time.
  * 4. The key is uppercase `WEB`. A `Web` or `web` key fails: Tokens Studio
  *    accepts it through the API and returns it intact, but the UI files it
  *    under "Preserved from import" and nothing reaches Figma (#5326, second
  *    comment).
- * 5. Tokens with the same name in several sets, such as `scheme/light` and
- *    `scheme/dark` or the three `density/*` sets, own the same custom
- *    property and are one Figma variable with a mode per set. A variable has
- *    one code syntax, so their `WEB` values must agree.
- * 6. A token the CSS export does not ship carries no `WEB` value, since
+ * 5. A token the CSS export does not ship carries no `WEB` value, since
  *    there is no custom property for it to name. Today these are the
  *    `foundation` and `input` sets, which strip-internal-token-sets.mjs
  *    removes from the export.
  *
  * Exempt tokens may carry a `WEB` value, and a value they carry is checked
- * by rules 3 to 5 like any other.
+ * by rules 3 and 4 like any other.
  *
  * Every rule collects all its findings before the run fails, as in
  * assert-no-duplicate-names.mjs: the release PR gets no CI, so the Actions
@@ -110,7 +112,6 @@ if (orphans.length > 0)
 const missing = []
 const differing = []
 const strayKeys = []
-const disagreeing = []
 const unshipped = []
 const usedExemptions = new Set()
 let exemptWithout = 0
@@ -155,18 +156,6 @@ for (const token of tokens) {
     )
 }
 
-for (const [name, owning] of owners) {
-  if (!declared.has(name) || owning.length < 2) continue
-  const carrying = owning.filter(({ codeSyntax }) => carries(codeSyntax.WEB))
-  const values = carrying.map(({ codeSyntax }) =>
-    JSON.stringify(codeSyntax.WEB),
-  )
-  if (new Set(values).size < 2) continue
-  disagreeing.push(
-    `${owning[0].dottedPath} (${name}): ${carrying.map(({ set, codeSyntax }) => `${set} has ${JSON.stringify(codeSyntax.WEB)}`).join(', ')}; expected ${JSON.stringify(`var(${name})`)} in every set`,
-  )
-}
-
 for (const exemption of EXEMPT)
   if (!usedExemptions.has(exemption))
     console.warn(
@@ -183,7 +172,6 @@ const categories = [
     'Stray key in the wrong case, which Tokens Studio ignores without an error',
     strayKeys,
   ],
-  ['Same Figma variable, different code syntax in its mode sets', disagreeing],
   ['Code syntax on a token the CSS export does not ship', unshipped],
 ]
 const problems = categories.reduce((sum, [, lines]) => sum + lines.length, 0)
@@ -220,7 +208,9 @@ async function readDeclarations() {
       /\/\*[\s\S]*?\*\//g,
       (comment) => comment.replace(/[^\n]/g, ''),
     )
-    for (const match of css.matchAll(/(--[\w-]+)\s*:[^;{}]*;/g)) {
+    // A declaration ends at `;` or, for the last one in a block, at `}`,
+    // as in assert-no-duplicate-names.mjs
+    for (const match of css.matchAll(/(--[\w-]+)\s*:[^;{}]*[;}]/g)) {
       if (names.has(match[1])) continue
       const line = css.slice(0, match.index).split('\n').length
       names.set(match[1], `${relative(CSS_DIR, file)}:${line}`)

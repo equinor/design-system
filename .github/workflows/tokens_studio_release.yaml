@@ -166,10 +166,11 @@ jobs:
       # with an empty field and nothing else flags it, and a change to the
       # export naming would leave every value pointing at a property that
       # no longer exists. Fails on a missing value, a value that differs
-      # from the CSS name, a `Web` key that Studio ignores, and a CSS name
-      # no token derives. The elevation tokens are exempt; the script
-      # header says why. Placed before Create Pull Request for the same
-      # reason as the name check: the PR gets no CI.
+      # from the CSS name, a `Web` key that Studio ignores, a value on a
+      # token the export does not ship, and a CSS name no token derives.
+      # The elevation tokens are exempt; the script header says why.
+      # Placed before Create Pull Request for the same reason as the name
+      # check: the PR gets no CI.
       - name: Check Figma code syntax
         run: pnpm --filter @equinor/eds-tokens run check:code-syntax
       - name: Create Pull Request

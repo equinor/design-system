@@ -99,6 +99,15 @@ describe('assert-code-syntax', () => {
       expect(run().status).toBe(0)
     })
 
+    it('reads the last declaration in a block without a semicolon', () => {
+      cleanFixture()
+      fs.writeFileSync(
+        path.join(dir, 'css', 'semantic/default.css'),
+        ':root {\n  --eds-background-canvas: #ffffff\n}\n',
+      )
+      expect(run().status).toBe(0)
+    })
+
     it('needs no code syntax on a token the export does not ship', () => {
       cleanFixture()
       // The palette maths that strip-internal-token-sets.mjs removes
@@ -263,7 +272,7 @@ describe('assert-code-syntax', () => {
       expect(run().status).toBe(0)
     })
 
-    it('fail when their values disagree', () => {
+    it('fail once, in the set that differs, when their values disagree', () => {
       writeSet('scheme/light', {
         accent: { fill: token({ WEB: 'var(--eds-accent-fill)' }) },
       })
@@ -274,11 +283,9 @@ describe('assert-code-syntax', () => {
       writeCss('color-scheme/dark.css', ['--eds-accent-fill'])
       const result = run()
       expect(result.status).toBe(1)
+      expect(result.stderr).toContain('1 problem(s)')
       expect(result.stderr).toContain(
-        'Same Figma variable, different code syntax in its mode sets (1)',
-      )
-      expect(result.stderr).toContain(
-        'accent.fill (--eds-accent-fill): scheme/dark has "var(--eds-accent-fill-dark)", scheme/light has "var(--eds-accent-fill)"',
+        'scheme/dark: accent.fill: expected "var(--eds-accent-fill)", found "var(--eds-accent-fill-dark)"',
       )
     })
 
