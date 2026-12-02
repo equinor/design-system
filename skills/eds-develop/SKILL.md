@@ -1,6 +1,6 @@
 ---
 name: eds-develop
-description: Builds and changes product UI with the Equinor Design System (EDS). Picks the right EDS component, looks up its props and the design tokens in the version the project has installed, and follows the EDS rules for styling and accessibility. Use when writing or reviewing UI code that uses @equinor/eds-core-react or @equinor/eds-tokens, when a project uses EDS components such as Button, TextField, Dialog or Table, or when the user asks for an Equinor-styled page, form or component.
+description: Builds and changes product UI with the Equinor Design System (EDS) in projects that use the EDS beta (@equinor/eds-core-react 3.0.0-beta or later). Picks the right EDS component, looks up its props and the design tokens in the version the project has installed, and follows the EDS rules for styling and accessibility. Use when writing or reviewing UI code that uses the EDS beta packages, when a project uses EDS components such as Button, TextField, Dialog or Table, or when the user asks for an Equinor-styled page, form or component.
 license: MIT
 compatibility: For projects that use @equinor/eds-core-react 3.0.0-beta or later. Uses @equinor/eds-cli 0.1.0 or later when it is installed, and reads the installed package files when it is not.
 ---
@@ -23,7 +23,7 @@ npx --no-install eds --version
 | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Three lines with versions, `@equinor/eds-core-react` at `3.0.0-beta` or later | Use the CLI for every lookup below.                                                                                                                                                                                        |
 | `@equinor/eds-core-react is not installed`                                    | In a monorepo, run the commands from the app that uses EDS, or add `--cwd <folder>`. Otherwise the project has no EDS yet: follow [references/setup.md](references/setup.md), and ask the user before installing anything. |
-| `@equinor/eds-core-react` below `3.0.0`                                       | The project only has the Latest components. Tell the user, and ask before upgrading to the beta.                                                                                                                           |
+| `@equinor/eds-core-react` below `3.0.0`                                       | The project uses the Latest version of EDS. This skill covers the Beta: follow the EDS docs for Latest, and do not upgrade unless the user asks.                                                                           |
 | The command is not found, or you cannot run commands                          | Use [Without the CLI](#without-the-cli).                                                                                                                                                                                   |
 
 If the CSS imports or fonts are missing, see [references/setup.md](references/setup.md).
@@ -34,6 +34,8 @@ EDS has two sets of components in `@equinor/eds-core-react`:
 
 - **Beta**, imported from `@equinor/eds-core-react/next` during the beta. Use a Beta component wherever one exists, with the import line `eds show` prints.
 - **Latest**, imported from `@equinor/eds-core-react`. Use a Latest component only when Beta has no component for the job. Never use the Latest one when a Beta one exists.
+
+If the project so far uses only Latest components, ask the user before adding Beta components. The team decides when to adopt them.
 
 `npx --no-install eds list` shows every Beta component. `npx --no-install eds search <words>` finds components by name, description or props, and can return near matches with other names, so a component is only in Beta if its own name is in the results. Table, Tabs, TopBar, SideBar, Card, Snackbar, Pagination and DatePicker are examples that exist only in Latest today. For a Latest component, follow its documentation at https://eds.equinor.com.
 

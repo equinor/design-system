@@ -1,5 +1,7 @@
 # Test requests for `eds-develop`
 
+These requests are a first try, run by hand. #5755 plans a repeatable benchmark, and these may be a starting point for it.
+
 Each request is run in a fresh agent session, in a test project outside this repository, with the skill installed in `.github/skills/eds-develop/`. The test project is a React app with `@equinor/eds-core-react@beta` and `@equinor/eds-tokens@beta` installed and the CSS set up as in `references/setup.md`.
 
 Run every request twice: once with `@equinor/eds-cli` installed, and once without it. Run it in VS Code Copilot agent mode and the Copilot CLI, and in Claude Code if there is time. Save the transcripts outside the repository, and post a summary of each round on the skill's issue.
