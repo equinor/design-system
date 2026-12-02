@@ -210,6 +210,11 @@ tokens otherwise meet, as [Accessibility](../accessibility.md#colour) records. `
 the same values and needs 3:1, so for icons only dark pressed is below the minimum. Check every
 state in both schemes, with the intended text size and weight, before you use selected accent.
 
+In dark, selected `neutral` gets darker on hover and lighter again when pressed, because its three
+steps cross a dip in the dark scale. The steps are kept on purpose, because every choice of steps
+that runs in one direction in both schemes and keeps `text.primary` at 4.5:1 rests on a fill at
+1.00:1 or 1.03:1 against the canvas, where a selected item at rest looks like an unselected one.
+
 ### Specimens
 
 The gallery shows representative default-state pairings first; expand it to see every tone and
