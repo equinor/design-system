@@ -78,10 +78,10 @@ EDS measures a colour pair on two levels:
 - **The minimum** is WCAG 2.1 AA, which every pair must meet: 4.5:1 for text, and 3:1 for large text and for non-text content such as icons.
 - **The targets** are what EDS measures against and aims for, in APCA: Lc 90 for body text and Lc 60 for secondary text and interactive elements, against `background.surface`.
 
-EDS measures each text and icon token against one background:
+EDS measures each text and icon token against the backgrounds it is made for:
 
 - `text.primary`, `.secondary` and `.tertiary` and the icon equivalents against `background.surface`. They are used on `background.canvas` as well, but the targets are set against the surface, so EDS measures them there and not on the canvas.
-- Each `on-<level>.<tone>` role against the fill of the same level and tone.
+- Each `on-<level>.<tone>` role against the fill of the same level and tone. `on-default.<tone>` is also measured against `background.canvas` and `background.surface`, where it is used with no fill behind it.
 - `text.primary` and `icon.primary` against the selected fills.
 - `text.inverted` and `icon.inverted` against `background.inverted`.
 - The link tokens against `background.surface`.
