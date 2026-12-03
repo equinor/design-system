@@ -235,9 +235,11 @@ of a page in it and write plain elements:
 ```
 
 The stylesheet reads the beta tokens, so load `@equinor/eds-tokens/next/css/variables.css` as well.
-The flow spacing is set on the direct children of the wrapper only, so a card or a component inside
-it keeps its own layout. A component's own styles and your own CSS override the defaults, which is
-how the `h2` on the overview page above keeps the size of a page title.
+The defaults stop at components: a component styles what it renders, including text you pass into
+it, such as the content of a dialog. Put `eds-elements` on a container inside a component to use the
+defaults there. The flow spacing is set on the direct children of the wrapper only, so a component
+placed in the wrapper gets the space above it and keeps its own layout inside. Your own CSS, such as
+the `.overview-page h2` rule above, overrides the defaults.
 
 ## Density
 

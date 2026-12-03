@@ -21,7 +21,7 @@ const DESCRIPTION = [
   '',
   'Headings take the header step for their level, from `header.4xl` for `h1` to `header.md` for `h6`, in Equinor at medium weight. Paragraphs and list items are running text in `body.lg`, in Inter at normal weight. Space goes above an element that follows another: more above a heading the higher its level, less between a heading and what comes after it, `lg` between paragraphs and lists, and `xs` between list items. The space is set on the direct children of the wrapper only, so a card or a component inside it keeps its own layout. `data-density` on the wrapper or an ancestor resizes the text and the space together. [Flow spacing](https://eds.equinor.com/docs/Next/foundation/design-tokens/typography-usage#flow-spacing) on the documentation site lists the values.',
   '',
-  'Wrap the content area rather than the whole application. The type reaches plain elements at any depth inside the wrapper, so a `p` you pass into a component, such as the content of a dialog, gets `body.lg` instead of the type the component sets on its container.',
+  'The defaults stop at components. A component styles what it renders, including text you pass into it, such as the content of a dialog, so its type and spacing are the same inside the wrapper as outside it. To use the defaults inside a component, put `eds-elements` on a container inside it. A component placed in the wrapper still gets the space above it, which positions it on the page.',
   '',
   "The rules sit in the `eds-elements` layer, below the components, and have no specificity. A component's own styles therefore win over them, and so do any class and your own CSS, which is outside any layer.",
 ].join('\n')

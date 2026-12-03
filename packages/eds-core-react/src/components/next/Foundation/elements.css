@@ -5,6 +5,14 @@
  * styled. Wrap the content area of a page in it and write plain h1-h6, p,
  * ul, ol and li. Those are the only elements this file styles.
  *
+ * The defaults stop at components. They style the plain elements a page is
+ * written in, and a component styles what it renders itself, so the type
+ * and the margin reset do not reach inside an element whose class starts
+ * with `eds-`, or inside the text components that set `data-font-family`.
+ * A component placed in the wrapper still gets the space above it, since
+ * that positions it on the page. Put `eds-elements` on a container inside
+ * a component, such as a dialog's content, to get the defaults there.
+ *
  * The values come from the token bundle,
  * @equinor/eds-tokens/next/css/variables.css, which has to be loaded with
  * this stylesheet. Density follows `data-density` on an ancestor, the same
@@ -16,143 +24,149 @@
  * `eds-components`. A component's own CSS therefore beats these defaults
  * whatever its selector, and unlayered CSS beats both. Inside the layer,
  * every selector is wrapped in `:where()`, the `.eds-elements` scope too, so
- * every rule has no specificity (0,0,0). Any class therefore overrides these
- * defaults, in this layer or a later one, whichever file loads first. Keep
- * every part of a selector inside `:where()` when you change this file. The
- * rules here all have the same specificity, so a later rule in the file wins
- * over an earlier one, which is how the space after a heading replaces the
- * space above an element.
+ * every rule has no specificity (0,0,0), and `@scope` adds none. A class
+ * therefore overrides these defaults in this layer or a later one, whichever
+ * file loads first. Keep every part of a selector inside `:where()` when you
+ * change this file. The rules here all have the same specificity, so a later
+ * rule in the file wins over an earlier one, which is how the space after a
+ * heading replaces the space above an element.
+ *
+ * The custom properties are named `--_elements-*`, so they do not collide
+ * with the `--_` names a component reads, since they inherit into anything
+ * placed in a heading or a direct child.
  */
 
 @layer eds-elements {
-  /* Remove the browser's margins, so the flow spacing below is the only
-     space between these elements */
-  :where(.eds-elements) :where(h1, h2, h3, h4, h5, h6, p, ul, ol, li) {
-    margin: 0;
-    padding: 0;
-  }
+  @scope (.eds-elements) to ([class^='eds-'], [class*=' eds-'], [data-font-family]) {
+    /* Remove the browser's margins, so the flow spacing below is the only
+       space between these elements */
+    :where(h1, h2, h3, h4, h5, h6, p, ul, ol, li) {
+      margin: 0;
+      padding: 0;
+    }
 
-  /* ===== Headings: the header role, in Equinor, always medium ===== */
+    /* ===== Headings: the header role, in Equinor, always medium ===== */
 
-  :where(.eds-elements) :where(h1, h2, h3, h4, h5, h6) {
-    font-family: var(--eds-font-family-header);
-    font-size: var(--_font-size);
-    font-weight: var(--eds-font-weight-medium);
-    line-height: var(--_line-height);
-  }
+    :where(h1, h2, h3, h4, h5, h6) {
+      font-family: var(--eds-font-family-header);
+      font-weight: var(--eds-font-weight-medium);
+    }
 
-  /* One header step per level, as on the Using typography page */
-  :where(.eds-elements) :where(h1) {
-    --_font-size: var(--eds-typography-header-4xl-font-size);
-    --_line-height: var(--eds-typography-header-4xl-line-height);
-  }
+    /* One header step per level, as on the Using typography page */
+    :where(h1) {
+      font-size: var(--eds-typography-header-4xl-font-size);
+      line-height: var(--eds-typography-header-4xl-line-height);
+    }
 
-  :where(.eds-elements) :where(h2) {
-    --_font-size: var(--eds-typography-header-3xl-font-size);
-    --_line-height: var(--eds-typography-header-3xl-line-height);
-  }
+    :where(h2) {
+      font-size: var(--eds-typography-header-3xl-font-size);
+      line-height: var(--eds-typography-header-3xl-line-height);
+    }
 
-  :where(.eds-elements) :where(h3) {
-    --_font-size: var(--eds-typography-header-2xl-font-size);
-    --_line-height: var(--eds-typography-header-2xl-line-height);
-  }
+    :where(h3) {
+      font-size: var(--eds-typography-header-2xl-font-size);
+      line-height: var(--eds-typography-header-2xl-line-height);
+    }
 
-  :where(.eds-elements) :where(h4) {
-    --_font-size: var(--eds-typography-header-xl-font-size);
-    --_line-height: var(--eds-typography-header-xl-line-height);
-  }
+    :where(h4) {
+      font-size: var(--eds-typography-header-xl-font-size);
+      line-height: var(--eds-typography-header-xl-line-height);
+    }
 
-  :where(.eds-elements) :where(h5) {
-    --_font-size: var(--eds-typography-header-lg-font-size);
-    --_line-height: var(--eds-typography-header-lg-line-height);
-  }
+    :where(h5) {
+      font-size: var(--eds-typography-header-lg-font-size);
+      line-height: var(--eds-typography-header-lg-line-height);
+    }
 
-  :where(.eds-elements) :where(h6) {
-    --_font-size: var(--eds-typography-header-md-font-size);
-    --_line-height: var(--eds-typography-header-md-line-height);
-  }
+    :where(h6) {
+      font-size: var(--eds-typography-header-md-font-size);
+      line-height: var(--eds-typography-header-md-line-height);
+    }
 
-  /* ===== Running text: the body role, in Inter, normal weight ===== */
+    /* ===== Running text: the body role, in Inter, normal weight ===== */
 
-  /* The lists get the type as well as the items, so the em below is
-     measured in the same font size as the markers */
-  :where(.eds-elements) :where(p, ul, ol, li) {
-    font-family: var(--eds-font-family-ui);
-    font-size: var(--eds-typography-body-lg-font-size);
-    font-weight: var(--eds-font-weight-normal);
-    line-height: var(--eds-typography-body-lg-line-height);
-  }
+    /* The lists get the type as well as the items, so the em below is
+       measured in the same font size as the markers */
+    :where(p, ul, ol, li) {
+      font-family: var(--eds-font-family-ui);
+      font-size: var(--eds-typography-body-lg-font-size);
+      font-weight: var(--eds-font-weight-normal);
+      line-height: var(--eds-typography-body-lg-line-height);
+    }
 
-  /* Room for the markers, in em because a marker is text and grows with
-     the font size */
-  :where(.eds-elements) :where(ul, ol) {
-    padding-inline-start: 1.5em;
+    /* Room for the markers, in em because a marker is text and grows with
+       the font size */
+    :where(ul, ol) {
+      padding-inline-start: 1.5em;
+    }
+
+    /* Between list items, and above a list nested in an item */
+    :where(li + li, li > ul, li > ol) {
+      margin-block-start: var(--eds-spacing-xs);
+    }
   }
 
   /* ===== Flow spacing =====
    * Space goes above an element that follows another, never below one, so
    * the first child gets none and the wrapper adds nothing at its edges.
-   * Each element sets the space above itself in --_flow, and one rule
-   * turns it into margin-block-start.
+   * Each element sets the space above itself in --_elements-flow, and one
+   * rule turns it into margin-block-start.
    *
-   * The flow applies to direct children of .eds-elements only. A card, a
-   * component or any other container inside the wrapper keeps its own
-   * layout: the text elements inside it get the type above, and no margins
-   * it did not ask for. The space between list items is limited in the
-   * same way: it applies in the lists that are direct children, and in the
-   * lists nested in them, but not in a list a component renders, such as
-   * the one in Menu.
+   * The flow applies to direct children of .eds-elements only, and it sits
+   * outside the @scope above so that it also reaches a component placed in
+   * the wrapper: the space above a component positions it on the page. A
+   * card or any other container inside the wrapper keeps its own layout.
    */
 
   /* Any element that follows another gets the space between paragraphs,
      so an image or a component in running text sits as a paragraph would.
      A component that sets its own margin keeps it, from its later layer. */
   :where(.eds-elements) > * {
-    --_flow: var(--eds-spacing-lg);
+    --_elements-flow: var(--eds-spacing-lg);
   }
 
   /* More space above a heading, the more so the higher its level */
   :where(.eds-elements) > :where(h1) {
-    --_flow: var(--eds-spacing-5xl);
+    --_elements-flow: var(--eds-spacing-5xl);
   }
 
   :where(.eds-elements) > :where(h2) {
-    --_flow: var(--eds-spacing-4xl);
+    --_elements-flow: var(--eds-spacing-4xl);
   }
 
   :where(.eds-elements) > :where(h3) {
-    --_flow: var(--eds-spacing-3xl);
+    --_elements-flow: var(--eds-spacing-3xl);
   }
 
   :where(.eds-elements) > :where(h4) {
-    --_flow: var(--eds-spacing-2xl);
+    --_elements-flow: var(--eds-spacing-2xl);
   }
 
   :where(.eds-elements) > :where(h5, h6) {
-    --_flow: var(--eds-spacing-xl);
+    --_elements-flow: var(--eds-spacing-xl);
   }
 
   /* Less space below a heading, so it sits with the section it names.
      These come after the rules above at the same specificity, so they also
      win for a heading that directly follows another heading. */
   :where(.eds-elements) > :where(h1, h2, h3) + * {
-    --_flow: var(--eds-spacing-md);
+    --_elements-flow: var(--eds-spacing-md);
   }
 
   :where(.eds-elements) > :where(h4, h5, h6) + * {
-    --_flow: var(--eds-spacing-sm);
+    --_elements-flow: var(--eds-spacing-sm);
   }
 
-  :where(.eds-elements) > * + * {
-    margin-block-start: var(--_flow);
-  }
-
-  /* Between list items, and above a list nested in an item */
-  :where(.eds-elements) > :where(ul, ol) :where(li, ul, ol) {
-    --_flow: var(--eds-spacing-xs);
-  }
-
-  :where(.eds-elements) > :where(ul, ol) :where(li + li, li > ul, li > ol) {
-    margin-block-start: var(--_flow);
+  /* A dialog or a popover is left out: the browser centres it in the top
+     layer with `margin: auto`, and a top margin from here would move it.
+     Dialog renders its <dialog> where it is placed and sets no margin. */
+  /* In its own @scope, with no limit, so it reaches a component placed in
+     the wrapper. A scoped rule beats an unscoped one in the same layer
+     (scoping proximity), so without this the margin reset above would win.
+     Both scopes start at the same root, so the later rule wins as usual. */
+  @scope (.eds-elements) {
+    :where(:scope > * + *:not(dialog, [popover])) {
+      margin-block-start: var(--_elements-flow);
+    }
   }
 }
