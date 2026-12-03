@@ -130,7 +130,7 @@ describe('check-contrast', () => {
     it('meet the minimum on every documented and categorical pair outside the exceptions', () => {
       expect(result.status).toBe(0)
       expect(result.stdout).toContain('158 documented pairs')
-      expect(result.stdout).toContain('40 categorical data visualisation pairs')
+      expect(result.stdout).toContain('60 categorical data visualisation pairs')
       expect(result.stdout).toContain('20 chart goals')
     })
 
