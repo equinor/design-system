@@ -1,6 +1,6 @@
 /**
  * The Dev Mode codegen entry point. Figma calls `generate` with the selected
- * layer when "EDS React Native" is the chosen language in the Inspect panel,
+ * layer when "React Native [EDS]" is the chosen language in the Inspect panel,
  * and shows the returned code in place of the CSS.
  *
  * The token table is built from the light comfortable file. All six scheme

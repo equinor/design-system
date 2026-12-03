@@ -91,8 +91,8 @@ export default tseslint.config(
           // with @types/node, so its files are typed by the plugin's own
           // projects. They come first because the first project that
           // includes a file is the one used.
-          './apps/eds-figma-react-native-codegen/tsconfig.plugin.json',
-          './apps/eds-figma-react-native-codegen/tsconfig.json',
+          './apps/eds-figma-react-native-codegen-plugin/tsconfig.plugin.json',
+          './apps/eds-figma-react-native-codegen-plugin/tsconfig.json',
           './tsconfig.eslint.json',
           './scripts/*/tsconfig.json',
           './packages/*/tsconfig.json',

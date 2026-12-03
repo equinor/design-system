@@ -1,5 +1,5 @@
 {
-  "name": "@equinor/eds-figma-react-native-codegen",
+  "name": "@equinor/eds-figma-react-native-codegen-plugin",
   "description": "Figma Dev Mode codegen plugin that writes a React Native style object with the paths of the EDS TypeScript tokens",
   "version": "0.1.0",
   "private": true,

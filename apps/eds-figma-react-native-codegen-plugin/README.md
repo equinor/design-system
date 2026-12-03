@@ -1,6 +1,6 @@
-# EDS React Native (Figma Dev Mode)
+# React Native [EDS] (Figma Dev Mode)
 
-A Dev Mode codegen plugin. With **EDS React Native** chosen as the language in the Inspect panel, the selected layer is shown as a React Native style object that uses the EDS TypeScript tokens:
+A Dev Mode codegen plugin. With **React Native [EDS]** chosen as the language in the Inspect panel, the selected layer is shown as a React Native style object that uses the EDS TypeScript tokens:
 
 ```ts
 import { theme } from '@equinor/eds-tokens/next/ts/light-comfortable'
@@ -28,14 +28,14 @@ For a variable without an iOS value, the plugin looks the token up in a table bu
 ## Build and load
 
 ```bash
-pnpm --filter @equinor/eds-figma-react-native-codegen run build   # dist/code.js
-pnpm --filter @equinor/eds-figma-react-native-codegen run test:run
-pnpm --filter @equinor/eds-figma-react-native-codegen run types
+pnpm --filter @equinor/eds-figma-react-native-codegen-plugin run build   # dist/code.js
+pnpm --filter @equinor/eds-figma-react-native-codegen-plugin run test:run
+pnpm --filter @equinor/eds-figma-react-native-codegen-plugin run types
 ```
 
-In the Figma desktop app: **Plugins → Development → Import plugin from manifest…** and choose `manifest.json`. Open a file in Dev Mode, select a layer, and choose **EDS React Native** in the language menu of the Code section.
+In the Figma desktop app: **Plugins → Development → Import plugin from manifest…** and choose `manifest.json`. Open a file in Dev Mode, select a layer, and choose **React Native [EDS]** in the language menu of the Code section.
 
-`manifest.json` has no plugin ID yet. Figma gives one when a plugin is created with **Plugins → Development → New plugin…**, and it is needed to publish the plugin privately to Equinor.
+The plugin ID in `manifest.json` (`1710304598985165245`) was created with **Plugins → Development → New plugin…** and is the one to publish privately to Equinor.
 
 ## What is converted
 

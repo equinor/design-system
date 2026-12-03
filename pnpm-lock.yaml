@@ -372,7 +372,7 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
-  apps/eds-figma-react-native-codegen:
+  apps/eds-figma-react-native-codegen-plugin:
     devDependencies:
       '@figma/plugin-typings':
         specifier: ^1.143.0
