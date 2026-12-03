@@ -1,0 +1,23 @@
+{
+  // The shared code, the tests and the build configs, which run in Node. The
+  // plugin code has its own project, tsconfig.plugin.json, because the Figma
+  // typings clash with @types/node.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "paths": {
+      // Resolved the same way by vite.config.ts; see the comment there.
+      "@equinor/eds-tokens/next/ts/*": [
+        "../../packages/eds-tokens/src/tokens/ts/*"
+      ]
+    }
+  },
+  "include": ["src/core/**/*.ts", "test/**/*.ts", "*.config.ts"]
+}

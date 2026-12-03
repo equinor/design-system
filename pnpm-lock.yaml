@@ -372,6 +372,24 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  apps/eds-figma-react-native-codegen:
+    devDependencies:
+      '@figma/plugin-typings':
+        specifier: ^1.143.0
+        version: 1.143.0
+      '@types/node':
+        specifier: ^25.6.0
+        version: 25.9.5
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@25.9.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.49.2)(tsx@4.23.15)(yaml@2.9.0)
+      vitest:
+        specifier: ^4.1.12
+        version: 4.1.12(@types/node@25.9.5)(jsdom@26.1.0(supports-color@10.2.2))(vite@8.3.8(@types/node@25.9.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.49.2)(tsx@4.23.15)(yaml@2.9.0))
+
   apps/mobile-storybook:
     dependencies:
       '@equinor/eds-mobile-components':
@@ -3776,6 +3794,9 @@ packages:
     resolution: {integrity: sha512-Ifan9Kb5oXHAh0wXu0BM8Iy+AEhWM8NoJSTBr3oU0vQTwggleK55CUHnh5zEYl6tQjj83mg6mTo4klDgcgDprg==}
     engines: {node: '>=18'}
     hasBin: true
+
+  '@figma/plugin-typings@1.143.0':
+    resolution: {integrity: sha512-7oP0XwTiuAuQPRNmuPX4PeRP5fjLMnRZ6Ed7Ybr61JoW9Os04Eml/XqYE3kyvohcFQfYXsRK5sqCLaKzc8qnZg==}
 
   '@figma/rest-api-spec@0.47.0':
     resolution: {integrity: sha512-gU1Z8kF+cXyMREA+0mHVkKF4d6641zsDR7rLxJXIxa4r60SJzrK+etSrumiSWmyoYe/xkkCgTmm7lk0R/KzKDg==}
@@ -18165,6 +18186,8 @@ snapshots:
       - canvas
       - supports-color
       - utf-8-validate
+
+  '@figma/plugin-typings@1.143.0': {}
 
   '@figma/rest-api-spec@0.47.0': {}
 

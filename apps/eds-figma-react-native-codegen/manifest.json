@@ -1,0 +1,27 @@
+{
+  "name": "EDS React Native [WIP BETA]",
+  "id": "",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "editorType": ["dev"],
+  "capabilities": ["codegen", "vscode"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] },
+  "codegenLanguages": [{ "label": "EDS React Native", "value": "eds-react-native" }],
+  "codegenPreferences": [
+    {
+      "itemType": "select",
+      "propertyName": "themeFile",
+      "label": "Token file",
+      "includedLanguages": ["eds-react-native"],
+      "options": [
+        { "label": "Light, comfortable", "value": "light-comfortable", "isDefault": true },
+        { "label": "Light, compact", "value": "light-compact" },
+        { "label": "Light, relaxed", "value": "light-relaxed" },
+        { "label": "Dark, comfortable", "value": "dark-comfortable" },
+        { "label": "Dark, compact", "value": "dark-compact" },
+        { "label": "Dark, relaxed", "value": "dark-relaxed" }
+      ]
+    }
+  ]
+}

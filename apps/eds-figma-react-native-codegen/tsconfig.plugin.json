@@ -1,0 +1,24 @@
+{
+  // The plugin runs in Figma's sandbox, which has no DOM. The Figma typings
+  // declare their own `console` and timers, which clash with lib.dom and
+  // @types/node, so the plugin code has a project of its own. The bundle is
+  // compiled down to ES2017 syntax (vite.config.ts).
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["@figma/plugin-typings"],
+    "paths": {
+      // Resolved the same way by vite.config.ts; see the comment there.
+      "@equinor/eds-tokens/next/ts/*": [
+        "../../packages/eds-tokens/src/tokens/ts/*"
+      ]
+    }
+  },
+  "include": ["src/plugin/**/*.ts", "src/core/**/*.ts"]
+}

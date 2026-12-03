@@ -87,6 +87,12 @@ export default tseslint.config(
         ecmaFeatures: { jsx: true },
         ecmaVersion: 2019,
         project: [
+          // The Figma codegen plugin needs the Figma typings, which clash
+          // with @types/node, so its files are typed by the plugin's own
+          // projects. They come first because the first project that
+          // includes a file is the one used.
+          './apps/eds-figma-react-native-codegen/tsconfig.plugin.json',
+          './apps/eds-figma-react-native-codegen/tsconfig.json',
           './tsconfig.eslint.json',
           './scripts/*/tsconfig.json',
           './packages/*/tsconfig.json',

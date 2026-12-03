@@ -1,0 +1,22 @@
+{
+  "name": "@equinor/eds-figma-react-native-codegen",
+  "description": "Figma Dev Mode codegen plugin that writes a React Native style object with the paths of the EDS TypeScript tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "lint": "eslint .",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "types": "tsc -p tsconfig.json && tsc -p tsconfig.plugin.json"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
+    "@types/node": "^25.6.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.8",
+    "vitest": "^4.1.12"
+  }
+}
