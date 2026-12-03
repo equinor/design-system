@@ -65,6 +65,36 @@
       }
     }
   },
+  "duration": {
+    "medium": {
+      "$value": "{primitives.duration.200}",
+      "$type": "duration",
+      "$description": "Components that expand, collapse or turn an indicator, such as Accordion and Select.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "WEB": "var(--eds-duration-medium)",
+            "iOS": "theme.duration.medium"
+          },
+          "hiddenFromPublishing": false
+        }
+      }
+    },
+    "short": {
+      "$value": "{primitives.duration.150}",
+      "$type": "duration",
+      "$description": "State changes on controls, such as colour on hover and focus.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "WEB": "var(--eds-duration-short)",
+            "iOS": "theme.duration.short"
+          },
+          "hiddenFromPublishing": false
+        }
+      }
+    }
+  },
   "elevation": {
     "high": {
       "$value": [
