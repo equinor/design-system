@@ -181,6 +181,11 @@ as well as the level: `text.on-muted.accent` is a different colour.
 On ordinary surfaces such as `background.surface` and `background.canvas`, use `text.primary`,
 `.secondary` or `.tertiary` instead. See [Check for a dedicated role](#check-for-a-dedicated-role).
 
+A foreground that carries a tone but has no fill behind it takes the `default` level, as the
+secondary and ghost buttons, the current tab and an outlined badge without a fill do. Use
+`text.on-default.<tone>` and `icon.on-default.<tone>`. They reach at least 6:1 on
+`background.canvas` and `background.surface` in both colour schemes.
+
 ### When to use something else
 
 - **A component specifies another foreground.** Follow the component. The
@@ -204,6 +209,11 @@ Text on selected accent in those hover and pressed states is an exception to the
 tokens otherwise meet, as [Accessibility](../accessibility.md#colour) records. `icon.primary` has
 the same values and needs 3:1, so for icons only dark pressed is below the minimum. Check every
 state in both schemes, with the intended text size and weight, before you use selected accent.
+
+In dark, selected `neutral` gets darker on hover and lighter again when pressed, because its three
+steps cross a dip in the dark scale. The steps are kept on purpose, because every choice of steps
+that runs in one direction in both schemes and keeps `text.primary` at 4.5:1 rests on a fill at
+1.00:1 or 1.03:1 against the canvas, where a selected item at rest looks like an unselected one.
 
 ### Specimens
 

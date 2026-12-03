@@ -129,14 +129,17 @@ describe('check-contrast', () => {
 
     it('meet the minimum on every documented and categorical pair outside the exceptions', () => {
       expect(result.status).toBe(0)
-      expect(result.stdout).toContain('134 documented pairs')
-      expect(result.stdout).toContain('60 categorical data visualisation pairs')
+      expect(result.stdout).toContain('158 documented pairs')
+      expect(result.stdout).toContain('40 categorical data visualisation pairs')
       expect(result.stdout).toContain('20 chart goals')
     })
 
     it('measure primary, secondary and tertiary against the surface only', () => {
-      // ADR-0016 Confirmation 5: the canvas is not a reference backdrop
-      expect(result.stdout).not.toContain('background.canvas')
+      // ADR-0016 Confirmation 5: the canvas is not a reference backdrop.
+      // on-default is measured on the canvas, so only these roles are matched
+      expect(result.stdout).not.toMatch(
+        /(text|icon)\.(primary|secondary|tertiary) on background\.canvas/,
+      )
     })
   })
 
@@ -186,6 +189,29 @@ describe('check-contrast', () => {
     it('fail the run when a link state drops below the minimum on the surface', () => {
       expect(result.stderr).toContain(
         'dark   icon.interactive.link.hover on background.surface',
+      )
+    })
+  })
+
+  describe('a toned foreground with no fill', () => {
+    let result: RunResult
+    beforeAll(() => {
+      result = runEdited(({ light, dark }) => {
+        set(light, 'text.onDefault.success', get(light, 'background.canvas'))
+        set(dark, 'icon.onDefault.warning', get(dark, 'background.surface'))
+      })
+    })
+
+    it('fails the run when on-default drops below the minimum on the canvas', () => {
+      expect(result.status).toBe(1)
+      expect(result.stderr).toContain(
+        'light  text.on-default.success on background.canvas',
+      )
+    })
+
+    it('fails the run when on-default drops below the minimum on the surface', () => {
+      expect(result.stderr).toContain(
+        'dark   icon.on-default.warning on background.surface',
       )
     })
   })
