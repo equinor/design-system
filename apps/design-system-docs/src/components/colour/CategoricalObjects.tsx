@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useColorMode } from '@docusaurus/theme-common'
 import './dataviz-examples.css'
 import './categorical-objects.css'
 
@@ -9,8 +10,8 @@ import './categorical-objects.css'
  * pressed; text is text.primary; disabled uses the disabled tokens of every
  * other control; focus adds the focus ring.
  *
- * The object types come from an influence diagram (#5884): each type keeps
- * its shape and its category hue in every state.
+ * The object types come from an influence diagram: each type keeps its shape
+ * and its category hue in every state.
  */
 
 type Shape = 'rectangle' | 'ellipse' | 'diamond' | 'note'
@@ -96,7 +97,20 @@ function Outline({ shape }: { shape: Shape }) {
   }
 }
 
-function ObjectBody({ shape, label }: { shape: Shape; label: string }) {
+/**
+ * The shape and its label. `typeName` goes before the label as visually hidden
+ * text, so a screen reader hears the type that the shape and the hue show. The
+ * state table leaves it out, because its column headers name the types.
+ */
+function ObjectBody({
+  shape,
+  label,
+  typeName,
+}: {
+  shape: Shape
+  label: string
+  typeName?: string
+}) {
   const { width, height } = SIZE[shape]
   return (
     <>
@@ -110,7 +124,12 @@ function ObjectBody({ shape, label }: { shape: Shape; label: string }) {
       >
         <Outline shape={shape} />
       </svg>
-      <span className="dv-object__label">{label}</span>
+      <span className="dv-object__label">
+        {typeName && (
+          <span className="dv-visually-hidden">{`${typeName}: `}</span>
+        )}
+        {label}
+      </span>
     </>
   )
 }
@@ -129,9 +148,19 @@ const SCHEMES = [
 ] as const
 type Scheme = (typeof SCHEMES)[number]['id']
 
-/** Every object type in every state, in the scheme the toggle picks. */
+/**
+ * Every object type in every state, in the scheme the toggle picks. The table
+ * starts on the site's scheme and follows the site's theme toggle. A scheme
+ * picked here applies until the site's scheme changes.
+ */
 export function CategoricalObjectStates() {
-  const [scheme, setScheme] = useState<Scheme>('light')
+  const { colorMode } = useColorMode()
+  const [scheme, setScheme] = useState<Scheme>(colorMode)
+  const [site, setSite] = useState<Scheme>(colorMode)
+  if (site !== colorMode) {
+    setSite(colorMode)
+    setScheme(colorMode)
+  }
   return (
     <div className="dv-objects">
       <div className="dv-toggles" role="group" aria-label="Colour scheme">
@@ -307,7 +336,11 @@ export function CategoricalObjectDiagram() {
                 top: node.y,
               }}
             >
-              <ObjectBody shape={node.type.shape} label={node.label} />
+              <ObjectBody
+                shape={node.type.shape}
+                label={node.label}
+                typeName={node.type.name}
+              />
             </button>
           ))}
         </div>
