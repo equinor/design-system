@@ -57,6 +57,7 @@
     "generate:css-bundle": "node scripts/widen-semantic-scope.mjs && node scripts/generate-css-bundle.mjs && node scripts/assert-no-duplicate-names.mjs",
     "check:css:names": "node scripts/assert-no-duplicate-names.mjs",
     "check:css:references": "node scripts/assert-css-references.mjs",
+    "check:css:ladders": "node scripts/assert-colour-ladders.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:code-syntax": "node scripts/assert-code-syntax.mjs",
     "prettier:check": "prettier --check src/",
