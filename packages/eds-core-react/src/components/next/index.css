@@ -35,6 +35,11 @@
 @import './Foundation/registered-properties.css';
 @import './Foundation/typography.css';
 @import './Foundation/relaxed-density.css';
+
+/* Defaults for h1-h6, p and lists inside an .eds-elements wrapper, in the
+   eds-elements layer below the components. It reads the token names from
+   @equinor/eds-tokens/next/css/variables.css, so it needs that bundle. */
+@import './Foundation/elements.css';
 @import './Icon/icon.css';
 @import './Button/button.css';
 @import './Field/field.css';

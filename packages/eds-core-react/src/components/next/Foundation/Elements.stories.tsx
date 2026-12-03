@@ -1,322 +1,160 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import './elements.css'
-import './typography.css'
+import { TextField } from '../TextField'
+import './elements.stories.css'
 
-type Args = {
-  density: 'relaxed' | 'spacious' | 'comfortable'
-}
+// The stories do not import elements.css: it reaches them through
+// next/index.css, which the Storybook preview loads, as it reaches consumers.
 
-const meta: Meta<Args> = {
+type Density = 'compact' | 'comfortable' | 'relaxed'
+
+const DESCRIPTION = [
+  'Defaults for plain `h1` to `h6`, `p`, `ul`, `ol` and `li`, so the text on a page needs no class on every element. They ship in `@equinor/eds-core-react/next/index.css` and read the tokens, so load `@equinor/eds-tokens/next/css/variables.css` as well, as [Using the tokens](?path=/docs/beta-foundation-using-the-tokens--docs) describes.',
+  '',
+  'The defaults are opt-in. Wrap the content area of a page in an element with the class `eds-elements`, and write plain elements inside it:',
+  '',
+  '```html',
+  '<main class="eds-elements">',
+  '  <h1>Field development plan</h1>',
+  '  <p>The plan describes how the field will be developed.</p>',
+  '</main>',
+  '```',
+  '',
+  'Headings take the header step for their level, from `header.4xl` for `h1` to `header.md` for `h6`, in Equinor at medium weight. Paragraphs and list items are running text in `body.lg`, in Inter at normal weight. Space goes above an element that follows another: more above a heading the higher its level, less between a heading and what comes after it, `lg` between paragraphs and lists, and `xs` between list items. The space is set on the direct children of the wrapper only, so a card or a component inside it keeps its own layout. `data-density` on the wrapper or an ancestor resizes the text and the space together. [Flow spacing](https://eds.equinor.com/docs/Next/foundation/design-tokens/typography-usage#flow-spacing) on the documentation site lists the values.',
+  '',
+  'Wrap the content area rather than the whole application. The type reaches plain elements at any depth inside the wrapper, so a `p` you pass into a component, such as the content of a dialog, gets `body.lg` instead of the type the component sets on its container.',
+  '',
+  "The rules sit in the `eds-elements` layer, below the components, and have no specificity. A component's own styles therefore win over them, and so do any class and your own CSS, which is outside any layer.",
+].join('\n')
+
+const meta: Meta = {
   title: 'Beta/Foundation/Elements',
   parameters: {
-    controls: { expanded: true },
-  },
-  argTypes: {
-    density: {
-      control: 'radio',
-      options: ['relaxed', 'spacious', 'comfortable'],
-      description:
-        'Density mode — sets `data-density` on the wrapper. **`relaxed` is a POC** — values are hardcoded and will change when real tokens are defined.',
+    docs: {
+      description: { component: DESCRIPTION },
     },
-  },
-  args: {
-    density: 'spacious',
   },
 }
 
 export default meta
 
-type Story = StoryObj<Args>
+type Story = StoryObj
 
-const SPHINX = 'Sphinx of black quartz, judge my vow.'
+/** Every heading level, paragraphs and a list, as running text on a page */
+const PageContent = () => (
+  <>
+    <h1>Field development plan</h1>
+    <p>
+      The plan describes how the field will be developed over the next three
+      years, from the first well to steady production.
+    </p>
+    <h2>Drilling programme</h2>
+    <p>
+      Drilling starts in the second quarter with two production wells from the
+      existing template. Each well takes about 45 days, including completion.
+    </p>
+    <p>
+      A third well is planned for the autumn if the results from the first two
+      confirm the reservoir model.
+    </p>
+    <ul>
+      <li>Two production wells from the north template</li>
+      <li>
+        One water injector, drilled after the first producer
+        <ul>
+          <li>Injection starts when the first producer is on stream</li>
+          <li>The rate follows the reservoir pressure</li>
+        </ul>
+      </li>
+      <li>An optional third producer in the autumn</li>
+    </ul>
+    <h3>Rig and logistics</h3>
+    <p>
+      The rig moves from the neighbouring field in March. Supply vessels run
+      from the base twice a week.
+    </p>
+    <h4>Weather windows</h4>
+    <p>
+      Heavy lifts are planned for the summer months, when the wave height is
+      most often below the limit.
+    </p>
+    <h5>Contingency</h5>
+    <p>
+      If the rig arrives late, the injector moves to the end of the campaign.
+    </p>
+    <h6>Approval</h6>
+    <p>
+      The programme is approved by the licence partners before the rig contract
+      is signed.
+    </p>
+    <h2>Production</h2>
+    <ol>
+      <li>First oil in the first quarter of the following year</li>
+      <li>Plateau of about 30 000 barrels a day after six months</li>
+      <li>Decline from the fourth year</li>
+    </ol>
+  </>
+)
 
-// ===== Headings =====
-
-export const Headings: Story = {
-  render: ({ density }) => (
-    <div className="eds-elements" data-density={density}>
-      <h1>{SPHINX}</h1>
-      <h2>{SPHINX}</h2>
-      <h3>{SPHINX}</h3>
-      <h4>{SPHINX}</h4>
-      <h5>{SPHINX}</h5>
-      <h6>{SPHINX}</h6>
-    </div>
-  ),
-}
-
-// ===== Heading Style Overrides =====
-
-export const HeadingStyleOverrides: Story = {
-  render: ({ density }) => (
-    <div className="eds-elements" data-density={density}>
-      <h2 className="eds-heading-1">{SPHINX}</h2>
-      <h3 className="eds-heading-2">{SPHINX}</h3>
-      <h4 className="eds-heading-3">{SPHINX}</h4>
-      <h5 className="eds-heading-4">{SPHINX}</h5>
-      <h6 className="eds-heading-5">{SPHINX}</h6>
-      <p className="eds-heading-6">{SPHINX}</p>
+// Comfortable is the default in the beta bundle (declared on :root), so the
+// Comfortable story sets no attribute, as in the Spacing stories.
+const densityStory = (density: Density): Story => ({
+  render: () => (
+    <div
+      className="eds-elements elements-demo"
+      data-density={density === 'comfortable' ? undefined : density}
+    >
+      <PageContent />
     </div>
   ),
   parameters: {
     docs: {
       description: {
         story:
-          'Use `.eds-heading-1` through `.eds-heading-6` to apply heading styles independently of the element. The semantic element (`h1`–`h6`) controls document structure; the class controls visual appearance.',
+          density === 'comfortable'
+            ? 'The defaults with no `data-density` attribute, which gives Comfortable.'
+            : `The same page under \`data-density="${density}"\` on the wrapper. The text and the space between the elements change together, and the CSS stays the same.`,
       },
     },
   },
-}
+})
 
-// ===== Body Text =====
+export const Comfortable: Story = densityStory('comfortable')
 
-export const BodyText: Story = {
-  render: ({ density }) => (
-    <div
-      className="eds-elements"
-      data-density={density}
-      style={{ maxWidth: 640 }}
-    >
-      <p>
-        {SPHINX} {SPHINX} {SPHINX}
-      </p>
-      <blockquote>
-        {SPHINX} {SPHINX}
-      </blockquote>
-      <figure>
-        <img
-          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='80' viewBox='0 0 200 80'%3E%3Crect width='200' height='80' fill='%23e0e0e0'/%3E%3C/svg%3E"
-          alt="Placeholder"
-          width={200}
-          height={80}
-        />
-        <figcaption>{SPHINX}</figcaption>
-      </figure>
-      <address>{SPHINX}</address>
-    </div>
-  ),
-}
+export const Compact: Story = densityStory('compact')
 
-// ===== Inline Text =====
+export const Relaxed: Story = densityStory('relaxed')
 
-export const InlineText: Story = {
-  render: ({ density }) => (
-    <div
-      className="eds-elements"
-      data-density={density}
-      style={{ maxWidth: 640 }}
-    >
-      <p>
-        <strong>Strong:</strong> {SPHINX}
+export const Overrides: Story = {
+  render: () => (
+    <div className="eds-elements elements-demo">
+      <h1>Field development plan</h1>
+      <p className="ingress">
+        The plan describes how the field will be developed over the next three
+        years, from the first well to steady production.
       </p>
+      <h2>Contact</h2>
       <p>
-        <em>Emphasis:</em> {SPHINX}
+        Questions about the plan go to the project team. Leave your address and
+        we will send you the next revision.
       </p>
+      <TextField
+        label="Email address"
+        description="Your work address"
+        helperMessage="We send one email for each revision of the plan."
+        type="email"
+      />
       <p>
-        <small>Small:</small> {SPHINX}
-      </p>
-      <p>
-        <s>Strikethrough:</s> {SPHINX}
-      </p>
-      <p>
-        <del>Deleted:</del> <ins>Inserted:</ins> {SPHINX}
-      </p>
-      <p>
-        <mark>Marked:</mark> {SPHINX}
-      </p>
-      <p>
-        <abbr title="Sphinx of black quartz, judge my vow">Abbr:</abbr> {SPHINX}
-      </p>
-      <p>
-        <cite>Cite:</cite> {SPHINX}
-      </p>
-      <p>
-        <q>{SPHINX}</q>
-      </p>
-      <p>
-        Text with sub<sub>script</sub> and sup<sup>erscript</sup>
-      </p>
-      <p>
-        <time dateTime="2026-01-01">1 January 2026</time> – {SPHINX}
+        The next revision is planned for the autumn, after the licence partners
+        have met.
       </p>
     </div>
   ),
-}
-
-// ===== Code / Monospace =====
-
-export const Code: Story = {
-  render: ({ density }) => (
-    <div
-      className="eds-elements"
-      data-density={density}
-      style={{ maxWidth: 640 }}
-    >
-      <p>
-        Inline <code>code</code> within a paragraph.
-      </p>
-      <pre>{`function sphinx() {\n  return 'Sphinx of black quartz, judge my vow.'\n}`}</pre>
-      <p>
-        Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to open the command palette.
-      </p>
-      <p>
-        Output: <samp>Sphinx of black quartz, judge my vow.</samp>
-      </p>
-    </div>
-  ),
-}
-
-// ===== Table Text =====
-
-export const TableText: Story = {
-  render: ({ density }) => (
-    <div className="eds-elements" data-density={density}>
-      <table>
-        <caption>Table caption – {SPHINX}</caption>
-        <thead>
-          <tr>
-            <th>Header one</th>
-            <th>Header two</th>
-            <th>Header three</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Sphinx</td>
-            <td>of black quartz</td>
-            <td>judge my vow</td>
-          </tr>
-          <tr>
-            <td>Sphinx</td>
-            <td>of black quartz</td>
-            <td>judge my vow</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  ),
-}
-
-// ===== Lists =====
-
-export const Lists: Story = {
-  render: ({ density }) => (
-    <div
-      className="eds-elements"
-      data-density={density}
-      style={{ maxWidth: 640 }}
-    >
-      <ul>
-        <li>{SPHINX}</li>
-        <li>{SPHINX}</li>
-        <li>{SPHINX}</li>
-      </ul>
-      <ol>
-        <li>{SPHINX}</li>
-        <li>{SPHINX}</li>
-        <li>{SPHINX}</li>
-      </ol>
-      <dl>
-        <dt>Sphinx</dt>
-        <dd>{SPHINX}</dd>
-        <dt>Black quartz</dt>
-        <dd>{SPHINX}</dd>
-      </dl>
-    </div>
-  ),
-}
-
-// ===== Form Labels =====
-
-export const FormLabels: Story = {
-  render: ({ density }) => (
-    <div
-      className="eds-elements"
-      data-density={density}
-      style={{ maxWidth: 640 }}
-    >
-      <div>
-        <label htmlFor="input-example">Label – {SPHINX}</label>
-        <input id="input-example" type="text" placeholder={SPHINX} />
-      </div>
-      <fieldset style={{ marginTop: 16 }}>
-        <legend>Legend – {SPHINX}</legend>
-        <label>
-          <input type="radio" name="example" /> {SPHINX}
-        </label>
-        <label>
-          <input type="radio" name="example" /> {SPHINX}
-        </label>
-      </fieldset>
-    </div>
-  ),
-}
-
-// ===== All Elements =====
-
-export const AllElements: Story = {
-  render: ({ density }) => (
-    <div
-      className="eds-elements"
-      data-density={density}
-      style={{ maxWidth: 640 }}
-    >
-      <h1>h1 – {SPHINX}</h1>
-      <h2>h2 – {SPHINX}</h2>
-      <h3>h3 – {SPHINX}</h3>
-      <h4>h4 – {SPHINX}</h4>
-      <h5>h5 – {SPHINX}</h5>
-      <h6>h6 – {SPHINX}</h6>
-
-      <p>
-        {SPHINX} {SPHINX} {SPHINX}
-      </p>
-
-      <blockquote>{SPHINX}</blockquote>
-
-      <ul>
-        <li>{SPHINX}</li>
-        <li>{SPHINX}</li>
-      </ul>
-
-      <ol>
-        <li>{SPHINX}</li>
-        <li>{SPHINX}</li>
-      </ol>
-
-      <dl>
-        <dt>Sphinx</dt>
-        <dd>{SPHINX}</dd>
-      </dl>
-
-      <table>
-        <caption>{SPHINX}</caption>
-        <thead>
-          <tr>
-            <th>Header one</th>
-            <th>Header two</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Sphinx</td>
-            <td>of black quartz</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p>
-        Inline <code>code</code>, <strong>strong</strong>, <em>emphasis</em>,{' '}
-        <small>small</small>, <mark>mark</mark>, <s>strike</s>, <del>del</del>{' '}
-        <ins>ins</ins>, <abbr title={SPHINX}>abbr</abbr>, sub<sub>script</sub>,
-        sup<sup>erscript</sup>
-      </p>
-
-      <pre>{`function sphinx() {\n  return '${SPHINX}'\n}`}</pre>
-
-      <p>
-        Press <kbd>Ctrl</kbd> + <kbd>K</kbd>
-      </p>
-    </div>
-  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The paragraph under the title has a class from the application's own CSS that sets it in `body.xl`. That CSS is outside any layer, so the class wins over the `body.lg` default. The TextField is a direct child of the wrapper, so it gets the space between paragraphs above it, while its description and helper message are `p` elements set by the component's own CSS, in `label.sm` and `body.sm`, which wins over the defaults from its later layer.",
+      },
+    },
+  },
 }

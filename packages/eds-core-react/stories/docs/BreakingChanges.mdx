@@ -440,15 +440,15 @@ New component, no 2.x counterpart. Use it where you used `Typography` with `link
 
 **There is no typography component in the beta.** Typography is CSS-first ([#4655](https://github.com/equinor/design-system/issues/4655), ADR 0018): every component sets its own font family, size, line height and weight from the typography tokens, and free text uses semantic HTML (`h1` to `h6`, `p`, lists) inside a `.eds-elements` wrapper, styled by `elements.css`. The two typefaces are set by role: Equinor for headings, Inter for UI and body text.
 
-- `variant` and `group` → the element you write (`<h2>`, `<p>`), sized by `elements.css`. For a heading level that differs from the visual size, `elements.css` defines `.eds-heading-1` to `.eds-heading-6`; a full class per text style comes with [#5501](https://github.com/equinor/design-system/issues/5501). Both depend on `elements.css` shipping, see below.
-- `bold` and `italic` → `<strong>` and `<em>`, which inherit the right weight for their context. `.eds-heading-bold` and `.eds-heading-light` are available on headings.
+- `variant` and `group` → the element you write (`<h2>`, `<p>`), sized by `elements.css`. For a heading level that differs from the visual size, set the header tokens in your own CSS. The `.eds-heading-1` to `.eds-heading-6` classes of the earlier `elements.css` are removed.
+- `bold` and `italic` → `<strong>` and `<em>`, which inherit the right weight for their context. Headers have one weight, so there is no `.eds-heading-bold` or `.eds-heading-light`.
 - `link` → the [Link](#link) component.
 - `color`, `token` and `lines` have no equivalent. Colour comes from the text tokens on the surrounding surface; clamp lines with your own CSS.
-- Text elements have `margin: 0`, so spacing between them comes from `elements.css` flow spacing or from the layout (`gap` with the `--eds-spacing-vertical-*` tokens), never from the element itself. In the current beta they are also trimmed with `text-box`; that trimming is being removed (ADR 0007, phase 2 of [#5119](https://github.com/equinor/design-system/issues/5119)), which will shift component padding but not the spacing model.
+- Text elements have `margin: 0`, so spacing between them comes from `elements.css` flow spacing or from the layout (`gap` with the `--eds-spacing-*` tokens), never from the element itself. `elements.css` does not trim text with `text-box`. Some components that have not moved to the beta tokens, such as Banner and Badge, still trim their text until they do, which will shift component padding but not the spacing model.
 
 **In the beta today**
 
-- `elements.css` is not yet part of `@equinor/eds-core-react/next/index.css`, so the flow spacing is not available to consumers ([#5477](https://github.com/equinor/design-system/issues/5477)). Until it ships, lay text out with flex or grid and `gap`.
+- `elements.css` is part of `@equinor/eds-core-react/next/index.css` and applies inside an `.eds-elements` wrapper. It reads the beta token names, so it needs `@equinor/eds-tokens/next/css/variables.css` as well. The [Elements](?path=/docs/beta-foundation-elements--docs) page shows what it styles.
 - `TypographyNext`, `Heading` and `Paragraph` are exported from the stable `@equinor/eds-core-react` entry, not from `/next`. They are a transitional API from the data-attribute era and are now marked `@deprecated`: avoid new adoption, but existing usage is supported for the 2.x line, so there is no need to migrate before the CSS-first replacement is ready. If you use them, keep the usage thin so the swap to semantic HTML is easy.
 
 ## Known issues

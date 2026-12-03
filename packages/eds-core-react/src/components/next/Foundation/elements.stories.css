@@ -1,0 +1,21 @@
+/* Styles for the Elements stories, imported only by Elements.stories.tsx.
+   The element defaults themselves come from elements.css through
+   next/index.css, as they do for consumers.
+
+   The rules are not in a layer, like the CSS of an application, so the
+   class in the Overrides story wins over the defaults in
+   @layer eds-elements. */
+
+.elements-demo {
+  /* Keeps the running text near 75 characters a line, within the line
+     length the Using typography page recommends */
+  max-inline-size: 40rem;
+
+  /* An application's own class: the ingress under the page title, one step
+     above the running text. Nested so it stays out of the Typography
+     stories, which have an .ingress of their own. */
+  & .ingress {
+    font-size: var(--eds-typography-body-xl-font-size);
+    line-height: var(--eds-typography-body-xl-line-height);
+  }
+}

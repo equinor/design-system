@@ -101,7 +101,7 @@ pnpm add @equinor/eds-tokens@beta
 
 The bundle contains every mode in one file, both colour schemes and all three densities, and the attributes described below decide which values an element gets. The `next` segment of the path is temporary. It exists while the 2.x tokens and the new tokens share one package, and it is removed before the stable release without changing the token names ([ADR-0009](https://github.com/equinor/design-system/blob/main/documentation/adr/0009-temporary-next-subpaths-for-eds-tokens-beta.md)).
 
-If you use the beta components, import the bundle as well as `@equinor/eds-core-react/next/index.css`. That stylesheet contains the component styles and the 2.x token bundle, but not this bundle, and the components that have moved to the new token names ([#5119](https://github.com/equinor/design-system/issues/5119)) read their values from it. Installing `@equinor/eds-core-react@beta` does not add it either, because the components depend on the 2.x line of `@equinor/eds-tokens`, which has no `next/*` files.
+If you use the beta components, import the bundle as well as `@equinor/eds-core-react/next/index.css`. That stylesheet contains the component styles, the element defaults and the 2.x token bundle, but not this bundle, and the element defaults and the components that have moved to the new token names read their values from it. Installing `@equinor/eds-core-react@beta` does not add it either, because the components depend on the 2.x line of `@equinor/eds-tokens`, which has no `next/*` files.
 
 ## The colour scheme and density attributes
 
@@ -183,7 +183,7 @@ The bundle is wrapped in `@layer eds-tokens` and opens with the statement `@laye
 | --- | --- |
 | `eds-tokens-legacy` | The 2.x token bundle, which the component stylesheet loads for the components that have not moved to the new names |
 | `eds-tokens` | This bundle |
-| `eds-elements` | Styles for plain HTML elements, such as those on the [Elements](?path=/docs/beta-foundation-elements--docs) page |
+| `eds-elements` | Defaults for plain HTML elements inside an `.eds-elements` wrapper, described on the [Elements](?path=/docs/beta-foundation-elements--docs) page |
 | `eds-components` | The beta component styles |
 | No layer | Your own CSS |
 
