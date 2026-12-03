@@ -113,7 +113,7 @@ describe('TextField (Next EDS 2.0)', () => {
       ]
       // Tooltip is not migrated yet (#5268), so its popover is left out
       /* eslint-disable testing-library/no-container, testing-library/no-node-access */
-      const elements = [...container.querySelectorAll('*')].filter(
+      const elements = Array.from(container.querySelectorAll('*')).filter(
         (element) => !element.closest('.eds-tooltip'),
       )
       /* eslint-enable testing-library/no-container, testing-library/no-node-access */
