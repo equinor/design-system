@@ -15,23 +15,33 @@ describe('CVDFilter', () => {
       expect(container).toBeEmptyDOMElement()
     })
 
-    it.each(TYPES)('defines the cvd-%s filter with its matrix', (type) => {
-      const { container } = render(<CVDFilter type={type} />)
+    it.each(TYPES)(
+      'defines the cvd-%s filter with the matrix simulateCVD uses',
+      (type) => {
+        const { container } = render(<CVDFilter type={type} />)
 
-      const filter = container.querySelector(`filter#cvd-${type}`)
-      expect(filter).not.toBeNull()
-      expect(filter?.querySelector('feColorMatrix')).toHaveAttribute(
-        'values',
-        CVD_MATRICES[type],
-      )
-    })
+        const filter = container.querySelector(`filter#cvd-${type}`)
+        expect(filter).not.toBeNull()
+        const values = filter
+          ?.querySelector('feColorMatrix')
+          ?.getAttribute('values')
+          ?.trim()
+          .split(/\s+/)
+          .map(Number)
+        // 4×5, row by row: the 3×3 matrix with no offset, alpha unchanged
+        expect(values).toEqual([
+          ...CVD_MATRICES[type].flatMap((row) => [...row, 0, 0]),
+          ...[0, 0, 0, 1, 0],
+        ])
+      },
+    )
 
-    it('filters in sRGB, the colour space simulateCVD uses', () => {
+    it('filters in linear RGB, the colour space simulateCVD uses', () => {
       const { container } = render(<CVDFilter type="deuteranopia" />)
 
       expect(container.querySelector('filter')).toHaveAttribute(
         'color-interpolation-filters',
-        'sRGB',
+        'linearRGB',
       )
     })
   })
