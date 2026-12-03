@@ -3,7 +3,21 @@
  *
  * Opt-in: nothing outside an element with the class `eds-elements` is
  * styled. Wrap the content area of a page in it and write plain h1-h6, p,
- * ul, ol and li. Those are the only elements this file styles.
+ * ul, ol and li. This file:
+ *
+ * - sets the body type and the primary text colour on the wrapper itself,
+ *   for the elements inside that set none of their own to inherit
+ * - sets the header step for each heading level, and body.lg for
+ *   paragraphs, lists and list items
+ * - removes the browser's margins and padding from those elements, gives
+ *   the lists room for their markers and brings the markers back if a
+ *   reset in an earlier layer has removed them
+ * - adds the flow spacing between the direct children of the wrapper
+ *
+ * Other elements, such as blockquote, pre, table, figure and dl, inherit the
+ * body type and the colour from the wrapper. They keep the browser's
+ * margins, apart from the space above a direct child of the wrapper, which
+ * comes from the flow spacing.
  *
  * The defaults stop at components. They style the plain elements a page is
  * written in, and a component styles what it renders itself, so the type
@@ -26,7 +40,8 @@
  * every selector is wrapped in `:where()`, the `.eds-elements` scope too, so
  * every rule has no specificity (0,0,0), and `@scope` adds none. A class
  * therefore overrides these defaults in this layer or a later one, whichever
- * file loads first. Keep every part of a selector inside `:where()` when you
+ * file loads first, and a class in a layer ordered before `eds-elements`
+ * loses to them. Keep every part of a selector inside `:where()` when you
  * change this file. The rules here all have the same specificity, so a later
  * rule in the file wins over an earlier one, which is how the space after a
  * heading replaces the space above an element.
@@ -38,6 +53,25 @@
 
 @layer eds-elements {
   @scope (.eds-elements) to ([class^='eds-'], [class*=' eds-'], [data-font-family]) {
+    /* The wrapper itself gets the body type and the primary text colour.
+       The elements below set their own type, and every other element in
+       the wrapper, such as blockquote, pre, table, figure or dl, inherits
+       this instead of the page's type and colour. Those elements keep the
+       browser's margins, apart from the flow spacing above them. */
+    :where(:scope) {
+      font-family: var(--eds-font-family-ui);
+      font-size: var(--eds-typography-body-lg-font-size);
+      font-weight: var(--eds-font-weight-normal);
+      line-height: var(--eds-typography-body-lg-line-height);
+    }
+
+    /* The colour is set again where the colour scheme changes, because an
+       inherited colour keeps the value of the scheme it was resolved in, so
+       text in a dark section of a light page would stay dark */
+    :where(:scope, [data-color-scheme]) {
+      color: var(--eds-text-primary);
+    }
+
     /* Remove the browser's margins, so the flow spacing below is the only
        space between these elements */
     :where(h1, h2, h3, h4, h5, h6, p, ul, ol, li) {
@@ -94,10 +128,23 @@
       line-height: var(--eds-typography-body-lg-line-height);
     }
 
-    /* Room for the markers, in em because a marker is text and grows with
-       the font size */
+    /* A reset or a framework's base styles often remove the markers with
+       `list-style: none`. Reverting to the browser's value brings them
+       back, including the circle and square of nested lists, when that
+       reset sits in a layer ordered before this one. */
     :where(ul, ol) {
+      list-style-type: revert;
+    }
+
+    /* Room for the markers, in em because a marker is text and grows with
+       the font size. A numbered list needs more, since a two-digit number
+       is clipped at 1.5em. */
+    :where(ul) {
       padding-inline-start: 1.5em;
+    }
+
+    :where(ol) {
+      padding-inline-start: 2em;
     }
 
     /* Between list items, and above a list nested in an item */
@@ -146,6 +193,42 @@
     --_elements-flow: var(--eds-spacing-xl);
   }
 
+  /* A group that starts with a heading takes the space of that heading, so
+     a section with its own `eds-elements` class keeps the rhythm of a
+     heading placed directly in the wrapper. Only `section`, `article` and
+     nested wrappers count, so a component that starts with a heading keeps
+     the space between paragraphs. */
+  :where(
+    .eds-elements > :is(section, article, .eds-elements):has(> h1:first-child)
+  ) {
+    --_elements-flow: var(--eds-spacing-5xl);
+  }
+
+  :where(
+    .eds-elements > :is(section, article, .eds-elements):has(> h2:first-child)
+  ) {
+    --_elements-flow: var(--eds-spacing-4xl);
+  }
+
+  :where(
+    .eds-elements > :is(section, article, .eds-elements):has(> h3:first-child)
+  ) {
+    --_elements-flow: var(--eds-spacing-3xl);
+  }
+
+  :where(
+    .eds-elements > :is(section, article, .eds-elements):has(> h4:first-child)
+  ) {
+    --_elements-flow: var(--eds-spacing-2xl);
+  }
+
+  :where(
+    .eds-elements
+      > :is(section, article, .eds-elements):has(> :is(h5, h6):first-child)
+  ) {
+    --_elements-flow: var(--eds-spacing-xl);
+  }
+
   /* Less space below a heading, so it sits with the section it names.
      These come after the rules above at the same specificity, so they also
      win for a heading that directly follows another heading. */
@@ -157,7 +240,12 @@
     --_elements-flow: var(--eds-spacing-sm);
   }
 
-  /* A dialog or a popover is left out: the browser centres it in the top
+  /* An element gets the space above it when a visible sibling comes
+     before it. A hidden element, a script, style or template element and
+     a closed dialog or popover render nothing, so they do not count: an h1 after a
+     `hidden` element is still the first thing on the page and gets no
+     space above it.
+     A dialog or a popover is left out: the browser centres it in the top
      layer with `margin: auto`, and a top margin from here would move it.
      Dialog renders its <dialog> where it is placed and sets no margin. */
   /* In its own @scope, with no limit, so it reaches a component placed in
@@ -165,7 +253,18 @@
      (scoping proximity), so without this the margin reset above would win.
      Both scopes start at the same root, so the later rule wins as usual. */
   @scope (.eds-elements) {
-    :where(:scope > * + *:not(dialog, [popover])) {
+    :where(
+      :scope
+        > :not(
+          [hidden],
+          script,
+          style,
+          template,
+          dialog:not([open]),
+          [popover]:not(:popover-open)
+        )
+        ~ :not(dialog, [popover])
+    ) {
       margin-block-start: var(--_elements-flow);
     }
   }

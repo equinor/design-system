@@ -241,6 +241,23 @@ defaults there. The flow spacing is set on the direct children of the wrapper on
 placed in the wrapper gets the space above it and keeps its own layout inside. Your own CSS, such as
 the `.overview-page h2` rule above, overrides the defaults.
 
+Some layouts need care inside the wrapper:
+
+- **Grouped paragraphs**: paragraphs inside a `section`, `article` or `div` are not direct children
+  of the wrapper, so they get the type but no space between them. Put `eds-elements` on each
+  element that groups paragraphs as well. A `section`, `article` or nested wrapper that starts with
+  a heading gets the space above that heading.
+- **Skip links**: a skip link or another visually hidden element placed first in the wrapper counts
+  as the element before the first heading, which then gets the space above it. Place it outside
+  the wrapper.
+- **Flex and grid**: do not give the wrapper `display: flex` or `display: grid` with a `gap`.
+  Margins do not collapse in a flex or grid container, so the gap is added to the flow spacing.
+- **Other elements**: `blockquote`, `pre`, `table`, `figure`, `hr` and `dl` take the body type and
+  colour from the wrapper, and `pre` keeps the browser's monospace font. They keep the browser's
+  margins, apart from the space above them, which comes from the flow spacing.
+- **Components**: Divider sets its own margin, so it gets no space above it. Checkboxes, radios or
+  switches stacked in the wrapper each get the space between paragraphs above them.
+
 ## Density
 
 Let density resize text, with `data-density` on a wrapper, and leave the typography tokens as they

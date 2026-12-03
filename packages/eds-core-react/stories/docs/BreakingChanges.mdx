@@ -438,17 +438,17 @@ New component, no 2.x counterpart. Use it where you used `Typography` with `link
 
 2.x: `Typography` with `variant` (`h1` to `h6`, `body_short`, `body_long` and the rest of the scale), `group`, `bold`, `italic`, `link`, `color`, `token`, `lines` and `as`.
 
-**There is no typography component in the beta.** Typography is CSS-first ([#4655](https://github.com/equinor/design-system/issues/4655), ADR 0018): every component sets its own font family, size, line height and weight from the typography tokens, and free text uses semantic HTML (`h1` to `h6`, `p`, lists) inside a `.eds-elements` wrapper, styled by `elements.css`. The two typefaces are set by role: Equinor for headings, Inter for UI and body text.
+**There is no typography component in the beta.** Typography is CSS-first ([#4655](https://github.com/equinor/design-system/issues/4655), [ADR-0029](https://github.com/equinor/design-system/blob/main/documentation/adr/0029-typography-approach-for-eds-2-web.md)): every component sets its own font family, size, line height and weight from the typography tokens, and free text uses semantic HTML (`h1` to `h6`, `p`, lists) inside a `.eds-elements` wrapper, styled by `elements.css`. The two typefaces are set by role: Equinor for headings, Inter for UI and body text.
 
 - `variant` and `group` → the element you write (`<h2>`, `<p>`), sized by `elements.css`. For a heading level that differs from the visual size, set the header tokens in your own CSS. The `.eds-heading-1` to `.eds-heading-6` classes of the earlier `elements.css` are removed.
-- `bold` and `italic` → `<strong>` and `<em>`, which inherit the right weight for their context. Headers have one weight, so there is no `.eds-heading-bold` or `.eds-heading-light`.
+- `bold` and `italic` → `<strong>` and `<em>`. EDS sets no weight or style on them: browsers make `<strong>` bold and `<em>` italic. Headers have one weight, so there is no `.eds-heading-bold` or `.eds-heading-light`.
 - `link` → the [Link](#link) component.
 - `color`, `token` and `lines` have no equivalent. Colour comes from the text tokens on the surrounding surface; clamp lines with your own CSS.
-- Text elements have `margin: 0`, so spacing between them comes from `elements.css` flow spacing or from the layout (`gap` with the `--eds-spacing-*` tokens), never from the element itself. `elements.css` does not trim text with `text-box`. Some components that have not moved to the beta tokens, such as Banner and Badge, still trim their text until they do, which will shift component padding but not the spacing model.
+- Inside `.eds-elements`, text elements have `margin: 0`, and the space between them comes from the flow spacing in `elements.css`. Outside the wrapper, lay text out with `gap` and the `--eds-spacing-*` tokens. Do not combine the two on the wrapper: margins do not collapse in a flex or grid container, so a `gap` adds to the flow spacing. `elements.css` does not trim text with `text-box`. Some components that have not moved to the beta tokens, such as Banner and Badge, still trim their text until they do, which will shift component padding but not the spacing model.
 
 **In the beta today**
 
-- `elements.css` is part of `@equinor/eds-core-react/next/index.css` and applies inside an `.eds-elements` wrapper. It reads the beta token names, so it needs `@equinor/eds-tokens/next/css/variables.css` as well. The [Elements](?path=/docs/beta-foundation-elements--docs) page shows what it styles.
+- `elements.css` is part of `@equinor/eds-core-react/next/index.css` and applies inside an `.eds-elements` wrapper. It reads the beta token names, so it needs `@equinor/eds-tokens/next/css/variables.css` as well. The [Elements](?path=/docs/beta-foundation-elements--docs) page shows what it styles. The 2.x `List` renders plain `ul` or `ol` and `li` elements, so the defaults restyle it inside the wrapper: keep it outside.
 - `TypographyNext`, `Heading` and `Paragraph` are exported from the stable `@equinor/eds-core-react` entry, not from `/next`. They are a transitional API from the data-attribute era and are now marked `@deprecated`: avoid new adoption, but existing usage is supported for the 2.x line, so there is no need to migrate before the CSS-first replacement is ready. If you use them, keep the usage thin so the swap to semantic HTML is easy.
 
 ## Known issues

@@ -195,11 +195,14 @@ If you load the 2.x bundle yourself, import it into the lowest layer, as the com
 @import '@equinor/eds-tokens/css/variables' layer(eds-tokens-legacy);
 ```
 
-If your application declares layers of its own, list the four EDS names first and yours after them. A layer statement that leaves out a name appends that name at the end, so a shorter statement would put `eds-elements` and `eds-components` above your own layers:
+If your application declares layers of its own, name all four EDS layers in your statement. A layer statement that leaves out a name appends that name at the end, so a shorter statement would put `eds-elements` and `eds-components` above your own layers. Put a reset or a framework's base styles in a layer before the EDS names, so the element defaults and the components win over them, and put the layers that should override EDS after the EDS names. A reset outside any layer wins over every EDS layer, and can for example remove the markers from the lists inside `.eds-elements`, so import it into a layer:
 
 ```css
-@layer eds-tokens-legacy, eds-tokens, eds-elements, eds-components, app;
+@layer reset, eds-tokens-legacy, eds-tokens, eds-elements, eds-components, app;
+@import 'modern-normalize' layer(reset);
 ```
+
+The browser has to meet this statement before the EDS stylesheets, so put it at the top of the first stylesheet your application loads. A name it meets for the first time after the EDS statement is added at the end, which would put `reset` above every EDS layer.
 
 ## Overriding a token
 

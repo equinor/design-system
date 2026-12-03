@@ -187,7 +187,7 @@ Place helper functions and constants at module scope, not inside the component b
 
 ### CSS (Vanilla + Tokens + Nesting)
 
-Vanilla CSS only — no CSS-in-JS (`styled-components`, `emotion`), no Tailwind utility classes. One `.css` file per component (single responsibility), with an `eds-`-prefixed root class. Internal elements use simple class names scoped by CSS nesting. Variants and state use data attributes.
+Vanilla CSS only — no CSS-in-JS (`styled-components`, `emotion`), no Tailwind utility classes. One `.css` file per component (single responsibility), with an `eds-`-prefixed root class. The root class also stops the element defaults of an `.eds-elements` wrapper at the component, so the component styles everything it renders, and a margin on its root, even `margin: 0`, replaces the flow space above it in that wrapper (see [`BUILDING_EDS_2_COMPONENTS.md` § Components inside `.eds-elements`](./documentation/agent-instructions/BUILDING_EDS_2_COMPONENTS.md#components-inside-eds-elements)). Internal elements use simple class names scoped by CSS nesting. Variants and state use data attributes.
 
 For the underlying token system — colour categories, static vs dynamic tokens, typography — see the package-local instruction files (frontmatter `applyTo: '**'` for Copilot users who configure their instruction-file location to include this path; Claude / OpenCode users read these on demand):
 
