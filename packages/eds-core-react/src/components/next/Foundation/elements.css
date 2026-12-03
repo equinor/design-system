@@ -197,46 +197,224 @@
      a section with its own `eds-elements` class keeps the rhythm of a
      heading placed directly in the wrapper. Only `section`, `article` and
      nested wrappers count, so a component that starts with a heading keeps
-     the space between paragraphs. */
+     the space between paragraphs. The heading counts as the start when no
+     visible sibling comes before it, with the same list of elements that
+     render nothing as in the flow rule below. */
   :where(
-    .eds-elements > :is(section, article, .eds-elements):has(> h1:first-child)
+    .eds-elements
+      > :is(section, article, .eds-elements):has(
+        > h1:not(
+            :not(
+                [hidden],
+                script,
+                style,
+                template,
+                dialog:not([open]),
+                [popover]:not(:popover-open)
+              )
+              ~ *
+          )
+      )
   ) {
     --_elements-flow: var(--eds-spacing-5xl);
   }
 
   :where(
-    .eds-elements > :is(section, article, .eds-elements):has(> h2:first-child)
+    .eds-elements
+      > :is(section, article, .eds-elements):has(
+        > h2:not(
+            :not(
+                [hidden],
+                script,
+                style,
+                template,
+                dialog:not([open]),
+                [popover]:not(:popover-open)
+              )
+              ~ *
+          )
+      )
   ) {
     --_elements-flow: var(--eds-spacing-4xl);
   }
 
   :where(
-    .eds-elements > :is(section, article, .eds-elements):has(> h3:first-child)
+    .eds-elements
+      > :is(section, article, .eds-elements):has(
+        > h3:not(
+            :not(
+                [hidden],
+                script,
+                style,
+                template,
+                dialog:not([open]),
+                [popover]:not(:popover-open)
+              )
+              ~ *
+          )
+      )
   ) {
     --_elements-flow: var(--eds-spacing-3xl);
   }
 
   :where(
-    .eds-elements > :is(section, article, .eds-elements):has(> h4:first-child)
+    .eds-elements
+      > :is(section, article, .eds-elements):has(
+        > h4:not(
+            :not(
+                [hidden],
+                script,
+                style,
+                template,
+                dialog:not([open]),
+                [popover]:not(:popover-open)
+              )
+              ~ *
+          )
+      )
   ) {
     --_elements-flow: var(--eds-spacing-2xl);
   }
 
   :where(
     .eds-elements
-      > :is(section, article, .eds-elements):has(> :is(h5, h6):first-child)
+      > :is(section, article, .eds-elements):has(
+        > :is(h5, h6):not(
+            :not(
+                [hidden],
+                script,
+                style,
+                template,
+                dialog:not([open]),
+                [popover]:not(:popover-open)
+              )
+              ~ *
+          )
+      )
   ) {
     --_elements-flow: var(--eds-spacing-xl);
   }
 
   /* Less space below a heading, so it sits with the section it names.
      These come after the rules above at the same specificity, so they also
-     win for a heading that directly follows another heading. */
-  :where(.eds-elements) > :where(h1, h2, h3) + * {
+     win for a heading that directly follows another heading. Up to two
+     elements that render nothing, such as a `hidden` element, may sit
+     between the heading and the element it is above. */
+  :where(
+    .eds-elements
+      > :is(h1, h2, h3)
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      ),
+    .eds-elements
+      > :is(h1, h2, h3)
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      ),
+    .eds-elements
+      > :is(h1, h2, h3)
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+  ) {
     --_elements-flow: var(--eds-spacing-md);
   }
 
-  :where(.eds-elements) > :where(h4, h5, h6) + * {
+  :where(
+    .eds-elements
+      > :is(h4, h5, h6)
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      ),
+    .eds-elements
+      > :is(h4, h5, h6)
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      ),
+    .eds-elements
+      > :is(h4, h5, h6)
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+  ) {
     --_elements-flow: var(--eds-spacing-sm);
   }
 
