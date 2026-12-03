@@ -100,7 +100,7 @@ States and variants then set `--_color`, `--_bg-color` and `--_border-color` fro
 | `--eds-spacing-border-radius-{rounded,pill}`                                                                                                | `--eds-corner-radius-{none,rounded,rounded-outer,pill}`                                                                  |
 | `--eds-sizing-stroke-*`, `--eds-border-width-default`                                                                                       | A plain `1px` (#5692)                                                                                                    |
 
-The spacing scale at the default density (`comfortable`), in px:
+The spacing scale at the default density (`comfortable`), in px. The bundle gives these values in rem with a 16px base, so `md` is `1rem` (ADR-0031):
 
 | `none` | `4xs` | `3xs` | `2xs` | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl` | `5xl` | `6xl` | `7xl` | `8xl` | `9xl` |
 | ------ | ----- | ----- | ----- | ---- | ---- | ---- | ---- | ---- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |

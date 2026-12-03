@@ -10,6 +10,9 @@
  *                                (`$extensions["com.figma"].codeSyntax.WEB`)
  *   css/variables.css            the resolved value, per density
  *
+ * The bundle gives spacing in rem (#5685, ADR-0031), and these pages show px, so every length is
+ * read back to px with the base the bundle script converted it with.
+ *
  * No spacing value is ever typed into a page by hand. Density makes this worse than it is for
  * colour: one step has three values, so a hand-written table is three chances to be wrong and
  * nothing in the build would notice.
@@ -24,6 +27,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { lengthInPx } from '../../../packages/eds-tokens/scripts/px-to-rem.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const app = join(here, '..')
@@ -99,9 +103,9 @@ const SCOPES = Object.fromEntries(
 )
 
 /**
- * Substitutes `var()` references until a length is left. `rounded-outer` is a `calc()` of two
- * references rather than a plain alias, so this substitutes inside the expression and then folds
- * the addition, instead of only following single-reference chains.
+ * Substitutes `var()` references until a length is left, and gives it in px. `rounded-outer` is a
+ * `calc()` of two references rather than a plain alias, so this substitutes inside the expression
+ * and then folds the addition, instead of only following single-reference chains.
  */
 function resolve(density, cssName) {
   const scope = SCOPES[density]
@@ -114,8 +118,10 @@ function resolve(density, cssName) {
     )
   }
   if (/var\(/.test(value)) return null
-  const sum = value.match(/^calc\(\s*(-?[\d.]+)px\s*\+\s*(-?[\d.]+)px\s*\)$/)
-  return sum ? `${Number(sum[1]) + Number(sum[2])}px` : value
+  const sum = value.match(/^calc\(\s*([^\s+]+)\s*\+\s*([^\s)]+)\s*\)$/)
+  const lengths = (sum ? [sum[1], sum[2]] : [value]).map(lengthInPx)
+  if (lengths.includes(null)) return value
+  return `${lengths.reduce((total, length) => total + length)}px`
 }
 
 const px = (value) => (value ? Number.parseFloat(value) : null)
@@ -211,15 +217,17 @@ const value = (name, density) => {
 // --- the primitive scale -----------------------------------------------------------------------
 
 const primitives = [
-  ...css.matchAll(/--eds-primitives-spacing-(\d+)\s*:\s*([\d.]+)px\s*;/g),
+  ...css.matchAll(/--eds-primitives-spacing-(\d+)\s*:\s*([^;]+);/g),
 ]
-  .map((m) => ({ index: Number(m[1]), px: Number(m[2]) }))
+  .map((m) => ({ index: Number(m[1]), px: lengthInPx(m[2]) }))
   .sort((a, b) => a.index - b.index)
 
 // The page states this rule, so it is checked rather than trusted. It holds in one direction only:
 // px is the index rounded, and rounding is lossy, so four steps cannot be recovered from their px.
 for (const { index, px: value } of primitives) {
-  if (Math.round(index * 0.16) !== value) {
+  if (value === null) {
+    problems.push(`primitive ${index} is not a single px or rem length`)
+  } else if (Math.round(index * 0.16) !== value) {
     problems.push(
       `primitive ${index} is ${value}px, but the documented rule gives ${Math.round(index * 0.16)}px`,
     )
@@ -395,7 +403,7 @@ tables['token-reference'] = [
   'The `next/` paths are temporary for the beta line. Two differences from the CSS form, both easy',
   'to miss:',
   '',
-  '- **The values are unitless numbers, not lengths.** `16`, not `16px`. Add the unit yourself.',
+  '- **The values are unitless numbers in px.** `16` where the CSS has `1rem`, so add the unit yourself.',
   '- **The density is part of the file name.** There is no attribute for an object to read, so each',
   '  density has its own file, and you pick one:',
   '',

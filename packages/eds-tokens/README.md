@@ -69,7 +69,14 @@ Import the bundle once in your application:
 The bundle is wrapped in `@layer eds-tokens` and opens with the layer order
 statement `@layer eds-tokens-legacy, eds-tokens, eds-elements, eds-components;`
 (ADR-0028 point 6). Unlayered CSS beats any layer, so your own
-`:root { --eds-spacing-md: 20px }` retunes a token with no specificity fight.
+`:root { --eds-spacing-md: 1.25rem }` retunes a token with no specificity fight.
+
+Spacing, line heights, corner radii and font sizes are in rem, with 16px as the
+base, so they follow the default font size a user sets in the browser
+(ADR-0031). The shadow lengths and the pill radius (`9999px`) are in px. The
+TypeScript modules keep unitless px numbers. The conversion to rem happens when
+the bundle is built, so the granular files under `next/css/*` keep px. Import
+the bundle to get the rem values.
 
 The colour names default to light: the light scheme is declared on `:root` as
 well as on `[data-color-scheme="light"]`. Set `data-color-scheme="dark"` on the
