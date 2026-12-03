@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import Color from 'colorjs.io'
 import { deltaE, generateColorScale } from '@/utils/color'
 import {
   SCHEMES,
   STEP_COUNT,
   TONES,
   TS_DATAVIZ,
+  TS_DATAVIZ_BASES,
+  TS_DATAVIZ_FORMULA,
+  DATAVIZ_FORMULA_STEPS,
   TS_GAUSSIAN,
   TS_HUES,
   TS_SCALE,
@@ -278,6 +282,116 @@ describe('TS_SEMANTIC', () => {
             ? `var(--eds-${token.ref.path.split('.').join('-')})`
             : token.ref.value
       expect(exported.get(token.cssVar), token.path).toBe(expected)
+    }
+  })
+})
+
+// The data visualisation values in the CSS export, keyed by scheme and path
+// (`light` → `dataviz.cat.1.1`). Hand-picked values are hex; values that
+// Tokens Studio computes are oklch(), possibly outside sRGB.
+function readTokensStudioDataviz(): Map<string, string> {
+  const css = readFileSync(TS_COLOURS_CSS, 'utf-8')
+  const values = new Map<string, string>()
+  for (const match of css.matchAll(
+    /--eds-(light|dark)-(dataviz-[a-z0-9-]+):\s*([^;]+);/g,
+  )) {
+    values.set(`${match[1]} ${match[2].split('-').join('.')}`, match[3].trim())
+  }
+  return values
+}
+
+describe('TS_DATAVIZ', () => {
+  it('has the same tokens in both schemes', () => {
+    expect(Object.keys(TS_DATAVIZ.light).length).toBeGreaterThan(0)
+    expect(Object.keys(TS_DATAVIZ.dark).sort()).toEqual(
+      Object.keys(TS_DATAVIZ.light).sort(),
+    )
+  })
+
+  it('holds every value as sRGB hex', () => {
+    for (const scheme of SCHEMES) {
+      for (const [path, colour] of Object.entries(TS_DATAVIZ[scheme])) {
+        expect(colour, `${scheme} ${path}`).toMatch(/^#[0-9a-f]{6}$/i)
+      }
+    }
+  })
+
+  it('matches every data visualisation value in the Tokens Studio CSS export', () => {
+    const exported = readTokensStudioDataviz()
+    const keys = SCHEMES.flatMap((scheme) =>
+      Object.keys(TS_DATAVIZ[scheme]).map((path) => `${scheme} ${path}`),
+    )
+    expect([...exported.keys()].sort()).toEqual([...keys].sort())
+    for (const scheme of SCHEMES) {
+      for (const [path, colour] of Object.entries(TS_DATAVIZ[scheme])) {
+        const expected = exported.get(`${scheme} ${path}`) as string
+        if (expected.startsWith('#')) {
+          expect(colour, `${scheme} ${path}`).toBe(expected)
+          continue
+        }
+        // The TypeScript export maps an oklch() value outside sRGB into it by
+        // reducing chroma at the same lightness and hue. Mapping the CSS value
+        // the same way (with `jnd: 0`, so colorjs.io does not stop early at a
+        // clipped colour) gives its hex; the small limit covers the CSS export
+        // rounding OKLCH to four decimals. Other tools map such values
+        // differently (Figma clamps each channel), so this pins the export's
+        // method, not the only possible answer.
+        const mapped = new Color(expected)
+          .toGamut({ space: 'srgb', method: 'oklch.c', jnd: 0 })
+          .to('srgb')
+          .toString({ format: 'hex' })
+        expect(
+          deltaE(colour, mapped, 'OK'),
+          `${scheme} ${path}: read ${colour}, CSS export ${expected} → ${mapped}`,
+        ).toBeLessThan(0.005)
+      }
+    }
+  })
+})
+
+describe('TS_DATAVIZ_FORMULA', () => {
+  it('reads one base colour per categorical colour in the export', () => {
+    const categories = new Set(
+      Object.keys(TS_DATAVIZ.light)
+        .filter((path) => path.startsWith('dataviz.cat.'))
+        .map((path) => path.split('.')[2]),
+    )
+    expect(TS_DATAVIZ_FORMULA.bases).toHaveLength(categories.size)
+    expect(TS_DATAVIZ_FORMULA.bases.length).toBeGreaterThan(0)
+  })
+
+  // The formula reads lightness and chroma from the light base for both
+  // schemes (foundation/dataviz), so one list of bases has to serve both.
+  it('has the same base colours in both schemes', () => {
+    expect(TS_DATAVIZ_BASES.dark).toEqual(TS_DATAVIZ_BASES.light)
+  })
+
+  it('reads each base as the step 3 hex of the export', () => {
+    TS_DATAVIZ_FORMULA.bases.forEach((base, i) => {
+      expect(base).toMatch(/^#[0-9a-f]{6}$/)
+      for (const scheme of SCHEMES) {
+        expect(TS_DATAVIZ[scheme][`dataviz.cat.${i + 1}.3`]).toBe(base)
+      }
+    })
+  })
+
+  it('reads a weight between 0 and 1 for every computed step and scheme', () => {
+    for (const scheme of SCHEMES) {
+      for (const step of DATAVIZ_FORMULA_STEPS) {
+        const weight = TS_DATAVIZ_FORMULA.weight[scheme][step]
+        expect(weight).toBeGreaterThanOrEqual(0)
+        expect(weight).toBeLessThanOrEqual(1)
+      }
+    }
+  })
+
+  it('reads both chroma reductions between 0 and 1 per scheme', () => {
+    for (const scheme of SCHEMES) {
+      for (const side of ['background', 'contrast'] as const) {
+        const reduction = TS_DATAVIZ_FORMULA.chromaReduction[scheme][side]
+        expect(reduction).toBeGreaterThanOrEqual(0)
+        expect(reduction).toBeLessThanOrEqual(1)
+      }
     }
   })
 })
