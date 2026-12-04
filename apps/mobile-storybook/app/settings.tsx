@@ -78,16 +78,15 @@ export default function SettingsScreen() {
 
     return (
         <EDSProvider colorScheme={scheme} density="comfortable">
-            <SettingsPanel />
+            <SettingsPanel scheme={scheme} />
         </EDSProvider>
     );
 }
 
-function SettingsPanel() {
+function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
     const styles = useStyles(themeStyles);
     const token = useToken();
     const insets = useSafeAreaInsets();
-    const scheme = useUserScheme();
     const setScheme = useAppStore((state) => state.setScheme);
     const density = useAppStore((state) => state.density);
     const setDensity = useAppStore((state) => state.setDensity);
@@ -144,10 +143,10 @@ function SettingsPanel() {
     }));
 
     return (
-        <View style={styles.screen}>
+        <View accessibilityViewIsModal style={styles.screen}>
+            {/* Hidden from screen readers: the Done button does the same. */}
             <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Close settings"
+                accessible={false}
                 style={styles.backdrop}
                 onPress={slideOutAndClose}
             />
@@ -184,8 +183,7 @@ function SettingsPanel() {
                             <Typography
                                 weight="bolder"
                                 style={{
-                                    color: token.colors.bg.accent.fillEmphasis
-                                        .default,
+                                    color: token.colors.text.accent.subtle,
                                 }}
                             >
                                 Done
@@ -193,41 +191,56 @@ function SettingsPanel() {
                         </Pressable>
                     </View>
 
-                    <View style={styles.group}>
-                        <Typography size="sm" style={styles.groupTitle}>
-                            THEME
-                        </Typography>
-                        <View style={styles.radios}>
-                            {SCHEMES.map((option) => (
-                                <View key={option.value} style={styles.radio}>
-                                    <Radio
-                                        label={option.label}
-                                        checked={scheme === option.value}
-                                        onPress={() => setScheme(option.value)}
-                                    />
-                                </View>
-                            ))}
-                        </View>
-                    </View>
-
-                    <View style={styles.group}>
-                        <Typography size="sm" style={styles.groupTitle}>
-                            DENSITY
-                        </Typography>
-                        <View style={styles.radios}>
-                            {DENSITIES.map((option) => (
-                                <View key={option.value} style={styles.radio}>
-                                    <Radio
-                                        label={option.label}
-                                        checked={density === option.value}
-                                        onPress={() => setDensity(option.value)}
-                                    />
-                                </View>
-                            ))}
-                        </View>
-                    </View>
+                    <RadioGroup
+                        title="THEME"
+                        options={SCHEMES}
+                        value={scheme}
+                        onChange={setScheme}
+                    />
+                    <RadioGroup
+                        title="DENSITY"
+                        options={DENSITIES}
+                        value={density}
+                        onChange={setDensity}
+                    />
                 </Animated.View>
             </GestureDetector>
+        </View>
+    );
+}
+
+type RadioGroupProps<TValue extends string> = {
+    title: string;
+    options: readonly { value: TValue; label: string }[];
+    value: TValue;
+    onChange: (value: TValue) => void;
+};
+
+/** A titled row of radio buttons where exactly one option is chosen. */
+function RadioGroup<TValue extends string>({
+    title,
+    options,
+    value,
+    onChange,
+}: RadioGroupProps<TValue>) {
+    const styles = useStyles(themeStyles);
+
+    return (
+        <View style={styles.group}>
+            <Typography size="sm" style={styles.groupTitle}>
+                {title}
+            </Typography>
+            <View style={styles.radios}>
+                {options.map((option) => (
+                    <View key={option.value} style={styles.radio}>
+                        <Radio
+                            label={option.label}
+                            checked={value === option.value}
+                            onPress={() => onChange(option.value)}
+                        />
+                    </View>
+                ))}
+            </View>
         </View>
     );
 }
@@ -246,7 +259,7 @@ const themeStyles = EDSStyleSheet.create((token) => {
             justifyContent: "flex-end",
         },
         backdrop: {
-            ...absoluteFill,
+            ...StyleSheet.absoluteFill,
         },
         panel: {
             borderTopLeftRadius: token.geometry.border.containerBorderRadius,
@@ -257,11 +270,10 @@ const themeStyles = EDSStyleSheet.create((token) => {
             borderTopWidth: StyleSheet.hairlineWidth,
             borderLeftWidth: StyleSheet.hairlineWidth,
             borderRightWidth: StyleSheet.hairlineWidth,
-            paddingBottom: token.spacing.spacing.vertical.md,
             ...token.geometry.shadow.overlay,
         },
         blurClip: {
-            ...absoluteFill,
+            ...StyleSheet.absoluteFill,
             borderTopLeftRadius: token.geometry.border.containerBorderRadius,
             borderTopRightRadius: token.geometry.border.containerBorderRadius,
             overflow: "hidden",
@@ -302,10 +314,3 @@ const themeStyles = EDSStyleSheet.create((token) => {
     };
 });
 
-const absoluteFill = {
-    position: "absolute",
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-} as const;
