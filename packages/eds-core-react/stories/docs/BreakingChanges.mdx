@@ -303,7 +303,7 @@ New composition primitive. Replaces `InputWrapper`, `Label`, the internal `Helpe
 - Removed: `leftAdornmentsProps`, `rightAdornmentsProps`, `leftAdornmentsWidth`, `rightAdornmentsWidth`.
 - `as` is limited to `input` | `textarea` and is internal.
 
-**Markup**: the class names are flat. `.eds-input` is the outer container and the native `<input>` / `<textarea>` carries `.control`. The adornment classes are `adornment`, `item` and `text`, and the error icon is `error-icon`. `className` and `style` land on the container and are merged with `eds-input`. Use `.your-class input` to reach the native element. An error icon renders when `invalid` and the field is neither disabled nor read-only (opt out with `hideErrorIcon`), and `aria-invalid` is set automatically.
+**Markup**: the class names are flat. `.eds-input` is the outer container and the native `<input>` / `<textarea>` carries `.control`. The adornment classes are `adornment`, `item` and `text`, and the error icon is `error-icon`. `className` and `style` land on the container and are merged with `eds-input`. Use `.your-class input` to reach the native element. An error icon renders when `invalid` and the field is neither disabled nor read-only (opt out with `hideErrorIcon`), and `aria-invalid` is set automatically. `Icon` elements passed directly as `startAdornment` or `endAdornment` are sized by the input at `md`, so an `Icon`'s own `size` prop has no effect there.
 
 ## Link
 
@@ -409,7 +409,7 @@ New component, no 2.x counterpart. Use it where you used `Typography` with `link
 
 **Composition**: built on [Field](#field). For layouts TextField does not cover, compose `Field` yourself.
 
-**Markup**: the root is `div.eds-field.eds-text-field`, with a new `div.header` around the label and info button and `.info` on the info button. `className` and `style` land on the root and are merged with `eds-text-field`; use `.your-class input` for the native element. The helper message is a single `<p class="helper-message">` with `role="alert"` when invalid.
+**Markup**: the root is `div.eds-field.eds-text-field`, with a new `div.header` around the label and info button and `.info` on the info button. `className` and `style` land on the root and are merged with `eds-text-field`; use `.your-class input` for the native element. The helper message is a single `<p class="helper-message">` with `role="alert"` when invalid. Adornments are passed to [Input](#input), which sizes an `Icon` passed as `startAdornment` or `endAdornment` at `md`, so an `Icon`'s own `size` prop has no effect there.
 
 ## Tooltip
 

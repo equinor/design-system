@@ -15,6 +15,7 @@ TextField is a complete form field for one line of text, with a label, a descrip
 
 <PlatformTabs mobile={<>
   <Links
+    figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/EDS-Core-Components?node-id=113-420"
     documentationUrl="https://eds.equinor.com/docs/Next/components/inputs/textfield"
     sourceUrl="https://github.com/equinor/design-system/blob/main/packages/eds-mobile-components/src/components/TextField/TextField.tsx"
     npmUrl="https://www.npmjs.com/package/@equinor/eds-mobile-components"
@@ -23,6 +24,7 @@ TextField is a complete form field for one line of text, with a label, a descrip
 </>}>
 
 <Links
+  figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/EDS-Core-Components?node-id=113-420"
   documentationUrl="https://eds.equinor.com/docs/Next/components/inputs/textfield"
   sourceUrl="https://github.com/equinor/design-system/blob/main/packages/eds-core-react/src/components/next/TextField/TextField.tsx"
   npmUrl="https://www.npmjs.com/package/@equinor/eds-core-react"
@@ -106,7 +108,7 @@ Use `labelInfo` to give extra context in a tooltip next to the label. Hover or f
 
 ### Density modes
 
-TextField adapts to density modes via `data-density` attribute. Spacious mode is the default with larger sizing, while comfortable mode provides a more compact layout. Try typing in the password fields to see live validation.
+Set `data-density` on a parent element to change the size. The default is comfortable.
 
 <Canvas of={Stories.DensityModes} />
 

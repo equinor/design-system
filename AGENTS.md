@@ -427,17 +427,18 @@ EDS measures a colour pair on two levels. The APCA targets are what EDS measures
 
 Check each token on the background it is made for, as [the colour usage page § Foreground pairing](./apps/design-system-docs/docs/foundation/colour/usage.mdx#foreground-pairing) documents:
 
-- `text.on-<level>.<tone>` and `icon.on-<level>.<tone>` go on the fill of the same level and tone. `text.on-emphasis.danger` is checked on `background.interactive.danger.emphasis.default`, `.hover` and `.pressed`, and on `background.non-interactive.danger.emphasis`, not on the surface.
+- `text.on-<level>.<tone>` and `icon.on-<level>.<tone>` go on the fill of the same level and tone. `text.on-emphasis.danger` is checked on `background.interactive.danger.emphasis.default`, `.hover` and `.pressed`, and on `background.non-interactive.danger.emphasis`, not on the surface. A toned foreground with no fill behind it, as in the secondary and ghost buttons, takes `text.on-default.<tone>` or `icon.on-default.<tone>` on `background.canvas` or `background.surface`, and is measured against both.
 - `text.primary`, `.secondary` and `.tertiary`, and the icon equivalents, are measured against `background.surface`, the reference backdrop for the targets. They are used on `background.canvas` too, but EDS does not measure them against it.
 - `text.inverted` and `icon.inverted` go on `background.inverted`. The link tokens, `text.interactive.link.*` and `icon.interactive.link.*`, are measured against `background.surface` in every state.
 - The selected fills have no foreground of their own. `text.primary` and `icon.primary` on them have to be checked per state before use, because on `accent` the hover and pressed states fall below the APCA target, the WCAG minimum or both, depending on the scheme. The accessibility page records this as the second documented exception, and [the usage page § Selected backgrounds](./apps/design-system-docs/docs/foundation/colour/usage.mdx#selected-backgrounds) gives the values for every state.
 
-Two more rules from the docs decide what to flag:
+Three more rules from the docs decide what to flag:
 
 - `text.tertiary` and `icon.tertiary` fall below the minimum in light. They are only for places where WCAG 2.1 does not require contrast, such as disabled controls ([accessibility page § Colour](./apps/design-system-docs/docs/foundation/accessibility.md#colour)). Flag tertiary on body text or any other text people need to read, and leave it alone on a disabled control.
 - WCAG 1.4.11 asks for 3:1 only on what identifies a control or its state. `background.interactive.neutral.muted.default` resolves to the same colour as `background.canvas` in both schemes, because it is the resting state of a ghost control, which its label identifies. Do not flag that fill, and do not propose swapping `muted` for `emphasis` to raise its contrast.
+- The border of a text field, `border.interactive.neutral.muted.*` and `border.interactive.danger.muted.*` in the error state, stays below 3:1 at rest and on hover, against the field's fill (`background.input`, or `background.non-interactive.danger.muted` in the error state) and against the background around it. It is not what identifies the field: the label or description above it does, or the icon inside Search, Select and Autocomplete, and in the error state an error icon inside the field marks the error ([accessibility page § Colour](./apps/design-system-docs/docs/foundation/accessibility.md#colour), #5825). A placeholder does not replace a label, because it disappears when people type. Do not flag the border, and do not propose `emphasis` for it. Flag a field without a label, description or icon. Such a field should never occur, because nothing then shows that it is a field.
 
-`pnpm --filter @equinor/eds-tokens run check:contrast` measures every documented pair on the generated 3.x tokens and prints the hex values, the ratio and the Lc. It fails when a pair is below the WCAG minimum and only reports pairs below their APCA target (ADR-0016 § Confirmation 5).
+`pnpm --filter @equinor/eds-tokens run check:contrast` measures every documented pair on the generated 3.x tokens and prints the hex values, the ratio and the Lc. It fails when a pair is below the WCAG minimum and only reports pairs below their APCA target (ADR-0016 § Confirmation 5). It also measures the categorical data visualisation colours as objects that show a data category use them, following [the data visualisation page § Categorical colours on interactive objects](./apps/design-system-docs/docs/foundation/colour/data-visualisation.mdx#categorical-colours-on-interactive-objects) (#5883, #5884): `text.primary` at 4.5:1 and `icon.primary` at 3:1 on steps 1 and 2, and step 4 at 3:1 against the canvas and the surface. It reports the chart goals from [the data visualisation page § Contrast](./apps/design-system-docs/docs/foundation/colour/data-visualisation.mdx#contrast) without failing.
 
 For running an accessibility audit on a deployed page or Storybook story, see [`documentation/agent-instructions/ACCESSIBILITY_AUDIT.md`](./documentation/agent-instructions/ACCESSIBILITY_AUDIT.md) — checklist, output format, and severity rubric. Harness entry points (`/accessibility-audit` in Claude Code, the `accessibility-audit` prompt in Copilot, the `accessibility-audit` agent in OpenCode) all reference that doc.
 
@@ -493,34 +494,11 @@ PR descriptions have a limit of 300 words and issues a limit of 400 words. For w
 
 ## PR Reviews and the Project Board
 
-The board moves a PR to "Needs revision" on a **Request changes** review and to "Approved" on an **Approve** review. A plain comment or a **Comment** review does not move it. These rules are for agents running under the user's `gh` login. The `@claude` action cannot create a pending review, so it keeps posting its review as a comment.
+These rules are for agents running under the user's `gh` login. The steps, the review type table, the board rules and the checklist to go through after every push are in [`PR_REVIEWS.md`](./documentation/agent-instructions/PR_REVIEWS.md), the one place they are written.
 
-| Finding                                                                                        | Recommend                          |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------- |
-| Blocking (bug, accessibility violation, wrong API, breaking change without `!`, leaked secret) | Request changes                    |
-| Should fix, Suggestion, or a question that needs an answer first, with nothing Blocking        | Comment                            |
-| Only nits, each prefixed `nit:`                                                                | Approve, with the nits as comments |
-
-- Put the review in as a **pending review** with inline comments, and recommend a type. The user's request for a review covers creating it, so do not ask again before posting it. Submit it only when the user asks you to and names the type, Comment or Request changes. Otherwise the reviewer reads and edits it on GitHub and submits it with the type they choose. Never approve, except a Dependabot PR after an explicit go-ahead ([`DEPENDABOT_DUTY.md`](./documentation/agent-instructions/DEPENDABOT_DUTY.md)). The steps and the severity levels are in [`PR_REVIEWS.md`](./documentation/agent-instructions/PR_REVIEWS.md).
-- The overall comment does not survive submitting on GitHub, because the "Finish your review" box opens empty. Give the summary in your reply for the reviewer to paste there, and keep the findings in the inline comments. If you submit the review, pass the summary as its body.
-- Nits are optional and do not send the PR back. Reviews post under the user's account.
-- An open Request changes outranks an approval: the PR keeps the `awaiting author` label, belongs in Needs revision, and cannot merge until the Request changes is dismissed or the same reviewer approves. The board moves the card to Approved on any approval, so the reviewer who approved moves it back to Needs revision by hand. This is the reviewer's move, not the author's agent's, so it is not in the table below.
-- Nobody is requested as a reviewer automatically. When the user says they are reviewing a PR, add them as its reviewer (`gh pr edit <number> --add-reviewer <login>`, with their login from `gh api user --jq .login`). The reviewer list on the board then shows who has claimed the PR. The same command re-requests a reviewer who has already reviewed.
-- A workflow (`.github/workflows/pr-review-signals.yml`) assigns the author when a PR is opened, adds an `awaiting author` label when someone other than the author leaves a Comment or Request changes review, and removes it when new commits are pushed, the author re-requests review or a reviewer approves and no Request changes is still open. It skips bot and fork PRs. A reply in a review thread counts as a Comment review and a merge of `main` counts as a push, so fix the label by hand when it is wrong.
-
-The board does not give a new PR a status, move it between draft and ready, or move it back after feedback, so the author's agent does:
-
-| When                                                                                              | Move the card to              |
-| ------------------------------------------------------------------------------------------------- | ----------------------------- |
-| A PR is opened as a draft, or converted back to a draft                                           | **In Progress**               |
-| A PR is opened as ready, a draft is marked ready, or review is re-requested after Request changes | **Review**                    |
-| A push to an approved PR (while `main` dismisses stale approvals, even a nit fix)                 | **Review**, and re-request it |
-| A push of fixes for a Request changes review (`reviewDecision` is `CHANGES_REQUESTED`)            | **Review**, and re-request it |
-
-- Change the draft state with `gh pr ready` or `gh pr ready --undo` and move the card in the same step. A click on github.com leaves the card where it was. Name the move when you ask to open the PR, because the user's request for the action covers it.
-- The board is project 1076. Get the Status option IDs with `gh project field-list 1076 --owner equinor --format json` and set the status with `gh project item-edit`. A new PR's card appears a few seconds after it opens, so tell the user if it has not appeared after a minute. Set the status, read it back, and set it again if it shows something else.
-- This needs the `project` scope on the user's `gh` login (`gh auth refresh -s project`). If `gh project` fails for lack of it, ask the user to run that.
-- A PR opened without an agent has no status. If its author opened it on github.com, they set the status themselves: **In Progress** for a draft, **Review** when it is ready. If it comes from someone outside the core team, whoever picks it up adds themselves as its reviewer and moves it to **Review**. Bot PRs (Dependabot, release) stay in No Status and follow their own routines.
+- The user's request for a review covers putting it in as a pending review. Submit it only when the user asks you to and names the type, Comment or Request changes. Never approve, except a Dependabot PR after an explicit go-ahead ([`DEPENDABOT_DUTY.md`](./documentation/agent-instructions/DEPENDABOT_DUTY.md)).
+- When the user says they are reviewing a PR, add them as its reviewer as [`PR_REVIEWS.md`](./documentation/agent-instructions/PR_REVIEWS.md) § Claim the PR and the labels says.
+- After every push, draft or ready change and review re-request on your own PR, go through [`PR_REVIEWS.md`](./documentation/agent-instructions/PR_REVIEWS.md) § After every push.
 
 ## Git Workflow
 
@@ -531,7 +509,7 @@ The board does not give a new PR a status, move it between draft and ready, or m
 - Creating branches
 - Creating or editing PRs or issues with `gh`
 
-The `gh` edits that § PR Reviews and the Project Board names (a pending review, submitting it when the user asks, claiming a PR as its reviewer, the draft state and the card) are covered by the user's request for them.
+The `gh` edits that § PR Reviews and the Project Board and [`PR_REVIEWS.md`](./documentation/agent-instructions/PR_REVIEWS.md) name (a pending review, submitting it when the user asks, claiming a PR as its reviewer, the draft state and the card) are covered by the user's request for them.
 
 **Never assume these actions are okay.** Even for small changes, always confirm with the user first. Example: "Ready to commit. Should I proceed?"
 
