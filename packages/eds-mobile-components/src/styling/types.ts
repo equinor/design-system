@@ -24,7 +24,7 @@ export type Color =
     | (string & {}); // Allows resolved theme colors (strings) while preserving autocomplete for named colors
 
 export type ColorScheme = "light" | "dark";
-export type Density = "comfortable" | "spacious";
+export type Density = "comfortable" | "spacious" | "relaxed";
 
 export type TypographyVariantGroupMap = {
     paragraph: "body_short" | "body_long" | "overline" | "caption";
