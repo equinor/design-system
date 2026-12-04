@@ -22,9 +22,10 @@
  *    every token in the variant has to be named by the DTCG export, so a
  *    new or renamed set stops the run instead of shipping unreviewed
  *  - values are checked by `$type`: a colour is hex, a dimension, font
- *    size, line height, font weight or number is a finite number, a font
- *    family is a plain string, and a shadow is a list of layers with
- *    plain numbers and a hex colour. A unit string like '16px' or a
+ *    size, line height, font weight, number or duration is a finite
+ *    number (a duration in milliseconds), a font family is a plain
+ *    string, and a shadow is a list of layers with plain numbers and a
+ *    hex colour. A unit string like '16px' or '150ms', or a
  *    formula like 'pow(2, 3)' means the platform did not evaluate the
  *    token
  *
@@ -86,6 +87,8 @@ const NUMBER_TYPES = new Set([
   'lineHeight',
   'fontWeight',
   'number',
+  // milliseconds: the export writes '150ms' as 150
+  'duration',
 ])
 const STRING_TYPES = new Set(['fontFamily', 'text'])
 

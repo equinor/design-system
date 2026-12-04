@@ -40,6 +40,7 @@ const dtcgFixture = (): Record<string, Json> => ({
     'corner-radius': { rounded: token('dimension') },
     spacing: { '2xl': token('dimension'), md: token('dimension') },
     elevation: { high: token('shadow') },
+    duration: { short: token('duration') },
   },
   'density/compact.json': {
     density: { spacing: { '2xl': token('dimension'), md: token('dimension') } },
@@ -72,6 +73,7 @@ const themeFixture = (scheme: 'light' | 'dark', density: string): Json => ({
   spacing: density === 'compact' ? { '2xl': 24, md: 8 } : { '2xl': 32, md: 12 },
   // `elevation` is a name two sets share, and both arrive in the one tree
   elevation: { ambient: '#0000001f', high: [layer] },
+  duration: { short: 150 },
   density: {
     spacing:
       density === 'compact' ? { '2xl': 24, md: 8 } : { '2xl': 32, md: 12 },
@@ -212,6 +214,11 @@ describe('build-ts-modules', () => {
       )
     })
 
+    it('publishes a duration as milliseconds', () => {
+      run()
+      expect(read('light-comfortable.ts')).toContain('short: 150')
+    })
+
     it('publishes only the tokens of the semantic set', () => {
       run()
       const file = read('light-comfortable.ts')
@@ -302,6 +309,13 @@ describe('build-ts-modules', () => {
       failsWith('ratio.double: expected a finite number, got "pow(2, 3)"')
     })
 
+    it('fails on a duration that is a unit string', () => {
+      writeExport((theme) => {
+        ;(theme.duration as Json).short = '150ms'
+      })
+      failsWith('duration.short: expected a finite number, got "150ms"')
+    })
+
     it('fails on a shadow layer with a unit string for a number', () => {
       writeExport((theme) => {
         ;((theme.elevation as Json).high as Json[])[0].blur = '8px'
@@ -343,12 +357,12 @@ describe('build-ts-modules', () => {
     it('fails on a token with a $type no check covers', () => {
       write(
         path.join(dirs.dtcg, 'timing/default.json'),
-        JSON.stringify({ timing: { fast: token('duration') } }),
+        JSON.stringify({ timing: { ease: token('cubicBezier') } }),
       )
       writeExport((theme) => {
-        theme.timing = { fast: '200ms' }
+        theme.timing = { ease: [0.42, 0, 0.58, 1] }
       })
-      failsWith('timing.fast: unknown $type "duration"')
+      failsWith('timing.ease: unknown $type "cubicBezier"')
     })
 
     it('fails on a group no DTCG set contains', () => {
