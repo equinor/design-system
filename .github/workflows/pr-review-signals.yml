@@ -1,11 +1,17 @@
-# Marks who owns a PR and whether a reviewer has left comments for the author.
+# Marks who owns a PR and whose turn it is after a review.
 #
-# - When a PR is opened, the author is assigned.
+# - When a PR is opened, the author is assigned. It gets no label: nothing has
+#   been reviewed yet.
 # - When someone other than the author submits a Comment or Request changes
 #   review, the PR gets the `awaiting author` label. Approvals do not add it,
 #   because nits on an approval are optional.
-# - When new commits are pushed, the author re-requests review, or someone
-#   approves while no Request changes is still open, the label is removed.
+# - When new commits are pushed or the author re-requests review, and the PR
+#   has `awaiting author`, the label is swapped for `awaiting reviewer`. Draft
+#   PRs do not get `awaiting reviewer`.
+# - When someone approves while no Request changes is still open, `awaiting
+#   author` is removed.
+# - When someone other than the author submits any review, `awaiting reviewer`
+#   is removed.
 #
 # Uses only the built-in token (pull-requests: write), so it needs no secret.
 # It never checks out or runs code from the PR. Bot PRs and PRs from forks are
@@ -13,8 +19,9 @@
 # own routines (see documentation/agent-instructions/PR_REVIEWS.md § The board).
 #
 # Known limits: a reply in a review thread counts as a Comment review, and a
-# merge of `main` or "Update branch" counts as a push, so the label can be set
-# or cleared when it should not be. The event payload cannot tell these apart.
+# merge of `main` or "Update branch" counts as a push, and a push or an approval
+# from a bot account counts like a person's, so a label can be set or cleared
+# when it should not be. The event payload cannot tell these apart.
 name: PR review signals
 on:
   pull_request:
@@ -58,11 +65,13 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" -f "labels[]=awaiting author"
 
-  # Runs when the label is on and one of three things happens: new commits are
-  # pushed, the author re-requests review (a reviewer claiming the PR does not
-  # count), or a review is approved. GitHub does not let anyone approve their
-  # own PR, so no author check is needed for the approval. An open Request
-  # changes outranks an approval, which the first step checks.
+  # Runs when `awaiting author` is on and one of three things happens: new
+  # commits are pushed, the author re-requests review (a reviewer claiming the
+  # PR does not count), or a review is approved. GitHub does not let anyone
+  # approve their own PR, so no author check is needed for the approval. An open
+  # Request changes outranks an approval, which the first step checks. On a push
+  # or a re-request the PR then waits for a reviewer, so the last step adds
+  # `awaiting reviewer`.
   remove-awaiting-author:
     if: >-
       github.event.pull_request.user.type != 'Bot' &&
@@ -107,6 +116,44 @@ jobs:
         # the rest get a 404, which means the label is already gone.
         run: |
           if ! out=$(gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels/awaiting%20author" 2>&1); then
+            case "$out" in
+              *"Label does not exist"*) echo "The label was already removed." ;;
+              *) echo "$out"; exit 1 ;;
+            esac
+          fi
+
+      # Only after a push or a re-request. An approval ends the round instead,
+      # and a draft is not waiting for a reviewer.
+      - name: Add the awaiting reviewer label
+        if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" -f "labels[]=awaiting reviewer"
+
+  # Any review by someone other than the author answers the author, so the PR
+  # no longer waits for a reviewer. A Comment or Request changes review also
+  # adds `awaiting author` in the job above.
+  remove-awaiting-reviewer:
+    if: >-
+      github.event_name == 'pull_request_review' &&
+      github.event.pull_request.user.type != 'Bot' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.review.user.type != 'Bot' &&
+      github.event.review.user.login != github.event.pull_request.user.login &&
+      contains(github.event.pull_request.labels.*.name, 'awaiting reviewer')
+    permissions:
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove the awaiting reviewer label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        # Two reviews close together can start more than one run with the label
+        # still in the payload. The first removes it and the rest get a 404.
+        run: |
+          if ! out=$(gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels/awaiting%20reviewer" 2>&1); then
             case "$out" in
               *"Label does not exist"*) echo "The label was already removed." ;;
               *) echo "$out"; exit 1 ;;
