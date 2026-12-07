@@ -11,6 +11,7 @@ import {
     darkColorToken,
     lightColorToken,
     spaciousSpacingToken,
+    typographyToken,
 } from "../../styling/tokens";
 import { EDSProvider } from "./index";
 
@@ -112,6 +113,7 @@ describe("EDSProvider", () => {
                 expect.objectContaining({
                     colors: lightColorToken,
                     spacing: comfortableSpacingToken,
+                    typography: typographyToken,
                     theme: lightCompactTheme,
                 })
             );
