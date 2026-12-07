@@ -15,10 +15,17 @@ type SampleProps = {
 
 function Sample({ label, style }: SampleProps) {
     const styles = useStyles(themeStyles);
+    const { theme } = useToken();
 
     return (
         <View style={styles.sampleWrap}>
-            <View style={[styles.sample, style]} />
+            <View
+                style={[
+                    styles.sample,
+                    { backgroundColor: theme.background.surface },
+                    style,
+                ]}
+            />
             <Typography size="sm">{label}</Typography>
         </View>
     );
@@ -32,15 +39,28 @@ export default function ElevationScreen() {
         <ScrollView contentInsetAdjustmentBehavior="automatic">
             <Section>
                 <Typography>
-                    Elevation lifts a surface above the page with a shadow.
-                    There are two levels, low and high. Each is a boxShadow
-                    string in the theme tokens (token.theme.elevation), and
-                    React Native draws it as it is.
+                    Elevation is a design token, not a component, so there is
+                    nothing to import. It lifts a surface above the page with
+                    a shadow. There are two levels, low and high. Read the
+                    boxShadow string from token.theme.elevation and set it in
+                    a View&apos;s style, and React Native draws it as it is.
+                </Typography>
+                <Typography>
+                    Use it for UI that floats above the page, such as menus,
+                    popovers and dialogs. For cards and banners on the canvas,
+                    use a border instead.
                 </Typography>
             </Section>
 
             <Section title="Levels" />
-            <View style={styles.row}>
+            {/* The new background tokens, so the shadows sit on the canvas and
+                the surface colour they are designed for. */}
+            <View
+                style={[
+                    styles.stage,
+                    { backgroundColor: theme.background.canvas },
+                ]}
+            >
                 <Sample label="None" />
                 <Sample
                     label="Low"
@@ -54,8 +74,9 @@ export default function ElevationScreen() {
 
             <Section>
                 <Typography size="sm" style={styles.note}>
-                    The shadows are black with a low opacity, so they are hard
-                    to see on a dark background.
+                    In dark mode the surface is darker than the canvas, so a
+                    floating element stands out mainly by its fill. The shadow
+                    adds only a faint halo.
                 </Typography>
             </Section>
         </ScrollView>
@@ -63,10 +84,11 @@ export default function ElevationScreen() {
 }
 
 const themeStyles = EDSStyleSheet.create((token) => ({
-    row: {
+    stage: {
         flexDirection: "row",
         justifyContent: "space-between",
         paddingHorizontal: token.spacing.spacing.inset.xl.horizontal,
+        paddingVertical: token.spacing.spacing.vertical.xl,
     },
     sampleWrap: {
         alignItems: "center",
@@ -76,7 +98,6 @@ const themeStyles = EDSStyleSheet.create((token) => ({
         width: 96,
         height: 96,
         borderRadius: token.geometry.border.elementBorderRadius,
-        backgroundColor: token.colors.bg.neutral.surface,
     },
     note: {
         color: token.colors.text.neutral.subtle,
