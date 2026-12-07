@@ -1385,7 +1385,7 @@
         }
       },
       "focus": {
-        "$value": "{info.7}",
+        "$value": "{info.9}",
         "$type": "color",
         "$extensions": {
           "com.figma": {
