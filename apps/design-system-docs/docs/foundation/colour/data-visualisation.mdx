@@ -4,6 +4,10 @@ hide_title: true
 description: Choose chart colours from the data-visualization tokens, pick a step for each mark, and check contrast in light and dark.
 ---
 
+import {
+  CategoricalObjectDiagram,
+  CategoricalObjectStates,
+} from '@site/src/components/colour/CategoricalObjects'
 import DataVizPalette from '@site/src/components/colour/DataVizPalette'
 import DataVizStepSwap from '@site/src/components/colour/DataVizStepSwap'
 import {
@@ -12,15 +16,18 @@ import {
   LineChartExample,
 } from '@site/src/components/colour/DataVizExamples'
 
-Charts need more colours than an interface does, and they use them for a different job. The
-`data-visualization.*` tokens are a separate group for that job: they help a reader tell series apart
-and read an amount from a colour. No EDS component binds them, and they are not meant for buttons,
-banners or other interface elements. Token names below use Figma's dotted form;
+Charts need more colours than an interface does, and they use them for a different job: telling
+series apart and reading an amount from a colour. The `data-visualization.*` tokens are a separate
+group for that job. No EDS component binds them, and they are not for buttons, banners or other
+interface elements, apart from the one exception in
+[Categorical colours on interactive objects](#categorical-colours-on-interactive-objects). Token names
+below use Figma's dotted form;
 [Getting Started](./getting_started.mdx#one-name-in-figma-css-and-typescript) shows the CSS and
 TypeScript forms.
 
 Place charts on `background.surface`. Every contrast figure on this page is measured against it, in
-both colour schemes.
+both colour schemes. Most values change between light and dark (56 of 66), so use the tokens rather
+than the values of one scheme.
 
 ## Choose a group
 
@@ -40,99 +47,66 @@ for a category or for an amount.
 ## Categorical colours
 
 There are ten categorical hues, `cat.1` to `cat.10`, with five steps each. Use the hues to tell series
-apart. Use the steps within one hue when a single series needs more than one shade, for example a
-forecast next to the measured values, or a selected bar among the others.
+apart, and the steps of one hue when a series needs more than one shade, such as a forecast next to
+the measured values.
 
 ### What the step numbers mean
 
-Compare the light and dark columns in the table below. In light, step 1 is a pale tint and step 5 is
-almost black. In dark it is the other way round: step 1 is a deep shade and step 5 is pale. In both
-schemes, step 1 is the quietest step, sitting closest to the colour of the page, and step 5 is the one
-that stands out most.
-
-A step number therefore describes how strongly a colour stands out from the background. When this
-page says "use step 1 for a tint behind the plot area", you get a tint that stays in the background in
-both schemes, and "use step 5 for the one mark that must stand out" gives a mark that stands out in
-both.
+A step number says how far a colour sits from the background. In light, step 1 is a pale tint and
+step 5 a dark shade, and in dark it is the other way round. In both schemes step 1 sits closest to the
+page and step 5 stands out most, so "step 1 for a tint behind the plot area" gives a quiet tint in
+light and in dark.
 
 <DataVizStepSwap />
 
-Step 3 is the base colour of each hue and has the same value in both schemes. The other four steps
-are generated from it, separately for each scheme: each one moves the base colour part of the way
-towards white or towards black in lightness, and reduces its chroma in proportion to the move. In
-light, steps 1 and 2 move towards white and steps 4 and 5 towards black, and in dark the directions
-are the other way round. The distances are set per scheme, so the dark ramp is not the light ramp in
-reverse: the pale tint at step 5 in dark is darker than step 1 in light, for example. The interface
-colours also give each step a role and set its values per scheme, as
-[the palette](./palette.mdx#what-the-step-numbers-mean) explains.
-
-Because step 3 looks the same in both schemes, it does not stand out equally in both. In row 3 of the
-table, the dark teal of `cat.1` (the first swatch) is strong on the light surface and almost
-disappears on the dark one, and the yellow of `cat.2` (the second swatch) does the opposite.
-[Contrast](#contrast) lists the hues this affects.
+Step 3, the base colour of each hue, has the same value in both schemes, and the other steps are
+generated from it for each scheme, as [the palette](./palette.mdx#data-visualisation) describes.
+Because it does not change, step 3 does not stand out equally in both: the dark teal of `cat.1` is
+strong on the light surface and almost disappears on the dark one, and the yellow of `cat.2` does the
+opposite. [Contrast](#contrast) lists the hues this affects.
 
 ### Which step to use
 
 | Step | Use it for | Why |
 | --- | --- | --- |
-| 1 | Decorative areas that carry no meaning, such as a hover background or a tint behind the plot area | Closest to the background, and below 3:1 for every hue in both schemes |
-| 2 | Bands that carry meaning, such as a target range or an uncertainty band, always with a label; filled marks that should step back, such as the other bars when one is selected. Not for lines or points | Reaches 3:1 for none of the 10 hues in light and for 2 of 10 in dark, so it needs a label |
-| 3 | The default colour for bars, areas and other filled marks | The anchor of the hue, the same in both schemes |
-| 4 | Lines, points and a series that should stand out | Reaches 3:1 for every hue in both schemes |
-| 5 | The one line or mark that has to stand out most, such as a target series | Furthest from the background in both schemes. Not for several series at once: at step 5 most of the first five hues look alike |
-
-Where a hue is too weak in a scheme at the step it is used for, make its values available as text as
-well: direct labels, a tooltip or a data table. [Contrast](#contrast) lists those hues.
+| 1 | Tints that carry no meaning on their own, such as a hover background, a tint behind the plot area or the fill of an [interactive object](#categorical-colours-on-interactive-objects) | Closest to the background, and below 3:1 for every hue |
+| 2 | Bands that carry meaning, such as a target range or an uncertainty band, always with a label, and the other bars when one is selected. Not for lines or points | Below 3:1 for nearly every hue, so it needs a label |
+| 3 | The default colour for bars, areas and other filled marks | The base colour of the hue |
+| 4 | Lines, points and a series that should stand out | Reaches 3:1 for every hue |
+| 5 | The one line or mark that has to stand out most, such as a target series | Furthest from the background. At step 5 most of the first five hues look alike, so use it for one series at a time |
 
 ### Series order and how many series
 
 Assign hues in token order, starting at `cat.1`, and keep each series on the same hue when a filter
 changes what the chart shows.
 
-Colour alone tells up to five series apart. `cat.1` to `cat.5` at step 3 stay distinguishable with
-normal colour vision and with the three common forms of colour blindness (protanopia, deuteranopia
-and tritanopia). Step 3 has the same values in both schemes, so this is true in light and dark.
+Colour alone tells up to five series apart: `cat.1` to `cat.5` at step 3 stay distinguishable in both
+schemes, with normal colour vision and with protanopia, deuteranopia and tritanopia, the three common
+forms of colour blindness. From the sixth hue, pairs start to look alike. Pink `cat.4` and purple
+`cat.6` are close even with full colour vision, and `cat.1` and `cat.7` (dark teal and red) and
+`cat.4` and `cat.8` (pink and green-teal) merge for readers with red or green colour blindness. A
+chart with six or more series therefore needs a second cue for each series, as
+[Second cues and values as text](#second-cues-and-values-as-text) describes.
 
-From six series, add a second cue. Pairs start to look alike from the sixth hue: pink `cat.4` and
-purple `cat.6` are close even with full colour vision, and at seven and eight hues, `cat.1` and
-`cat.7` (dark teal and red) and `cat.4` and `cat.8` (pink and green-teal) merge for readers with red
-or green colour blindness. No set of eight hues can be told apart by colour alone. A chart with six or
-more series can still use all ten hues if each series also has one of these:
-
-- A direct label at the end of the line or on the bar, instead of only a legend
-- A marker shape or a line dash
-- A place in an "Other" group, for the smallest series
-
-These results come from simulating colour blindness with the model by Machado, Oliveira and
-Fernandes (2009). The check in the EDS palette generator uses the same model.
+These results come from simulating colour blindness with the model by Machado, Oliveira and Fernandes
+(2009). The check in the EDS palette generator uses the same model.
 
 ## Sequential and diverging colours
 
-Sequential and diverging ramps follow the same rule as the categorical steps: the distance from the
-background carries the meaning. In both schemes `seq.1` sits closest to the background and stands for
-the lowest values, and `seq.7` sits furthest from it and stands for the highest. In the diverging ramp
-the midpoint `div.5` sits closest to the background and stands for no difference, and the two ends,
-the blue `div.1` and the orange `div.9`, sit furthest from it.
-
-Like the categorical steps, these two ramps are generated separately for each scheme, so the dark
-values are not the light values in reverse order.
+In the sequential and diverging ramps, as in the categorical steps, the distance from the background
+carries the meaning. `seq.1` sits closest to the background and stands for the lowest values, and
+`seq.7` sits furthest from it and stands for the highest. In the diverging ramp the midpoint `div.5`
+sits closest and stands for no difference, and the two ends, the blue `div.1` and the orange `div.9`,
+sit furthest from it.
 
 The low end of the sequential ramp and the middle of the diverging ramp are close to invisible on the
-surface, especially in dark, where `seq.1` and `div.4` to `div.6` score APCA Lc 0. That is intended,
-because low values and values near the midpoint should recede in a heatmap or a map. The contrast goal
-for chart marks therefore does not apply to cells in a sequential or diverging fill. A reader still has
-to tell "low", "zero" and "no data" apart:
+surface, especially in dark, where `seq.1` and `div.4` to `div.6` score APCA Lc 0. That is intended:
+low values and values near the midpoint should recede in a heatmap or a map, so the contrast goal for
+chart marks does not apply to these cells. A reader still has to tell "low", "zero" and "no data"
+apart:
 
 - Give cells at the low end or the midpoint a thin border, so that their shape stays visible.
 - Show missing data with its own pattern or label, never with the low-end colour.
-- Make exact values available another way: labels, a tooltip or a table.
-
-## Light and dark
-
-Most data-visualisation values change between schemes: 56 of the 66 values are different, and only
-the categorical step 3 values stay the same. A chart keeps its meaning when the scheme changes,
-because each step keeps its position relative to the background, but it does not keep its exact
-colours. Check every chart in both schemes, and use the tokens rather than the values of one scheme.
 
 ## Contrast
 
@@ -156,15 +130,12 @@ Measured against `background.surface`:
 | 4 | 10 of 10 hues | 61 to 101 | 10 of 10 hues | 36 to 88 |
 | 5 | 10 of 10 hues | 87 to 105 | 10 of 10 hues | 67 to 98 |
 
-Many of the generated categorical steps lie outside sRGB. The figures above are for their sRGB
-values, with chroma reduced at the same lightness and hue as in the TypeScript tokens. A browser that
-clips the colour, or a wide-gamut screen that shows it unchanged, gives a slightly different Lc, so
-treat the ranges as approximate. The counts of hues that reach 3:1 and the list below are the same
-either way. The contrast check that runs on every token release reports each step 3 and step 4
-that misses these goals.
+The Lc ranges are approximate. Many generated steps lie outside sRGB, and these figures are for the
+sRGB values in the TypeScript tokens, which a browser or a wide-gamut screen can show slightly
+differently. The counts of hues that reach 3:1, and the list below, are the same either way.
 
-These hues miss the minimum or the goal at the step they are used for. Make their values available as
-text as well, with direct labels, a tooltip or a data table:
+These hues miss the minimum or the goal at the step they are used for, so give their values as text
+as well ([Second cues and values as text](#second-cues-and-values-as-text)):
 
 | Use | Light | Dark |
 | --- | --- | --- |
@@ -172,64 +143,100 @@ text as well, with direct labels, a tooltip or a data table:
 | Step 3 fills, above 3:1 but below Lc 30 | none | `cat.6` (Lc 22), `cat.7` (Lc 20) |
 | Step 4 lines, below Lc 45 | none | `cat.1` (Lc 36) |
 
-In dark the two measures disagree more than in light. `cat.7.3` reaches 3.13:1 but only Lc 20, so it
-passes the minimum while still looking faint on the dark surface.
+The contrast check that runs on every token release reports each hue that misses these goals.
 
 ### Text in charts
 
-Use the `text.*` tokens for axis labels, data labels and legends. The `data-visualization.*` values
-are tuned for marks and do not reach the contrast text needs on every step. When a data label sits on
-a coloured bar, check its contrast against the bar rather than against the surface.
+Use the `text.*` tokens for axis labels, data labels and legends, because the `data-visualization.*`
+values are tuned for marks and do not reach the contrast text needs on every step. When a data label
+sits on a coloured bar, check its contrast against the bar rather than against the surface.
 
-### Colour is not the only cue
+## Second cues and values as text
 
-Some readers cannot tell certain hues apart, and screenshots and printouts can lose colour. Pair
-colour with a second cue: direct labels, marker shapes, line dashes, or a table with the same data.
-The [accessibility foundation](../accessibility.md#colour) covers the general rule.
+Some readers cannot tell certain hues apart, and screenshots and printouts can lose colour. The
+[accessibility foundation](../accessibility.md#colour) covers the general rule. In charts:
 
-## Solid colours only
+- From six series, give each series a second cue as well as its hue: a direct label at the end of the
+  line or on the bar instead of only a legend, a marker shape or a line dash. The smallest series can
+  go into an "Other" group instead. With fewer series, a second cue still helps readers of a
+  screenshot or a printout.
+- Where a hue misses the minimum or the goal at the step it is used for, give its values as text:
+  direct labels, a tooltip or a data table. [Contrast](#contrast) lists these hues.
+- Where a reader needs exact values from a sequential or diverging fill, give them as labels, a
+  tooltip or a table.
 
-Use the data-visualisation colours as they are, without opacity. A see-through mark has no fixed
-contrast, because its colour depends on whatever is behind it, so it cannot be checked against the
-goals above. The rest of the EDS colour scale follows the same rule. Instead of transparency:
+## Transparency
 
-- For a target range or an uncertainty band, use step 2 of the same hue, drawn behind the data, with a
-  label.
-- To fade the other bars or areas when one is selected, switch them to step 2. Lines are not faded:
-  show or hide them instead.
+Use the data-visualisation colours as they are, without opacity. A see-through mark takes the colour
+of whatever is behind it, so its contrast cannot be checked against the goals above. Instead of
+transparency:
+
+- For a band, or for the other bars when one is selected, use step 2 of the same hue, as
+  [Which step to use](#which-step-to-use) describes. Show or hide lines instead of fading them.
 - For overlapping areas, use stacked areas, lines or small multiples.
 - For dense scatter plots, use smaller or hollow markers, or group the points into bins.
+
+## Categorical colours on interactive objects
+
+A product can show the same data category in a chart and on an object that people can hover and
+press, such as a chip, a badge or a node in a diagram. Such an object may use the hue of its category,
+so that the reader connects the two. Use the hue only for a category that the product also shows
+elsewhere in that hue. An object that shows a status, such as an error or a success, uses the
+semantic tone tokens, as [the usage page](./usage.mdx#choose-a-tone) describes.
+
+Each state takes its colours from `cat.N`, where `N` is the number of the category:
+
+| State | Fill | Border | Text and icon |
+| --- | --- | --- | --- |
+| `default` | `cat.N.1` | `cat.N.4` | `text.primary`, `icon.primary` |
+| `hover` | `cat.N.2` | `cat.N.4` | `text.primary`, `icon.primary` |
+| `pressed` | `cat.N.2` | `cat.N.5` | `text.primary`, `icon.primary` |
+| `disabled` | `background.interactive.disabled` | `border.interactive.disabled` | `text.interactive.disabled`, `icon.interactive.disabled` |
+
+Hover and pressed share the step 2 fill, and the step 5 border tells pressed apart from hover. Focus
+adds the focus ring, as on every other control
+([Focus and disabled](./usage.mdx#focus-and-disabled)). In an influence diagram, where each object
+type has its own shape and hue, the states look like this:
+
+<CategoricalObjectStates />
+
+Steps 1 and 2 sit too close to the background to identify the object on their own, so the step 4
+border and the label do that. Both reach their minimum on every hue in both schemes: `text.primary`
+and `icon.primary` reach 4.5:1 on steps 1 and 2, and the step 4 border reaches 3:1 against
+`background.canvas` and `background.surface`. Step 3 is not used, because on some hues neither
+`text.primary` nor `text.inverted` reaches 4.5:1 on it.
+
+In the diagram below, hover over the objects, press them and move through them with the Tab key.
+It follows the colour scheme of the site.
+
+<CategoricalObjectDiagram />
 
 ## Examples
 
 The three charts below use only the tokens and rules on this page. The field names are Equinor
-production fields, but every number is random example data with no connection to the production
-of these fields.
-Switch the site between light and dark to see each chart in both schemes.
+production fields, but every number is random example data. Switch the site between light and dark
+to see each chart in both schemes.
 
 ### Several wells in one line chart
 
 Gas rate, water rate and cumulative gas for six wells in three fields. Select the wells to show with
-the checkboxes. Each measure has its own panel and its own scale, and the panels share one time axis.
-Putting the three measures on one plot would need three y-axes, and lines on different scales cannot
-be compared with each other.
+the checkboxes. Each measure has its own panel and its own scale, and the panels share one time axis,
+because lines on different scales cannot be compared on one plot.
 
-Each well keeps its hue (`cat.1` to `cat.6`, step 4) in every panel, and keeps it when wells are
-selected or cleared. Each well also has its own marker shape and a label at the end of its line.
-Up to five wells, colour alone tells them apart. Select the sixth, and the shapes and labels do that
-job. The end labels also cover `cat.1` in dark, where its step 4 is below the goal for lines. Move
-the pointer over the chart, or focus it and use the arrow keys, to read all selected wells at one
-date.
+Each well keeps its hue (`cat.1` to `cat.6`, step 4) in every panel and when wells are selected or
+cleared. Each well also has its own marker shape and a label at the end of its line. These tell the
+wells apart once the sixth is selected, and they cover `cat.1` in dark, where step 4 is below the goal
+for lines. Move the pointer over the chart, or focus it and use the arrow keys, to read all selected
+wells at one date.
 
 <LineChartExample />
 
 ### Production by field in a stacked bar chart
 
-Four fields per month, in step 3 with a 2px gap between the segments. Some of these hues are weak in
-one of the schemes (`cat.2` and `cat.3` in light, `cat.1` in dark), so the tooltip and the data table give
-every value as text. Select a field to bring it forward, and the other fields fade to
-step 2. The plan line uses a text
-colour, because it is a reference and not data.
+Four fields per month, in step 3 with a 2px gap between the segments. `cat.2` and `cat.3` are weak in
+light and `cat.1` in dark, so the tooltip and the data table give every value as text. Select a field
+to bring it forward, and the other fields fade to step 2. The plan line uses a text colour, because it
+is a reference and not data.
 
 <BarChartExample />
 
@@ -249,14 +256,17 @@ To compare amounts, a bar chart is easier to read.
 - Choose the group from the data before choosing any colours.
 - Keep a series on the same hue when a filter changes the chart.
 - Add a second cue as soon as a chart has six or more series.
+- Give the values as text for the hues that miss the contrast goals.
+- Give an object that shows a data category the colours for each state in [Categorical colours on interactive objects](#categorical-colours-on-interactive-objects).
 - Check every chart in light and dark.
 
 :::
 
 :::danger **Don't**
 
-- Use `data-visualization.*` for interface elements such as buttons, banners or status badges. Use the semantic tone tokens for those.
-- Use step 1 for anything that carries meaning, or step 1 or 2 for a line or a point.
+- Use `data-visualization.*` for buttons, banners, status badges or other interface elements. Use the semantic tone tokens for those. Objects that show a data category are the one exception.
+- Let step 1 carry a meaning on its own, or use step 1 or 2 for a line or a point.
+- Use step 3 for the fill of an interactive object.
 - Use `data-visualization.*` for text.
 - Make the colours see-through with opacity.
 
@@ -266,5 +276,5 @@ To compare amounts, a bar chart is easier to read.
 
 - [Data visualisation](../datavisualisation.md) covers dashboards, layout and choosing a chart type.
 - [The palette](./palette.mdx#data-visualisation) shows how these values sit next to the main colour
-  scale.
+  scale and how they are made.
 - [Reference](./reference.mdx#data-visualisation) lists every value in both schemes.

@@ -23,6 +23,11 @@
  *
  * - `<text|icon>.on-<level>.<tone>` on the fill of the same level and
  *   tone, in every state of the interactive fills
+ * - `<text|icon>.on-default.<tone>` on `background.canvas` and
+ *   `background.surface`, where the usage page puts a toned foreground
+ *   with no fill behind it, as in the secondary and ghost buttons. Both
+ *   are measured, because the page names both and the canvas gives the
+ *   lower ratio in light
  * - `<text|icon>.primary`, `.secondary` and `.tertiary` on
  *   `background.surface`. The usage page also puts them on
  *   `background.canvas`, but EDS measures against the surface only, as
@@ -38,22 +43,16 @@
  * documented. The categorical resting border below is the one exception.
  *
  * The categorical colours, `data-visualization.cat.1` to `cat.10`, are
- * also used by components. Chip, Badge and diagram objects rest on step
- * 1, use step 2 for hover and pressed, and have a resting border in step
- * 4 (#5883, #5884). For each category, in both schemes, the run fails on:
+ * also used on objects that show a data category, such as chips, badges
+ * and diagram nodes. They rest on step 1, use step 2 for hover and
+ * pressed, have a resting border in step 4, and show `text.primary` and
+ * `icon.primary`, as `foundation/colour/data-visualisation.mdx`
+ * § Categorical colours on interactive objects prescribes (#5883,
+ * #5884). For each category, in both schemes, the run fails on:
  *
- * - text on step 1 and on step 2 below 4.5:1. A component shows either
- *   `text.primary` or `text.inverted` on a category, so the pair meets
- *   the minimum when one of the two does. The output names the
- *   foreground used: of the ones that meet the minimum, the one with the
- *   higher Lc, otherwise the one with the higher ratio. The target is
- *   Lc 60, marked "assumed" because neither the docs nor ADR-0016 give
- *   one for these pairs yet
- * - no single text colour reaching 4.5:1 on both step 1 and step 2. A
- *   component keeps its text colour from rest to hover, so a category
- *   where only `text.primary` passes on one step and only
- *   `text.inverted` on the other cannot be used, although each step
- *   passes on its own
+ * - `text.primary` on step 1 or step 2 below 4.5:1, and `icon.primary`
+ *   below 3:1. The target is Lc 60, marked "assumed" because neither the
+ *   docs nor ADR-0016 give one for these pairs
  * - step 4 below 3:1 against `background.canvas` and
  *   `background.surface`, the WCAG minimum for a border that identifies
  *   the component (1.4.11). It has no APCA target
@@ -119,8 +118,9 @@ const CATEGORIES = Array.from(
   { length: 10 },
   (_, index) => `data-visualization.cat.${index + 1}`,
 )
-/** The text colours a component can show on a categorical fill. */
-const CATEGORICAL_TEXT = ['text.primary', 'text.inverted']
+/** Where the docs prescribe the categorical pairs. */
+const CATEGORICAL_SOURCE =
+  'data-visualisation.mdx § Categorical colours on interactive objects'
 /** WCAG 2.1 AA 1.4.11 for a border that identifies a component. */
 const BORDER_MINIMUM = 3
 /** foundation/colour/data-visualisation.mdx § Contrast, reported only. */
@@ -180,38 +180,23 @@ const seenExceptions = new Set()
 
 for (const scheme of SCHEMES) {
   for (const pair of pairs) {
-    const foregroundName = pair.foregrounds.join(' or ')
+    const foreground = lookup(semanticByScheme[scheme], pair.foreground)
     const background = lookup(semanticByScheme[scheme], pair.background)
-    const key = `${scheme} ${foregroundName} on ${pair.background}`
+    const key = `${scheme} ${pair.foreground} on ${pair.background}`
     const exception = exceptionFor.get(key)
     if (exception !== undefined) seenExceptions.add(key)
-    const where = `${scheme.padEnd(5)}  ${foregroundName} on ${pair.background}`
+    const where = `${scheme.padEnd(5)}  ${pair.foreground} on ${pair.background}`
 
-    const candidates = pair.foregrounds.map((token) => ({
-      token,
-      value: lookup(semanticByScheme[scheme], token),
-    }))
     const problem =
-      candidates
-        .map(({ token, value }) => colourProblem(token, value, pair.source))
-        .find((found) => found !== undefined) ??
+      colourProblem(pair.foreground, foreground, pair.source) ??
       colourProblem(pair.background, background, pair.source)
     if (problem !== undefined) {
       failures.push(`${where}: ${problem}`)
       continue
     }
 
-    const measured = candidates.map((candidate) => ({
-      ...candidate,
-      ratio: wcagRatio(candidate.value, background),
-      lc: Math.abs(apcaContrast(candidate.value, background)),
-    }))
-    const {
-      token,
-      value: foreground,
-      ratio,
-      lc,
-    } = better(measured, pair.minimum)
+    const ratio = wcagRatio(foreground, background)
+    const lc = Math.abs(apcaContrast(foreground, background))
     const [level, targetLevel] = pair.goal
       ? ['goal', 'goal']
       : ['minimum', 'target']
@@ -219,16 +204,7 @@ for (const scheme of SCHEMES) {
       pair.target === null
         ? ''
         : ` (${targetLevel} Lc ${pair.target}${pair.assumed ? ', assumed' : ''})`
-    // With a choice of foregrounds, name the one measured and give the other
-    const used = measured.length > 1 ? `${token} ` : ''
-    const others = measured
-      .filter((other) => other.token !== token)
-      .map(
-        (other) =>
-          `  (other: ${other.token} ${other.value} ${other.ratio.toFixed(2)}:1, Lc ${other.lc.toFixed(1)})`,
-      )
-      .join('')
-    const line = `${where}  ${used}${foreground} on ${background}  ${ratio.toFixed(2)}:1 (${level} ${pair.minimum}:1)  Lc ${lc.toFixed(1)}${target}${others}`
+    const line = `${where}  ${foreground} on ${background}  ${ratio.toFixed(2)}:1 (${level} ${pair.minimum}:1)  Lc ${lc.toFixed(1)}${target}`
 
     if (pair.goal) {
       if (ratio < pair.minimum || (pair.target !== null && lc < pair.target))
@@ -247,44 +223,6 @@ for (const scheme of SCHEMES) {
   }
 }
 
-// One text colour has to work on both steps of a category, rest and hover.
-// A step that no text colour passes is already a failure above.
-for (const scheme of SCHEMES)
-  for (const category of CATEGORIES) {
-    const steps = [1, 2].map((step) => ({
-      name: `${category}.${step}`,
-      value: lookup(semanticByScheme[scheme], `${category}.${step}`),
-    }))
-    const options = CATEGORICAL_TEXT.map((token) => {
-      const value = lookup(semanticByScheme[scheme], token)
-      return {
-        token,
-        value,
-        ratios: steps.map((step) => ratioOrNull(value, step.value)),
-      }
-    })
-    const measurable = options.every(({ ratios }) =>
-      ratios.every((r) => r !== null),
-    )
-    if (!measurable) continue
-    const eachStepPasses = steps.every((_, index) =>
-      options.some(({ ratios }) => ratios[index] >= MINIMUM.text),
-    )
-    const shared = options.some(({ ratios }) =>
-      ratios.every((r) => r >= MINIMUM.text),
-    )
-    if (!eachStepPasses || shared) continue
-    const measured = options
-      .map(
-        ({ token, value, ratios }) =>
-          `${token} ${value} ${ratios.map((r) => `${r.toFixed(2)}:1`).join(' and ')}`,
-      )
-      .join(', ')
-    failures.push(
-      `${scheme.padEnd(5)}  text.primary or text.inverted on ${steps[0].name} and ${steps[1].name}: no single text colour reaches ${MINIMUM.text}:1 on both steps (${measured})`,
-    )
-  }
-
 for (const key of exceptionFor.keys())
   if (!seenExceptions.has(key))
     failures.push(
@@ -296,7 +234,7 @@ console.log(
   `check-contrast: ${documented.length} documented pairs, ${categorical.length} categorical data visualisation pairs and ${chartGoals.length} chart goals in ${SCHEMES.join(' and ')} (${checks} checks). Minimum: WCAG 2.1 AA, ${MINIMUM.text}:1 for text and ${MINIMUM.icon}:1 for icons. Target: APCA Lc ${BODY_TEXT_TARGET} for text.primary on the surface, Lc ${TARGET} otherwise, none for tertiary; "assumed" marks a target the docs and ADR-0016 do not give.`,
 )
 console.log(
-  `Categorical (#5883, #5884): text on steps 1 and 2 passes when text.primary or text.inverted reaches ${MINIMUM.text}:1, and one of them has to reach it on both steps, target Lc ${TARGET}; step 4 needs ${BORDER_MINIMUM}:1 against the canvas and the surface. Chart goals (data-visualisation.mdx § Contrast), reported only: step 3 ${CHART_GOAL.minimum}:1 and Lc ${CHART_GOAL.fill}, step 4 ${CHART_GOAL.minimum}:1 and Lc ${CHART_GOAL.line}, against the surface.`,
+  `Categorical (#5883, #5884, ${CATEGORICAL_SOURCE}): text.primary on steps 1 and 2 needs ${MINIMUM.text}:1 and icon.primary ${MINIMUM.icon}:1, target Lc ${TARGET}; step 4 needs ${BORDER_MINIMUM}:1 against the canvas and the surface. Chart goals (data-visualisation.mdx § Contrast), reported only: step 3 ${CHART_GOAL.minimum}:1 and Lc ${CHART_GOAL.fill}, step 4 ${CHART_GOAL.minimum}:1 and Lc ${CHART_GOAL.line}, against the surface.`,
 )
 
 if (excepted.length > 0) {
@@ -336,7 +274,7 @@ function documentedPairs() {
   const list = []
   const add = (kind, role, background, target, assumed) =>
     list.push({
-      foregrounds: [`${kind}.${role}`],
+      foreground: `${kind}.${role}`,
       background,
       minimum: MINIMUM[kind],
       target,
@@ -366,6 +304,9 @@ function documentedPairs() {
           TARGET,
           level !== 'emphasis',
         )
+      // A toned foreground with no fill behind it takes the default level
+      for (const background of ['background.canvas', 'background.surface'])
+        add(kind, `on-default.${tone}`, background, TARGET, true)
     }
 
     // Measured against the surface only (ADR-0016 Confirmation 5)
@@ -408,27 +349,28 @@ function documentedPairs() {
 }
 
 /**
- * The categorical colours as components use them (#5883, #5884): rest on
- * step 1, hover and pressed on step 2, the resting border in step 4.
+ * The categorical colours on objects that show a data category (#5883,
+ * #5884): text.primary and icon.primary on step 1 at rest and step 2 on
+ * hover and pressed, and the resting border in step 4.
  */
 function categoricalPairs() {
-  // No docs page lists these pairs yet, so only this script names them
-  const source = null
+  const source = CATEGORICAL_SOURCE
   const list = []
   for (const category of CATEGORIES) {
     for (const step of [1, 2])
-      list.push({
-        foregrounds: CATEGORICAL_TEXT,
-        background: `${category}.${step}`,
-        minimum: MINIMUM.text,
-        target: TARGET,
-        assumed: true,
-        goal: false,
-        source,
-      })
+      for (const kind of ['text', 'icon'])
+        list.push({
+          foreground: `${kind}.primary`,
+          background: `${category}.${step}`,
+          minimum: MINIMUM[kind],
+          target: TARGET,
+          assumed: true,
+          goal: false,
+          source,
+        })
     for (const background of ['background.canvas', 'background.surface'])
       list.push({
-        foregrounds: [`${category}.4`],
+        foreground: `${category}.4`,
         background,
         minimum: BORDER_MINIMUM,
         target: null,
@@ -448,7 +390,7 @@ function chartGoalPairs() {
       [3, CHART_GOAL.fill],
       [4, CHART_GOAL.line],
     ].map(([step, target]) => ({
-      foregrounds: [`${category}.${step}`],
+      foreground: `${category}.${step}`,
       background: 'background.surface',
       minimum: CHART_GOAL.minimum,
       target,
@@ -457,25 +399,6 @@ function chartGoalPairs() {
       source,
     })),
   )
-}
-
-/** The WCAG ratio, or null when either colour has no contrast value. */
-function ratioOrNull(foreground, background) {
-  const opaque = (value) => colourProblem('', value, null) === undefined
-  return opaque(foreground) && opaque(background)
-    ? wcagRatio(foreground, background)
-    : null
-}
-
-/**
- * Of the foregrounds that meet the minimum, the one with the higher Lc;
- * when none does, the one with the higher ratio, the closest to passing.
- */
-function better(measured, minimum) {
-  const passing = measured.filter(({ ratio }) => ratio >= minimum)
-  return passing.length > 0
-    ? passing.reduce((best, next) => (next.lc > best.lc ? next : best))
-    : measured.reduce((best, next) => (next.ratio > best.ratio ? next : best))
 }
 
 async function loadSemantic(scheme) {
