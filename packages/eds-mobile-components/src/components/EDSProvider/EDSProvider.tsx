@@ -27,12 +27,15 @@ export type EDSProviderProps = {
     /**
      * The density value to use for the components. You can configure the conditional for these yourself,
      * but an advised approach is to treat all screen widths below 576 as `comfortable`.
+     * `relaxed` is the loosest setting. Components that have not moved to the new tokens yet lay out as `spacious` in it.
      */
     density: Density;
 };
 
 export const EDSProvider = (props: PropsWithChildren<EDSProviderProps>) => {
     const spacingToken: SpacingToken = useMemo(() => {
+        // The old spacing has no relaxed set, so `relaxed` uses the spacious one.
+        // The theme token has its own relaxed set. A test pins this fallback.
         if (props.density === "comfortable") {
             return comfortableSpacingToken;
         }

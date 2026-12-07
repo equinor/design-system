@@ -18,7 +18,9 @@
  *   5. A NO_DEMO_SCREEN entry is no longer exported, or already has a registry
  *      entry, so the list stays honest.
  *
- * The registry `route` must be the lowercased component folder name.
+ * The registry `route` of a component must be the lowercased component folder
+ * name. A screen for a design token, such as Elevation, is not a component and
+ * has a route of its own: this script does not look for a folder for it.
  *
  * Run via `pnpm run check-screens:mobile`. Wired into the Checks workflow
  * when mobile files change.
