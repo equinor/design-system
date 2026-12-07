@@ -584,6 +584,8 @@
   --eds-weight-normal: var(--eds-primitives-weight-scale-normal);
 }
 :root {
+  --eds-primitives-duration-150: 150ms;
+  --eds-primitives-duration-200: 200ms;
   --eds-primitives-font-family-commitmono: CommitMono;
   --eds-primitives-font-family-equinor: Equinor;
   --eds-primitives-font-family-inter: Inter;
@@ -753,7 +755,7 @@
   --eds-border-interactive-danger-muted-hover: var(--eds-danger-5);
   --eds-border-interactive-danger-muted-pressed: var(--eds-danger-7);
   --eds-border-interactive-disabled: var(--eds-neutral-4);
-  --eds-border-interactive-focus: var(--eds-info-7);
+  --eds-border-interactive-focus: var(--eds-info-9);
   --eds-border-interactive-info-emphasis-default: var(--eds-info-9);
   --eds-border-interactive-info-emphasis-hover: var(--eds-info-10);
   --eds-border-interactive-info-emphasis-pressed: var(--eds-info-11);
@@ -869,6 +871,8 @@
   --eds-data-visualization-seq-5: var(--eds-dataviz-seq-5);
   --eds-data-visualization-seq-6: var(--eds-dataviz-seq-6);
   --eds-data-visualization-seq-7: var(--eds-dataviz-seq-7);
+  --eds-duration-medium: var(--eds-primitives-duration-200);
+  --eds-duration-short: var(--eds-primitives-duration-150);
   --eds-elevation-high: var(--eds-shadow-high-key-x) var(--eds-shadow-high-key-y) var(--eds-shadow-high-key-blur) var(--eds-shadow-high-key-spread) var(--eds-shadow-high-key-color), var(--eds-shadow-high-ambient-x) var(--eds-shadow-high-ambient-y) var(--eds-shadow-high-ambient-blur) var(--eds-shadow-high-ambient-spread) var(--eds-shadow-high-ambient-color);
   --eds-elevation-low: var(--eds-shadow-low-key-x) var(--eds-shadow-low-key-y) var(--eds-shadow-low-key-blur) var(--eds-shadow-low-key-spread) var(--eds-shadow-low-key-color), var(--eds-shadow-low-ambient-x) var(--eds-shadow-low-ambient-y) var(--eds-shadow-low-ambient-blur) var(--eds-shadow-low-ambient-spread) var(--eds-shadow-low-ambient-color);
   --eds-font-family-header: var(--eds-family-header);
