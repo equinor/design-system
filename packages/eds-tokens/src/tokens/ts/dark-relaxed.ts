@@ -157,7 +157,7 @@ export const theme = {
         },
       },
       disabled: '#2c2e30',
-      focus: '#2d8bc5',
+      focus: '#87cdff',
       info: {
         emphasis: {
           default: '#87cdff',
@@ -344,6 +344,10 @@ export const theme = {
       '6': '#5dd8e5',
       '7': '#acf3fb',
     },
+  },
+  duration: {
+    medium: 200,
+    short: 150,
   },
   elevation: {
     high: {
