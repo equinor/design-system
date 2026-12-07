@@ -8,7 +8,7 @@ import {
   generateSequentialScale,
   generateDivergingScale,
 } from '@/utils/dataviz'
-import { auditCategorical } from '@/utils/dataviz-a11y'
+import { CVD_MIN_DELTA_E, auditCategorical } from '@/utils/dataviz-a11y'
 import {
   DEFAULT_CATEGORICAL,
   DEFAULT_SEQUENTIAL,
@@ -237,21 +237,18 @@ export function DataVizPanel() {
                   label={audit.passesDeltaE ? 'OK' : 'LOW'}
                 />
               </span>
-              {audit.cvd.map((s) => {
-                const floor = categoricalCfg.minDeltaE * 0.6
-                return (
-                  <span
-                    key={s.type}
-                    className="flex items-center gap-1.5 text-secondary"
-                  >
-                    {s.type} (ΔE {s.minDeltaE.toFixed(3)})
-                    <Badge
-                      pass={s.minDeltaE >= floor}
-                      label={s.minDeltaE >= floor ? 'OK' : 'LOW'}
-                    />
-                  </span>
-                )
-              })}
+              {audit.cvd.map((s) => (
+                <span
+                  key={s.type}
+                  className="flex items-center gap-1.5 text-secondary"
+                >
+                  {s.type} (ΔE {s.minDeltaE.toFixed(3)})
+                  <Badge
+                    pass={s.minDeltaE >= CVD_MIN_DELTA_E}
+                    label={s.minDeltaE >= CVD_MIN_DELTA_E ? 'OK' : 'LOW'}
+                  />
+                </span>
+              ))}
             </div>
             {audit.failures.length > 0 && (
               <ul className="m-0 flex flex-col gap-1 pl-4 text-sm text-secondary">

@@ -18,33 +18,68 @@ export const CVD_DICHROMACIES = [
   'tritanopia',
 ] as const
 
+/** A 3×3 matrix, row by row, that maps linear RGB to linear RGB. */
+export type CVDMatrix = readonly [
+  readonly [number, number, number],
+  readonly [number, number, number],
+  readonly [number, number, number],
+]
+
+/** Relative luminance weights of linear sRGB (IEC 61966-2-1). */
+const LUMINANCE: CVDMatrix[number] = [0.2126, 0.7152, 0.0722]
+
 /**
- * SVG feColorMatrix values (4×5) for colour-vision-deficiency simulation.
- * Shared by the on-screen SVG filter (CVDFilter) and the numeric simulateCVD
- * below, so the preview and the headless accessibility scoring use identical
- * maths. Both apply the matrix to gamma-encoded sRGB, which is why the
- * filter sets color-interpolation-filters="sRGB".
+ * Colour-vision-deficiency simulation matrices, applied to linear RGB.
+ *
+ * The three dichromacies are the severity 1.0 matrices from Machado, Oliveira
+ * and Fernandes, "A Physiologically-based Model for Simulation of Color
+ * Vision Deficiency", IEEE Transactions on Visualization and Computer
+ * Graphics 15(6), 2009. The model is defined in linear RGB, so the matrices
+ * are applied to linear values, not to gamma-encoded sRGB.
+ *
+ * Achromatopsia is not part of that model. It is simulated as the relative
+ * luminance of the colour, also in linear RGB, so that every channel gets the
+ * same grey.
+ *
+ * The numeric check (simulateCVD) and the on-screen preview (CVDFilter) both
+ * use these matrices, so the preview shows what the check measures.
  */
-export const CVD_MATRICES: Record<Exclude<CVDType, 'none'>, string> = {
-  protanopia:
-    '0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0',
-  deuteranopia: '0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0',
-  tritanopia:
-    '0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0',
-  achromatopsia:
-    '0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0',
+export const CVD_MATRICES: Record<Exclude<CVDType, 'none'>, CVDMatrix> = {
+  protanopia: [
+    [0.152286, 1.052583, -0.204868],
+    [0.114503, 0.786281, 0.099216],
+    [-0.003882, -0.048116, 1.051998],
+  ],
+  deuteranopia: [
+    [0.367322, 0.860646, -0.227968],
+    [0.280085, 0.672501, 0.047413],
+    [-0.01182, 0.04294, 0.968881],
+  ],
+  tritanopia: [
+    [1.255528, -0.076749, -0.178779],
+    [-0.078411, 0.930809, 0.147602],
+    [0.004733, 0.691367, 0.3039],
+  ],
+  achromatopsia: [LUMINANCE, LUMINANCE, LUMINANCE],
 }
 
-function parseMatrix(values: string): number[] {
-  return values.trim().split(/\s+/).map(Number)
+/**
+ * The `values` of an SVG `feColorMatrix` (4×5, row by row) for a CVD type:
+ * the 3×3 matrix with no offset, and alpha passed through. The filter has to
+ * run with `color-interpolation-filters="linearRGB"` to match simulateCVD.
+ */
+export function cvdFilterValues(type: Exclude<CVDType, 'none'>): string {
+  const rows = CVD_MATRICES[type].map((row) => [...row, 0, 0].join(' '))
+  return [...rows, '0 0 0 1 0'].join('  ')
 }
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n))
 
 /**
  * Numerically simulate how a colour appears under a given CVD type, so
- * distinguishability can be scored without a DOM. Applies the same
- * feColorMatrix used for the on-screen SVG filter, in (gamma-encoded) sRGB.
+ * distinguishability can be scored without a DOM. The colour is clamped to
+ * sRGB, converted to linear RGB, multiplied by the type's matrix, clamped to
+ * 0–1 and converted back to sRGB.
  * @param input - Colour string (any colorjs.io-supported format)
  * @param type - CVD type; 'none' returns the input unchanged
  * @returns a hex string; the input unchanged for 'none' or on error
@@ -52,22 +87,18 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n))
 export function simulateCVD(input: string, type: CVDType): string {
   if (type === 'none') return input
   try {
-    const m = parseMatrix(CVD_MATRICES[type])
-    const [r, g, b] = new Color(input)
+    const srgb = new Color(input)
       .to('srgb')
-      .coords.map((c) => clamp01(c ?? 0))
-    // feColorMatrix rows: out = m[row*5+0]*r + *1*g + *2*b + *3*a + *4(offset).
-    // Alpha is fixed at 1, so the alpha column (index 3) drops out.
-    const apply = (row: number) =>
-      clamp01(
-        m[row * 5] * r +
-          m[row * 5 + 1] * g +
-          m[row * 5 + 2] * b +
-          m[row * 5 + 4],
-      )
-    const out = new Color('srgb', [apply(0), apply(1), apply(2)])
+      .coords.map((c) => clamp01(c ?? 0)) as [number, number, number]
+    const [r, g, b] = new Color('srgb', srgb)
+      .to('srgb-linear')
+      .coords.map((c) => c ?? 0)
+    const linear = CVD_MATRICES[type].map(([mr, mg, mb]) =>
+      clamp01(mr * r + mg * g + mb * b),
+    ) as [number, number, number]
+    const out = new Color('srgb-linear', linear).to('srgb')
     out.alpha = 1
-    return out.toString({ format: 'hex' })
+    return out.toString({ format: 'hex', collapse: false })
   } catch {
     return input
   }

@@ -25,9 +25,12 @@ export type CategoricalConfig = {
   chroma: number
   /** Minimum WCAG contrast ratio between the closest pair (default 3). */
   minContrastRatio: number
-  /** Minimum OKLab ΔE between any pair (default ~0.1). */
+  /** Minimum OKLab ΔE between any pair with normal vision (default 0.15). */
   minDeltaE: number
-  /** Enforce CVD-simulated separation (protan / deuter / tritan). */
+  /**
+   * Enforce CVD-simulated separation (protan / deuter / tritan), against the
+   * fixed floor `CVD_MIN_DELTA_E` in `src/utils/dataviz-a11y.ts`.
+   */
   enforceCVD: boolean
 }
 
