@@ -34,6 +34,8 @@ export type EDSProviderProps = {
 
 export const EDSProvider = (props: PropsWithChildren<EDSProviderProps>) => {
     const spacingToken: SpacingToken = useMemo(() => {
+        // The old spacing has no relaxed set, so `relaxed` uses the spacious one.
+        // The theme token has its own relaxed set. A test pins this fallback.
         if (props.density === "comfortable") {
             return comfortableSpacingToken;
         }

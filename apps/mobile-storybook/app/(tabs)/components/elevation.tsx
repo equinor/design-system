@@ -46,9 +46,10 @@ export default function ElevationScreen() {
                     a View&apos;s style, and React Native draws it as it is.
                 </Typography>
                 <Typography>
-                    Use it for UI that floats above the page, such as menus,
-                    popovers and dialogs. For cards and banners on the canvas,
-                    use a border instead.
+                    Use it for UI that floats above the page. Low is for
+                    tooltips, menus, popovers and snackbars, and high is for
+                    dialogs, modals and drawers. For cards and banners on the
+                    canvas, use a border instead.
                 </Typography>
             </Section>
 

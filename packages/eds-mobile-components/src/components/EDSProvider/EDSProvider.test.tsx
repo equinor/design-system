@@ -81,6 +81,18 @@ describe("EDSProvider", () => {
         );
     });
 
+    it("uses the spacious spacing token for density=relaxed, which the old spacing has no set for", async () => {
+        const onToken = jest.fn();
+        await render(
+            <EDSProvider colorScheme="light" density="relaxed">
+                <TokenSpy onToken={onToken} />
+            </EDSProvider>
+        );
+        expect(onToken).toHaveBeenCalledWith(
+            expect.objectContaining({ spacing: spaciousSpacingToken })
+        );
+    });
+
     describe("theme token", () => {
         // The provider's `comfortable` density is the export's `compact`,
         // the provider's `spacious` density is the export's `comfortable`,

@@ -141,7 +141,7 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
             ) {
                 slideOutAndClose();
             } else {
-                translateY.set(withSpring(0));
+                translateY.set(reduceMotion ? 0 : withSpring(0));
             }
         });
     const panelMotion = useAnimatedStyle(() => ({
@@ -149,7 +149,12 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
     }));
 
     return (
-        <View accessibilityViewIsModal style={styles.screen}>
+        <View
+            accessibilityViewIsModal
+            // The VoiceOver two-finger scrub closes a modal.
+            onAccessibilityEscape={slideOutAndClose}
+            style={styles.screen}
+        >
             {/* Hidden from screen readers: the Done button does the same. */}
             <Pressable
                 accessible={false}
@@ -161,7 +166,13 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
                     style={[
                         styles.panel,
                         panelMotion,
-                        { paddingBottom: insets.bottom },
+                        {
+                            // Keep some room on a phone without a home indicator.
+                            paddingBottom: Math.max(
+                                insets.bottom,
+                                token.spacing.spacing.vertical.md,
+                            ),
+                        },
                     ]}
                 >
                     <View pointerEvents="none" style={styles.blurClip}>
@@ -198,13 +209,13 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
                     </View>
 
                     <RadioGroup
-                        title="THEME"
+                        title="Theme"
                         options={SCHEMES}
                         value={scheme}
                         onChange={setScheme}
                     />
                     <RadioGroup
-                        title="DENSITY"
+                        title="Density"
                         options={DENSITIES}
                         value={density}
                         onChange={setDensity}
@@ -236,7 +247,11 @@ function RadioGroup<TValue extends string>({
             <Typography size="sm" style={styles.groupTitle}>
                 {title}
             </Typography>
-            <View style={styles.radios}>
+            <View
+                accessibilityRole="radiogroup"
+                accessibilityLabel={title}
+                style={styles.radios}
+            >
                 {options.map((option) => (
                     <View key={option.value} style={styles.radio}>
                         <Radio
@@ -276,7 +291,8 @@ const themeStyles = EDSStyleSheet.create((token) => {
             borderTopWidth: StyleSheet.hairlineWidth,
             borderLeftWidth: StyleSheet.hairlineWidth,
             borderRightWidth: StyleSheet.hairlineWidth,
-            ...token.geometry.shadow.overlay,
+            // The high level is for drawers and modals, as on web.
+            boxShadow: token.theme.elevation.high.boxShadow,
         },
         blurClip: {
             ...StyleSheet.absoluteFill,
@@ -305,6 +321,8 @@ const themeStyles = EDSStyleSheet.create((token) => {
             gap: token.spacing.spacing.vertical.md,
         },
         groupTitle: {
+            // Written as "Theme" so VoiceOver reads a word, drawn in capitals.
+            textTransform: "uppercase",
             color: token.colors.text.neutral.subtle,
         },
         radios: {
