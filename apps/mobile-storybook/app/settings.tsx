@@ -17,6 +17,7 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
     Easing,
     useAnimatedStyle,
+    useReducedMotion,
     useSharedValue,
     withSpring,
     withTiming,
@@ -92,6 +93,8 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
     const setDensity = useAppStore((state) => state.setDensity);
 
     const { height: windowHeight } = useWindowDimensions();
+    // With iOS Reduce Motion on, the panel appears and closes without sliding.
+    const reduceMotion = useReducedMotion();
     // The panel starts below the screen and slides up on mount.
     const translateY = useSharedValue(windowHeight);
     const isClosing = useSharedValue(false);
@@ -99,11 +102,11 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
     useEffect(() => {
         translateY.set(
             withTiming(0, {
-                duration: OPEN_DURATION,
+                duration: reduceMotion ? 0 : OPEN_DURATION,
                 easing: Easing.out(Easing.cubic),
             }),
         );
-    }, [translateY]);
+    }, [translateY, reduceMotion]);
 
     // Slides the panel off the screen, and only then closes the screen.
     const slideOutAndClose = () => {
@@ -113,7 +116,10 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
         translateY.set(
             withTiming(
                 windowHeight,
-                { duration: CLOSE_DURATION, easing: Easing.in(Easing.cubic) },
+                {
+                    duration: reduceMotion ? 0 : CLOSE_DURATION,
+                    easing: Easing.in(Easing.cubic),
+                },
                 (finished) => {
                     if (finished) scheduleOnRN(closePanel);
                 },
