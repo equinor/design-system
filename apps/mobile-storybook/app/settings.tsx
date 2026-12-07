@@ -170,7 +170,7 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
                             // Keep some room on a phone without a home indicator.
                             paddingBottom: Math.max(
                                 insets.bottom,
-                                token.spacing.spacing.vertical.md,
+                                token.spacing.spacing.vertical.xl,
                             ),
                         },
                     ]}
@@ -329,7 +329,9 @@ const themeStyles = EDSStyleSheet.create((token) => {
             flexDirection: "row",
             flexWrap: "wrap",
             // The two paddings that were cancelled, so the touch areas just meet.
-            gap: radioPadding.horizontal * 2,
+            // The same idea vertically, for a radio that wraps on a narrow screen.
+            columnGap: radioPadding.horizontal * 2,
+            rowGap: radioPadding.vertical * 2,
         },
         radio: {
             marginHorizontal: -radioPadding.horizontal,
