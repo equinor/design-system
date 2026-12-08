@@ -72,10 +72,12 @@ statement `@layer eds-tokens-legacy, eds-tokens, eds-elements, eds-components;`
 `:root { --eds-spacing-md: 20px }` retunes a token with no specificity fight.
 
 The colour names default to light: the light scheme is declared on `:root` as
-well as on `[data-color-scheme="light"]`. Set `data-color-scheme="dark"` on the
-root element, or on any ancestor of the subtree you are styling, to switch to
-dark. Density defaults to `comfortable`, so `data-density` is only needed to
-switch away from it:
+well as on `[data-color-scheme="light"]`. Set `data-color-scheme="dark"` once, on
+the `<html>` element or the root element of your application, to switch the
+whole interface to dark. The attribute cascades from any ancestor, so a dark
+region inside a light page is technically possible, but we do not recommend it.
+Density defaults to `comfortable`, so `data-density` is only needed to switch
+away from it:
 
 ```html
 <html data-color-scheme="light" data-density="comfortable">
