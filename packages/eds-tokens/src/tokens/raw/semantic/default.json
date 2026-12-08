@@ -9,7 +9,8 @@
             "CORNER_RADIUS"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-corner-radius-none)"
+            "WEB": "var(--eds-corner-radius-none)",
+            "iOS": "theme.cornerRadius.none"
           },
           "hiddenFromPublishing": false
         }
@@ -24,7 +25,8 @@
             "CORNER_RADIUS"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-corner-radius-pill)"
+            "WEB": "var(--eds-corner-radius-pill)",
+            "iOS": "theme.cornerRadius.pill"
           },
           "hiddenFromPublishing": false
         }
@@ -39,7 +41,8 @@
             "CORNER_RADIUS"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-corner-radius-rounded)"
+            "WEB": "var(--eds-corner-radius-rounded)",
+            "iOS": "theme.cornerRadius.rounded"
           },
           "hiddenFromPublishing": false
         }
@@ -54,7 +57,38 @@
             "CORNER_RADIUS"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-corner-radius-rounded-outer)"
+            "WEB": "var(--eds-corner-radius-rounded-outer)",
+            "iOS": "theme.cornerRadius.roundedOuter"
+          },
+          "hiddenFromPublishing": false
+        }
+      }
+    }
+  },
+  "duration": {
+    "medium": {
+      "$value": "{primitives.duration.200}",
+      "$type": "duration",
+      "$description": "Components that expand, collapse or turn an indicator, such as Accordion and Select.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "WEB": "var(--eds-duration-medium)",
+            "iOS": "theme.duration.medium"
+          },
+          "hiddenFromPublishing": false
+        }
+      }
+    },
+    "short": {
+      "$value": "{primitives.duration.150}",
+      "$type": "duration",
+      "$description": "State changes on controls, such as colour on hover and focus.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "WEB": "var(--eds-duration-short)",
+            "iOS": "theme.duration.short"
           },
           "hiddenFromPublishing": false
         }
@@ -113,7 +147,8 @@
             "FONT_FAMILY"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-font-family-header)"
+            "WEB": "var(--eds-font-family-header)",
+            "iOS": "theme.fontFamily.header"
           },
           "hiddenFromPublishing": false
         }
@@ -128,7 +163,8 @@
             "FONT_FAMILY"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-font-family-mono)"
+            "WEB": "var(--eds-font-family-mono)",
+            "iOS": "theme.fontFamily.mono"
           },
           "hiddenFromPublishing": false
         }
@@ -143,7 +179,8 @@
             "FONT_FAMILY"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-font-family-ui)"
+            "WEB": "var(--eds-font-family-ui)",
+            "iOS": "theme.fontFamily.ui"
           },
           "hiddenFromPublishing": false
         }
@@ -160,7 +197,8 @@
             "FONT_WEIGHT"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-font-weight-bold)"
+            "WEB": "var(--eds-font-weight-bold)",
+            "iOS": "theme.fontWeight.bold"
           },
           "hiddenFromPublishing": false
         }
@@ -175,7 +213,8 @@
             "FONT_WEIGHT"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-font-weight-medium)"
+            "WEB": "var(--eds-font-weight-medium)",
+            "iOS": "theme.fontWeight.medium"
           },
           "hiddenFromPublishing": false
         }
@@ -190,7 +229,8 @@
             "FONT_WEIGHT"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-font-weight-normal)"
+            "WEB": "var(--eds-font-weight-normal)",
+            "iOS": "theme.fontWeight.normal"
           },
           "hiddenFromPublishing": false
         }
@@ -208,7 +248,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-2xl)"
+            "WEB": "var(--eds-spacing-2xl)",
+            "iOS": "theme.spacing.twoXl"
           },
           "hiddenFromPublishing": false
         }
@@ -224,7 +265,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-2xs)"
+            "WEB": "var(--eds-spacing-2xs)",
+            "iOS": "theme.spacing.twoXs"
           },
           "hiddenFromPublishing": false
         }
@@ -240,7 +282,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-3xl)"
+            "WEB": "var(--eds-spacing-3xl)",
+            "iOS": "theme.spacing.threeXl"
           },
           "hiddenFromPublishing": false
         }
@@ -256,7 +299,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-3xs)"
+            "WEB": "var(--eds-spacing-3xs)",
+            "iOS": "theme.spacing.threeXs"
           },
           "hiddenFromPublishing": false
         }
@@ -272,7 +316,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-4xl)"
+            "WEB": "var(--eds-spacing-4xl)",
+            "iOS": "theme.spacing.fourXl"
           },
           "hiddenFromPublishing": false
         }
@@ -288,7 +333,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-4xs)"
+            "WEB": "var(--eds-spacing-4xs)",
+            "iOS": "theme.spacing.fourXs"
           },
           "hiddenFromPublishing": false
         }
@@ -304,7 +350,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-5xl)"
+            "WEB": "var(--eds-spacing-5xl)",
+            "iOS": "theme.spacing.fiveXl"
           },
           "hiddenFromPublishing": false
         }
@@ -320,7 +367,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-6xl)"
+            "WEB": "var(--eds-spacing-6xl)",
+            "iOS": "theme.spacing.sixXl"
           },
           "hiddenFromPublishing": false
         }
@@ -336,7 +384,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-7xl)"
+            "WEB": "var(--eds-spacing-7xl)",
+            "iOS": "theme.spacing.sevenXl"
           },
           "hiddenFromPublishing": false
         }
@@ -352,7 +401,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-8xl)"
+            "WEB": "var(--eds-spacing-8xl)",
+            "iOS": "theme.spacing.eightXl"
           },
           "hiddenFromPublishing": false
         }
@@ -368,7 +418,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-9xl)"
+            "WEB": "var(--eds-spacing-9xl)",
+            "iOS": "theme.spacing.nineXl"
           },
           "hiddenFromPublishing": false
         }
@@ -384,7 +435,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-lg)"
+            "WEB": "var(--eds-spacing-lg)",
+            "iOS": "theme.spacing.lg"
           },
           "hiddenFromPublishing": false
         }
@@ -400,7 +452,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-md)"
+            "WEB": "var(--eds-spacing-md)",
+            "iOS": "theme.spacing.md"
           },
           "hiddenFromPublishing": false
         }
@@ -416,7 +469,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-none)"
+            "WEB": "var(--eds-spacing-none)",
+            "iOS": "theme.spacing.none"
           },
           "hiddenFromPublishing": false
         }
@@ -432,7 +486,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-sm)"
+            "WEB": "var(--eds-spacing-sm)",
+            "iOS": "theme.spacing.sm"
           },
           "hiddenFromPublishing": false
         }
@@ -448,7 +503,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-xl)"
+            "WEB": "var(--eds-spacing-xl)",
+            "iOS": "theme.spacing.xl"
           },
           "hiddenFromPublishing": false
         }
@@ -464,7 +520,8 @@
             "GAP"
           ],
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-xs)"
+            "WEB": "var(--eds-spacing-xs)",
+            "iOS": "theme.spacing.xs"
           },
           "hiddenFromPublishing": false
         }
@@ -483,7 +540,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-2xl-font-size)"
+                "WEB": "var(--eds-typography-body-2xl-font-size)",
+                "iOS": "theme.typography.body.twoXl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -498,7 +556,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-2xl-line-height)"
+                "WEB": "var(--eds-typography-body-2xl-line-height)",
+                "iOS": "theme.typography.body.twoXl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -515,7 +574,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-3xl-font-size)"
+                "WEB": "var(--eds-typography-body-3xl-font-size)",
+                "iOS": "theme.typography.body.threeXl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -530,7 +590,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-3xl-line-height)"
+                "WEB": "var(--eds-typography-body-3xl-line-height)",
+                "iOS": "theme.typography.body.threeXl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -547,7 +608,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-lg-font-size)"
+                "WEB": "var(--eds-typography-body-lg-font-size)",
+                "iOS": "theme.typography.body.lg.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -562,7 +624,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-lg-line-height)"
+                "WEB": "var(--eds-typography-body-lg-line-height)",
+                "iOS": "theme.typography.body.lg.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -579,7 +642,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-md-font-size)"
+                "WEB": "var(--eds-typography-body-md-font-size)",
+                "iOS": "theme.typography.body.md.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -594,7 +658,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-md-line-height)"
+                "WEB": "var(--eds-typography-body-md-line-height)",
+                "iOS": "theme.typography.body.md.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -611,7 +676,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-sm-font-size)"
+                "WEB": "var(--eds-typography-body-sm-font-size)",
+                "iOS": "theme.typography.body.sm.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -626,7 +692,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-sm-line-height)"
+                "WEB": "var(--eds-typography-body-sm-line-height)",
+                "iOS": "theme.typography.body.sm.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -643,7 +710,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-xl-font-size)"
+                "WEB": "var(--eds-typography-body-xl-font-size)",
+                "iOS": "theme.typography.body.xl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -658,7 +726,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-xl-line-height)"
+                "WEB": "var(--eds-typography-body-xl-line-height)",
+                "iOS": "theme.typography.body.xl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -677,7 +746,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-2xl-font-size)"
+                "WEB": "var(--eds-typography-header-2xl-font-size)",
+                "iOS": "theme.typography.header.twoXl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -692,7 +762,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-2xl-line-height)"
+                "WEB": "var(--eds-typography-header-2xl-line-height)",
+                "iOS": "theme.typography.header.twoXl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -709,7 +780,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-3xl-font-size)"
+                "WEB": "var(--eds-typography-header-3xl-font-size)",
+                "iOS": "theme.typography.header.threeXl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -724,7 +796,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-3xl-line-height)"
+                "WEB": "var(--eds-typography-header-3xl-line-height)",
+                "iOS": "theme.typography.header.threeXl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -741,7 +814,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-4xl-font-size)"
+                "WEB": "var(--eds-typography-header-4xl-font-size)",
+                "iOS": "theme.typography.header.fourXl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -756,7 +830,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-4xl-line-height)"
+                "WEB": "var(--eds-typography-header-4xl-line-height)",
+                "iOS": "theme.typography.header.fourXl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -773,7 +848,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-lg-font-size)"
+                "WEB": "var(--eds-typography-header-lg-font-size)",
+                "iOS": "theme.typography.header.lg.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -788,7 +864,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-lg-line-height)"
+                "WEB": "var(--eds-typography-header-lg-line-height)",
+                "iOS": "theme.typography.header.lg.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -805,7 +882,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-md-font-size)"
+                "WEB": "var(--eds-typography-header-md-font-size)",
+                "iOS": "theme.typography.header.md.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -820,7 +898,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-md-line-height)"
+                "WEB": "var(--eds-typography-header-md-line-height)",
+                "iOS": "theme.typography.header.md.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -837,7 +916,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-sm-font-size)"
+                "WEB": "var(--eds-typography-header-sm-font-size)",
+                "iOS": "theme.typography.header.sm.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -852,7 +932,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-sm-line-height)"
+                "WEB": "var(--eds-typography-header-sm-line-height)",
+                "iOS": "theme.typography.header.sm.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -869,7 +950,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-xl-font-size)"
+                "WEB": "var(--eds-typography-header-xl-font-size)",
+                "iOS": "theme.typography.header.xl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -884,7 +966,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-xl-line-height)"
+                "WEB": "var(--eds-typography-header-xl-line-height)",
+                "iOS": "theme.typography.header.xl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -901,7 +984,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-xs-font-size)"
+                "WEB": "var(--eds-typography-header-xs-font-size)",
+                "iOS": "theme.typography.header.xs.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -916,7 +1000,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-xs-line-height)"
+                "WEB": "var(--eds-typography-header-xs-line-height)",
+                "iOS": "theme.typography.header.xs.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -935,7 +1020,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-2xl-font-size)"
+                "WEB": "var(--eds-typography-label-2xl-font-size)",
+                "iOS": "theme.typography.label.twoXl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -950,7 +1036,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-2xl-line-height)"
+                "WEB": "var(--eds-typography-label-2xl-line-height)",
+                "iOS": "theme.typography.label.twoXl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -967,7 +1054,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-3xl-font-size)"
+                "WEB": "var(--eds-typography-label-3xl-font-size)",
+                "iOS": "theme.typography.label.threeXl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -982,7 +1070,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-3xl-line-height)"
+                "WEB": "var(--eds-typography-label-3xl-line-height)",
+                "iOS": "theme.typography.label.threeXl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -999,7 +1088,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-4xl-font-size)"
+                "WEB": "var(--eds-typography-label-4xl-font-size)",
+                "iOS": "theme.typography.label.fourXl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -1014,7 +1104,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-4xl-line-height)"
+                "WEB": "var(--eds-typography-label-4xl-line-height)",
+                "iOS": "theme.typography.label.fourXl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -1031,7 +1122,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-5xl-font-size)"
+                "WEB": "var(--eds-typography-label-5xl-font-size)",
+                "iOS": "theme.typography.label.fiveXl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -1046,7 +1138,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-5xl-line-height)"
+                "WEB": "var(--eds-typography-label-5xl-line-height)",
+                "iOS": "theme.typography.label.fiveXl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -1063,7 +1156,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-lg-font-size)"
+                "WEB": "var(--eds-typography-label-lg-font-size)",
+                "iOS": "theme.typography.label.lg.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -1078,7 +1172,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-lg-line-height)"
+                "WEB": "var(--eds-typography-label-lg-line-height)",
+                "iOS": "theme.typography.label.lg.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -1095,7 +1190,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-md-font-size)"
+                "WEB": "var(--eds-typography-label-md-font-size)",
+                "iOS": "theme.typography.label.md.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -1110,7 +1206,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-md-line-height)"
+                "WEB": "var(--eds-typography-label-md-line-height)",
+                "iOS": "theme.typography.label.md.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -1127,7 +1224,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-sm-font-size)"
+                "WEB": "var(--eds-typography-label-sm-font-size)",
+                "iOS": "theme.typography.label.sm.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -1142,7 +1240,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-sm-line-height)"
+                "WEB": "var(--eds-typography-label-sm-line-height)",
+                "iOS": "theme.typography.label.sm.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -1159,7 +1258,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-xl-font-size)"
+                "WEB": "var(--eds-typography-label-xl-font-size)",
+                "iOS": "theme.typography.label.xl.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -1174,7 +1274,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-xl-line-height)"
+                "WEB": "var(--eds-typography-label-xl-line-height)",
+                "iOS": "theme.typography.label.xl.lineHeight"
               },
               "hiddenFromPublishing": false
             }
@@ -1191,7 +1292,8 @@
                 "FONT_SIZE"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-xs-font-size)"
+                "WEB": "var(--eds-typography-label-xs-font-size)",
+                "iOS": "theme.typography.label.xs.fontSize"
               },
               "hiddenFromPublishing": false
             }
@@ -1206,7 +1308,8 @@
                 "LINE_HEIGHT"
               ],
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-xs-line-height)"
+                "WEB": "var(--eds-typography-label-xs-line-height)",
+                "iOS": "theme.typography.label.xs.lineHeight"
               },
               "hiddenFromPublishing": false
             }

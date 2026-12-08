@@ -43,7 +43,7 @@ export default function DividerScreen() {
                 </Typography.Header>
                 <Typography size="md">
                     Components are built to support both light and dark themes
-                    and adapt to comfortable and spacious density modes.
+                    and adapt to the comfortable, spacious and relaxed density modes.
                 </Typography>
             </Surface>
         </ScrollView>
