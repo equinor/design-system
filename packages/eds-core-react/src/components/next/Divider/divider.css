@@ -1,7 +1,7 @@
 @layer eds-components {
   .eds-divider {
-    --_stroke: var(--eds-sizing-stroke-thin);
-    --_color: var(--eds-color-border-subtle);
+    --_stroke: 1px;
+    --_color: var(--eds-border-non-interactive-neutral-muted);
 
     display: block;
 
