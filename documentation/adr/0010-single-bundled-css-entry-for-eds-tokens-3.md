@@ -52,6 +52,10 @@ Facts verified against the repo (2026-07-20):
   ([#5795](https://github.com/equinor/design-system/issues/5795),
   [#5835](https://github.com/equinor/design-system/pull/5835)). There is
   still no `prefers-color-scheme` fallback.
+  _Update 2026-12-08:_ a page without the attribute still does not
+  follow the operating system, but an app can set
+  `data-color-scheme="auto"` to make it do so, see § Colour-scheme
+  behaviour ([#6009](https://github.com/equinor/design-system/pull/6009)).
 
 ## Decision Drivers
 
@@ -133,10 +137,12 @@ granular files stay internal.
   declarations, so text does not land on the browser's default serif in
   an app that has not loaded the font
   ([#5701](https://github.com/equinor/design-system/issues/5701)). Which
-  generic family that is belongs to the script, not to this ADR. Both
-  touches are deterministic, so the bundle stays a pure function of the
-  source files; beyond them the step adds nothing on top of the
-  generated files (see the colour-scheme note below).
+  generic family that is belongs to the script, not to this ADR. And it
+  adds the colour-scheme rules described in § Colour-scheme behaviour
+  after the scheme files: the `color-scheme` property for each scheme
+  and the `auto` value. The three touches are deterministic, so the
+  bundle stays a pure function of the source files; beyond them the step
+  adds nothing on top of the generated files.
 - **Beta validation costs nothing extra:** the existing `./next/css/*`
   wildcard maps to `src/tokens/css/*`, so the committed bundle is
   importable as `@equinor/eds-tokens/next/css/variables.css` in the next
@@ -146,18 +152,58 @@ granular files stay internal.
 
 ### Colour-scheme behaviour: governed by ADR-0004, not by 2.x
 
-The bundle keeps the generated output's attribute-scoped behaviour as-is:
-consumers set `data-color-scheme` once at root level, per the theming
+Consumers set `data-color-scheme` once at root level, per the theming
 convention decided in
-[ADR-0004](./0004-component-conventions-for-eds-2.md). There is no
-`prefers-color-scheme` media fallback in 3.0. 2.x behaves differently
-(light at `:root`, automatic system-dark via a media fallback), but that
-behaviour is inherited from `light-dark()` in the original 2024 build
-setup (#3447) and a bug-fix rewrite that preserved its semantics (#4864),
-not from a design decision — it does not carry over. Apps that want to
-follow the OS make that choice themselves by setting the attribute (e.g.
-from a `matchMedia` listener); the design system provides the switch, the
-app decides the policy.
+[ADR-0004](./0004-component-conventions-for-eds-2.md). A page without the
+attribute is light, because the light scheme is also declared at `:root`
+([#5835](https://github.com/equinor/design-system/pull/5835)), and it
+does not follow the operating system. 2.x behaves differently (light at
+`:root`, automatic system-dark via a media fallback on every page without
+the attribute), but that behaviour is inherited from `light-dark()` in the
+original 2024 build setup (#3447) and a bug-fix rewrite that preserved its
+semantics (#4864), not from a design decision. It does not carry over,
+because an operating system setting should not change the colours of an
+app that has not asked for it.
+
+An app that wants to follow the operating system sets
+`data-color-scheme="auto"`. The bundle step adds the rules for it after
+the scheme files: a copy of the light declarations on
+`[data-color-scheme="auto"]`, then a copy of the dark declarations on the
+same selector inside `@media (prefers-color-scheme: dark)`. `auto` is an
+attribute value like `light` and `dark`, so it scopes to a subtree in the
+same way
+([ADR-0013](./0013-attribute-scoped-custom-properties-not-light-dark.md)).
+The light copy has no condition, so an `auto` subtree inside a dark page
+turns light when the system is light. Before `auto`, every app that
+followed the operating system wrote its own `matchMedia` listener and had
+to run it inline in `<head>`, or the page was first painted light. In CSS
+the choice needs no script, is right on first paint, and follows a change
+of the setting while the page is open. The design system provides the
+switch and the `auto` value, and the app decides which one to set.
+
+The same rules set the CSS `color-scheme` property to `light` or `dark` on
+the selectors of each scheme, so scrollbars, native form controls,
+autofill and the system colours follow the scheme the tokens are in. The
+2.x token bundle sets it as well. It belongs in the token bundle and not
+in an element stylesheet, because it has to switch on the same elements
+and under the same conditions as the colour tokens. Setting it does not
+reopen `light-dark()`: ADR-0013 rejected that for the downstream polyfill
+hazard, which the property does not change.
+
+Both are written by the bundle step because the Tokens Studio export
+cannot write them: every token becomes a custom property, and the
+export's `condition` strategy replaces a mode's attribute selector instead
+of adding to it.
+
+_Amended 2026-12-08
+([#5795](https://github.com/equinor/design-system/issues/5795),
+[#6009](https://github.com/equinor/design-system/pull/6009)):_ until then
+this section said "There is no `prefers-color-scheme` media fallback in
+3.0" and left following the operating system to a `matchMedia` listener in
+each app. The `auto` value moves that listener into the bundle as CSS. A
+page without the attribute is still light, so the operating system only
+decides the scheme where the app sets `auto`. The `color-scheme` property
+was added at the same time.
 
 ### Open question — resolved by the implementation
 
@@ -203,9 +249,12 @@ when the ADR was marked Accepted.
 - Bad, because the pipeline gains a small generated artifact whose build
   step must follow future changes to the export set (mitigated: the step
   should glob `src/tokens/css/`, not hard-code file names)
-- Bad, because 2.x's automatic system-dark does not carry over: apps that
-  relied on it must set `data-color-scheme` themselves — the migration
-  guide must call this out explicitly
+- Bad, because 2.x's automatic system-dark does not carry over to a page
+  without the attribute: apps that relied on it set
+  `data-color-scheme="auto"`, and the migration guide must call this out
+  explicitly
+- Bad, because the bundle carries the colour-scheme declarations twice
+  more, as the light and dark copies for `auto` (336 lines before gzip)
 
 ## Related
 
@@ -223,6 +272,9 @@ when the ADR was marked Accepted.
 - PR [#4864](https://github.com/equinor/design-system/pull/4864) — why the
   2.x bundle has explicit dark scopes + the `prefers-color-scheme`
   fallback (`build-dark-scope`)
+- Issue [#5795](https://github.com/equinor/design-system/issues/5795) and
+  PR [#6009](https://github.com/equinor/design-system/pull/6009): the
+  light default, the `auto` value and the `color-scheme` property
 - `.github/workflows/tokens_studio_release.yaml` — where the concat step
   will live
 - Epic [#4740](https://github.com/equinor/design-system/issues/4740);
