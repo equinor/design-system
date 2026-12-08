@@ -149,13 +149,15 @@ instead of translating by strength alone. [Interactive borders](./usage.mdx#bord
 
 Tone-coloured text is now named for **what it sits on** rather than for how strong it is. This
 makes the pairing checkable: `text.on-muted.accent` is the foreground for an accent muted fill.
-Check the actual fill, foreground, states, schemes and typography with APCA before shipping.
+Check the actual fill, foreground, states, schemes and typography against the WCAG minimum and the
+APCA targets before shipping.
 
 <MigrationTwoText />
 
 ## Checking your work
 
-Use APCA to assess text and controls against their actual backgrounds in both schemes and all
-applicable states, with the intended text size and weight. Do not treat a default-state pairing as
+Assess text and controls against their actual backgrounds on both levels, the WCAG 2.1 AA minimum
+and the APCA targets, in both schemes and all applicable states, with the intended text size and
+weight. Do not treat a default-state pairing as
 proof that its hover and pressed states also pass. See [Contrast](./intro.mdx#contrast)
 and [Foreground pairing](./usage.mdx#foreground-pairing).

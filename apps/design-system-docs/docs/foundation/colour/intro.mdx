@@ -61,15 +61,19 @@ both.
 
 ## Contrast
 
-Contrast is measured with
-<abbr title="Accessible Perceptual Contrast Algorithm">APCA</abbr>. It scores the readability of a
-text colour on a background colour and accounts for font size, weight and polarity. Scores are given
-in Lc, running from 0 to about 106. Higher is more readable. You can read the full method in the
+Contrast is measured on two levels. **WCAG 2.1 AA is the minimum** every pair must meet: 4.5:1 for
+text, and 3:1 for large text and for icons and other interface components. **The APCA targets are
+what EDS aims for: Lc 90 for body text and Lc 60 for secondary text and interactive elements**,
+against `background.surface`. [Accessibility § Colour](../accessibility.md#colour) explains how the
+two levels relate and lists the pairs that fall below the minimum.
+
+<abbr title="Accessible Perceptual Contrast Algorithm">APCA</abbr> scores the readability of a text
+colour on a background colour and accounts for font size, weight and polarity. Scores are given in
+Lc, running from 0 to about 106. Higher is more readable. You can read the full method in the
 [APCA documentation](https://git.apcacontrast.com/).
 
-Our targets are **Lc 90 for body text** and **Lc 60 for interactive elements** against
-`background.surface`. A token name alone is not a contrast guarantee: on any other fill, check the
-actual foreground and background in both schemes and every state, with the intended text size and
+A token name alone is not a contrast guarantee: on any other fill, check the foreground and
+background you use on both levels, in both schemes and every state, with the intended text size and
 weight. [Usage](./usage.mdx#foreground-pairing) covers the common pairings and their exceptions.
 
 :::info Pairings use opaque colours

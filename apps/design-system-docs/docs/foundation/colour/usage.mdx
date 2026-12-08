@@ -198,7 +198,7 @@ secondary and ghost buttons, the current tab and an outlined badge without a fil
 
 Selected backgrounds have no `on-selected` foreground. Use `text.primary` and `icon.primary`, then
 check each state. The values below are for `text.primary`, against the WCAG 2.1 AA minimum of 4.5:1
-and the APCA target of Lc 60:
+and the APCA target of Lc 60 for interactive elements:
 
 | Selected background | Light (default / hover / pressed) | Dark (default / hover / pressed) | Result |
 | --- | --- | --- | --- |
@@ -594,7 +594,7 @@ with the matching foreground and a small, medium-weight label. The badge is not 
 
 - Choose by **behaviour**: actionable elements use interactive tokens; static surfaces do not have hover or pressed states.
 - Use the named `hover` and `pressed` tokens for interactive states.
-- Use semantic tokens and check the actual foreground, fill, scheme, state and typography with APCA.
+- Use semantic tokens and check the actual foreground, fill, scheme, state and typography against the WCAG minimum and the APCA targets.
 - Follow component-specific foregrounds when they differ from the general pairing, as the warning Banner does.
 - Use the dedicated, tone-free tokens for disabled controls.
 
