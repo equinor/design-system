@@ -71,9 +71,9 @@
     "react-is": "^19.3.1",
     "rollup": "^4.69.2",
     "rollup-plugin-delete": "^3.0.2",
-    "styled-components": "6.6.0",
+    "styled-components": "6.7.0",
     "typescript": "^5.9.3",
-    "vite": "^8.3.8",
+    "vite": "^8.4.1",
     "vitest": "^4.1.12",
     "@vitejs/plugin-react": "^6.3.0"
   },
@@ -83,7 +83,7 @@
     "styled-components": "^6"
   },
   "dependencies": {
-    "@babel/runtime": "^7.29.14",
+    "@babel/runtime": "^7.29.16",
     "@equinor/eds-tokens": "workspace:^"
   }
 }
