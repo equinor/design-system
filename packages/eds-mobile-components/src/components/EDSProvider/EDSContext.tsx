@@ -12,6 +12,7 @@ export type EDSContextType = {
     /**
      * The density value to use for the components. You can configure the conditional for these yourself,
      * but an advised approach is to treat all screen widths below 576 as `comfortable`.
+     * `relaxed` is the loosest setting. Components that have not moved to the new tokens yet lay out as `spacious` in it.
      */
     density: Density;
 

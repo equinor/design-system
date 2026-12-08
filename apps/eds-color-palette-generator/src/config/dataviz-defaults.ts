@@ -35,7 +35,7 @@ export const DEFAULT_CATEGORICAL: CategoricalConfig = {
   lightnessDark: 0.72,
   chroma: 0.14,
   minContrastRatio: 3,
-  minDeltaE: 0.1,
+  minDeltaE: 0.15,
   enforceCVD: true,
 }
 

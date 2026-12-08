@@ -59,22 +59,34 @@ describe('DatavizFormulaPanel', () => {
     })
 
     it('marks the colour-blindness score as a goal, Met or Below', () => {
-      // With the Tokens Studio values, dark step 4 is below the floor under
-      // tritanopia, which is accepted
+      // With the Tokens Studio values, cat.1 to cat.5 meet the goal at steps
+      // 3 and 4 under every dichromacy. Dark is the scheme with the closest
+      // pair (step 4, deuteranopia).
       renderWithProviders(<DatavizFormulaPanel />, { scheme: 'dark' })
 
       const heading = screen.getByRole('heading', {
         name: /Goal: series 1 to 5 apart under colour-vision deficiency/,
       })
       const section = within(heading.parentElement as HTMLElement)
-      expect(section.getAllByText('Met').length).toBeGreaterThan(0)
-      expect(section.getAllByText('Below').length).toBeGreaterThan(0)
+      expect(section.getAllByText('Met')).toHaveLength(6)
+      expect(section.queryByText('Below')).not.toBeInTheDocument()
       expect(section.queryByText('OK')).not.toBeInTheDocument()
       expect(section.queryByText('LOW')).not.toBeInTheDocument()
       // In the visible summary and in the live region
-      const goal = /The colour-blindness goal is met in \d of 6 simulations/
-      expect(screen.getAllByText(goal)).toHaveLength(2)
-      expect(status()).toHaveTextContent(goal)
+      const allMet = /The colour-blindness goal is met in 6 of 6 simulations/
+      expect(screen.getAllByText(allMet)).toHaveLength(2)
+      expect(status()).toHaveTextContent(allMet)
+
+      // Two series with the same base colour cannot be told apart
+      fireEvent.change(screen.getByLabelText('Base colour of cat.2'), {
+        target: { value: TS_DATAVIZ_FORMULA.bases[0] },
+      })
+
+      expect(section.getAllByText('Below')).toHaveLength(6)
+      expect(section.queryByText('Met')).not.toBeInTheDocument()
+      expect(status()).toHaveTextContent(
+        /The colour-blindness goal is met in 0 of 6 simulations/,
+      )
     })
 
     it('lets the table scroll sideways in a focusable region named by its caption', () => {
