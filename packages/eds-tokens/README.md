@@ -3,7 +3,7 @@
 [Design tokens] used in the <abbr title="Equinor Design System">EDS</abbr>, including colors, spacing, typography, and more. These tokens are synchronized with Figma variables and provide a single source of truth for design decisions across the design system.
 
 
-> For <abbr title="Large Language Model">LLM</abbr> instructions on using colors, see the [instructions/colors.md](./instructions/colors.md), or jump directly to the [static](./instructions/colors-static.md) or [dynamic](./instructions/colors-dynamic.md) instructions.
+> For <abbr title="Large Language Model">LLM</abbr> instructions, see [instructions/colors.md](./instructions/colors.md) for colour, with the [static](./instructions/colors-static.md) and [dynamic](./instructions/colors-dynamic.md) colour instructions beside it, [instructions/typography.md](./instructions/typography.md) for typography, and [instructions/duration.md](./instructions/duration.md) for transition durations.
 
 ## Installation
 
@@ -87,7 +87,7 @@ What each group of names needs:
 | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | `--eds-background-*`, `--eds-text-*`, `--eds-border-*`, `--eds-icon-*`, `--eds-elevation-*`, `--eds-data-visualization-*` | `data-color-scheme="dark"` to pick dark, light otherwise               |
 | `--eds-spacing-*`, `--eds-corner-radius-*`, `--eds-typography-*`                                                          | `data-density` to pick `compact` or `relaxed`, `comfortable` otherwise |
-| `--eds-font-family-*`, `--eds-font-weight-*`, `--eds-overlay-*`                                                           | nothing                                                                |
+| `--eds-font-family-*`, `--eds-font-weight-*`, `--eds-overlay-*`, `--eds-duration-*`                                       | nothing                                                                |
 
 There is deliberately no `prefers-color-scheme` fallback
 ([ADR-0010](../../documentation/adr/0010-single-bundled-css-entry-for-eds-tokens-3.md)).
@@ -168,6 +168,9 @@ import { theme } from '@equinor/eds-tokens/next/ts/light-compact'
 
 theme.spacing.md // 12
 ```
+
+Durations are numbers of milliseconds, so `theme.duration.short` is `150` where
+the CSS value is `150ms`.
 
 ### The `next` prefix is temporary
 
