@@ -10,7 +10,8 @@ const QUERY = '(prefers-reduced-motion: reduce)'
  *
  * The choice lives in the module, so the switch can sit in one place on the page while every
  * example reads it, and the markdown headings between them stay top level, where the table of
- * contents finds them.
+ * contents finds them. Navigating within the site keeps the module in memory, so the choice is also
+ * kept when the reader goes to another page and comes back, until the page is reloaded.
  */
 let picked: Motion | null = null
 

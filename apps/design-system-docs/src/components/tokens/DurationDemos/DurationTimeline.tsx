@@ -41,6 +41,8 @@ const percent = (part: number, whole: number) => `${(part / whole) * 100}%`
  *
  * Each bar fills over its own token's duration with linear easing, so every bar grows at the same
  * speed and stops where its duration ends on the scale. Replay runs all of them again together.
+ * Under Reduced the duration is 0s, so the bars appear at full width at once and Replay shows no
+ * change.
  *
  * The values are read from the token bundle on the rendered element, as useResolvedValues does for
  * the token diagrams, so a changed token moves its bar, its label and the end of the scale without

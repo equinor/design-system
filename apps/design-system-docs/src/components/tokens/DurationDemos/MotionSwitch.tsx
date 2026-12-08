@@ -10,7 +10,8 @@ const OPTIONS: Array<{ value: Motion; label: string }> = [
 
 /**
  * The Standard / Reduced switch for the duration examples. One switch governs every example on the
- * page, through the store in motionStore.ts, and it starts at the reader's operating system setting.
+ * page, through the store in motionStore.ts. It starts at the reader's operating system setting and
+ * keeps their choice until the page is reloaded.
  *
  * It has the look of the DensitySwitch control on the typography and spacing pages, with tokens in
  * place of its inline values.

@@ -8,7 +8,8 @@ import './duration-demos.css'
  * A marker that moves from one end of a track to the other over the short step. The track and the
  * marker are illustrations and do not reproduce any EDS component.
  *
- * The button is a toggle: pressed means the marker is at the far end. The marker moves with
+ * The button is a toggle: pressed means the marker is at the far end. Its label names that state
+ * and stays the same, so a screen reader reads it with pressed or not pressed. The marker moves with
  * `translate` on a wrapper as wide as the track minus the marker, so 100% of the wrapper's own width
  * takes the marker exactly to the end without animating a layout property.
  */
@@ -33,7 +34,7 @@ export function Movement() {
         aria-pressed={atEnd}
         onClick={() => setAtEnd((value) => !value)}
       >
-        Move the marker to the end
+        Marker at the end
       </button>
     </div>
   )
