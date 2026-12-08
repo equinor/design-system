@@ -1,8 +1,10 @@
 import React from "react";
 import { theme as darkComfortableTheme } from "@equinor/eds-tokens/next/ts/dark-comfortable";
 import { theme as darkCompactTheme } from "@equinor/eds-tokens/next/ts/dark-compact";
+import { theme as darkRelaxedTheme } from "@equinor/eds-tokens/next/ts/dark-relaxed";
 import { theme as lightComfortableTheme } from "@equinor/eds-tokens/next/ts/light-comfortable";
 import { theme as lightCompactTheme } from "@equinor/eds-tokens/next/ts/light-compact";
+import { theme as lightRelaxedTheme } from "@equinor/eds-tokens/next/ts/light-relaxed";
 import { render, screen } from "@testing-library/react-native";
 import { Text } from "react-native";
 import { useToken } from "../../hooks/useToken";
@@ -79,14 +81,29 @@ describe("EDSProvider", () => {
         );
     });
 
+    it("uses the spacious spacing token for density=relaxed, which the old spacing has no set for", async () => {
+        const onToken = jest.fn();
+        await render(
+            <EDSProvider colorScheme="light" density="relaxed">
+                <TokenSpy onToken={onToken} />
+            </EDSProvider>
+        );
+        expect(onToken).toHaveBeenCalledWith(
+            expect.objectContaining({ spacing: spaciousSpacingToken })
+        );
+    });
+
     describe("theme token", () => {
         // The provider's `comfortable` density is the export's `compact`,
-        // and the provider's `spacious` density is the export's `comfortable`.
+        // the provider's `spacious` density is the export's `comfortable`,
+        // and `relaxed` has the same name in both.
         it.each([
             ["light", "comfortable", lightCompactTheme],
             ["light", "spacious", lightComfortableTheme],
             ["dark", "comfortable", darkCompactTheme],
             ["dark", "spacious", darkComfortableTheme],
+            ["light", "relaxed", lightRelaxedTheme],
+            ["dark", "relaxed", darkRelaxedTheme],
         ] as const)(
             "resolves the %s theme for density=%s",
             async (colorScheme, density, expectedTheme) => {

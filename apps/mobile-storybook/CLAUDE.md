@@ -163,6 +163,8 @@ export default function MyComponentScreen() {
 ```
 The Components list and the screen's header title are both built from this entry, so there is nothing else to edit. `route` is the screen file name without extension and must be the lowercased name of the component's folder in `eds-mobile-components` (`SelectionControls` becomes `selectioncontrols`).
 
+A screen that shows a design token and not a component, such as Elevation, goes in the same folder with a registry entry in the `Foundations` group. Its route is its own name, and `check-screens:mobile` does not look for a component folder for it.
+
 3. **Export the component** from `packages/eds-mobile-components/src/index.ts` if not already exported.
 
 ### Keeping Screens and Exports in Sync
@@ -256,7 +258,7 @@ const { typography } = useToken();
 
 ### Theme and Density Controls
 
-Theme (light/dark) and density (spacious/comfortable) are controlled by `SettingsControls`, which is mounted in the stack header via `_layout.tsx`. It reads/writes the Zustand store in `lib/store.ts`. No action needed in individual screens.
+Theme (light/dark) and density (comfortable/spacious/relaxed) are chosen in the settings sheet (`app/settings.tsx`). `SettingsControls` is the cog in the stack header, mounted via `_layout.tsx`, and it opens that sheet. The sheet reads and writes the Zustand store in `lib/store.ts`. No action needed in individual screens.
 
 ### Accessing Design Tokens
 

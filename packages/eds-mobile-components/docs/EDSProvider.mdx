@@ -47,7 +47,7 @@ import { EDSProvider, DialogServiceProvider } from '@equinor/eds-mobile-componen
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `colorScheme` | `'light' \| 'dark'` | — | Current color scheme (required) |
-| `density` | `'comfortable' \| 'spacious'` | — | Current density mode (required) |
+| `density` | `'comfortable' \| 'spacious' \| 'relaxed'` | — | Current density mode (required) |
 
 ## Tokens
 
@@ -93,7 +93,7 @@ Avoid forcing a single colour scheme — it ignores the user's OS-level preferen
 
 ## Density
 
-`density` controls how tight or relaxed the layout feels. `comfortable` is denser; `spacious` has more whitespace and larger touch targets.
+`density` controls how tight or relaxed the layout feels. `comfortable` is denser; `spacious` has more whitespace and larger touch targets. `relaxed` is the loosest setting. Components that have not moved to the new tokens yet lay out as `spacious` in `relaxed`.
 
 Pass it as a prop on `EDSProvider`:
 

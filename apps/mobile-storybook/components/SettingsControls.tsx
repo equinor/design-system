@@ -1,28 +1,34 @@
-import { useAppStore } from "@/lib/store";
-import {
-    EDSStyleSheet,
-    Icon,
-    useStyles,
-    useToken,
-} from "@equinor/eds-mobile-components";
-import { useState } from "react";
-import { Pressable, useColorScheme, View } from "react-native";
+import { useUserScheme } from "@/lib/useUserScheme";
+import { Icon, useToken } from "@equinor/eds-mobile-components";
+import { router, usePathname } from "expo-router";
+import { useEffect, useRef } from "react";
+import { Pressable } from "react-native";
 
 const ICON_SIZE = 24;
 const HIT_PADDING = 6;
 
+/**
+ * The cog in the components header. It opens the settings panel, where the
+ * theme and the density are chosen. The panel covers the screen with an
+ * invisible layer, so the cog cannot be tapped while it is open.
+ */
 export const SettingsControls = () => {
-    const styles = useStyles(themeStyles);
     const token = useToken();
-    const [open, setOpen] = useState(false);
+    const scheme = useUserScheme();
+    const pathname = usePathname();
+    const isOpening = useRef(false);
 
-    const systemScheme = useColorScheme();
-    const userScheme = useAppStore((state) => state.scheme);
-    const setScheme = useAppStore((state) => state.setScheme);
-    const scheme = userScheme ?? systemScheme ?? "light";
+    // The path changes when the panel has opened and again when it has closed.
+    useEffect(() => {
+        isOpening.current = false;
+    }, [pathname]);
 
-    const density = useAppStore((state) => state.density);
-    const setDensity = useAppStore((state) => state.setDensity);
+    const onPress = () => {
+        // Ignore taps while the panel is still sliding in, so only one opens.
+        if (isOpening.current) return;
+        isOpening.current = true;
+        router.push("/settings");
+    };
 
     const iconColor =
         scheme === "dark"
@@ -30,85 +36,17 @@ export const SettingsControls = () => {
             : token.colors.bg.accent.fillEmphasis.default;
 
     return (
-        <View style={styles.container}>
-            {open && (
-                <>
-                    <Pressable
-                        accessibilityRole="button"
-                        accessibilityLabel={`Switch to ${scheme === "dark" ? "light" : "dark"} mode`}
-                        hitSlop={2}
-                        style={({ pressed }) => [
-                            styles.iconButton,
-                            pressed && styles.pressed,
-                        ]}
-                        onPress={() =>
-                            setScheme(scheme === "dark" ? "light" : "dark")
-                        }
-                    >
-                        <Icon
-                            name={
-                                scheme === "light"
-                                    ? "weather-sunny"
-                                    : "moon-waning-crescent"
-                            }
-                            size={ICON_SIZE}
-                            color={iconColor}
-                        />
-                    </Pressable>
-                    <Pressable
-                        accessibilityRole="button"
-                        accessibilityLabel={`Switch to ${density === "spacious" ? "comfortable" : "spacious"} density`}
-                        hitSlop={2}
-                        style={({ pressed }) => [
-                            styles.iconButton,
-                            pressed && styles.pressed,
-                        ]}
-                        onPress={() =>
-                            setDensity(
-                                density === "spacious"
-                                    ? "comfortable"
-                                    : "spacious",
-                            )
-                        }
-                    >
-                        <Icon
-                            name={
-                                density === "spacious"
-                                    ? "arrow-expand-vertical"
-                                    : "arrow-collapse-vertical"
-                            }
-                            size={ICON_SIZE}
-                            color={iconColor}
-                        />
-                    </Pressable>
-                </>
-            )}
-            <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={open ? "Close settings" : "Open settings"}
-                hitSlop={2}
-                style={({ pressed }) => [
-                    styles.iconButton,
-                    pressed && styles.pressed,
-                ]}
-                onPress={() => setOpen((prev) => !prev)}
-            >
-                <Icon name="cog" size={ICON_SIZE} color={iconColor} />
-            </Pressable>
-        </View>
+        <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Open settings"
+            hitSlop={2}
+            style={({ pressed }) => ({
+                padding: HIT_PADDING,
+                opacity: pressed ? 0.5 : 1,
+            })}
+            onPress={onPress}
+        >
+            <Icon name="cog" size={ICON_SIZE} color={iconColor} />
+        </Pressable>
     );
 };
-
-const themeStyles = EDSStyleSheet.create(() => ({
-    container: {
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 8,
-    },
-    iconButton: {
-        padding: HIT_PADDING,
-    },
-    pressed: {
-        opacity: 0.5,
-    },
-}));
