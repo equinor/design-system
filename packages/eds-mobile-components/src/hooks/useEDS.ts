@@ -10,7 +10,6 @@ import EquinorMedium from "../assets/fonts/Equinor-Medium.otf";
 import EquinorMediumItalic from "../assets/fonts/Equinor-MediumItalic.otf";
 import EquinorRegular from "../assets/fonts/Equinor-Regular.otf";
 import InterBold from "../assets/fonts/Inter-Bold.otf";
-import InterLight from "../assets/fonts/Inter-Light.otf";
 import InterMedium from "../assets/fonts/Inter-Medium.otf";
 import InterRegular from "../assets/fonts/Inter-Regular.otf";
 
@@ -53,7 +52,6 @@ const fontFamilies: FontFamilyDefinition[] = [
     {
         fontFamily: "Inter",
         fontDefinitions: [
-            { path: InterLight as FontSource, weight: 300 },
             { path: InterRegular as FontSource, weight: 400 },
             { path: InterMedium as FontSource, weight: 500 },
             { path: InterBold as FontSource, weight: 700 },
