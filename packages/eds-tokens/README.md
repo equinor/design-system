@@ -207,9 +207,17 @@ Dual-mode color tokens are emitted as explicit scope rules in the published `var
 }
 ```
 
-The published CSS does **not** use the `light-dark()` CSS function. This is deliberate: `light-dark()` is correct in source CSS, but downstream bundlers (Vite 8 + Rolldown + lightningcss, esbuild with legacy targets, postcss with certain presets) may polyfill it into a `var()` pattern that does not work for subtree-scoped dark mode. Emitting explicit scope rules is robust against any downstream CSS pipeline regardless of how it is configured.
+The published CSS does **not** use the `light-dark()` CSS function, although the source CSS does. Some build tools (Vite 8 with Rolldown and lightningcss, esbuild with legacy targets, postcss with certain presets) convert `light-dark()` into older syntax for browsers that lack it, and the converted CSS does not always behave like the original. The published file therefore writes the light and the dark value as separate rules, as shown above, so your build tool has nothing to convert.
 
-To enable dark mode for a subtree, set `data-color-scheme="dark"` on a wrapper element. To opt out of system dark mode for a subtree, set `data-color-scheme="light"`.
+Set `data-color-scheme` once, on the `<html>` element:
+
+```html
+<html data-color-scheme="dark">
+```
+
+`dark` gives the dark values and `light` gives the light values, whatever the OS preference is. Without the attribute, the bundle follows the OS preference.
+
+The attribute has to be on `<html>` itself. A wrapper element, or a root `<div>` around the application, is not supported. Many names, such as `--eds-color-text-neutral-strong` and `--eds-color-bg-neutral-surface`, are aliases declared only on `:root` and `[data-color-scheme="light"]`, so inside a `<div data-color-scheme="dark">` they keep the light values from `:root` while the colours around them turn dark. The result can be dark text on a dark background.
 
 ### Using CSS Variables in CSS
 
@@ -231,19 +239,7 @@ Then use the CSS custom properties in your styles:
 }
 ```
 
-The variables automatically respond to color scheme changes:
-
-```css
-/* Applies to elements with data-color-scheme attribute */
-[data-color-scheme="dark"] {
-  /* Variables automatically use dark mode values */
-}
-
-/* Or use the native prefers-color-scheme */
-@media (prefers-color-scheme: dark) {
-  /* Variables automatically use dark mode values */
-}
-```
+This CSS needs no dark variant of its own. The variables take their light or dark values from `data-color-scheme` on `<html>`, or from the OS preference when the attribute is absent. See [Dark mode](#dark-mode).
 
 ### Using variables in JavaScript/TypeScript
 
