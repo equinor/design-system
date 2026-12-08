@@ -38,7 +38,7 @@ export default function DividerScreen() {
                     language across all digital products.
                 </Typography>
                 <Divider style={styles.dividerSpacing} />
-                <Typography.Header size="md" weight="bolder">
+                <Typography.Header size="md">
                     Themes and Density
                 </Typography.Header>
                 <Typography size="md">

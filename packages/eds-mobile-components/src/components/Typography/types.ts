@@ -1,24 +1,31 @@
 import { TextProps } from "react-native";
+import { ThemeToken } from "../../styling/tokens";
 
-export type TypographyWeight = "bolder" | "lighter" | "normal";
+type TypographyTokens = ThemeToken["typography"];
 
-export type TypographyLineHeight = "default" | "squished";
+/**
+ * The size steps of `Typography.Header`.
+ */
+export type TypographyHeaderSize = keyof TypographyTokens["header"];
 
-export type TypographyTracking = "normal" | "tight" | "wide";
+/**
+ * The size steps of `Typography` and `Typography.Body`.
+ */
+export type TypographyLabelSize = keyof TypographyTokens["label"];
 
-export type TypographyStyleProps = {
-    /**
-     * Font weight of the text.
-     */
-    weight: TypographyWeight;
-    /**
-     * Line height of the text.
-     */
-    lineHeight: TypographyLineHeight;
-    /**
-     * Letter spacing of the text.
-     */
-    tracking: TypographyTracking;
-};
+/**
+ * The size steps of `Typography.Body`.
+ */
+export type TypographyBodySize = keyof TypographyTokens["body"];
 
-export type TypographyBaseProps = Partial<TypographyStyleProps> & TextProps;
+/**
+ * The weights of `Typography`: normal (400), medium (500) and bold (700).
+ */
+export type TypographyWeight = "normal" | "medium" | "bold";
+
+/**
+ * The weights of `Typography.Body`: normal (400) and bold (700).
+ */
+export type TypographyBodyWeight = "normal" | "bold";
+
+export type TypographyBaseProps = TextProps;

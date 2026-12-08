@@ -42,7 +42,7 @@ export const ProgressItemTask = ({ task }: ProgressItemTaskProps) => {
                         weight={
                             task.status === "error" ||
                             task.status === "inProgress"
-                                ? "bolder"
+                                ? "medium"
                                 : "normal"
                         }
                         style={{
