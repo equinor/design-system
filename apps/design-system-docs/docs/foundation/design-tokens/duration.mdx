@@ -4,6 +4,14 @@ hide_title: true
 description: 'Duration tokens set how long a transition takes, such as a colour change when a control is hovered or a panel that expands. There are two steps, short and medium.'
 ---
 
+import {
+  BackgroundChange,
+  DurationTimeline,
+  ExpandCollapse,
+  MotionSwitch,
+  Movement,
+} from '@site/src/components/tokens/DurationDemos'
+
 ## Steps
 
 | Step       | Token                   | Value | Use case                                                                            |
@@ -11,7 +19,37 @@ description: 'Duration tokens set how long a transition takes, such as a colour 
 | **Short**  | `--eds-duration-short`  | 150ms | State changes on controls, such as colour on hover and focus                        |
 | **Medium** | `--eds-duration-medium` | 200ms | Components that expand, collapse or turn an indicator, such as Accordion and Select |
 
+<DurationTimeline />
+
+Both bars fill at the same speed with linear easing, and each stops when its duration has passed, so the short bar stops at 150ms and the medium bar at 200ms. Press Replay to run them again.
+
 The values are the same in every colour scheme and density, so neither `data-color-scheme` nor `data-density` changes them.
+
+## Examples
+
+The shapes below illustrate timing only, and none of them reproduces an EDS component.
+
+Reduced shows the examples as people see them when they have asked their operating system to reduce motion: the duration is `0s`, so every change happens at once. The switch starts at your own operating system setting, and it also sets the timeline above.
+
+<MotionSwitch />
+
+### Background change on hover and focus
+
+Each tile changes its fill when you point at it, move focus to it with the Tab key or press it. The short tile uses the same duration as Button, Chip, Checkbox, Radio, Input, Select and Link when their colours change on hover, focus and press, and the other two tiles show no transition and the medium step for comparison.
+
+<BackgroundChange />
+
+### Movement
+
+Press the button and the marker crosses the track over the short step. Switch uses the same duration when its thumb moves from one side to the other.
+
+<Movement />
+
+### Expand and collapse
+
+The panel opens and closes over the medium step, and the chevron turns over the same duration. Accordion uses the same duration when a section expands or collapses, and Accordion and Select use it when their chevrons turn.
+
+<ExpandCollapse />
 
 ## In CSS
 
