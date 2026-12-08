@@ -4,7 +4,8 @@
  * Concatenates every generated CSS file under `src/tokens/css/` into
  * `src/tokens/css/variables.css` (ADR-0010) and wraps the result in
  * `@layer eds-tokens` (ADR-0028 point 6, #5423). The wrap is one of the
- * two things the bundle adds, the other being the font fallback below:
+ * three things the bundle adds, the others being the font fallback and the
+ * colour-scheme rules below:
  * inside the layer the generated files resolve
  * exactly as they do unlayered — every mode file is `:root`- or
  * attribute-scoped, `var()` references are late-bound, and `@layer`
@@ -62,6 +63,27 @@
  * font name as well. The cost of keeping it here is that the granular
  * files published under `./next/css/*` keep the bare family; the
  * bundle is the documented entry point (ADR-0010).
+ *
+ * The third addition is a set of colour-scheme rules after the scheme
+ * files. They set the CSS `color-scheme` property on the same selectors as
+ * the light and dark values, so scrollbars, native form controls, autofill
+ * and the system colours follow the scheme the tokens are in. And they add
+ * `data-color-scheme="auto"`, which follows the operating system: a copy of
+ * the light declarations on `[data-color-scheme="auto"]`, then a copy of
+ * the dark ones on the same selector inside
+ * `@media (prefers-color-scheme: dark)`. The light copy has no condition,
+ * so an `auto` subtree inside a dark page turns light when the system is
+ * light. Every one of these selectors has the specificity of `:root`, so
+ * source order decides, and the rules come after `dark.css` for that
+ * reason. Nothing follows the system unless the app sets `auto`, so a page
+ * with no attribute stays light.
+ *
+ * They are built here because the export cannot write them: every token
+ * becomes a custom property, and the export's `condition` strategy, the
+ * one that writes a media query, replaces the attribute selector of a mode
+ * instead of adding to it. Like the font fallback, they exist only in the
+ * bundle, and the granular files published under `./next/css/*` do not
+ * have them.
  *
  * One caveat to "concatenation is conflict-free": the semantic layer is
  * widened to `:root, [data-color-scheme], [data-density]` before
@@ -182,6 +204,9 @@ const GENERIC_FAMILIES = new Set([
 // `<html data-color-scheme="dark">` the later block wins. Sorted by
 // name, dark.css would come first and the root would turn light.
 const LIGHT_SCHEME_FILE = join('color-scheme', 'light.css')
+const DARK_SCHEME_FILE = join('color-scheme', 'dark.css')
+const COLOUR_SCHEME_NOTE =
+  '/* Added by scripts/generate-css-bundle.mjs, not by the export: the color-scheme property per scheme, and data-color-scheme="auto", which follows the operating system */'
 const layerRank = (file) => {
   const path = relative(CSS_DIR, file)
   if (path.split(sep)[0] !== 'color-scheme') return 0
@@ -242,6 +267,53 @@ if (!LIGHT_SCHEME_WIDE_RE.test(lightScheme[1]))
     `${lightScheme[0]} is not widened to ':root, [data-color-scheme="light"]'. Run scripts/widen-semantic-scope.mjs before bundling (or use the generate:css-bundle package script, which chains it)`,
   )
 
+// The colour-scheme rules copy the light and dark declarations for
+// `data-color-scheme="auto"`, so both files have to be the single rule
+// block the export writes today, with the same names, or `auto` would
+// keep values from the page around it
+const darkScheme = contents.find(
+  ([file]) => relative(CSS_DIR, file) === DARK_SCHEME_FILE,
+)
+if (!darkScheme)
+  fail(
+    `no ${DARK_SCHEME_FILE} under ${CSS_DIR}, so the export layout changed. The auto colour scheme copies its declarations`,
+  )
+const lightDeclarations = schemeDeclarations(lightScheme)
+const darkDeclarations = schemeDeclarations(darkScheme)
+const lightNames = lightDeclarations.map(nameOf).sort().join()
+const darkNames = darkDeclarations.map(nameOf).sort().join()
+if (lightNames !== darkNames)
+  fail(
+    `${lightScheme[0]} and ${darkScheme[0]} declare different names, so data-color-scheme="auto" would keep values from the page around it. Check the colour-scheme modes in Tokens Studio`,
+  )
+
+const indent = (lines, depth) =>
+  lines.map((line) => `${' '.repeat(depth)}${line}\n`).join('')
+
+// Light before dark, both after the scheme files: `:root` and every
+// attribute selector here have the same specificity
+const colourSchemeRules = `
+${COLOUR_SCHEME_NOTE}
+:root,
+[data-color-scheme="light"] {
+  color-scheme: light;
+}
+
+[data-color-scheme="dark"] {
+  color-scheme: dark;
+}
+
+[data-color-scheme="auto"] {
+  color-scheme: light;
+${indent(lightDeclarations, 2)}}
+
+@media (prefers-color-scheme: dark) {
+  [data-color-scheme="auto"] {
+    color-scheme: dark;
+${indent(darkDeclarations, 4)}  }
+}
+`
+
 const seenFamilies = new Set()
 const withFallback = contents.map(([, css]) =>
   css.replace(FAMILY_DECLARATION, (declaration, name, value) => {
@@ -272,8 +344,10 @@ if (missingFamilies.length > 0)
 const concatenated = withFallback.join('\n')
 
 // The export's last file ends without a trailing newline, so the
-// layer's closing brace needs one of its own to land on its own line
-const body = concatenated.endsWith('\n') ? concatenated : `${concatenated}\n`
+// colour-scheme rules after it need one of their own to start on a new line
+const body =
+  (concatenated.endsWith('\n') ? concatenated : `${concatenated}\n`) +
+  colourSchemeRules
 
 await writeFile(
   OUT_FILE,
@@ -318,6 +392,34 @@ function lastFamily(value) {
     .slice(start)
     .trim()
     .replace(/^["']|["']$/g, '')
+}
+
+/**
+ * The declarations of a colour-scheme file, one per entry without
+ * indentation. The file has to be one rule block of custom properties, the
+ * shape the export writes; anything else fails the run rather than being
+ * copied half into `data-color-scheme="auto"`.
+ */
+function schemeDeclarations([file, css]) {
+  const block = css.match(/^[^{}]*\{([^{}]*)\}\s*$/)
+  if (!block)
+    fail(
+      `${file} is not a single rule block, so the export layout changed. The auto colour scheme copies its declarations`,
+    )
+  const lines = block[1]
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+  const other = lines.find((line) => !/^--[\w-]+\s*:[^;]*;$/.test(line))
+  if (other)
+    fail(
+      `${file} has a line that is not a custom property declaration, so the export layout changed: ${other}`,
+    )
+  return lines
+}
+
+function nameOf(declaration) {
+  return declaration.slice(0, declaration.indexOf(':')).trim()
 }
 
 function parseArgs(argv) {

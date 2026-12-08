@@ -95,9 +95,21 @@ attribute is light:
 
 <!-- Dark -->
 <html data-color-scheme="dark"></html>
+
+<!-- Follows the operating system -->
+<html data-color-scheme="auto"></html>
 ```
 
 Set it once, at the top of the page or application, so the whole interface switches together.
+
+With `auto`, the page is light or dark by the operating system setting, from the first paint and
+without a script, and it switches when the setting changes. A page without the attribute stays light
+whatever the operating system prefers. If your application lets people choose, its Light, Dark and
+System options map to `light`, `dark` and `auto`.
+
+The tokens also set the CSS `color-scheme` property for each scheme, so the parts the browser draws
+itself follow the scheme too: scrollbars, native form controls such as checkboxes and date pickers,
+and the background of autofilled fields.
 
 The attribute can be set on any ancestor and it cascades, so scoping a single panel to dark inside a
 light page is technically possible. We do not recommend it. A colour scheme describes the
