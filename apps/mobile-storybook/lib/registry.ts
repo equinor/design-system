@@ -5,8 +5,10 @@
  * file. To add a component, create `app/(tabs)/components/<route>.tsx` and
  * add one entry here.
  *
- * `route` is the screen file name without extension and must be the
- * lowercased name of the component's folder in `eds-mobile-components`.
+ * `route` is the screen file name without extension. For a component it must
+ * be the lowercased name of the component's folder in `eds-mobile-components`.
+ * A screen that shows a design token and not a component, such as Elevation,
+ * goes in the Foundations group and has a route of its own.
  */
 
 /** Groups in the order they appear in the Components list. */
@@ -15,6 +17,7 @@ const groupOrder = [
     "Data Display",
     "Data Entry",
     "Navigation",
+    "Foundations",
 ] as const;
 
 export type ComponentGroup = (typeof groupOrder)[number];
@@ -42,6 +45,7 @@ export const componentRegistry: ComponentEntry[] = [
     { name: "TextArea", route: "textarea", group: "Data Entry" },
     { name: "TextField", route: "textfield", group: "Data Entry" },
     { name: "Link", route: "link", group: "Navigation" },
+    { name: "Elevation", route: "elevation", group: "Foundations" },
 ];
 
 /** Registry entries grouped for the Components list, in display order. */

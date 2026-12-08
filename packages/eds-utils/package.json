@@ -48,7 +48,7 @@
     "hooks"
   ],
   "devDependencies": {
-    "@rollup/plugin-babel": "^7.1.0",
+    "@rollup/plugin-babel": "^7.2.0",
     "@rollup/plugin-commonjs": "^29.0.3",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@testing-library/dom": "^10.4.2",
@@ -69,7 +69,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-is": "^19.3.1",
-    "rollup": "^4.68.8",
+    "rollup": "^4.69.2",
     "rollup-plugin-delete": "^3.0.2",
     "styled-components": "6.6.0",
     "typescript": "^5.9.3",
