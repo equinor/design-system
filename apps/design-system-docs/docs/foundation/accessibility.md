@@ -71,7 +71,7 @@ Important information should not be in or over images. Make sure to always capti
 
 ### Colour
 
-Use the EDS colour tokens. EDS measures every text and icon token on the backgrounds it is made for, in both colour schemes and every state, on two levels. WCAG 2.1 AA is the minimum: 4.5:1 for text, and 3:1 for large text and interface components. The tokens meet it apart from the exceptions below. The APCA targets are what EDS aims for: Lc 90 for body text, and Lc 60 for secondary text and interactive elements, against `background.surface`. [Contrast](./colour/intro.mdx#contrast) explains how APCA scores a pair.
+Use the EDS colour tokens. EDS measures every text and icon token on the backgrounds it is made for, in both colour schemes and every state, on two levels. WCAG 2.1 AA is the minimum: 4.5:1 for text, and 3:1 for large text and interface components. The tokens meet it apart from the exceptions below. The APCA targets are what EDS aims for: Lc 90 for body text, and Lc 60 for secondary text and interactive elements, against `background.surface`, or against the fill a foreground is made for. [Contrast](./colour/intro.mdx#contrast) explains how APCA scores a pair.
 
 The two methods score a pair differently, so a pair can meet one level and not the other. `text.primary` on `background.interactive.accent.selected.hover` measures 5.2:1 and Lc 49 in light, which meets the minimum but not the Lc 60 target for interactive elements, and 3.5:1 and Lc 67 in dark, which meets the target but not the minimum. When the levels disagree, the minimum decides whether a pair can be used. A pair below it is an exception, listed on this page. A pair that meets the minimum but not its target can be used, and the page that documents the pair says so.
 
