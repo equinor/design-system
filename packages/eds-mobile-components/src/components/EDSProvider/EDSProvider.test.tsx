@@ -26,7 +26,7 @@ const TokenSpy = ({ onToken }: { onToken: (token: unknown) => void }) => {
 describe("EDSProvider", () => {
     it("renders its children", async () => {
         await render(
-            <EDSProvider colorScheme="light" density="comfortable">
+            <EDSProvider colorScheme="light" density="compact">
                 <Text>Hello world</Text>
             </EDSProvider>
         );
@@ -36,7 +36,7 @@ describe("EDSProvider", () => {
     it("resolves the light color token for colorScheme=light", async () => {
         const onToken = jest.fn();
         await render(
-            <EDSProvider colorScheme="light" density="comfortable">
+            <EDSProvider colorScheme="light" density="compact">
                 <TokenSpy onToken={onToken} />
             </EDSProvider>
         );
@@ -48,7 +48,7 @@ describe("EDSProvider", () => {
     it("resolves the dark color token for colorScheme=dark", async () => {
         const onToken = jest.fn();
         await render(
-            <EDSProvider colorScheme="dark" density="comfortable">
+            <EDSProvider colorScheme="dark" density="compact">
                 <TokenSpy onToken={onToken} />
             </EDSProvider>
         );
@@ -57,10 +57,10 @@ describe("EDSProvider", () => {
         );
     });
 
-    it("resolves the comfortable spacing token for density=comfortable", async () => {
+    it("resolves the old comfortable spacing token for density=compact", async () => {
         const onToken = jest.fn();
         await render(
-            <EDSProvider colorScheme="light" density="comfortable">
+            <EDSProvider colorScheme="light" density="compact">
                 <TokenSpy onToken={onToken} />
             </EDSProvider>
         );
@@ -69,10 +69,10 @@ describe("EDSProvider", () => {
         );
     });
 
-    it("resolves the spacious spacing token for density=spacious", async () => {
+    it("resolves the old spacious spacing token for density=comfortable", async () => {
         const onToken = jest.fn();
         await render(
-            <EDSProvider colorScheme="light" density="spacious">
+            <EDSProvider colorScheme="light" density="comfortable">
                 <TokenSpy onToken={onToken} />
             </EDSProvider>
         );
@@ -81,7 +81,7 @@ describe("EDSProvider", () => {
         );
     });
 
-    it("uses the spacious spacing token for density=relaxed, which the old spacing has no set for", async () => {
+    it("uses the old spacious spacing token for density=relaxed, which the old spacing has no set for", async () => {
         const onToken = jest.fn();
         await render(
             <EDSProvider colorScheme="light" density="relaxed">
@@ -94,14 +94,11 @@ describe("EDSProvider", () => {
     });
 
     describe("theme token", () => {
-        // The provider's `comfortable` density is the export's `compact`,
-        // the provider's `spacious` density is the export's `comfortable`,
-        // and `relaxed` has the same name in both.
         it.each([
-            ["light", "comfortable", lightCompactTheme],
-            ["light", "spacious", lightComfortableTheme],
-            ["dark", "comfortable", darkCompactTheme],
-            ["dark", "spacious", darkComfortableTheme],
+            ["light", "compact", lightCompactTheme],
+            ["light", "comfortable", lightComfortableTheme],
+            ["dark", "compact", darkCompactTheme],
+            ["dark", "comfortable", darkComfortableTheme],
             ["light", "relaxed", lightRelaxedTheme],
             ["dark", "relaxed", darkRelaxedTheme],
         ] as const)(
@@ -122,7 +119,7 @@ describe("EDSProvider", () => {
         it("keeps the old color, spacing and typography tokens next to the theme", async () => {
             const onToken = jest.fn();
             await render(
-                <EDSProvider colorScheme="light" density="comfortable">
+                <EDSProvider colorScheme="light" density="compact">
                     <TokenSpy onToken={onToken} />
                 </EDSProvider>
             );
@@ -135,6 +132,27 @@ describe("EDSProvider", () => {
                 })
             );
         });
+    });
+
+    it("throws an error that names a density that does not exist, such as the old spacious", async () => {
+        // Expected: React logs the thrown error to the console during render.
+        const consoleError = jest
+            .spyOn(console, "error")
+            .mockImplementation(() => undefined);
+        await expect(
+            render(
+                <EDSProvider
+                    colorScheme="light"
+                    // A cast stands in for code that is not type-checked.
+                    density={"spacious" as unknown as "compact"}
+                >
+                    <Text>Hello world</Text>
+                </EDSProvider>
+            )
+        ).rejects.toThrow(
+            'EDSProvider: unknown density "spacious". Use "compact", "comfortable" or "relaxed".'
+        );
+        consoleError.mockRestore();
     });
 
     it("throws from useToken when used outside of an EDSProvider", async () => {

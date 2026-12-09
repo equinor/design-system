@@ -5,8 +5,7 @@ import type { TestInstance } from "test-renderer";
 import { render, screen } from "test-utils";
 import { Typography } from "./index";
 
-// test-utils renders with the provider's `comfortable` density, which is the
-// export's `compact`.
+// test-utils renders with the `compact` density.
 const { fontFamily, fontWeight, text, typography } = theme;
 
 const flattenStyle = (element: TestInstance) =>

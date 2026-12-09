@@ -258,7 +258,7 @@ const { typography } = useToken();
 
 ### Theme and Density Controls
 
-Theme (light/dark) and density (comfortable/spacious/relaxed) are chosen in the settings sheet (`app/settings.tsx`). `SettingsControls` is the cog in the stack header, mounted via `_layout.tsx`, and it opens that sheet. The sheet reads and writes the Zustand store in `lib/store.ts`. No action needed in individual screens.
+Theme (light/dark) and density (compact/comfortable/relaxed) are chosen in the settings sheet (`app/settings.tsx`). `SettingsControls` is the cog in the stack header, mounted via `_layout.tsx`, and it opens that sheet. The sheet reads and writes the Zustand store in `lib/store.ts`. No action needed in individual screens.
 
 ### Accessing Design Tokens
 

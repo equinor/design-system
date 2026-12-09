@@ -33,22 +33,20 @@ export type ThemeToken =
     | typeof darkRelaxedTheme;
 
 /**
- * The provider's `spacious` density is the export's `comfortable`,
- * the provider's `comfortable` density is the export's `compact`,
- * and `relaxed` has the same name in both.
- */
-const themeDensity = {
-    comfortable: "compact",
-    spacious: "comfortable",
-    relaxed: "relaxed",
-} as const satisfies Record<Density, "compact" | "comfortable" | "relaxed">;
-
-/**
- * Picks the theme token for a colour scheme and a provider density.
+ * Picks the theme token for a colour scheme and a density. A density that is
+ * not one of the three, such as the old `spacious`, throws an error that names
+ * it, because a type error does not reach code that is not type-checked.
  */
 export function resolveThemeToken(
     colorScheme: ColorScheme,
     density: Density
 ): ThemeToken {
-    return themeTokens[colorScheme][themeDensity[density]];
+    const themeToken: ThemeToken | undefined =
+        themeTokens[colorScheme][density];
+    if (themeToken === undefined) {
+        throw new Error(
+            `EDSProvider: unknown density "${String(density)}". Use "compact", "comfortable" or "relaxed".`
+        );
+    }
+    return themeToken;
 }

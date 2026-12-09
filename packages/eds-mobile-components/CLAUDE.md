@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 
 ## Package Overview
 
-This package is the core React Native component library implementing the Equinor Design System. It provides UI components with full support for light/dark theming and the comfortable, spacious and relaxed density modes.
+This package is the core React Native component library implementing the Equinor Design System. It provides UI components with full support for light/dark theming and the compact, comfortable and relaxed density modes.
 
 ## Local Development
 
@@ -46,7 +46,7 @@ The library uses a token-based theming system sourced from `@equinor/eds-tokens`
 **Theme Context:**
 
 - `EDSProvider` wraps the app and provides theme context via React Context
-- Accepts `colorScheme` ("light" | "dark") and `density` ("comfortable" | "spacious" | "relaxed")
+- Accepts `colorScheme` ("light" | "dark") and `density` ("compact" | "comfortable" | "relaxed")
 - Creates a `MasterToken` that resolves theme values based on current scheme/density
 - Internally wraps app in `GestureHandlerRootView`, `PortalProvider`, `ScrimProvider`, and `DialogServiceProvider`
 
@@ -170,7 +170,7 @@ export default function App() {
 2. Run `pnpm dev` for watch mode (auto-rebuilds)
 3. Test changes in storybook app: `cd ../../ && pnpm dev:mobile` (requires macOS/Xcode — use `pnpm start:mobile` for the cross-platform Metro bundler instead)
 4. **Always use tokens** for new work: `token.colors`, `token.spacing` and `token.typography`, or `token.theme` for a component that has moved to the Tokens Studio tokens
-5. All components must support light/dark mode and every density (comfortable, spacious and relaxed)
+5. All components must support light/dark mode and every density (compact, comfortable and relaxed)
 
 ### Logging Migration Findings
 
