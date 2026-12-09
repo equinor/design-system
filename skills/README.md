@@ -8,13 +8,15 @@ Agent skills that EDS publishes for the coding agents in product teams' reposito
 
 ## Installing
 
-With the GitHub CLI (2.90 or later):
+With the GitHub CLI (2.90 or later), into `.github/skills/`, which GitHub Copilot reads in VS Code, the Copilot CLI and the cloud agent:
 
 ```sh
-gh skill install equinor/design-system eds-develop
+gh skill install equinor/design-system eds-develop --dir .github/skills
 ```
 
-Or copy the `eds-develop` folder into the project's `.github/skills/`.
+Without `--dir`, `gh skill install` puts Copilot skills in `.agents/skills/`. VS Code's Copilot harness reads that folder today, but its documentation only lists `.github/skills/`, so use `--dir` to be safe.
+
+For Claude Code, install into `.claude/skills/` with `--agent claude-code`. You can also copy the `eds-develop` folder into either folder by hand.
 
 ## Working on a skill
 
