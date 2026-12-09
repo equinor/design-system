@@ -99,6 +99,36 @@ const config = {
       },
     }
   },
+  storySorts: [
+    {
+      method: 'alphabetical',
+      order: [
+        'Introduction',
+        'EdsProvider',
+        'Beta',
+        [
+          'About',
+          'Breaking changes',
+          'Foundation',
+          ['Using the tokens'],
+          'Icon',
+          'Inputs',
+        ],
+        'Mobile',
+        ['About', 'Components'],
+        'Data Display',
+        'Feedback',
+        'Inputs',
+        'Navigation',
+        'Surfaces',
+        'Typography',
+        'Icons',
+        ['Introduction', 'Preview', 'Icon'],
+        '*',
+        'Playground',
+      ],
+    },
+  ],
 }
 
 export default config
