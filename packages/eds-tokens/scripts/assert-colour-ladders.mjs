@@ -33,19 +33,18 @@
  *   records a different ladder for each.
  *
  * Step order stands in for lightness order, which is what Confirmation 1
- * describes. Inside steps 1 to 13 the two agree, except across the dip
- * in the dark scale at steps 3 to 5 (D3): a ladder that includes step 3
- * and step 4 or 5 passes here although its lightness changes direction
- * in dark.
+ * describes. With the current lightness inputs the two agree for steps 1
+ * to 13 in both schemes (D3). Nothing here checks that: the inputs are
+ * hand-set, and global ordering is not a rule. If a retuning puts two
+ * steps out of lightness order, a ladder that includes both passes here
+ * although its lightness changes direction. Compare the values in
+ * `raw/input/scale.json` when a release changes them.
  *
- * One ladder does this today, and it is deliberate:
- * `background.interactive.neutral.selected` on accent 3 / 4 / 5 runs
- * L .47, .30, .45 in dark, so hover is darker than default and pressed
- * lighter than hover. Design kept it on 2026-12-01, because no other choice
- * of steps keeps `text.primary` at 4.5:1 in every state and the resting
- * fill away from the canvas. ADR-0016 D5 records the exception. A ladder
- * added later that crosses the dip has no such decision behind it, so
- * check it by lightness before accepting it.
+ * That was the case until dark step 3 went from L .47 to .275. Step 3 was
+ * lighter than steps 4 and 5, and
+ * `background.interactive.neutral.selected` on accent 3 / 4 / 5 ran
+ * L .47, .30, .45 in dark, so hover was darker than default and pressed
+ * lighter than hover. ADR-0016 D5 has the history.
  *
  * It reads the files of the CSS export under `src/tokens/css/` and skips
  * the `variables.css` bundle, like `assert-no-duplicate-names.mjs` and

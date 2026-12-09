@@ -56,17 +56,16 @@ token names work in light and dark with no overrides.
 Steps 1 → 13 broadly travel from *closest to the background* toward *furthest from it*, which means
 descending lightness in light mode and ascending in dark.
 
-:::info The scale is deliberately not monotonic
-"Broadly" is carrying weight in that sentence. In dark mode the lightness values **dip at steps 4 and
-5** on purpose, because a strictly increasing ramp cannot hold the contrast that every role at those
-steps needs.
-
-So global ordering is not a rule and the dip is not a bug. The two rules that do hold are narrower:
+:::info The scale is not required to be monotonic
+With the current values, steps 1 to 13 run in one direction in both schemes. That order is not a
+rule, and a step can be retuned out of order when the roles on it need that. The two rules are
+narrower:
 
 1. **No two steps within one scale resolve to the same value.**
 2. **Every sequence of states progresses visibly in one direction.**
 
-Steps 14 and 15 sit outside the second rule, as described below. The first holds for them too.
+Steps 14 and 15 sit outside the second rule, as described below, and still must not duplicate
+another step.
 :::
 
 ## Which step does what
