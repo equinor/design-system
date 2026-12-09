@@ -33,7 +33,8 @@
     "files": [
         "LICENSE",
         "CHANGELOG.md",
-        "dist"
+        "dist",
+        "src/assets/fonts/Inter-LICENSE.txt"
     ],
     "homepage": "https://eds.equinor.com",
     "keywords": [

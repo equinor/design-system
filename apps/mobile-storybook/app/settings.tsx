@@ -188,7 +188,7 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
                     </View>
                     <View style={styles.grabber} />
                     <View style={styles.header}>
-                        <Typography.Header size="lg" weight="bolder">
+                        <Typography.Header size="lg">
                             Settings
                         </Typography.Header>
                         <Pressable
@@ -198,7 +198,7 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
                             onPress={slideOutAndClose}
                         >
                             <Typography
-                                weight="bolder"
+                                weight="medium"
                                 style={{
                                     color: token.colors.text.accent.subtle,
                                 }}

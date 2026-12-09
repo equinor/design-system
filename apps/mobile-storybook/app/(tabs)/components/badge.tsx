@@ -69,7 +69,7 @@ export default function BadgeScreen() {
             <Surface>
                 <View style={styles.emphasisGrid}>
                     <View style={styles.emphasisColumn}>
-                        <Typography size="sm" weight="bolder">Low</Typography>
+                        <Typography size="sm" weight="medium">Low</Typography>
                         <Badge tone="neutral" emphasis="low">Neutral</Badge>
                         <Badge tone="accent" emphasis="low">Accent</Badge>
                         <Badge tone="success" emphasis="low">Success</Badge>
@@ -78,7 +78,7 @@ export default function BadgeScreen() {
                         <Badge tone="danger" emphasis="low">Danger</Badge>
                     </View>
                     <View style={styles.emphasisColumn}>
-                        <Typography size="sm" weight="bolder">Medium</Typography>
+                        <Typography size="sm" weight="medium">Medium</Typography>
                         <Badge tone="neutral" emphasis="medium">Neutral</Badge>
                         <Badge tone="accent" emphasis="medium">Accent</Badge>
                         <Badge tone="success" emphasis="medium">Success</Badge>

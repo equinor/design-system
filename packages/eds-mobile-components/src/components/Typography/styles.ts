@@ -1,37 +1,37 @@
 import { EDSStyleSheet } from "../../styling";
-import { TypographySizeToken, TypographyToken } from "../../styling/tokens";
-import { TypographyStyleProps } from "./types";
 
-type TypographyGroupStyleProps<TGroup extends keyof TypographyToken> = {
-    size: keyof TypographyToken[TGroup]["fontFamilySize"];
-} & TypographyStyleProps;
+type TypographyRole = "header" | "label" | "body";
 
-export function createTypographyStyles<TGroup extends keyof TypographyToken>(
-    group: TGroup
-) {
+type TypographyStyleProps = {
+    size: string;
+    weight: "normal" | "medium" | "bold";
+};
+
+type SizeToken = { fontSize: number; lineHeight: number };
+
+/**
+ * Header text is set in the header family, the other two roles in the UI family.
+ */
+const fontFamilyKey = {
+    header: "header",
+    label: "ui",
+    body: "ui",
+} as const satisfies Record<TypographyRole, "header" | "ui">;
+
+export function createTypographyStyles(role: TypographyRole) {
     return EDSStyleSheet.create(
-        (
-            token,
-            {
-                size,
-                weight,
-                lineHeight,
-                tracking,
-            }: TypographyGroupStyleProps<TGroup>
-        ) => {
-            const fontFamilySize = token.typography[group]
-                .fontFamilySize as Record<string, TypographySizeToken>;
-            const sizeToken = fontFamilySize[size as string];
+        (token, { size, weight }: TypographyStyleProps) => {
+            const sizeToken = (
+                token.theme.typography[role] as Record<string, SizeToken>
+            )[size];
 
             return {
                 text: {
-                    fontFamily:
-                        token.typography[group].typography.fontFamily,
+                    fontFamily: token.theme.fontFamily[fontFamilyKey[role]],
                     fontSize: sizeToken.fontSize,
-                    fontWeight: sizeToken.fontWeight[weight],
-                    lineHeight: sizeToken.lineHeight[lineHeight],
-                    letterSpacing: sizeToken.tracking[tracking],
-                    color: token.colors.text.neutral.strong,
+                    fontWeight: token.theme.fontWeight[weight],
+                    lineHeight: sizeToken.lineHeight,
+                    color: token.theme.text.primary,
                 },
             };
         }
