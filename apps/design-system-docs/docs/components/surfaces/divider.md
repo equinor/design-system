@@ -32,7 +32,7 @@ Dividers follow the [WAI-ARIA separator pattern](https://www.w3.org/TR/2017/REC-
 
 ### Components
 
-- **Divider [EDS]**: A thin horizontal line using the subtle border colour token
+- **Divider [EDS Beta]**: A thin horizontal line using the muted border colour token
 
 ### Using the Divider in Figma
 
@@ -40,7 +40,7 @@ Dividers follow the [WAI-ARIA separator pattern](https://www.w3.org/TR/2017/REC-
 2. Drag the component into your frame
 3. Resize the divider horizontally to match the width of the container it separates
 
-The divider uses the `--eds-color-border-subtle` token, so it adapts automatically to the active theme mode set on the containing frame.
+The divider uses the `--eds-border-non-interactive-neutral-muted` token, so it adapts automatically to the active theme mode set on the containing frame.
 
 ## Do's and Don'ts
 
@@ -56,6 +56,6 @@ The divider uses the `--eds-color-border-subtle` token, so it adapts automatical
 
 - Place a divider between every item in a list - white space is usually enough
 - Use dividers as decoration where they add visual noise without clarifying structure
-- Override the subtle border colour with a stronger tone - dividers should support content, not compete with it
+- Override the muted border colour with a stronger tone - dividers should support content, not compete with it
 
 :::
