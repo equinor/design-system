@@ -24,14 +24,19 @@ describe('Search (next)', () => {
       expect(ref.current).toBeInstanceOf(HTMLInputElement)
     })
 
-    it('does not set the legacy foundation attributes', () => {
+    it.each([
+      ['default', {}],
+      ['invalid', { invalid: true }],
+      ['disabled', { disabled: true }],
+      ['read-only', { readOnly: true }],
+    ])('does not set the legacy foundation attributes (%s)', (_, props) => {
       const { container } = render(
         <Search
           label="Search"
           description="Description text"
           helperMessage="Helper message"
           defaultValue="query"
-          invalid
+          {...props}
         />,
       )
       const legacy = [
