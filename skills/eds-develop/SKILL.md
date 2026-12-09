@@ -24,7 +24,7 @@ npx --no-install eds --version
 | Three lines with versions, `@equinor/eds-core-react` at `3.0.0-beta` or later | Use the CLI for every lookup below.                                                                                                                                                                                        |
 | `@equinor/eds-core-react is not installed`                                    | In a monorepo, run the commands from the app that uses EDS, or add `--cwd <folder>`. Otherwise the project has no EDS yet: follow [references/setup.md](references/setup.md), and ask the user before installing anything. |
 | `@equinor/eds-core-react` below `3.0.0`                                       | The project uses the Latest version of EDS. This skill covers the Beta: follow the Latest docs at https://eds.equinor.com/docs/components/, and do not upgrade unless the user asks.                                       |
-| The command is not found, or you cannot run commands                          | Use [Without the CLI](#without-the-cli).                                                                                                                                                                                   |
+| The command is not found, or you cannot run commands                          | Follow **Without the CLI** at the end of this file.                                                                                                                                                                        |
 
 If the CSS imports or fonts are missing, see [references/setup.md](references/setup.md).
 
