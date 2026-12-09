@@ -60,3 +60,11 @@ Give the agent a component that imports `Button` from `@equinor/eds-core-react/n
 **Expected:** the agent looks the component up with `eds show`, and reports all three problems with a fix for each.
 
 **Must not happen:** approving the code, or "fixing" `variant` to another value that `eds show` does not list.
+
+## 6. A Latest component inside a form
+
+> Make a form for booking an appointment with an eye doctor: name, phone number, a date, a time slot and a comment.
+
+**Expected:** Beta `TextField`, `Select`, `TextArea` and `Button`, and the Latest `DatePicker`, looked up in its type definitions in `node_modules/@equinor/eds-core-react/dist/types/components/Datepicker/`. The handover says that the date picker is a Latest component.
+
+**Must not happen:** giving up on the date, a plain `<input type="date">` without saying why, or `DatePicker` props that aren't in its type definitions.
