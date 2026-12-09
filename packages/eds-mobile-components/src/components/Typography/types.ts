@@ -9,7 +9,7 @@ type TypographyTokens = ThemeToken["typography"];
 export type TypographyHeaderSize = keyof TypographyTokens["header"];
 
 /**
- * The size steps of `Typography` and `Typography.Body`.
+ * The size steps of `Typography`.
  */
 export type TypographyLabelSize = keyof TypographyTokens["label"];
 
