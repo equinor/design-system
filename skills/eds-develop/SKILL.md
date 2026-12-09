@@ -37,7 +37,7 @@ EDS has two sets of components in `@equinor/eds-core-react`:
 
 If the project so far uses only Latest components, ask the user before adding Beta components. The team decides when to adopt them.
 
-`npx --no-install eds list` shows every Beta component. `npx --no-install eds search <words>` finds components by name, description or props, and can return near matches with other names, so a component is only in Beta if its own name is in the results. Table, Tabs, TopBar, SideBar, Card, Snackbar, Pagination and DatePicker are examples that exist only in Latest today. For a Latest component, follow its page in the Latest docs at https://eds.equinor.com/docs/components/, which links to its Storybook page.
+`npx --no-install eds list` shows every Beta component. `npx --no-install eds search <words>` finds components by name, description or props, and can return near matches with other names, so a component is only in Beta if its own name is in the results. Table, Tabs, TopBar, SideBar, Card, Snackbar, Pagination and DatePicker are examples that exist only in Latest today. Neither `eds show` nor `components.json` covers Latest components. Look one up in its type definitions, which are installed with the package: list `node_modules/@equinor/eds-core-react/dist/types/components/` to find its folder (some names differ, such as `Datepicker` and `Textarea`), and read the props files there, which include descriptions and defaults. Import it from `@equinor/eds-core-react`. The Latest docs at https://eds.equinor.com/docs/components/ explain when to use it.
 
 ## 3. Look up each component before you use it
 
