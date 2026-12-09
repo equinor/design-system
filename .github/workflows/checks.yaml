@@ -78,6 +78,7 @@ jobs:
               - 'packages/**'
               - 'apps/**'
               - 'scripts/**'
+              - 'skills/**'
               - '.github/actions/**'
               # Root dependencies and tooling config warrant full checks.
               - '.npmrc'
