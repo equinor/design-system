@@ -155,6 +155,23 @@ describe("EDSProvider", () => {
         consoleError.mockRestore();
     });
 
+    it("throws for a density that is a property name of every object, such as constructor", async () => {
+        const consoleError = jest
+            .spyOn(console, "error")
+            .mockImplementation(() => undefined);
+        await expect(
+            render(
+                <EDSProvider
+                    colorScheme="light"
+                    density={"constructor" as unknown as "compact"}
+                >
+                    <Text>Hello world</Text>
+                </EDSProvider>
+            )
+        ).rejects.toThrow('EDSProvider: unknown density "constructor".');
+        consoleError.mockRestore();
+    });
+
     it("throws from useToken when used outside of an EDSProvider", async () => {
         // Expected: React logs the thrown error to the console during render.
         const consoleError = jest

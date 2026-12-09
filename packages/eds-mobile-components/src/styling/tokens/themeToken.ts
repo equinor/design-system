@@ -41,12 +41,11 @@ export function resolveThemeToken(
     colorScheme: ColorScheme,
     density: Density
 ): ThemeToken {
-    const themeToken: ThemeToken | undefined =
-        themeTokens[colorScheme][density];
-    if (themeToken === undefined) {
+    // `hasOwn` keeps names such as "constructor" from passing as a density.
+    if (!Object.hasOwn(themeTokens[colorScheme], density)) {
         throw new Error(
             `EDSProvider: unknown density "${String(density)}". Use "compact", "comfortable" or "relaxed".`
         );
     }
-    return themeToken;
+    return themeTokens[colorScheme][density];
 }
