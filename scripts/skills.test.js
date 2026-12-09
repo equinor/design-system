@@ -129,6 +129,10 @@ for (const skill of skills) {
         }
       })
 
+      test(`${relative}: has no in-page links, which VS Code reads as missing files`, () => {
+        assert.doesNotMatch(content, /\]\(#/)
+      })
+
       test(`${relative}: runs the CLI only with --no-install`, () => {
         assert.doesNotMatch(content, /npx (?!--no-install )eds\b/)
       })
