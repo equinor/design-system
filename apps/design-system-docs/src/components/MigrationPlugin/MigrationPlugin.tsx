@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useColorMode } from '@docusaurus/theme-common'
 import useBaseUrl from '@docusaurus/useBaseUrl'
+import useIsBrowser from '@docusaurus/useIsBrowser'
 import ThemedImage from '@theme/ThemedImage'
 
 import './migration-plugin.css'
@@ -68,12 +69,25 @@ PluginStep.displayName = 'PluginStep'
  * whole iframe, so it is as wide as the content column, as a designer can
  * make it in Figma by dragging its corner. It follows the site's colour
  * scheme.
+ *
+ * The iframe is only rendered in the browser. On the server and during
+ * hydration `useColorMode()` returns the default light scheme and switches
+ * afterwards, so an iframe in the server HTML would start loading the light
+ * demo and then load it again for a reader in dark mode. Until then a block
+ * of the same height holds the space.
  */
 export function PluginWindowDemo() {
+  const isBrowser = useIsBrowser()
   const { colorMode } = useColorMode()
   const src = useBaseUrl(
     `/migration-plugin/demo.html?theme=${colorMode}&size=fill`,
   )
+
+  if (!isBrowser) {
+    return (
+      <div className="docs-plugin-demo" style={{ blockSize: DEMO_HEIGHT }} />
+    )
+  }
 
   return (
     <iframe

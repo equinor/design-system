@@ -32,9 +32,9 @@
   background: transparent;
 }
 
-/* Below this width the text column gets too narrow, so the image goes under
-   the text. */
-@media (width < 62rem) {
+/* At the site's layout breakpoint the text column gets too narrow, so the
+   image goes under the text. */
+@media (width <= 996px) {
   .docs-plugin-step {
     grid-template-columns: minmax(0, 1fr);
   }
