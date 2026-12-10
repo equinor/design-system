@@ -27,22 +27,21 @@ None of these renames have shipped yet — `Banner`, `Toast`, `Combobox` and `Pr
 
 The following components, from EDS web or common mobile patterns, are not offered as public components on mobile:
 
-| Component     | Reason                                                                                                                                                                                          |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Paper         | Not a consumer-facing component — it stays an internal, unexported primitive that other components (`Dialog`, `Menu`, `Popover`) build on; use surface/canvas tokens directly for anything else |
-| List          | Covered by `Cell`                                                                                                                                                                               |
-| SwipeableRow  | Too app-specific; Gesture Handler's `Swipeable` primitive covers the use case                                                                                                                   |
-| Bottom Sheet  | High complexity; teams should use a dedicated bottom-sheet library rather than a custom implementation                                                                                          |
-| Tooltip       | No hover state on mobile; contextual overlays use `Popover` instead                                                                                                                             |
-| Slider        | No touch-first equivalent use case; native platform controls serve this need                                                                                                                    |
-| Toggle button | `Switch` covers the binary toggle pattern                                                                                                                                                       |
-| Date picker   | Use the native platform date picker                                                                                                                                                             |
-| Table         | Not a mobile-native pattern; `Cell`-based lists cover tabular data                                                                                                                              |
-| App launcher  | Not applicable to mobile apps                                                                                                                                                                   |
-| Drawer        | Native navigation handles this                                                                                                                                                                  |
-| Pagination    | Not a mobile-native pattern; infinite scroll is preferred                                                                                                                                       |
-| Toolbar       | Not a standard pattern on iOS, which is what `eds-mobile-components` targets                                                                                                                    |
-| Side sheet    | Native navigation handles contextual panels                                                                                                                                                     |
+| Component    | Reason                                                                                                                                                                                          |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Paper        | Not a consumer-facing component — it stays an internal, unexported primitive that other components (`Dialog`, `Menu`, `Popover`) build on; use surface/canvas tokens directly for anything else |
+| List         | Covered by `Cell`                                                                                                                                                                               |
+| SwipeableRow | Too app-specific; Gesture Handler's `Swipeable` primitive covers the use case                                                                                                                   |
+| Bottom Sheet | High complexity; teams should use a dedicated bottom-sheet library rather than a custom implementation                                                                                          |
+| Tooltip      | No hover state on mobile; contextual overlays use `Popover` instead                                                                                                                             |
+| Slider       | No touch-first equivalent use case; native platform controls serve this need                                                                                                                    |
+| Date picker  | Use the native platform date picker                                                                                                                                                             |
+| Table        | Not a mobile-native pattern; `Cell`-based lists cover tabular data                                                                                                                              |
+| App launcher | Not applicable to mobile apps                                                                                                                                                                   |
+| Drawer       | Native navigation handles this                                                                                                                                                                  |
+| Pagination   | Not a mobile-native pattern; infinite scroll is preferred                                                                                                                                       |
+| Toolbar      | Not a standard pattern on iOS, which is what `eds-mobile-components` targets                                                                                                                    |
+| Side sheet   | Native navigation handles contextual panels                                                                                                                                                     |
 
 Everything not listed in either table above — including components with no EDS web equivalent at all, such as `Spacer` and `Cell` — is unaffected by this list and is scoped by the migration slices instead (tracked in [#5515](https://github.com/equinor/design-system/issues/5515)).
 
