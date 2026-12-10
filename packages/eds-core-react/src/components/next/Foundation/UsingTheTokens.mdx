@@ -109,7 +109,7 @@ Two attributes decide which values the tokens resolve to:
 
 | Attribute | Values | What it governs | Without it |
 | --- | --- | --- | --- |
-| `data-color-scheme` | `light`, `dark` | The colour roles (`--eds-background-*`, `--eds-border-*`, `--eds-text-*`, `--eds-icon-*` and `--eds-data-visualization-*`) and the shadows `--eds-elevation-low` and `--eds-elevation-high` | Light |
+| `data-color-scheme` | `light`, `dark`, `auto` | The colour roles (`--eds-background-*`, `--eds-border-*`, `--eds-text-*`, `--eds-icon-*` and `--eds-data-visualization-*`) and the shadows `--eds-elevation-low` and `--eds-elevation-high` | Light |
 | `data-density` | `compact`, `comfortable`, `relaxed` | Spacing (`--eds-spacing-*`), corner radius (`--eds-corner-radius-*`) and the font sizes and line heights in `--eds-typography-*` | Comfortable |
 
 Set `data-color-scheme` once, on the root element, so that the whole interface switches together. `data-density` is needed only where you want Compact or Relaxed:
@@ -123,14 +123,15 @@ Set `data-color-scheme` once, on the root element, so that the whole interface s
 </html>
 ```
 
-The bundle has no `prefers-color-scheme` fallback, so the tokens do not follow the operating system by themselves. Your application decides the scheme, whether from a user setting, a fixed value or the operating system preference. Set the attribute before the page is first painted, on the server or in an inline script in `<head>`. If application code sets it later, the page is first rendered light. This script reads the operating system preference once, when the page loads:
+A page without the attribute is light whatever the operating system prefers, so your application decides the scheme. To follow the operating system, set `auto`:
 
 ```html
-<script>
-  document.documentElement.dataset.colorScheme =
-    matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-</script>
+<html data-color-scheme="auto">
 ```
+
+The bundle then picks light or dark with `@media (prefers-color-scheme: dark)`. The page needs no script, is rendered in the right scheme from the first paint, and switches when the operating system setting changes while the page is open. A Light, Dark and System setting in your application maps to `light`, `dark` and `auto`. If the application sets the attribute from a stored user setting, set it before the page is first painted, on the server or in an inline script in `<head>`. If application code sets it later, the page is first rendered in the scheme of the HTML it was served with.
+
+The bundle also sets the CSS `color-scheme` property to `light` or `dark` on the same elements. The browser uses it for what it draws itself, so scrollbars, native form controls such as checkboxes and date pickers, and autofilled fields follow the scheme the tokens are in. A `color-scheme` declaration in your own CSS overrides it.
 
 ### How the attributes reach an element
 
@@ -138,7 +139,7 @@ Custom properties are inherited, and the bundle declares its semantic names agai
 
 The two shadows, `--eds-elevation-low` and `--eds-elevation-high`, do not follow a subtree yet. Their colour parts are resolved once, on the root element, so the shadows follow the colour scheme of the root element. An attribute on a wrapper further down switches the colour roles but not the shadows ([#5567](https://github.com/equinor/design-system/issues/5567)). Set the attribute on `<html>` when the shadows should switch with the page.
 
-The bundle has rules for the values in the table and no others. An element with any other value gets the values of its nearest ancestor with a recognised value. Without such an ancestor, the colours fall back to light and the density to Comfortable, so `data-color-scheme="auto"` on the root element gives light, and `data-density="spacious"`, a 2.x name, gives Comfortable.
+`auto` works on a wrapper too, and it gives light or dark by the operating system even inside a wrapper with another scheme. The bundle has rules for the values in the table and no others. An element with any other value gets the values of its nearest ancestor with a recognised value. Without such an ancestor, the colours fall back to light and the density to Comfortable, so `data-color-scheme="system"` on the root element gives light, and `data-density="spacious"`, a 2.x name, gives Comfortable.
 
 ### The 2.x density names
 

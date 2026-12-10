@@ -59,6 +59,9 @@ export function loadTokens(cwd: string, cssPath?: string): TokenSheet {
   )
 }
 
+const isScheme = (value: string): value is Scheme =>
+  (SCHEMES as readonly string[]).includes(value)
+
 export function parseTokens(css: string): TokenSheet {
   const sheet: TokenSheet = {
     semantic: new Map(),
@@ -83,6 +86,8 @@ export function parseTokens(css: string): TokenSheet {
     for (const selector of selectors.split(',').map((s) => s.trim())) {
       // Minifiers drop the quotes: [data-density=compact].
       const density = selector.match(/^\[data-density=["']?(\w+)["']?\]$/)?.[1]
+      // `auto` holds copies of the light and dark values and picks one by the
+      // operating system, so it is not a scheme to look tokens up in.
       const scheme = selector.match(
         /^\[data-color-scheme=["']?(\w+)["']?\]$/,
       )?.[1]
@@ -91,7 +96,7 @@ export function parseTokens(css: string): TokenSheet {
           ? sheet.semantic
           : density
             ? scoped(sheet.densities, density)
-            : scheme
+            : scheme && isScheme(scheme)
               ? scoped(sheet.schemes, scheme)
               : selector === ':root'
                 ? sheet.root

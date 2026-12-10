@@ -85,15 +85,27 @@ What each group of names needs:
 
 | Names                                                                                                                     | Needs                                                                  |
 | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `--eds-background-*`, `--eds-text-*`, `--eds-border-*`, `--eds-icon-*`, `--eds-elevation-*`, `--eds-data-visualization-*` | `data-color-scheme="dark"` to pick dark, light otherwise               |
+| `--eds-background-*`, `--eds-text-*`, `--eds-border-*`, `--eds-icon-*`, `--eds-elevation-*`, `--eds-data-visualization-*` | `data-color-scheme="dark"` to pick dark, `"auto"` to follow the operating system, light otherwise |
 | `--eds-spacing-*`, `--eds-corner-radius-*`, `--eds-typography-*`                                                          | `data-density` to pick `compact` or `relaxed`, `comfortable` otherwise |
 | `--eds-font-family-*`, `--eds-font-weight-*`, `--eds-overlay-*`                                                           | nothing                                                                |
 
-There is deliberately no `prefers-color-scheme` fallback
+A page without the attribute stays light whatever the operating system prefers
 ([ADR-0010](../../documentation/adr/0010-single-bundled-css-entry-for-eds-tokens-3.md)).
-The bundle provides the switch and your app decides the policy, whether that is
-a user setting, a `matchMedia` listener on the OS preference, or a fixed value.
-The 2.x bundle follows the OS on its own; that behaviour does not carry over.
+To follow the operating system, set `data-color-scheme="auto"`. The bundle then
+picks light or dark with `@media (prefers-color-scheme: dark)`, so the page is
+right on first paint, needs no script, and switches when the setting changes
+while the page is open. A Light, Dark and System setting in your app maps to
+`light`, `dark` and `auto`. The 2.x bundle follows the operating system on a
+page without the attribute; that behaviour does not carry over, so an app that
+relied on it sets `auto`.
+
+The bundle also sets the CSS `color-scheme` property to `light` or `dark` on the
+same elements, so scrollbars, native form controls and autofilled fields follow
+the scheme the tokens are in. A `color-scheme` declaration in your own unlayered
+CSS overrides it. An app that uses `auto` can add
+`<meta name="color-scheme" content="light dark">` to its HTML, so the browser
+draws the page background and scrollbars in the right scheme before the
+stylesheet loads.
 
 #### Loading the legacy bundle alongside
 
