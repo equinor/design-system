@@ -1,7 +1,7 @@
 @layer eds-components {
   .eds-divider {
     /* No width token: the design uses 1px for every stroke (#5692) */
-    --_stroke: 1px;
+    --_stroke-width: 1px;
     --_color: var(--eds-border-non-interactive-neutral-muted);
 
     display: block;
@@ -10,6 +10,6 @@
     block-size: 0;
     margin: 0;
     border: 0;
-    border-block-start: var(--_stroke) solid var(--_color);
+    border-block-start: var(--_stroke-width) solid var(--_color);
   }
 }
