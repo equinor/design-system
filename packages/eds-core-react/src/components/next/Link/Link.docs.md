@@ -11,7 +11,8 @@ Link takes the user to another page or location, either inside a sentence or on 
 - Comes as an inline link that takes the size of the text around it, or as a standalone link with its own layout for icons.
 - Takes icons as children in the standalone variant, before the text, after it or on both sides.
 - Can render as a router link with `asChild`, keeping the Link styles.
-- Changes colour on hover and shows a focus outline for keyboard users.
+- Follows the density of its parent element in the standalone variant.
+- Changes colour on hover and once visited, and shows a focus outline for keyboard users.
 
 ## Usage
 

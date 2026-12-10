@@ -1,64 +1,122 @@
 @layer eds-components {
   .eds-link {
-    color: var(--eds-color-text-link);
+    /* Underline and focus ring width. There is no width token: the design
+     * uses a plain 1px stroke (#5692). */
+    --_stroke-width: 1px;
+
+    /* TODO: replace 150ms with a motion token once one exists. Same duration
+     * as Button and Chip. */
+    --_transition-duration: 150ms;
+
+    /* Colours from the eds-tokens beta semantic layer. Link has one colour
+     * set and no tones. */
+    --_color: var(--eds-text-interactive-link-default);
+    --_border-color: var(--eds-border-interactive-link-default);
+    --_icon-color: var(--eds-icon-interactive-link-default);
+
+    color: var(--_color);
     text-decoration: underline;
-    text-decoration-thickness: var(--eds-sizing-stroke-thin);
-    text-underline-offset: var(--eds-spacing-vertical-4xs);
+    text-decoration-color: var(--_border-color);
+    text-decoration-thickness: var(--_stroke-width);
+    text-underline-offset: var(--eds-spacing-4xs);
 
-    transition: color 150ms ease-in-out;
-  }
+    transition:
+      color var(--_transition-duration) ease-in-out,
+      text-decoration-color var(--_transition-duration) ease-in-out,
+      border-color var(--_transition-duration) ease-in-out;
 
-  .eds-link:hover {
-    color: var(--eds-color-text-strong);
-  }
+    /* The states set the properties directly instead of the --_ slots.
+     * Browsers ignore custom properties in :visited for privacy, so
+     * overriding a slot there would have no effect. :hover and :focus-visible
+     * follow :visited, so hover still works on a visited link.
+     * Figma binds Visited to the pressed link tokens. */
+    &:visited {
+      color: var(--eds-text-interactive-link-pressed);
+      text-decoration-color: var(--eds-border-interactive-link-pressed);
+    }
 
-  .eds-link:focus-visible {
-    border-radius: var(--eds-spacing-border-radius-rounded);
-    color: var(--eds-color-text-strong);
-    outline: var(--eds-sizing-stroke-thin) solid var(--eds-color-border-focus);
-    outline-offset: var(--eds-spacing-vertical-3xs);
-  }
+    &:hover {
+      color: var(--eds-text-interactive-link-hover);
+      text-decoration-color: var(--eds-border-interactive-link-hover);
+    }
 
-  /* Standalone variant: flex layout for icon + text */
-  .eds-link[data-variant='standalone'] {
-    position: relative;
-
-    gap: var(--eds-typography-gap-horizontal);
-    align-items: center;
-
-    border-bottom: var(--eds-sizing-stroke-thin) solid currentcolor;
-
-    text-decoration: none;
-
-    /* Figma binds the icon to --eds-spacing-md, smaller than Icon's
-     * default. This also sizes icons passed as children, so Icon's size
-     * prop has no effect inside a standalone link. */
-    & > .eds-icon {
-      width: var(--eds-spacing-md);
-      height: var(--eds-spacing-md);
+    /* On focus the text keeps its colour; only the underline changes. The
+     * ring sits 1px from the link, as in every component (#5692). */
+    &:focus-visible {
+      text-decoration-color: var(--eds-border-interactive-link-hover);
+      outline: var(--_stroke-width) solid var(--eds-border-interactive-focus);
+      outline-offset: var(--_stroke-width);
     }
   }
 
-  /* Use pseudo-element for focus ring so it can have border-radius
-     while border-bottom stays straight */
-  .eds-link[data-variant='standalone']:focus-visible {
-    border-radius: 0;
-    outline: none;
+  /* Standalone variant: label md text, an icon after it and the underline
+   * as a border under the line box, as in Figma */
+  .eds-link[data-variant='standalone'] {
+    position: relative;
+
+    display: inline-flex;
+    gap: var(--eds-spacing-2xs);
+    align-items: center;
+
+    border-bottom: var(--_stroke-width) solid var(--_border-color);
+
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-md-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-md-line-height);
+    text-decoration: none;
+
+    /* Figma binds the icon to --eds-spacing-md and the link icon tokens.
+     * The selector outranks Icon's own [data-size] rule, so Icon's size
+     * prop has no effect inside a standalone link. */
+    & > svg,
+    & > .eds-icon[data-size] {
+      flex-shrink: 0;
+
+      width: var(--eds-spacing-md);
+      height: var(--eds-spacing-md);
+      margin: 0;
+
+      color: var(--_icon-color);
+    }
+
+    /* Set directly for the same :visited reason as above. These selectors
+     * outrank .eds-link:hover, so the standalone variant repeats :hover and
+     * :focus-visible after its own :visited. */
+    &:visited {
+      border-bottom-color: var(--eds-border-interactive-link-pressed);
+
+      & > svg,
+      & > .eds-icon[data-size] {
+        color: var(--eds-icon-interactive-link-pressed);
+      }
+    }
+
+    &:hover {
+      border-bottom-color: var(--eds-border-interactive-link-hover);
+
+      & > svg,
+      & > .eds-icon[data-size] {
+        color: var(--eds-icon-interactive-link-hover);
+      }
+    }
+
+    /* The ring is a pseudo-element, so it can surround the border-bottom
+     * underline without the outline stacking on it */
+    &:focus-visible {
+      border-bottom-color: var(--eds-border-interactive-link-hover);
+      outline: none;
+    }
+
+    /* The inset is two strokes, so the visible gap to the link is 1px */
+    &:focus-visible::after {
+      pointer-events: none;
+      content: '';
+
+      position: absolute;
+      inset: calc(-2 * var(--_stroke-width));
+
+      border: var(--_stroke-width) solid var(--eds-border-interactive-focus);
+    }
   }
-
-  .eds-link[data-variant='standalone']:focus-visible::after {
-    pointer-events: none;
-    content: '';
-
-    position: absolute;
-    inset: calc(var(--eds-spacing-vertical-3xs) * -1);
-
-    border: var(--eds-sizing-stroke-thin) solid var(--eds-color-border-focus);
-    border-radius: var(--eds-spacing-border-radius-rounded);
-  }
-}
-
-/* Outside @layer to override typography.css [data-font-family] { display: block } */
-.eds-link[data-variant='standalone'] {
-  display: inline-flex;
 }

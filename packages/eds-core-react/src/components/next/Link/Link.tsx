@@ -12,10 +12,6 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
     ref,
     className: classes,
     'data-variant': variant,
-    'data-color-appearance': 'info',
-    'data-font-family': variant === 'standalone' ? 'ui' : undefined,
-    'data-font-size': variant === 'standalone' ? 'md' : undefined,
-    'data-line-height': variant === 'standalone' ? 'squished' : undefined,
     ...rest,
   }
 
