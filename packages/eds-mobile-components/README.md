@@ -53,7 +53,7 @@ export default function App() {
 The `EDSProvider` gives you access to:
 
 - **Color scheme** — switch between `light` and `dark` mode
-- **Density** — switch between `comfortable`, `spacious` and `relaxed` layouts
+- **Density** — switch between `compact`, `comfortable` and `relaxed` layouts
 
 ## Theming
 
