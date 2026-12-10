@@ -45,8 +45,11 @@
     /* Overlap the field's bottom stroke */
     margin-block-start: calc(-1 * var(--_stroke-width));
     padding: 0;
+
+    /* Autocomplete and Select bind the pressed field border on the open
+     * menu, so the two match */
     border: var(--_stroke-width) solid
-      var(--eds-border-non-interactive-neutral-default);
+      var(--eds-border-interactive-neutral-muted-pressed);
     border-radius: var(--eds-corner-radius-rounded);
 
     list-style: none;
