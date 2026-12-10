@@ -3,8 +3,9 @@
     /* No width token: the design uses 1px for every stroke (#5692) */
     --_stroke-width: 1px;
 
-    /* Figma sets no maximum height. Eight rows of items, so the height
-     * follows density: 288px plus the border at comfortable. */
+    /* Figma sets no maximum height. About eight rows, so the height follows
+     * density: 288px plus the border at comfortable. Rows that wrap or hold
+     * an icon are taller, so fewer of them fit. */
     --_visible-rows: 8;
     --_item-height: calc(
       var(--eds-typography-label-md-line-height) + 2 * var(--eds-spacing-xs)
@@ -60,6 +61,10 @@
     --_outline-color: transparent;
     --_stroke-width: 1px;
 
+    /* No outline at rest. Forced colours would draw a transparent outline
+     * in a system colour, which boxes every row. */
+    --_outline-width: 0px;
+
     cursor: pointer;
 
     /* 8px + 20px line height + 8px gives 36px at comfortable */
@@ -74,8 +79,8 @@
     color: var(--_color);
 
     background: var(--_bg);
-    outline: var(--_stroke-width) solid var(--_outline-color);
-    outline-offset: calc(-1 * var(--_stroke-width));
+    outline: var(--_outline-width) solid var(--_outline-color);
+    outline-offset: calc(-1 * var(--_outline-width));
 
     -webkit-font-smoothing: antialiased;
 
@@ -83,9 +88,11 @@
     &[data-active] {
       --_bg: var(--eds-background-interactive-neutral-muted-hover);
       --_outline-color: var(--eds-border-interactive-focus);
+      --_outline-width: var(--_stroke-width);
     }
 
-    &:is(:disabled, [aria-disabled='true']) {
+    /* An <li> cannot be :disabled, so only aria-disabled applies */
+    &[aria-disabled='true'] {
       --_bg: var(--eds-background-surface);
       --_color: var(--eds-text-interactive-disabled);
 
