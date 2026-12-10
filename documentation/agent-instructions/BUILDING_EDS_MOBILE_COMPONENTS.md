@@ -2,6 +2,8 @@
 
 This is the canonical reference for building a component in `packages/eds-mobile-components`. The `/new-component` command in Claude Code, the `new-component` prompt in Copilot and the `eds-component` agent in OpenCode read it when the platform is mobile. The web equivalent is [`BUILDING_EDS_2_COMPONENTS.md`](./BUILDING_EDS_2_COMPONENTS.md).
 
+A component in the first set (the 13 components in the first batch of [#5912](https://github.com/equinor/design-system/issues/5912)) only has to move to the new tokens, so it is changed in place: see [`MIGRATING_MOBILE_TO_BETA_TOKENS.md`](./MIGRATING_MOBILE_TO_BETA_TOKENS.md). The rules in this doc apply to it as well.
+
 `Badge` is the reference example: `packages/eds-mobile-components/src/components/Badge/`. Read it before writing a component. Package setup, theming and the build are in the package's [`CLAUDE.md`](../../packages/eds-mobile-components/CLAUDE.md).
 
 ## Before you start
@@ -43,8 +45,8 @@ return (
 const badgeThemeStyles = EDSStyleSheet.create(
   (token, { tone }: { tone: BadgeTone }) => ({
     // Every value comes from `token`. See Badge.tsx for the current token names.
-    container: { backgroundColor: token.group.name },
-    label: { color: token.group.name },
+    container: { backgroundColor: token.theme.group.name },
+    label: { color: token.theme.group.name },
   }),
 )
 ```
@@ -55,13 +57,36 @@ const badgeThemeStyles = EDSStyleSheet.create(
 - **Keep touch targets at least 44 by 44 points.** This is set in code and is not a token.
 - **Pass `ref` as a prop**, typed as `ref?: Ref<View>` or the element it targets.
 
+## Tokens
+
+A new or rebuilt component reads `token.theme` only. It is the Tokens Studio export, and it carries colour, spacing, corner radii, type and elevation. The old `token.colors`, `token.spacing` and `token.typography` stay in place for the components that have not moved yet ([#5912](https://github.com/equinor/design-system/issues/5912)), and are deleted after the last one moves. `geometry` and `timing` stay, because the new tokens do not cover everything in them.
+
+- **The groups** are `background`, `border`, `icon`, `text`, `spacing`, `cornerRadius`, `typography` (`header`, `label` and `body`), `fontFamily`, `fontWeight`, `elevation`, `overlay` and `dataVisualization`.
+- **`EDSProvider` picks the theme** by colour scheme and density, so a component writes nothing per scheme or per density.
+- **Find the name in Figma, for each state.** Use `get_variable_defs`. The export key is the Figma variable path in camelCase: `text/primary` is `theme.text.primary`. Never guess a name from an old one.
+- **To look names up**, use autocomplete on `token.theme`, or read an export file such as `src/tokens/ts/light-comfortable.ts` in the installed `@equinor/eds-tokens`. All six files have the same shape.
+
+Set text with `Typography`. `Typography` is the `label` role for short text on one line, `Typography.Header` is the `header` role, and `Typography.Body` is the `body` role for text that wraps. `Typography` has the weights `normal`, `medium` and `bold`, and `Typography.Body` has `normal` and `bold`. `Typography.Header` has no weight, because a header is always medium.
+
+## Text-box trim
+
+No Figma text style is trimmed, and React Native never trimmed text. Do not add compensation for trimmed text: no negative margins, no baseline offsets, and no gaps or paddings tuned by hand next to text. When you rebuild or migrate a component that has such compensation, remove it and do not port it. Compare the height and the alignment with Figma. [ADR-0027](../adr/0027-token-variable-architecture-typography-roles.md) records the decision that no text style is trimmed. [ADR-0029](../adr/0029-typography-approach-for-eds-2-web.md) covers the web only.
+
+## Density
+
+The densities are `compact`, `comfortable` and `relaxed`. A component that reads `token.theme` follows them with no code of its own. Check it in all three. `test-utils` renders with `compact`. A component that still has parts on the old tokens gets the old comfortable spacing in `compact`, and the old spacious spacing in `comfortable` and `relaxed`.
+
+## When a token is missing
+
+Record the gap on #5912 and do not use a raw value in its place. If Figma lacks the value, ask design. Props and sizes that the new tokens left out on purpose, such as `tracking`, are not gaps. Figma left them out.
+
 ## Props
 
 Give every prop a JSDoc description, and a `@default` tag where it has a default. The docs generator fails on a prop without a description. See [`STORYBOOK_DOC_STYLE.md`](./STORYBOOK_DOC_STYLE.md).
 
 ## Tests
 
-Put the test next to the component and render through `test-utils`, which wraps the component in `EDSProvider`. `Badge.test.tsx` shows the shape: it checks that the component renders, that each variant changes the style it should, and that a caller-supplied `style` is merged and not replaced. Cover accessibility basics such as roles, labels and states.
+Put the test next to the component and render through `test-utils`, which wraps the component in `EDSProvider`. `Badge.test.tsx` shows the shape: it checks that the component renders, that each variant changes the style it should, and that a caller-supplied `style` is merged and not replaced. Compare against the token values and not against literal numbers: import the theme from `@equinor/eds-tokens/next/ts/light-compact` and read the expected value from it, as `Typography.test.tsx` does. Cover accessibility basics such as roles, labels and states.
 
 ## Wiring
 
@@ -82,7 +107,24 @@ pnpm --filter @equinor/eds-mobile-components run types
 pnpm --filter @equinor/eds-mobile-components run test
 pnpm run check-screens:mobile
 pnpm run generate:component-docs --check
+pnpm --filter @equinor/eds-mobile-components run build
+pnpm --filter @equinor/mobile-storybook run lint
+pnpm run check-types:mobile
 ```
+
+The demo app reads the built package, which is why the build comes before the app checks.
+
+## Definition of done
+
+- [ ] Reads `token.theme` only, and no raw number that a token covers
+- [ ] Matches the new-token Figma in every state, in light and dark
+- [ ] No compensation for trimmed text
+- [ ] Checked in the iOS simulator in light and dark and in all three densities
+- [ ] Touch targets are at least 44 by 44 points
+- [ ] Tests check token values and accessibility roles, labels and states, and pass
+- [ ] The checks above pass
+- [ ] The Storybook docs match: `Name.docs.md`, the stories and the regenerated page
+- [ ] A missing token is logged on #5912, with no raw value in its place
 
 ## Anti-patterns checklist
 
@@ -90,7 +132,9 @@ pnpm run generate:component-docs --check
 - A component that only looks right in one colour scheme or density
 - `PressableHighlight`, or a touch target under 44 by 44 points
 - Replacing the caller's `style` instead of merging it
-- Editing an old component in place instead of rebuilding it from the Figma design, which leaves old hardcoded values behind
+- Editing an old component that is excluded from type-checking in place instead of rebuilding it from the Figma design, which leaves old hardcoded values behind. A component in the first set is the exception, see the migration guide
+- Reading `token.colors`, `token.spacing` or `token.typography` in a new or rebuilt component
+- Compensation for trimmed text, such as a negative margin or a baseline offset
 - A new export with no demo screen or registry entry
 - A hand-written `docs/YourComponent.mdx`, which the generator would overwrite
 
