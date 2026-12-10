@@ -108,13 +108,16 @@
       outline: none;
     }
 
-    /* The inset is two strokes, so the visible gap to the link is 1px */
+    /* The inset is two strokes, so the visible gap to the link is 1px.
+     * Insets count from the padding box, which ends above the
+     * border-bottom, so the bottom needs one stroke more. */
     &:focus-visible::after {
       pointer-events: none;
       content: '';
 
       position: absolute;
       inset: calc(-2 * var(--_stroke-width));
+      inset-block-end: calc(-3 * var(--_stroke-width));
 
       border: var(--_stroke-width) solid var(--eds-border-interactive-focus);
     }
