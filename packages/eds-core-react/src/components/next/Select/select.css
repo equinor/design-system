@@ -1,43 +1,114 @@
 @layer eds-components {
   .eds-select {
-    --_radius: var(--eds-spacing-border-radius-rounded, 4px);
-    --_transition-duration: 200ms;
+    /* Tone slots, neutral by default; danger when invalid. Slot names match
+     * Input, Button and Chip (#5711). */
+    --_border-muted: var(--eds-border-interactive-neutral-muted-default);
+    --_border-muted-hover: var(--eds-border-interactive-neutral-muted-hover);
+    --_border-muted-pressed: var(
+      --eds-border-interactive-neutral-muted-pressed
+    );
+    --_bg-field: var(--eds-background-input);
+
+    /* Set by the states below */
+    --_bg-color: var(--_bg-field);
+    --_border-color: var(--_border-muted);
+    --_text-color: var(--eds-text-primary);
+    --_placeholder-color: var(--eds-text-secondary);
+    --_chevron-color: var(--eds-icon-primary);
+    --_focus-ring: none;
+    --_radius: var(--eds-corner-radius-rounded);
+    --_padding-start: var(--eds-spacing-xs);
+
+    /* The chevron is a 16px icon in a box as wide as the line height, as in
+     * Figma's Button [EDS Beta] */
+    --_icon-size: var(--eds-spacing-md);
+    --_chevron-box: var(--eds-typography-label-md-line-height);
+
+    /* No width token: the design uses 1px for every stroke (#5692) */
+    --_stroke-width: 1px;
+
+    /* TODO: replace 150ms with a motion token once one exists. Same duration
+     * as Button and Input for now. */
+    --_transition-duration: 150ms;
 
     position: relative;
 
     inline-size: 100%;
     border-radius: var(--_radius);
 
-    background-color: var(--eds-color-bg-canvas);
-    outline: var(--eds-sizing-stroke-thin) solid var(--eds-color-border-subtle);
-    outline-offset: calc(-1 * var(--eds-sizing-stroke-thin));
+    background-color: var(--_bg-color);
+
+    /* Outline instead of border, so the border does not add to the height */
+    outline: var(--_stroke-width) solid var(--_border-color);
+    outline-offset: calc(-1 * var(--_stroke-width));
+    box-shadow: var(--_focus-ring);
 
     transition:
-      outline-color var(--_transition-duration) ease-in-out,
-      box-shadow var(--_transition-duration) ease-in-out;
+      background-color var(--_transition-duration),
+      outline-color var(--_transition-duration);
 
-    &:has(select:hover:not(:disabled)) {
-      outline-color: var(--eds-color-border-strong);
+    &[data-tone='danger'] {
+      --_border-muted: var(--eds-border-interactive-danger-muted-default);
+      --_border-muted-hover: var(--eds-border-interactive-danger-muted-hover);
+      --_border-muted-pressed: var(
+        --eds-border-interactive-danger-muted-pressed
+      );
+      --_bg-field: var(--eds-background-non-interactive-danger-muted);
     }
 
+    /* Make room for the error icon on the left */
+    &:has(.error-icon) {
+      --_padding-start: calc(
+        var(--eds-spacing-xs) + var(--_icon-size) + var(--eds-spacing-3xs)
+      );
+    }
+
+    &:has(select:hover) {
+      --_border-color: var(--_border-muted-hover);
+    }
+
+    /* A 1px ring with a 1px gap, as in Figma and Input. Focus also takes the
+     * hover border, as in Figma. */
     &:has(select:focus-visible) {
-      outline-color: var(--eds-color-border-focus);
-      box-shadow:
-        0 0 0 var(--eds-sizing-stroke-thin) var(--eds-color-bg-canvas),
-        0 0 0 calc(var(--eds-sizing-stroke-thin) * 2) var(--eds-color-border-focus);
+      --_border-color: var(--_border-muted-hover);
+      --_focus-ring:
+        0 0 0 var(--_stroke-width) var(--eds-background-surface),
+        0 0 0 calc(var(--_stroke-width) * 2) var(--eds-border-interactive-focus);
     }
 
-    &:has(select:disabled) {
-      outline-color: transparent;
+    /* Open, Figma's State=Active. :open only matches in base-select mode;
+     * :active covers the press in native mode. */
+    &:has(select:active),
+    &:has(select:open) {
+      --_border-color: var(--_border-muted-pressed);
     }
 
+    /* Read-only and disabled have no border in Figma. :has() makes these
+     * selectors more specific than the states above. */
     &:has(select[data-readonly]) {
-      outline-color: var(--eds-color-bg-disabled);
+      --_border-color: transparent;
+      --_chevron-color: var(--eds-icon-interactive-disabled);
+    }
+
+    /* :disabled instead of a prop-set attribute, so the styling also covers
+     * disabling inherited from an ancestor, e.g. fieldset[disabled] (#5412) */
+    &:has(select:disabled) {
+      /* The tone follows the disabled prop, so reset it here for disabling
+       * inherited from a fieldset, as the prop does */
+      --_bg-field: var(--eds-background-input);
+      --_border-color: transparent;
+      --_text-color: var(--eds-text-interactive-disabled);
+      --_placeholder-color: var(--eds-text-interactive-disabled);
+      --_chevron-color: var(--eds-icon-interactive-disabled);
+    }
+
+    /* Placeholder option selected — muted, like an input placeholder. The
+     * disabled state above resets --_placeholder-color. */
+    &:has(select option[value='']:checked) {
+      --_text-color: var(--_placeholder-color);
     }
 
     & :is(.chevron, .error-icon) {
-      --_color: var(--eds-color-text-subtle);
-
       pointer-events: none;
 
       position: absolute;
@@ -46,56 +117,51 @@
 
       display: flex;
       align-items: center;
+      justify-content: center;
 
-      color: var(--_color);
+      /* Icons take the size Figma binds, whatever Icon's size prop says.
+       * This selector outranks Icon's own [data-size] rule. */
+      & > .eds-icon {
+        width: var(--_icon-size);
+        height: var(--_icon-size);
+      }
     }
 
     & .chevron {
-      right: var(--eds-selectable-space-horizontal);
+      right: var(--eds-spacing-xs);
+      inline-size: var(--_chevron-box);
+      color: var(--_chevron-color);
     }
 
     & .error-icon {
-      left: var(--eds-selectable-space-horizontal);
-    }
-
-    &:has(select:disabled) .chevron,
-    &:has(select[data-readonly]) .chevron {
-      --_color: var(--eds-color-text-disabled);
-    }
-
-    /* Make room for error icon on the left */
-    &:has(.error-icon) select {
-      padding-inline-start: calc(
-        var(--eds-selectable-space-horizontal) + var(--eds-spacing-md) +
-          var(--eds-spacing-icon-xs-gap-horizontal)
-      );
+      left: var(--eds-spacing-xs);
+      color: var(--eds-icon-on-default-danger);
     }
 
     & select {
-      --_color: var(--eds-color-text-strong);
-
       cursor: pointer;
 
       display: block;
 
       box-sizing: border-box;
       inline-size: 100%;
-      padding-block: var(--eds-spacing-proportions-xs-vertical);
-      padding-inline: var(--eds-selectable-space-horizontal);
+
+      /* 8px + 20px line height + 8px gives 36px at comfortable */
+      padding-block: var(--eds-spacing-xs);
+      padding-inline: var(--_padding-start)
+        calc(
+          var(--eds-spacing-xs) + var(--_chevron-box) + var(--eds-spacing-3xs)
+        );
 
       /* Reserve space for the absolutely-positioned .chevron */
-      padding-inline-end: calc(
-        var(--eds-selectable-space-horizontal) + var(--eds-spacing-xl)
-      );
       border: none;
 
-      font-family: var(--eds-typography-ui-body-font-family);
-      font-size: var(--eds-typography-ui-body-md-font-size);
+      font-family: var(--eds-font-family-ui);
+      font-size: var(--eds-typography-label-md-font-size);
       font-feature-settings: 'lnum', 'tnum';
-      font-weight: var(--eds-typography-font-weight, 400);
-      line-height: var(--eds-typography-ui-body-md-line-height-default);
-      color: var(--_color);
-      letter-spacing: var(--eds-typography-tracking, 0);
+      font-weight: var(--eds-font-weight-normal);
+      line-height: var(--eds-typography-label-md-line-height);
+      color: var(--_text-color);
 
       appearance: none;
       background-color: transparent;
@@ -104,8 +170,6 @@
       -webkit-font-smoothing: antialiased;
 
       &:disabled {
-        --_color: var(--eds-color-text-disabled);
-
         cursor: not-allowed;
         opacity: 1;
       }
@@ -114,20 +178,24 @@
         pointer-events: none;
         cursor: default;
       }
+    }
+  }
 
-      /* Placeholder option selected — muted, like an input placeholder */
-      &:not(:disabled):has(option[value='']:checked) {
-        --_color: var(--eds-color-text-subtle);
-      }
+  /* Forced colours strip box-shadow, so the focus ring is drawn with the
+   * outline there, outside the field as in Figma */
+  @media (forced-colors: active) {
+    .eds-select:has(select:focus-visible) {
+      outline-offset: var(--_stroke-width);
     }
 
-    /* Comfortable density: reduced padding to offset native select UA intrinsic height */
-    [data-density='comfortable'] & select {
-      padding-block: var(--eds-spacing-vertical-3xs);
+    .eds-select option:focus-visible {
+      --_outline-color: Highlight;
     }
+  }
 
-    @media (prefers-reduced-motion: reduce) {
-      --_transition-duration: 0s;
+  @media (prefers-reduced-motion: reduce) {
+    .eds-select {
+      --_transition-duration: 0ms;
     }
   }
 }
@@ -150,26 +218,28 @@
       & select {
         /* base-select renders a flex button trigger */
         display: flex;
+        gap: var(--eds-spacing-3xs);
         align-items: center;
         justify-content: space-between;
-        padding-inline-end: var(--eds-selectable-space-horizontal);
 
-        /* UA glyph is too tall — replaced with mask-image; color via background-color (masked elements ignore color) */
+        padding-inline-end: var(--eds-spacing-xs);
+
+        /* UA glyph is too tall — replaced with mask-image; color via
+           background-color (masked elements ignore color) */
         &::picker-icon {
           flex-shrink: 0;
 
-          width: var(--eds-sizing-icon-lg);
-          height: var(--eds-sizing-icon-lg);
+          width: var(--_chevron-box);
+          height: var(--_chevron-box);
 
           color: transparent;
 
-          /* Static — select stays neutral for picker isolation, blocking dynamic accent */
-          background-color: var(--eds-color-text-accent-subtle);
+          background-color: var(--_chevron-color);
 
           mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='black' d='M7 9.5l5 5 5-5H7z'/%3E%3C/svg%3E");
           mask-repeat: no-repeat;
           mask-position: center;
-          mask-size: var(--eds-sizing-icon-lg);
+          mask-size: var(--_icon-size);
 
           /* Inherits --_transition-duration from .eds-select */
           transition:
@@ -179,10 +249,15 @@
 
         /*
          * ::picker(select) cannot receive classes — styled via pseudo-element.
-         * --_radius crosses the ::picker boundary via CSS custom property inheritance.
+         * The --_ variables cross the ::picker boundary through inheritance.
+         * Matches Menu, which Figma uses for the open list.
          */
         &::picker(select) {
-          scrollbar-color: var(--eds-color-bg-accent-fill-emphasis-default) transparent;
+          /* Menu's Track layer, shown with Figma's Has Track property */
+          scrollbar-color: var(
+              --eds-background-interactive-accent-emphasis-default
+            )
+            transparent;
           scrollbar-width: thin;
 
           overflow: clip;
@@ -191,111 +266,126 @@
           box-sizing: border-box;
           min-inline-size: anchor-size(inline);
           margin: 0;
-          margin-block-start: calc(-1 * var(--eds-sizing-stroke-thin));
+          margin-block-start: calc(-1 * var(--_stroke-width));
           padding: 0;
-          border: var(--eds-sizing-stroke-thin) solid var(--eds-color-border-subtle);
+          border: var(--_stroke-width) solid
+            var(--eds-border-interactive-neutral-muted-pressed);
           border-radius: 0 0 var(--_radius) var(--_radius);
 
-          background: var(--eds-color-bg-floating);
+          background: var(--eds-background-floating);
+          box-shadow: var(--eds-elevation-low);
         }
 
         &:open::picker-icon {
           rotate: 180deg;
         }
 
-        /* ::picker-icon does not reliably inherit CSS custom properties in Chrome 135 */
-        &[aria-invalid]::picker-icon {
-          background-color: var(--eds-color-text-subtle);
-        }
-
-        &:disabled::picker-icon,
-        &[data-readonly]::picker-icon {
-          background-color: var(--eds-color-text-disabled);
-        }
-
         option {
           --_bg: transparent;
-          --_color: var(--eds-color-text-strong);
+          --_option-color: var(--eds-text-primary);
+          --_outline-color: transparent;
+
+          /* No outline at rest. Forced colours would draw a transparent
+           * outline in a system colour, which boxes every option. */
+          --_outline-width: 0px;
 
           cursor: pointer;
 
           display: flex;
+          gap: var(--eds-spacing-xs);
           align-items: center;
 
-          padding-block: var(--eds-selectable-space-vertical);
-          padding-inline: var(--eds-selectable-space-horizontal);
+          /* The base-select UA sets a 24px minimum, which makes the option
+           * 40px instead of 36px */
+          min-block-size: 0;
+          padding-block: var(--eds-spacing-xs);
+          padding-inline: var(--eds-spacing-sm);
 
-          font-family: var(--eds-typography-ui-body-font-family);
-          font-size: var(--eds-typography-ui-body-md-font-size);
+          font-family: var(--eds-font-family-ui);
+          font-size: var(--eds-typography-label-md-font-size);
           font-feature-settings: 'lnum', 'tnum';
-          font-weight: var(--eds-typography-font-weight, 400);
-          line-height: var(--eds-typography-ui-body-md-line-height-default);
-          color: var(--_color);
-          letter-spacing: var(--eds-typography-tracking, 0);
+          font-weight: var(--eds-font-weight-normal);
+          line-height: var(--eds-typography-label-md-line-height);
+          color: var(--_option-color);
 
           background: var(--_bg);
+          outline: var(--_outline-width) solid var(--_outline-color);
+          outline-offset: calc(-1 * var(--_outline-width));
 
           -webkit-font-smoothing: antialiased;
 
-          /* ::checkmark only renders on :checked options — no space reserved on others.
-             Trailing position (right side) per Figma spec. */
+          /* ::checkmark only renders on :checked options — no space reserved
+             on others. Trailing position (right side) per Figma spec. */
           &::checkmark {
             order: 1;
-
-            width: var(--eds-sizing-icon-md);
-            height: var(--eds-sizing-icon-md);
+            width: var(--_icon-size);
+            height: var(--_icon-size);
             margin-inline-start: auto;
-            padding-inline-start: var(--eds-selectable-space-horizontal);
           }
 
           &[hidden] {
             display: none;
           }
 
+          /* Figma has no selected state for a default menu item, so the
+             chosen option keeps the hover fill it had before */
           &:checked {
-            --_bg: var(--eds-color-bg-fill-muted-default);
+            --_bg: var(--eds-background-interactive-neutral-muted-hover);
+          }
+
+          /* Keyboard focus, Figma's menu item State=Focus, as in Menu */
+          &:focus-visible {
+            --_bg: var(--eds-background-interactive-neutral-muted-hover);
+            --_outline-color: var(--eds-border-interactive-focus);
+            --_outline-width: var(--_stroke-width);
           }
 
           &:disabled {
-            --_color: var(--eds-color-text-disabled);
+            --_option-color: var(--eds-text-interactive-disabled);
 
             cursor: not-allowed;
           }
 
           @media (hover: hover) and (pointer: fine) {
             &:hover {
-              --_bg: var(--eds-color-bg-fill-muted-default);
+              --_bg: var(--eds-background-interactive-neutral-muted-hover);
             }
           }
         }
 
+        /* Figma's Group title: label-xs text with a line above */
         optgroup {
-          --_color: var(--eds-color-text-subtle);
+          padding-block: var(--eds-spacing-4xs);
+          padding-inline: var(--eds-spacing-xs) 0;
+          border-top: var(--_stroke-width) solid
+            var(--eds-border-interactive-neutral-muted-default);
 
-          padding-block: var(--eds-spacing-vertical-sm) var(--eds-spacing-vertical-3xs);
-          padding-inline: var(--eds-selectable-space-horizontal) 0;
-          border-top: var(--eds-sizing-stroke-thin) solid var(--eds-color-border-subtle);
-
-          font-family: var(--eds-typography-ui-body-font-family);
-          font-size: var(--eds-typography-ui-body-xs-font-size);
-          font-weight: var(--eds-typography-font-weight, 400);
-          line-height: var(--eds-typography-ui-body-xs-line-height-default);
-          color: var(--_color);
-          letter-spacing: var(--eds-typography-tracking, 0);
-
-          background: var(--eds-color-bg-surface);
+          font-family: var(--eds-font-family-ui);
+          font-size: var(--eds-typography-label-xs-font-size);
+          font-weight: var(--eds-font-weight-normal);
+          line-height: var(--eds-typography-label-xs-line-height);
+          color: var(--eds-text-secondary);
 
           -webkit-font-smoothing: antialiased;
 
           /* Options live inside optgroup's content box — shift left to cancel
-             the double-indent while keeping padding intact for full-width hover.
-             padding-inline-start nudged by 3xs to align option text with the label
-             (Chrome's base-select UA adds an offset to optgroup label rendering). */
+             the indent while keeping padding intact for full-width hover */
           & > option {
-            margin-inline-start: calc(-1 * var(--eds-selectable-space-horizontal));
-            padding-inline-start: calc(
-              var(--eds-selectable-space-horizontal) + var(--eds-spacing-vertical-3xs)
-            );
+            margin-inline-start: calc(-1 * var(--eds-spacing-xs));
+          }
+        }
+
+        /* Forced colours replace the background the mask is painted with,
+         * which hides the chevron. Keep it and use system colours, as
+         * Checkbox and Radio do for their icons. */
+        @media (forced-colors: active) {
+          &::picker-icon {
+            forced-color-adjust: none;
+            background-color: CanvasText;
+          }
+
+          &:is(:disabled, [data-readonly])::picker-icon {
+            background-color: GrayText;
           }
         }
       }
