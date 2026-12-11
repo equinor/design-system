@@ -22,7 +22,7 @@ Out of scope, as in ADR-0007: colour ([ADR-0016](./0016-colour-approach-for-eds-
 
 ### Decisions carried over from sibling tracks
 
-- **Text-trim is not part of the token set.** Every text style has trim set to None, and line-height is never adjusted to compensate for trimming.
+- **Text-trim is not part of the token set.** Every text style has trim set to None, and line-height is never adjusted to compensate for trimming. [Text trim](#text-trim) under Decision gives the reasons and the platforms it covers.
 - **CSS utility classes** (for example a `text-xs` utility) are a post-v1 nice-to-have.
 - **Release:** tokens ship on the beta line and graduate with the components ([ADR-0012](./0012-pinned-prerelease-versioning-for-beta-lines.md), [ADR-0025](./0025-batch-graduation-with-release-candidate.md)).
 - **Consumer migration** for existing UI-kit consumers is still an open risk ([#5121](https://github.com/equinor/design-system/issues/5121)).
@@ -103,6 +103,21 @@ Encode weight into the size tokens, or mirror a role as a separate `label-bold` 
 
 _Rejected: weight is composed at the text-style layer._
 
+### Option 6: Trim `label` and `label/overline` to the cap height (rejected)
+
+Design's proposal in #5530 (September 2026): trim the single-line roles to the cap height and baseline, and leave `header` and `body` untrimmed, because trim clipped the Å ring and descenders in large headers and body text needs its leading.
+
+**Pros:**
+
+- Single-line text gets even padding and is centred by its letters, so a spacing token measures the space to the glyphs.
+
+**Cons:**
+
+- React Native has no trim. Mobile would need each font's cap height, ascent and descent stored and applied as offsets, or offsets set by hand in each component, for exactly the roles that controls use ([design-system-internal#312](https://github.com/equinor/design-system-internal/discussions/312)).
+- The text styles would mix trimmed and untrimmed roles, so the same spacing token would leave a different visible space depending on the role of the text beside it.
+
+_Rejected: see [Text trim](#text-trim)._
+
 ## Decision: variable structure
 
 Three layers with one reference direction, and a Figma text-style layer on top. The semantic layer is mode-free and is the only layer consumers, design and code, touch. All mode behaviour lives in the mapping collections beneath it, which are hidden from publishing.
@@ -180,6 +195,15 @@ Three layers with one reference direction, and a Figma text-style layer on top. 
 
 9. **Ownership.** Design owns the variable structure (primitive, mapping, semantic) and the text-style layer, including body leading, which is now a token. This replaces ADR-0007's statement that the body 1.5 leading is code-owned.
 
+### Text trim
+
+No text is trimmed, on any platform. Every text style has trim set to None, line-height is never adjusted to compensate, and the platforms that implement the text styles (point 8) render the same line box: the web without `text-box` ([ADR-0029](./0029-typography-approach-for-eds-2-web.md)), and React Native, which has no trim. Padding and gaps are measured from the line box, so a spacing value from Figma gives the same height on the web and on mobile.
+
+The decision was made in two steps:
+
+1. **June 2026, trim removed.** The token redefinition decided on 23 June ([#5107](https://github.com/equinor/design-system/issues/5107), notes in [design-system-internal#274](https://github.com/equinor/design-system-internal/discussions/274#discussioncomment-17417607)) removed trim for three reasons. Trim made line-height misleading: a text style with a 16px line height rendered about 10px tall, so designers could not tell from a style's values how much space it takes. React Native has no trim, so keeping it meant a separate typography set and component library for mobile, and the mobile components already compensated by hand, as in TextArea's `ICON_BASELINE_OFFSET` and Button's negative margins ([design-system-internal#275](https://github.com/equinor/design-system-internal/discussions/275)). No benefit for end users was found that justified trim and the baseline alignment built on it.
+2. **October 2026, trim kept out of `label`.** In September, design proposed trimming the single-line roles (Option 6). The spike in [design-system-internal#312](https://github.com/equinor/design-system-internal/discussions/312) measured the Button label on the web and two iOS simulators: untrimmed text gave the same height on both, within 0.02px, from the tokens alone, while trimmed text matched only with font metrics stored for each font on mobile. Edvard and Alex agreed to drop the proposal, because mobile would still need that workaround and the text styles would mix trimmed and untrimmed roles. Alex's spec of 6 October set trim to None on every style, and the decision comment of 7 October on #5530 kept it.
+
 ### Naming
 
 - **Primitives:** `primitives/<domain>/<step|key>`. Spacing uses the rem-relative hundredths convention, `name = round(px / 16 × 100)` with ties resolving down (spacing `100` = 16px, `25` = 4px). The type scale uses a separate 100-step index, `type-scale/{inter,equinor}/{100…1100}`, rounded to whole px (`type-scale/inter/500` = 16px).
@@ -199,13 +223,16 @@ Three layers with one reference direction, and a Figma text-style layer on top. 
 - Good, because body leading is a token on the 4px grid that Figma and code bind identically, and there is no ratio for code to re-derive.
 - Good, because Equinor headers get room for descenders at every size and density, and `xl` no longer dips below its neighbours.
 - Good, because in `header` and `body` one font size keeps one line-height across all density modes.
+- Good, because Figma, the web and React Native measure text by the same line box, so mobile components no longer need offsets to match the design. The mobile migrations remove the existing ones ([#5914](https://github.com/equinor/design-system/issues/5914), [#5920](https://github.com/equinor/design-system/issues/5920)).
 - Bad, because the renames break code: `--eds-typography-ui-*` becomes `--eds-typography-label-*` and `--eds-font-weight-bolder` becomes `--eds-font-weight-medium`. Known consumers on `main`: `apps/design-system-docs`, with 27 references in 4 files (`docs-components.css`, `colour/usage.mdx`, `site-chrome.css` and `docs-search-bar.css`). The `next` components and the mobile packages read the 2.x token namespace and are not affected.
 - Bad, because header line-heights no longer follow matching step numbers, so the scale is correct by choice rather than by construction, and only the note in Naming guards it.
+- Bad, because components padded for trimmed text need new padding for the full line box ([#5119](https://github.com/equinor/design-system/issues/5119)), and text is centred by its line box, not by its letters: Equinor capitals sit about 1px above centre in a single-line box ([design-system-internal#312](https://github.com/equinor/design-system-internal/discussions/312)).
 - Neutral: the Tokens Studio → Figma sync, an open risk in ADR-0007, is now in use. One behaviour to plan for: the sync matches variables by name, so a renamed token arrives in Figma as a new variable and the old one stays, still bound to its text styles. Every rename needs a Figma pass that rebinds and then removes the old variables (observed when this change was synced on 7 October 2026).
 - Open: `label/xs` is 9px in compact density. This change does not touch it; it is to be decided with the documentation pass ([#5517](https://github.com/equinor/design-system/issues/5517)).
-- **Two accepted records are out of step and get their own successor records, in separate PRs:**
+- **Three accepted records are out of step and get their own successor records, in separate PRs:**
   - [ADR-0014](./0014-token-code-output-architecture.md) point 5 derives body as `ui` font-size × 1.5 in the generator ("decided, implementation pending"), and point 8 makes the body leading code-owned. Body is now a token, so point 5 should not be implemented. [ADR-0028](./0028-token-code-output-architecture-typography-roles.md) supersedes ADR-0014 and drops the per-role composition point 5 describes: the output carries the role tokens, and each platform's components compose the text styles.
   - [ADR-0018](./0018-typography-approach-for-eds-2.md) resolves weight per size and gives `strong` an inherited `--_font-weight-bolder` with a 500 fallback. Under this record weights no longer vary by size and `bolder` no longer exists. ADR-0018 also defines the utility classes `.eds-heading-bold` and `.eds-heading-light` and a `text-box` trim pattern. [ADR-0029](./0029-typography-approach-for-eds-2-web.md) supersedes ADR-0018: it records how `<strong>` and `<b>` resolve on the web, and drops the utility classes and the trim.
+  - [ADR-0017](./0017-spacing-approach-for-eds-2.md) combines padding with a baseline offset under `text-box` trim, and uses the 2.x density and spacing names. A new web spacing record supersedes it ([#6016](https://github.com/equinor/design-system/issues/6016)), and measures padding from the line box as [Text trim](#text-trim) describes.
 
 ### Confirmation
 
@@ -217,6 +244,7 @@ Three layers with one reference direction, and a Figma text-style layer on top. 
 ## Amendments
 
 - 2026-11-26: Commit Mono is added as a third font family, for figures that line up in columns and for codes and IDs ([#5786](https://github.com/equinor/design-system/issues/5786)). Point 4 adds `family/mono` to the Font collection, point 5 the `commitmono` primitive, point 7 the weights of the `mono/*` text styles and point 8 the four `mono/{md,lg}/{default,bold}` styles, which take the total from 47 to 51. The styles use the `label` size and line-height tokens, so the three roles and their scales are unchanged ([#5964](https://github.com/equinor/design-system/pull/5964)).
+- 2026-12-08: Records why text is not trimmed, which this record stated without reasons. [Text trim](#text-trim) gives the reasons from June and October 2026 and says that React Native does not trim either. Option 6 adds the September proposal to trim `label`, and ADR-0017 joins the records that are out of step ([#6017](https://github.com/equinor/design-system/pull/6017)).
 
 ## Related
 
@@ -225,5 +253,7 @@ Three layers with one reference direction, and a Figma text-style layer on top. 
 - Evidence: [#5360](https://github.com/equinor/design-system/issues/5360) (design validation), [#5373](https://github.com/equinor/design-system/issues/5373) (header line-heights and clipping)
 - [ADR-0014](./0014-token-code-output-architecture.md) and [ADR-0018](./0018-typography-approach-for-eds-2.md): out of step, superseded by [ADR-0028](./0028-token-code-output-architecture-typography-roles.md) and [ADR-0029](./0029-typography-approach-for-eds-2-web.md) in separate PRs
 - [ADR-0016](./0016-colour-approach-for-eds-2.md): colour
+- Text trim: [#5107](https://github.com/equinor/design-system/issues/5107), [design-system-internal#274](https://github.com/equinor/design-system-internal/discussions/274#discussioncomment-17417607) (23 June decision notes), [design-system-internal#275](https://github.com/equinor/design-system-internal/discussions/275) (mobile sizing), [design-system-internal#312](https://github.com/equinor/design-system-internal/discussions/312) (trim spike)
+- [ADR-0017](./0017-spacing-approach-for-eds-2.md): out of step, to be superseded by a new web spacing record ([#6016](https://github.com/equinor/design-system/issues/6016))
 - Epic [#4740](https://github.com/equinor/design-system/issues/4740); architecture issue [#4963](https://github.com/equinor/design-system/issues/4963); typography documentation [#5517](https://github.com/equinor/design-system/issues/5517)
 - Tokens Studio, _Equinor Design System_ project (canonical): `primitives/default`, `density/{compact,comfortable,relaxed}`, `font/default`, `semantic/default`. Figma: _EDS Redefined Foundation_ (`mZ7SefYcGCfiT1XYbaEbi7`).

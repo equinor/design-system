@@ -34,7 +34,7 @@ Easy-to-miss reminders (full rationale in the canonical docs):
 - Web: `data-color-appearance` on the smallest element, not the root; elements with it must set a `color`/`background-color` using a dynamic token.
 - Web: for disabled icons, change `data-color-appearance` to `neutral` and use `--eds-color-text-disabled`. Never `opacity`.
 - Web: `data-space-proportions` is calculated from Figma padding, never copied.
-- Web: `data-baseline="center"` enables text-box-trim so height matches Figma.
+- Web: do not trim text, so no `data-baseline` and no `text-box`. The height is the line height plus the padding ([ADR-0027 § Text trim](../../documentation/adr/0027-token-variable-architecture-typography-roles.md#text-trim)).
 - Web: use EXACT `--eds-*` tokens from `figma_get_variable_defs`, with no hardcoded hex or px.
 - Web: `data-font-family` on a flex container sets `display: block` and breaks layout.
 - Mobile: style through `EDSStyleSheet.create` and `useStyles` with tokens, and merge the caller's `style` after the component's own.

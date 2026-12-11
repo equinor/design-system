@@ -116,7 +116,7 @@ ComponentName/
   ComponentName.docs.md   # Hand-written docs; the page ComponentName.docs.mdx is generated from it
 ```
 
-For the per-component patterns that don't fit in this overview — foundation `data-*` attribute values, the `data-color-appearance` smallest-element rule, `data-space-proportions` calculation, disabled-state tokens, `data-baseline` for exact height, common mistakes, advanced patterns, and the anti-patterns checklist — see [`documentation/agent-instructions/BUILDING_EDS_2_COMPONENTS.md`](./documentation/agent-instructions/BUILDING_EDS_2_COMPONENTS.md). Harness scaffolding commands (`/new-component` in Claude Code, the `new-component` prompt in Copilot, the `eds-component` sub-agent in OpenCode) all reference that file. They take a platform, `web` or `mobile`, and ask for it when it is missing. Mobile components follow [`documentation/agent-instructions/BUILDING_EDS_MOBILE_COMPONENTS.md`](./documentation/agent-instructions/BUILDING_EDS_MOBILE_COMPONENTS.md).
+For the per-component patterns that don't fit in this overview — foundation `data-*` attribute values, the `data-color-appearance` smallest-element rule, `data-space-proportions` calculation, disabled-state tokens, common mistakes, advanced patterns, and the anti-patterns checklist — see [`documentation/agent-instructions/BUILDING_EDS_2_COMPONENTS.md`](./documentation/agent-instructions/BUILDING_EDS_2_COMPONENTS.md). Harness scaffolding commands (`/new-component` in Claude Code, the `new-component` prompt in Copilot, the `eds-component` sub-agent in OpenCode) all reference that file. They take a platform, `web` or `mobile`, and ask for it when it is missing. Mobile components follow [`documentation/agent-instructions/BUILDING_EDS_MOBILE_COMPONENTS.md`](./documentation/agent-instructions/BUILDING_EDS_MOBILE_COMPONENTS.md).
 
 The Storybook docs page is generated from the types, the stories and `ComponentName.docs.md`, never written by hand. See [`documentation/agent-instructions/STORYBOOK_DOC_STYLE.md`](./documentation/agent-instructions/STORYBOOK_DOC_STYLE.md).
 
@@ -194,7 +194,7 @@ For the underlying token system — colour categories, static vs dynamic tokens,
 - [`packages/eds-tokens/instructions/colors.md`](./packages/eds-tokens/instructions/colors.md) — colour system overview, with the 3.x token names
 - [`packages/eds-tokens/instructions/colors-static.md`](./packages/eds-tokens/instructions/colors-static.md) — 3.x colour token names in CSS and TypeScript
 - [`packages/eds-tokens/instructions/colors-dynamic.md`](./packages/eds-tokens/instructions/colors-dynamic.md) — deprecated: the 2.x `data-color-appearance` pattern, for `/next` components that have not moved to the 3.x names yet
-- [`packages/eds-tokens/instructions/typography.md`](./packages/eds-tokens/instructions/typography.md) — typography tokens, modes, baseline trimming
+- [`packages/eds-tokens/instructions/typography.md`](./packages/eds-tokens/instructions/typography.md) — typography tokens, modes, the deprecated 2.x data attributes
 - [`packages/eds-tokens/instructions/duration.md`](./packages/eds-tokens/instructions/duration.md): transition duration tokens and reduced motion
 - [`documentation/how-to/TOKEN_SYSTEM_GUIDE.md`](./documentation/how-to/TOKEN_SYSTEM_GUIDE.md) — end-to-end token lifecycle (Figma → JSON → CSS bundle)
 
