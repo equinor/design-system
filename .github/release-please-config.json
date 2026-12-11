@@ -27,9 +27,6 @@
     "packages/eds-core-react/src/components/next": {
       "release-type": "simple",
       "component": "eds-core-react-next",
-      "exclude-paths": [
-        "packages/eds-core-react/src/components/next/Foundation"
-      ],
       "versioning": "prerelease",
       "prerelease": true,
       "prerelease-type": "beta"
