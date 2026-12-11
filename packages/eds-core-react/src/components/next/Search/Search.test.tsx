@@ -23,6 +23,39 @@ describe('Search (next)', () => {
       render(<Search ref={ref} />)
       expect(ref.current).toBeInstanceOf(HTMLInputElement)
     })
+
+    it.each([
+      ['default', {}],
+      ['invalid', { invalid: true }],
+      ['disabled', { disabled: true }],
+      ['read-only', { readOnly: true }],
+    ])('does not set the legacy foundation attributes (%s)', (_, props) => {
+      const { container } = render(
+        <Search
+          label="Search"
+          description="Description text"
+          helperMessage="Helper message"
+          defaultValue="query"
+          {...props}
+        />,
+      )
+      const legacy = [
+        'data-color-appearance',
+        'data-selectable-space',
+        'data-space-proportions',
+        'data-font-family',
+        'data-font-size',
+        'data-line-height',
+        'data-baseline',
+      ]
+      /* eslint-disable-next-line testing-library/no-container, testing-library/no-node-access */
+      const elements = Array.from(container.querySelectorAll('*'))
+      for (const element of elements) {
+        for (const attribute of legacy) {
+          expect(element).not.toHaveAttribute(attribute)
+        }
+      }
+    })
   })
 
   describe('Styling', () => {

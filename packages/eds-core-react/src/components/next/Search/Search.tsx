@@ -69,8 +69,6 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
   }
 
   const showClear = hasValue && !disabled && !readOnly
-  // Accent only in interactive states — grey in error, readonly, disabled
-  const iconTone = disabled || readOnly || invalid ? 'neutral' : 'accent'
 
   return (
     <search
@@ -104,14 +102,9 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
             hasHelperMessage: !!helperMessage,
           })}
           hideErrorIcon
-          startAdornment={
-            <Icon
-              data={searchIcon}
-              size="md"
-              className="search-icon"
-              data-color-appearance={iconTone}
-            />
-          }
+          // Input sizes and colours adornment icons: --eds-icon-secondary,
+          // and --eds-icon-interactive-disabled when disabled, as Figma binds
+          startAdornment={<Icon data={searchIcon} />}
           endAdornment={
             showClear ? (
               <Button
