@@ -117,7 +117,8 @@ Each component typically exports:
 
 - Uses `tsup` for bundling (ESM format, tree-shaking enabled)
 - `tsc` generates TypeScript declarations separately
-- Entry: All `.ts/.tsx` files in `src/` (excluding tests and type definitions)
+- Entry: the files that `src/index.ts` reaches through its imports, one entry per file. A component that nothing exports is not built, so it is not published. Export a component from `src/index.ts` for it to ship
+- Do not switch to a single entry: esbuild would rename colliding imports (`useAnimatedStyle2`) and Reanimated's plugin would no longer recognise them
 - Output: `dist/` directory with bundled JS and declaration files
 - Font assets (`.otf`) are copied to `dist/assets/fonts/`
 
