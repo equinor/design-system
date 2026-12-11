@@ -76,9 +76,13 @@
         0 0 0 calc(var(--_stroke-width) * 2) var(--eds-border-interactive-focus);
     }
 
-    /* Open, Figma's State=Active. :open only matches in base-select mode;
-     * :active covers the press in native mode. */
-    &:has(select:active),
+    /* Open, Figma's State=Active. :active covers the press in native mode,
+     * :open the open picker in base-select mode. Two rules, because :has()
+     * drops a whole selector list when a browser does not know :open. */
+    &:has(select:active) {
+      --_border-color: var(--_border-muted-pressed);
+    }
+
     &:has(select:open) {
       --_border-color: var(--_border-muted-pressed);
     }
@@ -186,10 +190,6 @@
   @media (forced-colors: active) {
     .eds-select:has(select:focus-visible) {
       outline-offset: var(--_stroke-width);
-    }
-
-    .eds-select option:focus-visible {
-      --_outline-color: Highlight;
     }
   }
 
@@ -338,6 +338,11 @@
             --_bg: var(--eds-background-interactive-neutral-muted-hover);
             --_outline-color: var(--eds-border-interactive-focus);
             --_outline-width: var(--_stroke-width);
+
+            /* Nested here so it outranks the rule above */
+            @media (forced-colors: active) {
+              --_outline-color: Highlight;
+            }
           }
 
           &:disabled {
