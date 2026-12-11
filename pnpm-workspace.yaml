@@ -31,11 +31,13 @@ overrides:
   'brace-expansion@^1': '>=1.1.21 <2'
   'brace-expansion@^2': '>=2.1.7 <3'
   'brace-expansion@^5': '>=5.0.12 <6'
-  # minimatch has no patched 9.x or 10.x release; 11.0.1 is the first fix
-  # (alert #719). glob 10, 11 and 13 read the Minimatch internals that 11
-  # changed and then match no files, so they move to glob 14, which is built
-  # for minimatch 11. Check that `figma connect parse` still finds the
-  # *.figma.tsx files before changing these.
+  # minimatch has no patched 9.x or 10.x release, so 9 and 10 move to 11.
+  # 11.0.1 fixed alert #719 and 11.0.8 fixes #727 and #731. glob 10, 11 and
+  # 13 read the Minimatch internals that 11 changed and then match no files,
+  # so they move to glob 14, which is built for minimatch 11; 14.0.6 fixes
+  # #725 and #744. The glob@^14 and minimatch@^11 keys lift parents that
+  # already ask for those majors. Check that `figma connect parse` still
+  # finds the *.figma.tsx files before changing these.
   'glob@^10': '>=14.0.6 <15'
   'glob@^11': '>=14.0.6 <15'
   'glob@^13': '>=14.0.6 <15'
