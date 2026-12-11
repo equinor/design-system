@@ -3,6 +3,7 @@ import { Surface } from "@/components/Surface";
 import {
     EDSStyleSheet,
     Typography,
+    type TypographyBodyProps,
     type TypographyHeaderProps,
     type TypographyUIProps,
     useStyles,
@@ -11,58 +12,81 @@ import {
 import React from "react";
 import { ScrollView, View } from "react-native";
 
+type LabelSize = NonNullable<TypographyUIProps["size"]>;
+type HeaderSize = NonNullable<TypographyHeaderProps["size"]>;
+type BodySize = NonNullable<TypographyBodyProps["size"]>;
+
+// The tokens list their sizes alphabetically, so the order is written out.
+const labelSizes: LabelSize[] = [
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "twoXl",
+    "threeXl",
+    "fourXl",
+    "fiveXl",
+];
+const headerSizes: HeaderSize[] = [
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "twoXl",
+    "threeXl",
+    "fourXl",
+];
+const bodySizes: BodySize[] = ["sm", "md", "lg", "xl", "twoXl", "threeXl"];
+
+// A component name inside a sentence, in bold so it stands out.
+const Name = ({ children }: { children: string }) => (
+    <Typography.Body weight="bold">{children}</Typography.Body>
+);
+
 export default function TypographyScreen() {
     const styles = useStyles(themeStyles);
-    const { typography } = useToken();
-
-    const uiSizes = Object.entries(typography.ui.fontFamilySize).map(
-        ([size, sizeToken]) => ({
-            size: size as NonNullable<TypographyUIProps["size"]>,
-            sizeToken,
-        })
-    );
-    const headerSizes = Object.entries(typography.header.fontFamilySize).map(
-        ([size, sizeToken]) => ({
-            size: size as NonNullable<TypographyHeaderProps["size"]>,
-            sizeToken,
-        })
-    );
+    const { theme } = useToken();
+    const { fontFamily, fontWeight, typography } = theme;
 
     return (
         <ScrollView contentInsetAdjustmentBehavior="automatic">
             <Section>
-                <Typography>
-                    Typography exposes two font-family variants: UI for body and
-                    interface text, and Header for titles and headings. Both
-                    variants share the same size, weight, tracking, and
-                    lineHeight props.
-                </Typography>
+                <Typography.Body>
+                    Typography has three roles. <Name>Typography</Name> is for
+                    short text that stays on one line, such as labels.{" "}
+                    <Name>Typography.Header</Name> is for titles and headings.{" "}
+                    <Name>Typography.Body</Name> is for text that wraps over
+                    several lines. Each takes a size, and{" "}
+                    <Name>Typography</Name> and <Name>Typography.Body</Name>{" "}
+                    also take a weight.
+                </Typography.Body>
             </Section>
 
-            {/* ── Typography UI ──────────────────────────────────────── */}
+            {/* ── Typography ─────────────────────────────────────────── */}
 
             <Section style={styles.groupHeader}>
-                <Typography.Header size="lg" weight="bolder">Typography UI</Typography.Header>
-                <Typography>
-                    Uses the {typography.ui.typography.fontFamily} typeface.
-                    The default size is lg (
-                    {typography.ui.fontFamilySize.lg.fontSize}px). Render via
-                    the Typography component directly.
-                </Typography>
+                <Typography.Header size="lg">Typography</Typography.Header>
+                <Typography.Body>
+                    For short text that stays on one line, such as the label of
+                    a button or a field. Uses the {fontFamily.ui} typeface. The
+                    default size is lg ({typography.label.lg.fontSize}px).
+                </Typography.Body>
             </Section>
 
             <Section title="Sizes" />
             <Surface>
-                {uiSizes.map(({ size, sizeToken }, i) => (
+                {labelSizes.map((size, i) => (
                     <React.Fragment key={size}>
                         <View style={styles.row}>
                             <Typography size={size}>Sample Text</Typography>
                             <Typography size="xs">
-                                {size} · {sizeToken.fontSize}px ·{" "}
-                                {typography.ui.typography.fontFamily}
+                                {size} · {typography.label[size].fontSize}px ·{" "}
+                                {fontFamily.ui}
                             </Typography>
                         </View>
-                        {i < uiSizes.length - 1 && (
+                        {i < labelSizes.length - 1 && (
                             <View style={styles.divider} />
                         )}
                     </React.Fragment>
@@ -70,131 +94,56 @@ export default function TypographyScreen() {
             </Surface>
 
             <Section title="Weight">
-                <Typography>
-                    Three weight steps map to font weights{" "}
-                    {typography.ui.fontFamilySize.lg.fontWeight.lighter},{" "}
-                    {typography.ui.fontFamilySize.lg.fontWeight.normal}, and{" "}
-                    {typography.ui.fontFamilySize.lg.fontWeight.bolder}.
-                </Typography>
+                <Typography.Body>
+                    Three weights: normal ({fontWeight.normal}), medium (
+                    {fontWeight.medium}) and bold ({fontWeight.bold}).
+                </Typography.Body>
             </Section>
             <Surface>
-                <View style={styles.row}>
-                    <Typography size="twoXl" weight="lighter">
-                        Lighter
-                    </Typography>
-                    <Typography size="xs">
-                        lighter ·{" "}
-                        {typography.ui.fontFamilySize.lg.fontWeight.lighter}
-                    </Typography>
-                </View>
-                <View style={styles.divider} />
                 <View style={styles.row}>
                     <Typography size="twoXl" weight="normal">
                         Normal
                     </Typography>
-                    <Typography size="xs">
-                        normal ·{" "}
-                        {typography.ui.fontFamilySize.lg.fontWeight.normal}
-                    </Typography>
+                    <Typography size="xs">normal · {fontWeight.normal}</Typography>
                 </View>
                 <View style={styles.divider} />
                 <View style={styles.row}>
-                    <Typography size="twoXl" weight="bolder">
-                        Bolder
+                    <Typography size="twoXl" weight="medium">
+                        Medium
                     </Typography>
-                    <Typography size="xs">
-                        bolder ·{" "}
-                        {typography.ui.fontFamilySize.lg.fontWeight.bolder}
+                    <Typography size="xs">medium · {fontWeight.medium}</Typography>
+                </View>
+                <View style={styles.divider} />
+                <View style={styles.row}>
+                    <Typography size="twoXl" weight="bold">
+                        Bold
                     </Typography>
+                    <Typography size="xs">bold · {fontWeight.bold}</Typography>
                 </View>
             </Surface>
 
-            <Section title="Tracking">
-                <Typography>
-                    Controls letter-spacing. Tight contracts the letters; wide
-                    spreads them.
-                </Typography>
-            </Section>
-            <Surface>
-                <View style={styles.row}>
-                    <Typography size="twoXl" tracking="tight">
-                        The quick brown fox
-                    </Typography>
-                    <Typography size="xs">
-                        tight ·{" "}
-                        {typography.ui.fontFamilySize.lg.tracking.tight}
-                    </Typography>
-                </View>
-                <View style={styles.divider} />
-                <View style={styles.row}>
-                    <Typography size="twoXl" tracking="normal">
-                        The quick brown fox
-                    </Typography>
-                    <Typography size="xs">
-                        normal ·{" "}
-                        {typography.ui.fontFamilySize.lg.tracking.normal}
-                    </Typography>
-                </View>
-                <View style={styles.divider} />
-                <View style={styles.row}>
-                    <Typography size="twoXl" tracking="wide">
-                        The quick brown fox
-                    </Typography>
-                    <Typography size="xs">
-                        wide · {typography.ui.fontFamilySize.lg.tracking.wide}
-                    </Typography>
-                </View>
-            </Surface>
-
-            <Section title="Line Height">
-                <Typography>
-                    Squished reduces the line-height for denser layouts.
-                </Typography>
-            </Section>
-            <Surface>
-                <View style={styles.row}>
-                    <Typography size="lg" lineHeight="default">
-                        {"The quick brown fox\njumps over the lazy dog"}
-                    </Typography>
-                    <Typography size="xs">
-                        default ·{" "}
-                        {typography.ui.fontFamilySize.lg.lineHeight.default}
-                    </Typography>
-                </View>
-                <View style={styles.divider} />
-                <View style={styles.row}>
-                    <Typography size="lg" lineHeight="squished">
-                        {"The quick brown fox\njumps over the lazy dog"}
-                    </Typography>
-                    <Typography size="xs">
-                        squished ·{" "}
-                        {typography.ui.fontFamilySize.lg.lineHeight.squished}
-                    </Typography>
-                </View>
-            </Surface>
-
-            {/* ── Typography Header ──────────────────────────────────── */}
+            {/* ── Typography.Header ──────────────────────────────────── */}
 
             <Section style={styles.groupHeader}>
-                <Typography.Header size="lg" weight="bolder">Typography Header</Typography.Header>
-                <Typography>
-                    Uses the {typography.header.typography.fontFamily}{" "}
-                    typeface. Access via Typography.Header. The default size is
-                    xl ({typography.header.fontFamilySize.xl.fontSize}px).
-                </Typography>
+                <Typography.Header size="lg">Typography.Header</Typography.Header>
+                <Typography.Body>
+                    Uses the {fontFamily.header} typeface. The default size is
+                    xl ({typography.header.xl.fontSize}px). A header has one
+                    weight, medium ({fontWeight.medium}), at every size.
+                </Typography.Body>
             </Section>
 
             <Section title="Sizes" />
             <Surface>
-                {headerSizes.map(({ size, sizeToken }, i) => (
+                {headerSizes.map((size, i) => (
                     <React.Fragment key={size}>
                         <View style={styles.row}>
                             <Typography.Header size={size}>
                                 Sample Text
                             </Typography.Header>
                             <Typography size="xs">
-                                {size} · {sizeToken.fontSize}px ·{" "}
-                                {typography.header.typography.fontFamily}
+                                {size} · {typography.header[size].fontSize}px ·{" "}
+                                {fontFamily.header}
                             </Typography>
                         </View>
                         {i < headerSizes.length - 1 && (
@@ -204,127 +153,92 @@ export default function TypographyScreen() {
                 ))}
             </Surface>
 
+            {/* ── Typography.Body ────────────────────────────────────── */}
+
+            <Section style={styles.groupHeader}>
+                <Typography.Header size="lg">Typography.Body</Typography.Header>
+                <Typography.Body>
+                    For text that wraps over several lines, such as a paragraph
+                    or a description. Uses the {fontFamily.ui} typeface. The
+                    default size is md ({typography.body.md.fontSize}px). Its
+                    lines are taller than the ones of Typography, so text that
+                    wraps stays easy to read.
+                </Typography.Body>
+            </Section>
+
+            <Section title="Sizes" />
+            <Surface>
+                {bodySizes.map((size, i) => (
+                    <React.Fragment key={size}>
+                        <View style={styles.row}>
+                            <Typography.Body size={size}>
+                                {
+                                    "The quick brown fox jumps over the lazy dog, and then it jumps back again."
+                                }
+                            </Typography.Body>
+                            <Typography size="xs">
+                                {size} · {typography.body[size].fontSize}px ·
+                                line {typography.body[size].lineHeight}px
+                            </Typography>
+                        </View>
+                        {i < bodySizes.length - 1 && (
+                            <View style={styles.divider} />
+                        )}
+                    </React.Fragment>
+                ))}
+            </Surface>
+
             <Section title="Weight">
-                <Typography>
-                    Three weight steps map to font weights{" "}
-                    {typography.header.fontFamilySize.lg.fontWeight.lighter},{" "}
-                    {typography.header.fontFamilySize.lg.fontWeight.normal},
-                    and{" "}
-                    {typography.header.fontFamilySize.lg.fontWeight.bolder}.
-                </Typography>
+                <Typography.Body>
+                    Two weights: normal ({fontWeight.normal}) and bold (
+                    {fontWeight.bold}).
+                </Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.row}>
-                    <Typography.Header size="twoXl" weight="lighter">
-                        Lighter
-                    </Typography.Header>
-                    <Typography size="xs">
-                        lighter ·{" "}
-                        {
-                            typography.header.fontFamilySize.lg
-                                .fontWeight.lighter
-                        }
-                    </Typography>
-                </View>
-                <View style={styles.divider} />
-                <View style={styles.row}>
-                    <Typography.Header size="twoXl" weight="normal">
+                    <Typography.Body size="twoXl" weight="normal">
                         Normal
-                    </Typography.Header>
-                    <Typography size="xs">
-                        normal ·{" "}
-                        {
-                            typography.header.fontFamilySize.lg
-                                .fontWeight.normal
-                        }
-                    </Typography>
+                    </Typography.Body>
+                    <Typography size="xs">normal · {fontWeight.normal}</Typography>
                 </View>
                 <View style={styles.divider} />
                 <View style={styles.row}>
-                    <Typography.Header size="twoXl" weight="bolder">
-                        Bolder
-                    </Typography.Header>
-                    <Typography size="xs">
-                        bolder ·{" "}
-                        {
-                            typography.header.fontFamilySize.lg
-                                .fontWeight.bolder
-                        }
-                    </Typography>
+                    <Typography.Body size="twoXl" weight="bold">
+                        Bold
+                    </Typography.Body>
+                    <Typography size="xs">bold · {fontWeight.bold}</Typography>
                 </View>
             </Surface>
 
-            <Section title="Tracking">
-                <Typography>
-                    Controls letter-spacing. Tight contracts the letters; wide
-                    spreads them.
-                </Typography>
+            <Section title="Choosing between them">
+                <Typography.Body>
+                    <Name>Typography</Name> has a line height of{" "}
+                    {typography.label.md.lineHeight}px at size md and{" "}
+                    <Name>Typography.Body</Name> one of{" "}
+                    {typography.body.md.lineHeight}px. Use{" "}
+                    <Name>Typography</Name> for a short label, and{" "}
+                    <Name>Typography.Body</Name> for text that wraps.
+                </Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.row}>
-                    <Typography.Header size="twoXl" tracking="tight">
-                        The quick brown fox
-                    </Typography.Header>
+                    <Typography size="md">Delivery address</Typography>
                     <Typography size="xs">
-                        tight ·{" "}
-                        {typography.header.fontFamilySize.lg.tracking.tight}
+                        Typography · md, a label on one line
                     </Typography>
                 </View>
                 <View style={styles.divider} />
                 <View style={styles.row}>
-                    <Typography.Header size="twoXl" tracking="normal">
-                        The quick brown fox
-                    </Typography.Header>
+                    <Typography.Body size="md">
+                        {
+                            "The quick brown fox jumps over the lazy dog, and then it jumps back again."
+                        }
+                    </Typography.Body>
                     <Typography size="xs">
-                        normal ·{" "}
-                        {typography.header.fontFamilySize.lg.tracking.normal}
-                    </Typography>
-                </View>
-                <View style={styles.divider} />
-                <View style={styles.row}>
-                    <Typography.Header size="twoXl" tracking="wide">
-                        The quick brown fox
-                    </Typography.Header>
-                    <Typography size="xs">
-                        wide ·{" "}
-                        {typography.header.fontFamilySize.lg.tracking.wide}
+                        Typography.Body · md, text that wraps
                     </Typography>
                 </View>
             </Surface>
-
-            <Section title="Line Height">
-                <Typography>
-                    Squished reduces the line-height for denser layouts.
-                </Typography>
-            </Section>
-            <Surface>
-                <View style={styles.row}>
-                    <Typography.Header size="lg" lineHeight="default">
-                        {"The quick brown fox\njumps over the lazy dog"}
-                    </Typography.Header>
-                    <Typography size="xs">
-                        default ·{" "}
-                        {
-                            typography.header.fontFamilySize.lg
-                                .lineHeight.default
-                        }
-                    </Typography>
-                </View>
-                <View style={styles.divider} />
-                <View style={styles.row}>
-                    <Typography.Header size="lg" lineHeight="squished">
-                        {"The quick brown fox\njumps over the lazy dog"}
-                    </Typography.Header>
-                    <Typography size="xs">
-                        squished ·{" "}
-                        {
-                            typography.header.fontFamilySize.lg
-                                .lineHeight.squished
-                        }
-                    </Typography>
-                </View>
-            </Surface>
-
         </ScrollView>
     );
 }

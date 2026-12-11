@@ -1,31 +1,26 @@
 import React from "react";
 import { Text } from "react-native";
 import { useStyles } from "../../hooks/useStyles";
-import { TypographyToken } from "../../styling/tokens";
 import { createTypographyStyles } from "./styles";
-import { TypographyBaseProps } from "./types";
+import { TypographyBaseProps, TypographyHeaderSize } from "./types";
 
 export type TypographyHeaderProps = TypographyBaseProps & {
     /**
-     * Header font size variant.
+     * The size step of the header.
+     * @default "xl"
      */
-    size?: keyof TypographyToken["header"]["fontFamilySize"];
+    size?: TypographyHeaderSize;
 };
 
 const typographyStyles = createTypographyStyles("header");
 
+/**
+ * A header has one weight, medium (500), at every size.
+ */
 export const TypographyHeader: React.FC<TypographyHeaderProps> = ({
     size = "xl",
-    weight = "normal",
-    tracking = "normal",
-    lineHeight = "default",
     ...rest
 }) => {
-    const styles = useStyles(typographyStyles, {
-        size,
-        weight,
-        tracking,
-        lineHeight,
-    });
+    const styles = useStyles(typographyStyles, { size, weight: "medium" });
     return <Text {...rest} style={[styles.text, rest.style]} />;
 };
