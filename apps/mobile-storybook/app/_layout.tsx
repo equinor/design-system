@@ -16,21 +16,23 @@ function AppContent() {
         <ThemeProvider
             value={{
                 fonts: {
+                    // Only bold is bold. The other three are Medium, as they
+                    // were when the files were loaded under their own names.
                     bold: {
-                        fontFamily: "Equinor-Bold",
-                        fontWeight: "bold",
+                        fontFamily: "Equinor",
+                        fontWeight: "700",
                     },
                     heavy: {
-                        fontFamily: "Equinor-Medium",
-                        fontWeight: "900",
+                        fontFamily: "Equinor",
+                        fontWeight: "500",
                     },
                     medium: {
-                        fontFamily: "Equinor-Medium",
+                        fontFamily: "Equinor",
                         fontWeight: "500",
                     },
                     regular: {
-                        fontFamily: "Equinor-Medium",
-                        fontWeight: "normal",
+                        fontFamily: "Equinor",
+                        fontWeight: "500",
                     },
                 },
                 dark: false,
