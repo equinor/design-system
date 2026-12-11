@@ -1,6 +1,22 @@
 @layer eds-components {
   .eds-menu {
-    scrollbar-color: var(--eds-color-bg-accent-fill-emphasis-default) transparent;
+    /* No width token: the design uses 1px for every stroke (#5692) */
+    --_stroke-width: 1px;
+
+    /* Figma sets no maximum height. About eight rows, so the height follows
+     * density: 288px plus the border at comfortable. Rows that wrap or hold
+     * an icon are taller, so fewer of them fit. */
+    --_visible-rows: 8;
+    --_item-height: calc(
+      var(--eds-typography-label-md-line-height) + 2 * var(--eds-spacing-xs)
+    );
+
+    /* The Track layer, shown with Figma's Has Track property */
+    --_scrollbar-color: var(
+      --eds-background-interactive-accent-emphasis-default
+    );
+
+    scrollbar-color: var(--_scrollbar-color) transparent;
     scrollbar-width: thin;
 
     /* Anchor positioning — flush below trigger, left-aligned.
@@ -20,59 +36,91 @@
 
     box-sizing: border-box;
     width: anchor-size(width);
-    max-block-size: 300px;
+    max-block-size: calc(
+      var(--_item-height) * var(--_visible-rows) + 2 * var(--_stroke-width)
+    );
     margin: 0;
-    margin-block-start: -1px;
+
+    /* Overlap the field's bottom stroke */
+    margin-block-start: calc(-1 * var(--_stroke-width));
     padding: 0;
-    border: var(--eds-sizing-stroke-thin) solid var(--eds-color-border-subtle);
-    border-radius: var(--eds-spacing-border-radius-rounded, 4px);
+
+    /* Autocomplete and Select bind the pressed field border on the open
+     * menu, so the two match */
+    border: var(--_stroke-width) solid
+      var(--eds-border-interactive-neutral-muted-pressed);
+    border-radius: var(--eds-corner-radius-rounded);
 
     list-style: none;
 
-    background: var(--eds-color-bg-floating);
+    background: var(--eds-background-floating);
+    box-shadow: var(--eds-elevation-low);
   }
 
   .eds-menu-item {
     --_bg: transparent;
+    --_color: var(--eds-text-primary);
+    --_outline-color: transparent;
+    --_stroke-width: 1px;
+
+    /* No outline at rest. Forced colours would draw a transparent outline
+     * in a system colour, which boxes every row. */
+    --_outline-width: 0px;
 
     cursor: pointer;
 
-    padding-block: var(--eds-selectable-space-vertical);
-    padding-inline: var(--eds-selectable-space-horizontal);
+    /* 8px + 20px line height + 8px gives 36px at comfortable */
+    padding-block: var(--eds-spacing-xs);
+    padding-inline: var(--eds-spacing-sm);
 
-    font-family: var(--eds-typography-ui-body-font-family);
-    font-size: var(--eds-typography-ui-body-md-font-size);
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-md-font-size);
     font-feature-settings: 'lnum', 'tnum';
-    font-weight: var(--eds-typography-font-weight, 400);
-    line-height: var(--eds-typography-ui-body-md-line-height-default);
-    color: var(--eds-color-text-strong);
-    letter-spacing: var(--eds-typography-tracking, 0);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-md-line-height);
+    color: var(--_color);
 
     background: var(--_bg);
+    outline: var(--_outline-width) solid var(--_outline-color);
+    outline-offset: calc(-1 * var(--_outline-width));
 
     -webkit-font-smoothing: antialiased;
 
+    /* Keyboard focus, Figma's State=Focus */
     &[data-active] {
-      --_bg: var(--eds-color-bg-fill-muted-default);
-
-      outline: var(--eds-sizing-stroke-thin) solid var(--eds-color-border-focus);
-      outline-offset: calc(-1 * var(--eds-sizing-stroke-thin));
+      --_bg: var(--eds-background-interactive-neutral-muted-hover);
+      --_outline-color: var(--eds-border-interactive-focus);
+      --_outline-width: var(--_stroke-width);
     }
 
-    &:is(:disabled, [aria-disabled='true']) {
+    /* An <li> cannot be :disabled, so only aria-disabled applies */
+    &[aria-disabled='true'] {
+      --_bg: var(--eds-background-surface);
+      --_color: var(--eds-text-interactive-disabled);
+
       cursor: not-allowed;
-      color: var(--eds-color-text-disabled);
     }
 
+    /* Loading and empty rows. Figma has no state for them, so they keep the
+     * disabled text colour they had before. */
     &[data-status] {
+      --_color: var(--eds-text-interactive-disabled);
+
       cursor: default;
-      color: var(--eds-color-text-disabled);
     }
 
     @media (hover: hover) and (pointer: fine) {
       &:where(:not([aria-disabled='true'], [data-status])):hover {
-        --_bg: var(--eds-color-bg-fill-muted-default);
+        --_bg: var(--eds-background-interactive-neutral-muted-hover);
       }
+    }
+  }
+
+  /* Forced colours remove the background, so mark the keyboard-focused item
+   * with a system-coloured outline */
+  @media (forced-colors: active) {
+    .eds-menu-item[data-active] {
+      --_outline-color: Highlight;
     }
   }
 }
@@ -82,5 +130,5 @@
   top: auto;
   bottom: anchor(top);
   left: anchor(left);
-  margin-block: 0 -1px;
+  margin-block: 0 calc(-1 * var(--_stroke-width));
 }
