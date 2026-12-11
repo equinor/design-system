@@ -194,6 +194,21 @@ secondary and ghost buttons, the current tab and an outlined badge without a fil
 - **Do not use `text.inverted` on solid fills.** Use `text.on-emphasis.<tone>`. `inverted` belongs
   only on `background.inverted`, and its value changes with the colour scheme.
 
+### Error and validation messages
+
+A message under a field keeps `text.secondary` when the field is in the error state, the same token
+as the helper message it replaces. The field shows the error: its border changes to
+`border.interactive.danger.muted.*`, its fill takes a danger tint, and an error icon in
+`icon.on-default.danger` sits inside it. The message says in words what is wrong and how to correct
+it. It does not take `text.on-default.danger`, which is for a foreground that has to carry the tone
+by itself, such as the label of a ghost button. Text Field, Text Area, Search, Select and
+Autocomplete all work this way, and [Accessibility](../accessibility.md#colour) describes what
+identifies a field and its error.
+
+`text.secondary` measures at least 5.1:1 and Lc 69 on `background.surface` and `background.canvas`
+in both colour schemes, above the WCAG 2.1 AA minimum of 4.5:1 and the APCA target of Lc 60 for
+secondary text.
+
 ### Selected backgrounds
 
 Selected backgrounds have no `on-selected` foreground. Use `text.primary` and `icon.primary`, then
