@@ -2,7 +2,7 @@
 title: Using typography
 hide_title: true
 sidebar_label: Using typography
-description: Which role and step to use for each case, how to set figures and codes in Commit Mono, how to build hierarchy, which header step each heading level takes, and common mistakes.
+description: Which role and step to use for each case, how to set figures and codes in Commit Mono, how to build hierarchy, which header step each heading level takes, the space between headings and paragraphs, and common mistakes.
 ---
 
 import { DensitySwitch } from '@site/src/components/tokens/DensitySwitch'
@@ -197,6 +197,66 @@ Both headings below are `h2` elements. The first is at `header.3xl`, the step th
 `h2`, and the second is on an overview page, set with the CSS above:
 
 <StoryCanvas of="Typography/HeadingLevelVersusSize" showLink />
+
+## Flow spacing
+
+Flow spacing is the space between the headings, paragraphs and lists of a page. The space goes
+above an element that follows another, so the first element has none. A heading has more space
+above it than below it, so it reads with the section it names, and the higher its level, the more
+space above it:
+
+| Space                        | Step          | Comfortable |
+| ---------------------------- | ------------- | ----------- |
+| above an `h1`                | `spacing.5xl` | 48px        |
+| above an `h2`                | `spacing.4xl` | 40px        |
+| above an `h3`                | `spacing.3xl` | 32px        |
+| above an `h4`                | `spacing.2xl` | 28px        |
+| above an `h5` or `h6`        | `spacing.xl`  | 24px        |
+| below an `h1`, `h2` or `h3`  | `spacing.md`  | 16px        |
+| below an `h4`, `h5` or `h6`  | `spacing.sm`  | 12px        |
+| between paragraphs and lists | `spacing.lg`  | 20px        |
+| between list items           | `spacing.xs`  | 8px         |
+
+When a heading follows another heading directly, the space below the first one applies. The steps
+are spacing tokens, so `data-density` changes them together with the text.
+
+### Element defaults in code
+
+The beta component stylesheet, `@equinor/eds-core-react/next/index.css`, sets these defaults: the
+header step for each heading level, `body.lg` for paragraphs and list items, and the flow spacing
+above. They apply only inside an element with the class `eds-elements`, so wrap the content area
+of a page in it and write plain elements:
+
+```html
+<main class="eds-elements">
+  <h1>Field development plan</h1>
+  <p>The plan describes how the field will be developed.</p>
+</main>
+```
+
+The stylesheet reads the beta tokens, so load `@equinor/eds-tokens/next/css/variables.css` as well.
+The defaults stop at components: a component styles what it renders, including text you pass into
+it, such as the content of a dialog. Put `eds-elements` on a container inside a component to use the
+defaults there. The flow spacing is set on the direct children of the wrapper only, so a component
+placed in the wrapper gets the space above it and keeps its own layout inside. Your own CSS, such as
+the `.overview-page h2` rule above, overrides the defaults.
+
+Some layouts need care inside the wrapper:
+
+- **Grouped paragraphs**: paragraphs inside a `section`, `article` or `div` are not direct children
+  of the wrapper, so they get the type but no space between them. Put `eds-elements` on each
+  element that groups paragraphs as well. A `section`, `article` or nested wrapper that starts with
+  a heading gets the space above that heading.
+- **Skip links**: a skip link or another visually hidden element placed first in the wrapper counts
+  as the element before the first heading, which then gets the space above it. Place it outside
+  the wrapper.
+- **Flex and grid**: do not give the wrapper `display: flex` or `display: grid` with a `gap`.
+  Margins do not collapse in a flex or grid container, so the gap is added to the flow spacing.
+- **Other elements**: `blockquote`, `pre`, `table`, `figure`, `hr` and `dl` take the body type and
+  colour from the wrapper, and `pre` keeps the browser's monospace font. They keep the browser's
+  margins, apart from the space above them, which comes from the flow spacing.
+- **Components**: Divider sets its own margin, so it gets no space above it. Checkboxes, radios or
+  switches stacked in the wrapper each get the space between paragraphs above them.
 
 ## Density
 

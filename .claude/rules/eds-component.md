@@ -17,4 +17,5 @@ This file is intentionally short. It only highlights what's easy to forget when 
 - **Use `--eds-*` design tokens** — never hardcode hex values
 - **Variants and states via `data-*` attributes**, not modifier classes
 - **Flat inner class names** — one `eds-`-prefixed root class; inner elements use simple flat names (`.label`, `.icon-wrapper`) scoped by CSS nesting. No BEM `__` element or `--` modifier syntax.
+- **Components inside `.eds-elements`**: the `eds-` root class stops the element defaults, so style everything the component renders, including consumer content. A margin on the root, even `margin: 0`, replaces the flow space above it, so decide it per component. Never read `--_elements-*` or use `!important`. See [`BUILDING_EDS_2_COMPONENTS.md`](../../documentation/agent-instructions/BUILDING_EDS_2_COMPONENTS.md#components-inside-eds-elements)
 - **Test queries**: `getByRole` > `getByLabelText` > `getByText` > `getByTestId`
