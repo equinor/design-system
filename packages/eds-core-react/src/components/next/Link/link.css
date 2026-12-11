@@ -67,16 +67,12 @@
     text-decoration: none;
 
     /* Figma binds the icon to --eds-spacing-md and the link icon tokens.
-     * The selector outranks Icon's own [data-size] rule, so Icon's size
-     * prop has no effect inside a standalone link. */
-    & > svg,
-    & > .eds-icon[data-size] {
+     * The selector outranks Icon's own rules, so Icon's size prop has no
+     * effect inside a standalone link. */
+    & > svg {
       flex-shrink: 0;
-
       width: var(--eds-spacing-md);
       height: var(--eds-spacing-md);
-      margin: 0;
-
       color: var(--_icon-color);
     }
 
@@ -86,8 +82,7 @@
     &:visited {
       border-bottom-color: var(--eds-border-interactive-link-pressed);
 
-      & > svg,
-      & > .eds-icon[data-size] {
+      & > svg {
         color: var(--eds-icon-interactive-link-pressed);
       }
     }
@@ -95,8 +90,7 @@
     &:hover {
       border-bottom-color: var(--eds-border-interactive-link-hover);
 
-      & > svg,
-      & > .eds-icon[data-size] {
+      & > svg {
         color: var(--eds-icon-interactive-link-hover);
       }
     }
