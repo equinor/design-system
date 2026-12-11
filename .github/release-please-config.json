@@ -20,7 +20,8 @@
         "packages/eds-core-react/src/components/next",
         "packages/eds-core-react/.storybook",
         "packages/eds-core-react/stories",
-        "packages/eds-core-react/tests"
+        "packages/eds-core-react/tests",
+        "packages/eds-core-react/src/components/Typography/Typography.new.docs.mdx"
       ]
     },
     "packages/eds-core-react/src/components/next": {
