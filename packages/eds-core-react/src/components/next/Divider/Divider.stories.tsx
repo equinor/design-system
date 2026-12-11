@@ -31,14 +31,14 @@ const Line = ({
   <span
     style={{
       display: 'block',
-      paddingBlock: 'var(--eds-spacing-vertical-md)',
+      paddingBlock: 'var(--eds-spacing-sm)',
       fontFamily: 'var(--eds-font-family-ui)',
       fontSize: 'var(--eds-typography-body-md-font-size)',
       lineHeight: 'var(--eds-typography-body-md-line-height)',
       fontWeight: strong
         ? 'var(--eds-font-weight-bold)'
         : 'var(--eds-font-weight-normal)',
-      color: subtle ? 'var(--eds-color-text-subtle)' : undefined,
+      color: subtle ? 'var(--eds-text-secondary)' : undefined,
     }}
   >
     {children}
@@ -73,7 +73,7 @@ export const Introduction: Story = {
     <div
       style={{
         width: 360,
-        paddingInline: 'var(--eds-spacing-horizontal-lg)',
+        paddingInline: 'var(--eds-spacing-md)',
       }}
     >
       <Row label="Language" value="English" />

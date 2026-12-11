@@ -195,6 +195,7 @@ For the underlying token system — colour categories, static vs dynamic tokens,
 - [`packages/eds-tokens/instructions/colors-static.md`](./packages/eds-tokens/instructions/colors-static.md) — 3.x colour token names in CSS and TypeScript
 - [`packages/eds-tokens/instructions/colors-dynamic.md`](./packages/eds-tokens/instructions/colors-dynamic.md) — deprecated: the 2.x `data-color-appearance` pattern, for `/next` components that have not moved to the 3.x names yet
 - [`packages/eds-tokens/instructions/typography.md`](./packages/eds-tokens/instructions/typography.md) — typography tokens, modes, the deprecated 2.x data attributes
+- [`packages/eds-tokens/instructions/duration.md`](./packages/eds-tokens/instructions/duration.md): transition duration tokens and reduced motion
 - [`documentation/how-to/TOKEN_SYSTEM_GUIDE.md`](./documentation/how-to/TOKEN_SYSTEM_GUIDE.md) — end-to-end token lifecycle (Figma → JSON → CSS bundle)
 
 ```css
@@ -452,7 +453,7 @@ EDS is adopting the Tokens Studio platform as the source for a new token pipelin
 
 ## Migrating /next components to the beta tokens
 
-Every `/next` component moves from the legacy 2.x tokens to the redefined tokens from Tokens Studio, on colour, spacing and typography in one pass (#5119). Button and Chip are migrated. For the lookup in the beta bundle, the legacy-to-beta mapping per domain, the tone slots, the local data attribute renames, what to do when a token is missing, and how to verify, see [`documentation/agent-instructions/MIGRATING_TO_BETA_TOKENS.md`](./documentation/agent-instructions/MIGRATING_TO_BETA_TOKENS.md). Harness entry points (`/token-migration` in Claude Code, the `token-migration` prompt in Copilot, the `token-migration` agent in OpenCode) all reference that doc.
+Every `/next` component moves from the legacy 2.x tokens to the redefined tokens from Tokens Studio, on colour, spacing and typography in one pass (#5119). Button and Chip are migrated. For the lookup in the beta bundle, the legacy-to-beta mapping per domain, the tone slots, the local data attribute renames, what to do when a token is missing, and how to verify, see [`documentation/agent-instructions/MIGRATING_TO_BETA_TOKENS.md`](./documentation/agent-instructions/MIGRATING_TO_BETA_TOKENS.md). Harness entry points (`/token-migration` in Claude Code, the `token-migration` prompt in Copilot, the `token-migration` agent in OpenCode) all reference that doc. They are for web components only. Mobile components in `eds-mobile-components` follow [`documentation/agent-instructions/MIGRATING_MOBILE_TO_BETA_TOKENS.md`](./documentation/agent-instructions/MIGRATING_MOBILE_TO_BETA_TOKENS.md).
 
 ## Dependabot Duty
 

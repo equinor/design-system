@@ -27,7 +27,7 @@ export type GeometryToken = {
     shadow: Record<Elevation, ShadowStyle>;
 };
 
-// Static geometry values — density variants flattened to comfortable defaults.
+// Static geometry values — density variants flattened to the compact defaults.
 // TODO: replace with @equinor/eds-tokens geometry/dimension/shadow tokens once available.
 export const geometryToken: GeometryToken = {
     border: {
