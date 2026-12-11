@@ -11,8 +11,7 @@
       var(--eds-typography-label-md-line-height) + 2 * var(--eds-spacing-xs)
     );
 
-    /* Figma binds no colour to the scrollbar (its Track layer is hidden).
-     * This is the beta name for the legacy accent fill it used. */
+    /* The Track layer, shown with Figma's Has Track property */
     --_scrollbar-color: var(
       --eds-background-interactive-accent-emphasis-default
     );
