@@ -61,7 +61,7 @@ const badgeThemeStyles = EDSStyleSheet.create(
 
 A new or rebuilt component reads `token.theme` only. It is the Tokens Studio export, and it carries colour, spacing, corner radii, type and elevation. The old `token.colors`, `token.spacing` and `token.typography` stay in place for the components that have not moved yet ([#5912](https://github.com/equinor/design-system/issues/5912)), and are deleted after the last one moves. `geometry` and `timing` stay, because the new tokens do not cover everything in them.
 
-- **The groups** are `background`, `border`, `icon`, `text`, `spacing`, `cornerRadius`, `typography` (`header`, `label` and `body`), `fontFamily`, `fontWeight`, `elevation`, `overlay` and `dataVisualization`.
+- **The groups** are `background`, `border`, `icon`, `text`, `spacing`, `cornerRadius`, `typography` (`header`, `label` and `body`), `fontFamily`, `fontWeight`, `elevation`, `overlay` and `dataVisualization`. `duration` (`short` and `medium`) is on `main` and comes in the first release after `3.0.0-beta.11`.
 - **`EDSProvider` picks the theme** by colour scheme and density, so a component writes nothing per scheme or per density.
 - **Find the name in Figma, for each state.** Use `get_variable_defs`. The export key is the Figma variable path in camelCase: `text/primary` is `theme.text.primary`. Never guess a name from an old one.
 - **To look names up**, use autocomplete on `token.theme`, or read an export file such as `src/tokens/ts/light-comfortable.ts` in the installed `@equinor/eds-tokens`. All six files have the same shape.
