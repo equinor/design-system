@@ -108,14 +108,14 @@ setScheme(null);      // Follow system
 
 Component screens follow a consistent two-level hierarchy:
 
-- **Group headers** (`Typography.Header size="lg" weight="bolder"`) — top-level divisions within a screen (e.g. "Radio Buttons", "Typography UI"). Use a `Section` with extra `paddingTop` to visually separate from the preceding group.
+- **Group headers** (`Typography.Header size="lg"`) — top-level divisions within a screen (e.g. "Radio Buttons", "Typography UI"). Use a `Section` with extra `paddingTop` to visually separate from the preceding group.
 - **Subsection labels** (`Section title="..."`) — describe what follows (e.g. "With labels", "Sizes"). Rendered as subtle uppercase small text.
 - **Descriptions** (`Section` with `Typography` children) — body text explaining the section.
 - **Demos** (`Surface`) — wraps the actual component examples with an elevated background.
 
 ```tsx
 <Section style={styles.groupHeader}>
-    <Typography.Header size="lg" weight="bolder">Group Name</Typography.Header>
+    <Typography.Header size="lg">Group Name</Typography.Header>
 </Section>
 
 <Section title="Subsection label">
@@ -258,7 +258,7 @@ const { typography } = useToken();
 
 ### Theme and Density Controls
 
-Theme (light/dark) and density (comfortable/spacious/relaxed) are chosen in the settings sheet (`app/settings.tsx`). `SettingsControls` is the cog in the stack header, mounted via `_layout.tsx`, and it opens that sheet. The sheet reads and writes the Zustand store in `lib/store.ts`. No action needed in individual screens.
+Theme (light/dark) and density (compact/comfortable/relaxed) are chosen in the settings sheet (`app/settings.tsx`). `SettingsControls` is the cog in the stack header, mounted via `_layout.tsx`, and it opens that sheet. The sheet reads and writes the Zustand store in `lib/store.ts`. No action needed in individual screens.
 
 ### Accessing Design Tokens
 

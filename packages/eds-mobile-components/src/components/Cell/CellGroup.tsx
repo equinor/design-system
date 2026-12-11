@@ -49,7 +49,6 @@ export const CellGroup = ({
                 {title && (
                     <Typography.Header
                         size="xs"
-                        weight="bolder"
                         style={[{ textTransform: "uppercase" }, styles.title]}
                     >
                         {title}

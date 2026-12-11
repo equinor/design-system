@@ -65,8 +65,8 @@ overrides:
   postcss: '>=8.5.23'
   'postcss-selector-parser@^6': '>=6.1.5 <7'
   uuid: '^11.1.1'
-  'cross-spawn@^7': '>=7.1.0 <8'
-  websocket-driver: '>=0.8.2 <0.9'
+  'cross-spawn@^7': '>=7.1.1 <8'
+  websocket-driver: '>=0.8.3 <0.9'
   'terser@^5': '>=5.51.3 <6'
   # Exact pin: a range let 19.3.0 split the tree (#5484). Dependabot ignores this
   # package; bump it here and in the workspace devDependency specifiers together.

@@ -84,7 +84,7 @@ export const Button: FC<ButtonProps> = ({
                             />
                         )}
                         <Typography
-                            weight="bolder"
+                            weight="medium"
                             size="md"
                             style={styles.text}
                         >

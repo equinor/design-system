@@ -115,7 +115,7 @@ const config = {
           'Inputs',
         ],
         'Mobile',
-        ['About', 'Components'],
+        ['About', 'Components', 'Typography'],
         'Data Display',
         'Feedback',
         'Inputs',
