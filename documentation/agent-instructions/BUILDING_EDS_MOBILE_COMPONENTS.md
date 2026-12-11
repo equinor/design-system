@@ -4,7 +4,7 @@ This is the canonical reference for building a component in `packages/eds-mobile
 
 A component in the first set (the 13 components in the first batch of [#5912](https://github.com/equinor/design-system/issues/5912)) only has to move to the new tokens, so it is changed in place: see [`MIGRATING_MOBILE_TO_BETA_TOKENS.md`](./MIGRATING_MOBILE_TO_BETA_TOKENS.md). The rules in this doc apply to it as well.
 
-`Badge` is the reference example: `packages/eds-mobile-components/src/components/Badge/`. Read it before writing a component. Package setup, theming and the build are in the package's [`CLAUDE.md`](../../packages/eds-mobile-components/CLAUDE.md).
+`Badge` is the reference for the structure of a component: its props, the `ref`, merging `style` and the test shape. It lives in `packages/eds-mobile-components/src/components/Badge/`. For how a component reads `token.theme`, see `Typography/styles.ts` in the same folder. Package setup, theming and the build are in the package's [`CLAUDE.md`](../../packages/eds-mobile-components/CLAUDE.md).
 
 ## Before you start
 
@@ -44,7 +44,7 @@ return (
 
 const badgeThemeStyles = EDSStyleSheet.create(
   (token, { tone }: { tone: BadgeTone }) => ({
-    // Every value comes from `token`. See Badge.tsx for the current token names.
+    // Every value comes from `token.theme`. See Typography/styles.ts for real names.
     container: { backgroundColor: token.theme.group.name },
     label: { color: token.theme.group.name },
   }),
@@ -107,12 +107,11 @@ pnpm --filter @equinor/eds-mobile-components run types
 pnpm --filter @equinor/eds-mobile-components run test
 pnpm run check-screens:mobile
 pnpm run generate:component-docs --check
-pnpm --filter @equinor/eds-mobile-components run build
-pnpm --filter @equinor/mobile-storybook run lint
 pnpm run check-types:mobile
+pnpm --filter @equinor/mobile-storybook run lint
 ```
 
-The demo app reads the built package, which is why the build comes before the app checks.
+`check-types:mobile` builds the package before it checks the demo app.
 
 ## Definition of done
 

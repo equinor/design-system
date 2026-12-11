@@ -4,7 +4,7 @@ This is the recipe for changing a component in the first set (the 13 components 
 
 The rules that apply to every mobile component, such as how the tokens work, text-box trim, density and the definition of done, are in [`BUILDING_EDS_MOBILE_COMPONENTS.md`](./BUILDING_EDS_MOBILE_COMPONENTS.md). This doc adds only what is specific to a migration.
 
-A migration is not a redesign. Leave the props and the structure alone, apart from what the tokens force. List every change to a prop or a value as breaking.
+A migration is not a redesign. Leave the props and the structure alone, apart from what the tokens force. List every change to a prop, or to a value a prop accepts, as breaking.
 
 ## Which components this covers
 
@@ -49,7 +49,7 @@ These pairs were checked against Figma in #6020. Each migration adds rows here o
 
 ## The PR
 
-- The title follows [`AGENTS.md`](../../AGENTS.md) § Conventional Commits. A prop or value that changes or goes makes it `feat!:`.
+- The title follows [`AGENTS.md`](../../AGENTS.md) § Conventional Commits. A prop, or a value a prop accepts, that changes or goes makes it `feat!:`.
 - Put the `BREAKING CHANGE:` paragraph **last** in the description, with nothing after it. Text that follows it becomes part of the changelog entry.
 - Keep the description within the limit in [`PR_AND_ISSUE_WRITING.md`](./PR_AND_ISSUE_WRITING.md).
 
@@ -57,4 +57,4 @@ These pairs were checked against Figma in #6020. Each migration adds rows here o
 
 Everything in the [definition of done](./BUILDING_EDS_MOBILE_COMPONENTS.md#definition-of-done) in the build guide, and:
 
-- [ ] Props, sizes or values that change or go are listed in the last paragraph of the PR description, under `BREAKING CHANGE:`
+- [ ] Props, sizes or prop values that change or go are listed in the last paragraph of the PR description, under `BREAKING CHANGE:`
