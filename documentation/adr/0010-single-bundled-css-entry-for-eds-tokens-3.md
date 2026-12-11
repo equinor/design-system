@@ -52,10 +52,6 @@ Facts verified against the repo (2026-07-20):
   ([#5795](https://github.com/equinor/design-system/issues/5795),
   [#5835](https://github.com/equinor/design-system/pull/5835)). There is
   still no `prefers-color-scheme` fallback.
-  _Update 2026-12-08:_ a page without the attribute still does not
-  follow the operating system, but an app can set
-  `data-color-scheme="auto"` to make it do so, see § Colour-scheme
-  behaviour ([#6009](https://github.com/equinor/design-system/pull/6009)).
 
 ## Decision Drivers
 
@@ -173,6 +169,12 @@ same selector inside `@media (prefers-color-scheme: dark)`. `auto` is an
 attribute value like `light` and `dark`, so it scopes to a subtree in the
 same way
 ([ADR-0013](./0013-attribute-scoped-custom-properties-not-light-dark.md)).
+On a subtree, `auto` depends on the scope widening in
+[ADR-0028](./0028-token-code-output-architecture-typography-roles.md)
+point 6: the semantic layer is declared on every `[data-color-scheme]`
+element, so the semantic tokens resolve again on an `auto` element and
+take the light or dark values declared there. A change that narrows that
+selector breaks `auto` subtrees together with `light` and `dark` ones.
 The light copy has no condition, so an `auto` subtree inside a dark page
 turns light when the system is light. Before `auto`, every app that
 followed the operating system wrote its own `matchMedia` listener and had
@@ -194,16 +196,6 @@ Both are written by the bundle step because the Tokens Studio export
 cannot write them: every token becomes a custom property, and the
 export's `condition` strategy replaces a mode's attribute selector instead
 of adding to it.
-
-_Amended 2026-12-08
-([#5795](https://github.com/equinor/design-system/issues/5795),
-[#6009](https://github.com/equinor/design-system/pull/6009)):_ until then
-this section said "There is no `prefers-color-scheme` media fallback in
-3.0" and left following the operating system to a `matchMedia` listener in
-each app. The `auto` value moves that listener into the bundle as CSS. A
-page without the attribute is still light, so the operating system only
-decides the scheme where the app sets `auto`. The `color-scheme` property
-was added at the same time.
 
 ### Open question — resolved by the implementation
 
@@ -255,6 +247,10 @@ when the ADR was marked Accepted.
   explicitly
 - Bad, because the bundle carries the colour-scheme declarations twice
   more, as the light and dark copies for `auto` (336 lines before gzip)
+
+## Amendments
+
+- 2026-12-08: § Colour-scheme behaviour adds the `auto` value and the CSS `color-scheme` property, which the bundle step writes after the scheme files ([#5795](https://github.com/equinor/design-system/issues/5795), [#6009](https://github.com/equinor/design-system/pull/6009)). Until then the section said "There is no `prefers-color-scheme` media fallback in 3.0" and left following the operating system to a `matchMedia` listener in each app. The `auto` value moves that listener into the bundle as CSS. A page without the attribute is still light, so the operating system only decides the scheme where the app sets `auto`. The list of what the bundle step adds and the Consequences now include both ([#6011](https://github.com/equinor/design-system/pull/6011)).
 
 ## Related
 
