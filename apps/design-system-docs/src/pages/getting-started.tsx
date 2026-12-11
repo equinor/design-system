@@ -2,7 +2,7 @@ import Layout from '@theme/Layout'
 
 import type { JSX } from 'react'
 
-import { map, table_chart } from '@equinor/eds-icons'
+import { map, swap_horizontal, table_chart } from '@equinor/eds-icons'
 
 import { Hero } from '@site/src/components/Hero'
 import { DocsSection } from '@site/src/components/DocsSection'
@@ -59,7 +59,7 @@ export default function GettingStarted(): JSX.Element {
           title="Where we're heading"
           subtitle="Follow the themes we're investing in and plan around what's ahead."
         >
-          <IconCardGrid columns={2}>
+          <IconCardGrid columns={3}>
             <IconCard
               icon={map}
               title="Roadmap"
@@ -71,6 +71,13 @@ export default function GettingStarted(): JSX.Element {
               title="Components status"
               description="The maturity of each component across Latest and the Beta, with links to docs and Storybook."
               to="/components-status"
+            />
+            {/* Always the Beta guide: Latest has no migration plugin page. */}
+            <IconCard
+              icon={swap_horizontal}
+              title="Migrate a Figma file"
+              description="Move a file from the legacy EDS variables to the EDS Beta tokens with the EDS Variable Migration plugin."
+              to="/docs/Next/about/getting-started/design/migration-plugin"
             />
           </IconCardGrid>
         </DocsSection>
