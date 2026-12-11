@@ -85,20 +85,14 @@ function SelectInner<T = string>(
       )}
       <div
         className="eds-select"
-        data-color-appearance={
-          invalid && !disabled && !readOnly ? 'danger' : 'neutral'
-        }
+        data-tone={invalid && !disabled && !readOnly ? 'danger' : 'neutral'}
       >
         {displayErrorIcon && (
           <span aria-hidden="true" className="error-icon">
             <Icon data={error_filled} size="md" />
           </span>
         )}
-        <span
-          aria-hidden="true"
-          className="chevron"
-          data-color-appearance={invalid && !disabled ? 'neutral' : 'accent'}
-        >
+        <span aria-hidden="true" className="chevron">
           <Icon data={arrow_drop_down} />
         </span>
         <select
@@ -123,9 +117,6 @@ function SelectInner<T = string>(
             hasDescription: !!description,
             hasHelperMessage: !!helperMessage,
           })}
-          data-selectable-space="sm"
-          data-space-proportions="squished"
-          data-color-appearance="neutral"
           defaultValue={
             placeholder &&
             restSelectProps.value === undefined &&
