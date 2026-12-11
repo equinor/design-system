@@ -40,7 +40,16 @@
  *
  * Borders stay out of scope, as Confirmation 5 records: APCA has no
  * agreed target for them, and the border-to-surface pairs are not
- * documented. The categorical resting border below is the one exception.
+ * documented. The focus ring and the categorical resting border below
+ * are the two exceptions.
+ *
+ * `border.interactive.focus` identifies the focused control, so WCAG 2.1
+ * 1.4.11 asks for 3:1 against the colours next to it (#5895). The ring is
+ * offset 1px from the component in every design, so those colours are
+ * the background the control sits on, never its own fill. The run fails
+ * on the ring below 3:1 against `background.canvas`,
+ * `background.surface` and `background.interactive.neutral.selected.default`,
+ * where a control in a selected table row sits. It has no APCA target.
  *
  * The categorical colours, `data-visualization.cat.1` to `cat.10`, are
  * also used on objects that show a data category, such as chips, badges
@@ -123,6 +132,12 @@ const CATEGORICAL_SOURCE =
   'data-visualisation.mdx § Categorical colours on interactive objects'
 /** WCAG 2.1 AA 1.4.11 for a border that identifies a component. */
 const BORDER_MINIMUM = 3
+/** The backgrounds a focused control sits on, next to its ring (#5895). */
+const FOCUS_RING_BACKGROUNDS = [
+  'background.canvas',
+  'background.surface',
+  'background.interactive.neutral.selected.default',
+]
 /** foundation/colour/data-visualisation.mdx § Contrast, reported only. */
 const CHART_GOAL = { minimum: 3, fill: 30, line: 45 }
 
@@ -165,9 +180,10 @@ const semanticByScheme = Object.fromEntries(
 )
 
 const documented = documentedPairs()
+const focusRing = focusRingPairs()
 const categorical = categoricalPairs()
 const chartGoals = chartGoalPairs()
-const pairs = [...documented, ...categorical, ...chartGoals]
+const pairs = [...documented, ...focusRing, ...categorical, ...chartGoals]
 const failures = []
 const excepted = []
 const shortfalls = []
@@ -231,7 +247,10 @@ for (const key of exceptionFor.keys())
 
 const checks = pairs.length * SCHEMES.length
 console.log(
-  `check-contrast: ${documented.length} documented pairs, ${categorical.length} categorical data visualisation pairs and ${chartGoals.length} chart goals in ${SCHEMES.join(' and ')} (${checks} checks). Minimum: WCAG 2.1 AA, ${MINIMUM.text}:1 for text and ${MINIMUM.icon}:1 for icons. Target: APCA Lc ${BODY_TEXT_TARGET} for text.primary on the surface, Lc ${TARGET} otherwise, none for tertiary; "assumed" marks a target the docs and ADR-0016 do not give.`,
+  `check-contrast: ${documented.length} documented pairs, ${focusRing.length} focus ring pairs, ${categorical.length} categorical data visualisation pairs and ${chartGoals.length} chart goals in ${SCHEMES.join(' and ')} (${checks} checks). Minimum: WCAG 2.1 AA, ${MINIMUM.text}:1 for text and ${MINIMUM.icon}:1 for icons. Target: APCA Lc ${BODY_TEXT_TARGET} for text.primary on the surface, Lc ${TARGET} otherwise, none for tertiary; "assumed" marks a target the docs and ADR-0016 do not give.`,
+)
+console.log(
+  `Focus ring (ADR-0016 Confirmation 5): border.interactive.focus needs ${BORDER_MINIMUM}:1 against ${FOCUS_RING_BACKGROUNDS.join(', ')}, no APCA target.`,
 )
 console.log(
   `Categorical (#5883, #5884, ${CATEGORICAL_SOURCE}): text.primary on steps 1 and 2 needs ${MINIMUM.text}:1 and icon.primary ${MINIMUM.icon}:1, target Lc ${TARGET}; step 4 needs ${BORDER_MINIMUM}:1 against the canvas and the surface. Chart goals (data-visualisation.mdx § Contrast), reported only: step 3 ${CHART_GOAL.minimum}:1 and Lc ${CHART_GOAL.fill}, step 4 ${CHART_GOAL.minimum}:1 and Lc ${CHART_GOAL.line}, against the surface.`,
@@ -266,7 +285,7 @@ if (failures.length > 0)
   )
 
 console.log(
-  `\ncheck-contrast: every documented and categorical pair meets the minimum, apart from the ${excepted.length} documented exception(s).`,
+  `\ncheck-contrast: every documented, focus ring and categorical pair meets the minimum, apart from the ${excepted.length} documented exception(s).`,
 )
 
 /** The pairs the usage page documents, for text and icons. */
@@ -346,6 +365,22 @@ function documentedPairs() {
       )
   }
   return list
+}
+
+/**
+ * The focus ring against the backgrounds next to it (#5895). The ring is
+ * offset 1px from the component, so it never touches the control's fill.
+ */
+function focusRingPairs() {
+  return FOCUS_RING_BACKGROUNDS.map((background) => ({
+    foreground: 'border.interactive.focus',
+    background,
+    minimum: BORDER_MINIMUM,
+    target: null,
+    assumed: false,
+    goal: false,
+    source: 'ADR-0016 Confirmation 5',
+  }))
 }
 
 /**
