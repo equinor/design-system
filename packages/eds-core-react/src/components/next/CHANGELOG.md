@@ -4,6 +4,29 @@ All notable changes to EDS 2.0 beta components (`@equinor/eds-core-react/next`) 
 
 These are experimental components available under the `/next` entry point. They follow semantic versioning with a `beta` prerelease tag.
 
+## [3.0.0-beta.8](https://github.com/equinor/design-system/compare/eds-core-react-next@v3.0.0-beta.7...eds-core-react-next@v3.0.0-beta.8) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* Divider reads the beta tokens, so apps need the beta token bundle, and `data-color-scheme="dark"` on an ancestor for dark mode.
+* the `weight` values of `Typography` and `Typography.Body` are `normal`, `medium` and `bold` (`bolder` is now `medium`, `lighter` is removed). `Typography.Header` has no `weight` prop and is always Medium. The `lineHeight` and `tracking` props are removed. Header sizes above `fourXl` and label sizes above `fiveXl` no longer exist, so `LinkSize` is narrower. The per-file font names such as `Inter-Regular` are no longer registered. Use `Inter` or `Equinor` with a weight. Inter Light is no longer shipped, so Inter at weight 300 renders as Regular.
+* TextArea needs the beta token bundle, and `data-color-scheme="dark"` for dark mode. The character count no longer has `data-font-family` and `data-font-size` attributes.
+* TextField needs the beta token bundle, and `data-color-scheme="dark"` for dark mode.
+* Input (next) sets `data-tone` (`neutral` or `danger`) instead of `data-color-appearance`, and no longer sets `data-selectable-space`, `data-space-proportions`, `data-font-*` or `data-baseline`. Icons in `startAdornment` and `endAdornment` are sized by Input (`--eds-spacing-md`), so Icon's `size` prop has no effect there. Input needs the beta token bundle.
+
+### ✨ Added
+
+* move Typography to the beta tokens and add Typography.Body ([#6020](https://github.com/equinor/design-system/issues/6020)) ([5c9dc56](https://github.com/equinor/design-system/commit/5c9dc56834f3398e9871f2387151eed3cc3e93a7))
+
+
+### ♻️ Refactoring
+
+* migrate Divider (next) to beta tokens ([#6021](https://github.com/equinor/design-system/issues/6021)) ([9c0c047](https://github.com/equinor/design-system/commit/9c0c047c870e8f652dbe027e64bc624c78dddb55))
+* migrate Input (next) to beta tokens ([#5898](https://github.com/equinor/design-system/issues/5898)) ([2891edc](https://github.com/equinor/design-system/commit/2891edc7e89608ff0508a813dabed3ba11b16941))
+* migrate TextArea (next) to beta tokens ([#5961](https://github.com/equinor/design-system/issues/5961)) ([bac820b](https://github.com/equinor/design-system/commit/bac820b32aabb182c99d5e2cfc5d95c2afa21523))
+* migrate TextField (next) to beta tokens ([#5960](https://github.com/equinor/design-system/issues/5960)) ([1945c17](https://github.com/equinor/design-system/commit/1945c17220e3b9b1df2a94bfc2f77ec8e9b5edf9))
+
 ## [3.0.0-beta.7](https://github.com/equinor/design-system/compare/eds-core-react-next@v3.0.0-beta.6...eds-core-react-next@v3.0.0-beta.7) (2026-11-20)
 
 
