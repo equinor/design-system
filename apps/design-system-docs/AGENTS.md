@@ -140,12 +140,12 @@ above deliberately relies on specificity order). Every other rule applies —
 **RULE: site styling derives ONLY from the semantic layer of the Tokens
 Studio bundle** — `--eds-background-*`, `--eds-text-*`, `--eds-border-*`,
 `--eds-icon-*`, `--eds-typography-*`, `--eds-font-*`, `--eds-spacing-*`,
-`--eds-corner-radius-*`, `--eds-elevation-*`. Never reference primitives
-(`--eds-primitives-*`, `--eds-light-*`/`--eds-dark-*`, palette steps like
-`--eds-accent-9`), the density layer (`--eds-density-*`), or legacy
-`--eds-color-*` names. There are no sanctioned exceptions: the `:root:root`
-typography bridge that used to be one is gone, replaced by the layer
-statement below.
+`--eds-corner-radius-*`, `--eds-elevation-*`, `--eds-duration-*`. Never
+reference primitives (`--eds-primitives-*`, `--eds-light-*`/`--eds-dark-*`,
+palette steps like `--eds-accent-9`), the density layer (`--eds-density-*`),
+or legacy `--eds-color-*` names. There are no sanctioned exceptions: the
+`:root:root` typography bridge that used to be one is gone, replaced by the
+layer statement below.
 
 **Elevation is a composite token — use it as one.** `--eds-elevation-low` and
 `--eds-elevation-high` are `boxShadow` composites in the Tokens Studio
@@ -164,7 +164,7 @@ Both token bundles load (see imports in `theme-variables.css`):
    `--eds-background-*`, `--eds-text-*`, `--eds-border-*`,
    `--eds-corner-radius-*`, `--eds-typography-{header,label,body}-*`,
    `--eds-font-family-*`, `--eds-font-weight-{normal,medium,bold}`,
-   `--eds-elevation-{low,high}`.
+   `--eds-elevation-{low,high}`, `--eds-duration-{short,medium}`.
 2. **Legacy bundle** (`@equinor/eds-tokens/css/variables`) — retained ONLY for
    `--eds-container-space-*` and the embedded `/next` component previews,
    which consume legacy names. Do not use legacy `--eds-color-*` names in

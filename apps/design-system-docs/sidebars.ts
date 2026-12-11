@@ -104,6 +104,7 @@ const sidebars: SidebarsConfig = {
         id: 'foundation/design-tokens/design-tokens',
       },
       items: [
+        'foundation/design-tokens/duration',
         'foundation/design-tokens/elevation',
         {
           type: 'category',
