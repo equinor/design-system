@@ -26,6 +26,11 @@ where you, or the components in your file, have to do part of the work.
   [Manual fix](#manual-fix).
 - **No equivalent**: the EDS Beta has no token for it. See
   [No equivalent and stand-ins](#no-equivalent-and-stand-ins).
+- **Indirect**: a variable from another library, or a local one, that aliases legacy variables, so
+  the layer still reads a legacy library. Its row in Changes shows the chain from the variable down
+  to the legacy variables. Apply leaves the value until you choose how to fix it: bind the layer to
+  the EDS Beta token the plugin proposes, re-alias the variable to the EDS Beta when the variable is
+  in this file, or leave it to the owner of its library. Review does not go through these values.
 - **Inside instances**: comes from an instance's main component. See
   [Values inside instances](#values-inside-instances).
 
