@@ -4,11 +4,12 @@ This is the canonical playbook for the weekly Dependabot rotation. Harness entry
 
 The short human runbook lives in [`documentation/how-to/DEPENDABOT_GUIDE.md`](../how-to/DEPENDABOT_GUIDE.md). This document is the long version: what an agent should check, in which order, and what it must **not** do on its own.
 
-Dependabot duty has three parts, and all three are part of the job:
+Dependabot duty has four parts, and all four are part of the job:
 
 1. **Open Dependabot PRs** — review, merge, or close.
 2. **Dependabot alerts** on the repo's Security tab — vulnerabilities that did not get a PR, usually transitive dependencies that need an `overrides` entry in `pnpm-workspace.yaml`.
 3. **Code scanning alerts** on the same tab — CodeQL findings in our own source, which are either fixed or dismissed with a reason.
+4. **The Radix vulnerability scan** of the `prod` container images. It finds what the first three cannot see: packages in the base images and tooling installed into the images.
 
 Historically only the first part got done. The alerts pages are where the critical and high findings accumulate.
 
@@ -17,6 +18,7 @@ Historically only the first part got done. The alerts pages are where the critic
 - `gh` CLI authenticated against `github.com`. Check with `gh auth status`.
 - The token needs the `security_events` scope to read alerts. The same scope covers both the Dependabot alerts call in § Step 2 and the code scanning call in § Step 4. If either returns `403` or an empty list while the Security tab shows alerts, run `gh auth refresh -s security_events` (the user does this — it is interactive).
 - A local checkout with `node_modules` installed, for the override workflow in § Step 3.
+- The Radix CLI (`rx`), signed in, for § Step 5. The user signs in with `rx login`, which is interactive.
 
 Where `gh` is not available — for instance Copilot in the IDE without a terminal, though agent mode can run one — walk the user through the checks instead and have them read the Security tab manually.
 
@@ -29,6 +31,8 @@ This is a **report-first** workflow. The agent gathers, verifies, and recommends
 - Never dismiss an alert of either kind (`gh api --method PATCH … -f state=dismissed`) without a go-ahead for that specific alert. A dismissal is recorded against the person whose token ran it, and it does not reopen on its own.
 - The agent builds code in two places only, both after the user has seen and approved the proposal: the override PR in § Step 3, on its own branch, and a small fix pushed to a Dependabot branch under the "CI red, real breakage" row of the decision table. Nothing else.
 - Do not run `@dependabot` commands (`rebase`, `recreate`) without asking; they trigger CI and rewrite the PR branch.
+- Run only `rx get` commands. Other `rx` commands can start deployments or change the Radix application.
+- Never create or edit the Radix tracking issue (§ Step 5) without a go-ahead.
 
 ## Step 1 — Triage open PRs
 
@@ -303,7 +307,70 @@ gh api --paginate '/repos/equinor/design-system/code-scanning/alerts?state=dismi
 
 List them in the report's "Dismissed code scanning alerts" table, so the judgement stays visible after the alert leaves the open list.
 
-## Step 5 — Report
+## Step 5 — Read the Radix vulnerability scan
+
+Radix, Equinor's hosting platform, runs the `eds` application. Its components are `docs`, `storybook`, `demo` and `color-palette-generator`, and `radixconfig.yaml` names the Dockerfile each one is built from. Radix scans the container image of every running component and shows the counts in the Vulnerabilities column of the [environments page](https://console.radix.equinor.com/applications/eds/envs). The scan sees the operating system packages and the web server in the base images, and tooling installed into the images such as the global pnpm. Dependabot and CodeQL read only the repository's dependency files and source, so nothing else in the duty covers these.
+
+Only `prod` is in scope. It builds from `main` and serves eds.equinor.com and storybook.eds.equinor.com. `dev` builds from `feat/*` branches and is left out.
+
+### Install and sign in
+
+Install `rx` as the [Radix CLI README](https://github.com/equinor/radix-cli#installation) describes: download the `.tar.gz` for your platform from the latest release and put `rx` in a folder on your `PATH`. The README moves it to `/usr/local/bin` with `sudo`. A folder you own, such as `~/.local/bin`, works without `sudo`.
+
+`rx login` opens an Equinor sign-in in the browser, so the person on duty runs it at the start of the duty. The agent cannot do it for them. After that, the agent can run the read commands below.
+
+Where `rx` is not available, read the Vulnerabilities column on the environments page and open each component to see its findings.
+
+### Read the findings
+
+```bash
+rx get vulnerability -a eds -e prod                                   # counts per component
+rx get vulnerability -a eds -e prod --component <name> -o json \
+  > /tmp/rx-<name>.json                                                # every finding in one component
+```
+
+The JSON has the scanned `image`, the `scanTime`, a `vulnerabilitySummary` and a `vulnerabilities` list with `packageName`, `version`, `severity`, `cve`, `title` and `cvss` for each finding. Group the findings by package to see how many causes there are:
+
+```bash
+jq -r '.vulnerabilities | group_by(.packageName + " " + .version)[]
+  | "\(.[0].packageName) \(.[0].version)\t" + ([.[].severity] | group_by(.) | map("\(.[0]):\(length)") | join(","))' \
+  /tmp/rx-<name>.json | sort
+```
+
+Four things that are easy to get wrong (checked with `rx` 1.40.3 in December 2026):
+
+- `rx get vulnerability -a eds` without `-e` fails with `status 500`. Start from the environment.
+- A component call sometimes fails with `status 500` too. Retry it once before reporting it as failed.
+- The command's help text shows `--json` in an example, but that flag does not exist. Use `-o json`.
+- When a critical finding exists, `rx` prints `critical vulnerability found` to stderr and still exits with 0. Keep stderr out of the JSON file, or `jq` fails to parse it. Only `--fail-on-critical` turns a critical finding into an exit code (2).
+
+The counts from `-e prod` are the same as the ones on the console page. Check that `scanTime` is recent. A scan is only as current as the advisory data it was run with, so an old one can miss CVEs published since.
+
+### Find where each finding comes from
+
+The scan gives a package name and version, not a file path. The version format tells you where the package comes from:
+
+| Version looks like                                  | Comes from                                                                                          | Fix                                                                                                                                                                                                                                                                                       |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An Alpine release suffix, such as `1.30.6-r1`       | An Alpine package in the base image, including nginx in `nginxinc/nginx-unprivileged:stable-alpine` | Move the Dockerfile to a base image with the fix. For a floating tag such as `stable-alpine`, check whether upstream has published a fixed image                                                                                                                                          |
+| A Debian suffix, such as `8.14.1-2+deb13u4`         | A Debian package in an image                                                                        | Find which Dockerfile stage or base image adds it before choosing a fix                                                                                                                                                                                                                   |
+| A plain version of an npm package, such as `6.28.0` | Either a dependency in `main`'s lockfile, or tooling installed in the image                         | Look up the package at that exact version in `main`'s lockfile, as in § Step 3a. If it is there, it is also a Dependabot alert and § Step 2 handles it. If not, find the tool that bundles it, such as the global pnpm or the npm in the Node image, and bump that tool in the Dockerfile |
+
+Critical and high findings that have a fix are fixed the same week, as with Dependabot alerts. Medium and low are fixed when the same image is being changed anyway. Every cause not fixed that week, whatever its severity, goes on the tracking issue below.
+
+### Findings we do not fix
+
+Radix has no way to dismiss a finding, so the record is one GitHub issue, titled `Radix scan findings in prod`, that stays open. Its body is a checklist with one line per cause, meaning one package in one base image or one tool, not one per CVE. Each line names the package and version, the components, the severity and CVEs, and why it is not fixed, for example that upstream has not published a fixed image yet. A cause that needs real work gets its own issue or PR, linked from its line, as #5877 is for the global pnpm.
+
+Find the issue by the exact phrase, because a plain search for the words also matches other Radix issues:
+
+```bash
+gh issue list --state open --search '"Radix scan findings in prod" in:title'
+```
+
+Each week, compare the scan with the checklist. A cause that is not on the list goes in the report as new and is added to it. A cause that has gone from the scan is ticked off. The report ends with the updated body for the user to apply with `gh issue edit`. If the issue does not exist yet, propose creating it from that week's findings.
+
+## Step 6 — Report
 
 Print the report to chat (or to the path the user gave). Shape:
 
@@ -340,6 +407,11 @@ Print the report to chat (or to the path the user gave). Shape:
 | Severity | Rule | Dismissed as | Comment |
 | -------- | ---- | ------------ | ------- |
 
+### Radix scan (prod)
+
+| Component | Severity | Package | Installed | CVEs | Comes from | On the list | Action |
+| --------- | -------- | ------- | --------- | ---- | ---------- | ----------- | ------ |
+
 ### To dismiss
 
 | Alert | What | Reason | Comment |
@@ -352,6 +424,7 @@ gh api graphql -f query="mutation{enqueuePullRequest(input:{pullRequestId:\"$(gh
 gh pr close <n> --comment "Superseded by #<m>, which includes the lockfile update."
 gh api --method PATCH /repos/equinor/design-system/dependabot/alerts/<n> -f state=dismissed -f dismissed_reason=tolerable_risk -f dismissed_comment='<why>'
 gh api --method PATCH /repos/equinor/design-system/code-scanning/alerts/<n> -f state=dismissed -f dismissed_reason='false positive' -f dismissed_comment='<why>'
+gh issue edit <n> --body-file <file> # the Radix tracking issue, with the updated list
 ```
 
 Leave out the sections with nothing in them rather than printing empty tables.
@@ -361,6 +434,8 @@ Put the exact `gh` commands at the end so the person on duty can paste them. The
 ## Where the reasoning lives
 
 There is no separate log. An alert we are not fixing gets dismissed with a reason and a comment — § Step 2 for Dependabot alerts, § Step 4 for code scanning — and that dismissal _is_ the record. It sits on the alert, it is filterable (`state=dismissed`), and the weekly re-check in § Step 2 brings anything back that has since become fixable.
+
+The Radix scan is the exception, because Radix cannot dismiss a finding. Its record is the tracking issue from § Step 5, and the weekly comparison with the scan does the re-check.
 
 If you find yourself wanting to write the reasoning down somewhere else, the dismissal comment is too short or too vague. Fix the comment.
 
