@@ -38,10 +38,10 @@
  * hand-set, and global ordering is not a rule. If a retuning puts two
  * steps out of lightness order, a ladder that includes both passes here
  * although its lightness changes direction. Compare the values in
- * `raw/input/scale.json` when a release changes them.
+ * `src/tokens/raw/input/scale.json` when a release changes them.
  *
- * That was the case until dark step 3 went from L .47 to .275. Step 3 was
- * lighter than steps 4 and 5, and
+ * Lightness and step order disagreed until dark step 3 went from L .47
+ * to .275. Step 3 was lighter than steps 4 and 5, and
  * `background.interactive.neutral.selected` on accent 3 / 4 / 5 ran
  * L .47, .30, .45 in dark, so hover was darker than default and pressed
  * lighter than hover. ADR-0016 D5 has the history.
