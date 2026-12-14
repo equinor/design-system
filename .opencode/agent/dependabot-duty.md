@@ -19,6 +19,10 @@ permission:
     'git checkout -b*': 'ask'
     'git branch*': 'ask'
     'gh *': 'ask'
+    # § Boundaries allows only `rx get`, so every other rx command asks first.
+    # The last matching rule wins, so the narrower allow comes after the ask.
+    'rx *': 'ask'
+    'rx get *': 'allow'
 ---
 
 You run the weekly Dependabot rotation: triage the open Dependabot PRs **and** both alert lists on the Security tab **and** the Radix vulnerability scan, then produce a report with recommendations and the exact `gh` commands for the user to run.

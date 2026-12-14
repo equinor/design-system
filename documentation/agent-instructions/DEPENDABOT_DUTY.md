@@ -315,7 +315,7 @@ Only `prod` is in scope. It builds from `main` and serves eds.equinor.com and st
 
 ### Install and sign in
 
-Install `rx` as the [Radix CLI README](https://github.com/equinor/radix-cli#installation) describes: download the `.tar.gz` for your platform from the latest release and put `rx` in a folder on your `PATH`. The README moves it to `/usr/local/bin` with `sudo`. A folder you own, such as `~/.local/bin`, works without `sudo`.
+Install `rx` as the [Radix CLI README](https://github.com/equinor/radix-cli#installation) describes: download the `.tar.gz` for your platform from the latest release and put `rx` in a folder on your `PATH`. The README moves it to `/usr/local/bin` with `sudo`. A folder you own, such as `~/.local/bin`, works without `sudo`. That folder is not on `PATH` by default on macOS, so add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc` and start a new terminal and agent session, or the agent gets `command not found` when it runs `rx`.
 
 `rx login` opens an Equinor sign-in in the browser, so the person on duty runs it at the start of the duty. The agent cannot do it for them. After that, the agent can run the read commands below.
 
@@ -339,7 +339,7 @@ jq -r '.vulnerabilities | group_by(.packageName + " " + .version)[]
 
 Four things that are easy to get wrong (checked with `rx` 1.40.3 in December 2026):
 
-- `rx get vulnerability -a eds` without `-e` fails with `status 500`. Start from the environment.
+- `rx get vulnerability -a eds` without `-e` can fail with `status 500`, although it has also worked and returned both `dev` and `prod`. Start from `-e prod`, which is the environment in scope.
 - A component call sometimes fails with `status 500` too. Retry it once before reporting it as failed.
 - The command's help text shows `--json` in an example, but that flag does not exist. Use `-o json`.
 - When a critical finding exists, `rx` prints `critical vulnerability found` to stderr and still exits with 0. Keep stderr out of the JSON file, or `jq` fails to parse it. Only `--fail-on-critical` turns a critical finding into an exit code (2).
