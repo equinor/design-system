@@ -11,6 +11,7 @@ Badge labels content with a status, a category or a piece of metadata, so reader
 - Short text for indicating status or priority.
 - Can go before or after other content, as a prefix or a suffix.
 - Uses colour to back up the status, so a label can be read at a glance.
+- Takes an icon before or after the text, and sets its size and colour.
 - Several can sit together on one item.
 - Follows the density of its parent element.
 
@@ -20,10 +21,20 @@ Badge labels content with a status, a category or a piece of metadata, so reader
 <Badge tone="success">Approved</Badge>
 ```
 
+Put an `Icon` before or after the text to add an icon. Badge sizes it to fit the text, so leave out the `size` prop.
+
+```tsx
+<Badge tone="success" emphasis="high">
+  <Icon data={check} />
+  Approved
+</Badge>
+```
+
 ## Accessibility
 
 - Badge renders a plain `span` with no role and no `tabindex`, so it is not focusable.
 - Tone is applied through colour only and is not announced. Do not rely on colour alone to convey meaning; let the label text carry the status.
+- An icon without a `title` is hidden from screen readers. Keep it that way: the text already says what the badge means.
 
 ## Related components
 

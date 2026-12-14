@@ -1,4 +1,6 @@
 import type { Meta, StoryFn } from '@storybook/react-vite'
+import { check, info_circle, warning_outlined } from '@equinor/eds-icons'
+import { Icon } from '../Icon'
 import { Badge, type BadgeProps } from '.'
 
 const meta: Meta<typeof Badge> = {
@@ -12,30 +14,57 @@ const meta: Meta<typeof Badge> = {
     },
     emphasis: {
       control: 'select',
-      options: ['low', 'medium'],
+      options: ['low', 'medium', 'high'],
     },
     variant: {
       control: 'select',
       options: ['solid', 'outlined'],
+    },
+    children: {
+      control: 'text',
     },
   },
 }
 
 export default meta
 
-export const Introduction: StoryFn<BadgeProps> = (args) => {
-  return <Badge {...args}>Label</Badge>
+type IntroductionArgs = BadgeProps & {
+  iconPosition?: 'none' | 'before' | 'after'
 }
+
+export const Introduction: StoryFn<IntroductionArgs> = ({
+  iconPosition,
+  children,
+  ...args
+}) => (
+  <Badge {...args}>
+    {iconPosition === 'before' && <Icon data={check} />}
+    {children}
+    {iconPosition === 'after' && <Icon data={check} />}
+  </Badge>
+)
 
 Introduction.args = {
   tone: 'neutral',
   emphasis: 'low',
   variant: 'solid',
+  children: 'Label',
+  iconPosition: 'none',
+}
+
+Introduction.argTypes = {
+  iconPosition: {
+    control: 'inline-radio',
+    options: ['none', 'before', 'after'],
+    description:
+      'Only in this playground: shows a check icon before or after the text. In code, put an `Icon` in `children`.',
+  },
 }
 
 const overviewRows = [
   { variant: 'solid', emphasis: 'low' },
   { variant: 'solid', emphasis: 'medium' },
+  { variant: 'solid', emphasis: 'high' },
   { variant: 'outlined', emphasis: 'low' },
 ] as const
 
@@ -84,6 +113,9 @@ export const Emphasis: StoryFn<BadgeProps> = () => (
     <Badge tone="accent" emphasis="medium">
       Medium
     </Badge>
+    <Badge tone="accent" emphasis="high">
+      High
+    </Badge>
   </div>
 )
 
@@ -91,7 +123,7 @@ Emphasis.parameters = {
   docs: {
     description: {
       story:
-        '`low` (default) uses a subtle background fill, which suits most inline use. `medium` increases the fill density for stronger contrast, useful when the badge needs to stand out on its own.',
+        '`low` (default) uses a light tinted fill, which suits most inline use. `medium` uses a stronger fill, and `high` the strongest, for a badge that has to stand out on its own.',
     },
   },
 }
@@ -111,7 +143,7 @@ Variants.parameters = {
   docs: {
     description: {
       story:
-        'Solid (default) suits most contexts. Outlined uses a border instead of a fill, which is useful when the background is already coloured or when a lighter visual weight is preferable.',
+        'Solid (default) suits most contexts. Outlined adds a border and uses a lighter fill than solid at the same emphasis, which is useful when the background is already coloured or when a lighter visual weight is preferable.',
     },
   },
 }
@@ -125,7 +157,7 @@ export const InlineWithText: StoryFn<BadgeProps> = () => (
         alignItems: 'center',
         gap: '8px',
         fontSize: '16px',
-        fontFamily: 'var(--eds-typography-header-font-family)',
+        fontFamily: 'var(--eds-font-family-header)',
         fontWeight: 700,
       }}
     >
@@ -141,7 +173,7 @@ export const InlineWithText: StoryFn<BadgeProps> = () => (
         alignItems: 'center',
         gap: '8px',
         fontSize: '14px',
-        fontFamily: 'var(--eds-typography-ui-body-font-family)',
+        fontFamily: 'var(--eds-font-family-ui)',
       }}
     >
       Pressure test <Badge tone="success">Passed</Badge>
@@ -153,7 +185,7 @@ export const InlineWithText: StoryFn<BadgeProps> = () => (
         alignItems: 'center',
         gap: '8px',
         fontSize: '14px',
-        fontFamily: 'var(--eds-typography-ui-body-font-family)',
+        fontFamily: 'var(--eds-font-family-ui)',
       }}
     >
       API documentation <Badge tone="info">Beta</Badge>
@@ -176,7 +208,7 @@ export const InTable: StoryFn<BadgeProps> = () => (
       borderCollapse: 'collapse',
       fontSize: '14px',
       width: '100%',
-      fontFamily: 'var(--eds-typography-ui-body-font-family)',
+      fontFamily: 'var(--eds-font-family-ui)',
     }}
   >
     <thead>
@@ -187,7 +219,8 @@ export const InTable: StoryFn<BadgeProps> = () => (
             style={{
               textAlign: 'left',
               padding: '8px 12px',
-              borderBottom: '1px solid #e0e0e0',
+              borderBottom:
+                '1px solid var(--eds-border-non-interactive-neutral-muted)',
               fontWeight: 600,
             }}
           >
@@ -233,22 +266,38 @@ export const InTable: StoryFn<BadgeProps> = () => (
       ].map((row) => (
         <tr key={row.id}>
           <td
-            style={{ padding: '8px 12px', borderBottom: '1px solid #f0f0f0' }}
+            style={{
+              padding: '8px 12px',
+              borderBottom:
+                '1px solid var(--eds-border-non-interactive-neutral-muted)',
+            }}
           >
             {row.id}
           </td>
           <td
-            style={{ padding: '8px 12px', borderBottom: '1px solid #f0f0f0' }}
+            style={{
+              padding: '8px 12px',
+              borderBottom:
+                '1px solid var(--eds-border-non-interactive-neutral-muted)',
+            }}
           >
             {row.location}
           </td>
           <td
-            style={{ padding: '8px 12px', borderBottom: '1px solid #f0f0f0' }}
+            style={{
+              padding: '8px 12px',
+              borderBottom:
+                '1px solid var(--eds-border-non-interactive-neutral-muted)',
+            }}
           >
             <Badge tone={row.tone as BadgeProps['tone']}>{row.status}</Badge>
           </td>
           <td
-            style={{ padding: '8px 12px', borderBottom: '1px solid #f0f0f0' }}
+            style={{
+              padding: '8px 12px',
+              borderBottom:
+                '1px solid var(--eds-border-non-interactive-neutral-muted)',
+            }}
           >
             <Badge
               tone={row.priorityTone as BadgeProps['tone']}
@@ -312,7 +361,7 @@ export const MultipleLabels: StoryFn<BadgeProps> = () => (
       listStyle: 'none',
       margin: 0,
       padding: 0,
-      fontFamily: 'var(--eds-typography-ui-body-font-family)',
+      fontFamily: 'var(--eds-font-family-ui)',
       width: '360px',
     }}
   >
@@ -321,7 +370,10 @@ export const MultipleLabels: StoryFn<BadgeProps> = () => (
         key={asset.name}
         style={{
           padding: '12px 0',
-          borderBottom: i < assets.length - 1 ? '1px solid #e0e0e0' : undefined,
+          borderBottom:
+            i < assets.length - 1
+              ? '1px solid var(--eds-border-non-interactive-neutral-muted)'
+              : undefined,
         }}
       >
         <span
@@ -338,7 +390,7 @@ export const MultipleLabels: StoryFn<BadgeProps> = () => (
           style={{
             display: 'block',
             fontSize: '12px',
-            color: '#6f6f6f',
+            color: 'var(--eds-text-secondary)',
             marginBottom: '8px',
           }}
         >
@@ -365,43 +417,40 @@ MultipleLabels.parameters = {
   },
 }
 
+const densities = [
+  { density: 'compact', title: 'Compact' },
+  { density: 'comfortable', title: 'Comfortable (default)' },
+  { density: 'relaxed', title: 'Relaxed' },
+] as const
+
 export const Density: StoryFn<BadgeProps> = () => (
   <div
     style={{
       display: 'flex',
       flexDirection: 'column',
       gap: '24px',
-      fontFamily: 'var(--eds-typography-ui-body-font-family)',
+      fontFamily: 'var(--eds-font-family-ui)',
     }}
   >
-    <div data-density="spacious">
-      <p style={{ margin: '0 0 8px', fontWeight: 600, fontSize: '14px' }}>
-        Spacious (default)
-      </p>
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-        <Badge tone="neutral">Draft</Badge>
-        <Badge tone="success">Active</Badge>
-        <Badge tone="warning">Pending</Badge>
-        <Badge tone="danger" emphasis="medium">
-          Critical
-        </Badge>
-        <Badge tone="info">Beta</Badge>
+    {densities.map(({ density, title }) => (
+      <div key={density} data-density={density}>
+        <p style={{ margin: '0 0 8px', fontWeight: 600, fontSize: '14px' }}>
+          {title}
+        </p>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <Badge tone="neutral">Draft</Badge>
+          <Badge tone="success">
+            <Icon data={check} />
+            Active
+          </Badge>
+          <Badge tone="warning">Pending</Badge>
+          <Badge tone="danger" emphasis="high">
+            Critical
+          </Badge>
+          <Badge tone="info">Beta</Badge>
+        </div>
       </div>
-    </div>
-    <div data-density="comfortable">
-      <p style={{ margin: '0 0 8px', fontWeight: 600, fontSize: '14px' }}>
-        Comfortable
-      </p>
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-        <Badge tone="neutral">Draft</Badge>
-        <Badge tone="success">Active</Badge>
-        <Badge tone="warning">Pending</Badge>
-        <Badge tone="danger" emphasis="medium">
-          Critical
-        </Badge>
-        <Badge tone="info">Beta</Badge>
-      </div>
-    </div>
+    ))}
   </div>
 )
 
@@ -409,7 +458,33 @@ Density.parameters = {
   docs: {
     description: {
       story:
-        'Badge responds to `data-density` on a parent element. Comfortable reduces block and inline padding from 6px to 4px.',
+        'Badge follows `data-density` on a parent element. The padding, the text size and the icon size change with the density.',
+    },
+  },
+}
+
+export const WithIcons: StoryFn<BadgeProps> = () => (
+  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+    <Badge tone="success">
+      <Icon data={check} />
+      Approved
+    </Badge>
+    <Badge tone="info" variant="outlined" emphasis="medium">
+      <Icon data={info_circle} />
+      Info
+    </Badge>
+    <Badge tone="warning" emphasis="high">
+      Delayed
+      <Icon data={warning_outlined} />
+    </Badge>
+  </div>
+)
+
+WithIcons.parameters = {
+  docs: {
+    description: {
+      story:
+        'An icon can go before or after the text. Badge sets the size and colour of the icon, so the `size` prop on `Icon` has no effect inside a badge. The text carries the meaning, so the icon stays decorative.',
     },
   },
 }
@@ -423,11 +498,18 @@ export const AllCombinations: StoryFn<BadgeProps> = () => {
     'warning',
     'danger',
   ] as const
-  const emphases = ['low', 'medium'] as const
+  const emphases = ['low', 'medium', 'high'] as const
   const variants = ['solid', 'outlined'] as const
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '16px',
+        fontFamily: 'var(--eds-font-family-ui)',
+      }}
+    >
       {emphases.map((emphasis) =>
         variants.map((variant) => (
           <div

@@ -15,7 +15,7 @@ Badge labels content with a status, a category or a piece of metadata, so reader
 
 <PlatformTabs mobile={<>
   <Links
-    figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/%F0%9F%94%B9-EDS-Core-Components?node-id=4120-931"
+    figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/EDS-Core-Components?node-id=10561-18291"
     sourceUrl="https://github.com/equinor/design-system/blob/main/packages/eds-mobile-components/src/components/Badge/Badge.tsx"
     npmUrl="https://www.npmjs.com/package/@equinor/eds-mobile-components"
   />
@@ -23,7 +23,7 @@ Badge labels content with a status, a category or a piece of metadata, so reader
 </>}>
 
 <Links
-  figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/%F0%9F%94%B9-EDS-Core-Components?node-id=4120-931"
+  figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/EDS-Core-Components?node-id=10561-18291"
   sourceUrl="https://github.com/equinor/design-system/blob/main/packages/eds-core-react/src/components/next/Badge/Badge.tsx"
   npmUrl="https://www.npmjs.com/package/@equinor/eds-core-react"
 />
@@ -33,6 +33,7 @@ Badge labels content with a status, a category or a piece of metadata, so reader
 - Short text for indicating status or priority.
 - Can go before or after other content, as a prefix or a suffix.
 - Uses colour to back up the status, so a label can be read at a glance.
+- Takes an icon before or after the text, and sets its size and colour.
 - Several can sit together on one item.
 - Follows the density of its parent element.
 
@@ -65,13 +66,13 @@ Six semantic tones cover the full status spectrum. Use `success`, `warning`, and
 
 ### Emphasis
 
-`low` (default) uses a subtle background fill, which suits most inline use. `medium` increases the fill density for stronger contrast, useful when the badge needs to stand out on its own.
+`low` (default) uses a light tinted fill, which suits most inline use. `medium` uses a stronger fill, and `high` the strongest, for a badge that has to stand out on its own.
 
 <Canvas of={Stories.Emphasis} />
 
 ### Variants
 
-Solid (default) suits most contexts. Outlined uses a border instead of a fill, which is useful when the background is already coloured or when a lighter visual weight is preferable.
+Solid (default) suits most contexts. Outlined adds a border and uses a lighter fill than solid at the same emphasis, which is useful when the background is already coloured or when a lighter visual weight is preferable.
 
 <Canvas of={Stories.Variants} />
 
@@ -95,9 +96,15 @@ Multiple badges per item communicate separate properties without cluttering the 
 
 ### Density
 
-Badge responds to `data-density` on a parent element. Comfortable reduces block and inline padding from 6px to 4px.
+Badge follows `data-density` on a parent element. The padding, the text size and the icon size change with the density.
 
 <Canvas of={Stories.Density} />
+
+### With icons
+
+An icon can go before or after the text. Badge sets the size and colour of the icon, so the `size` prop on `Icon` has no effect inside a badge. The text carries the meaning, so the icon stays decorative.
+
+<Canvas of={Stories.WithIcons} />
 
 ### All combinations
 
@@ -109,6 +116,7 @@ Every combination of tone, emphasis and variant, so you can see the full range a
 
 - Badge renders a plain `span` with no role and no `tabindex`, so it is not focusable.
 - Tone is applied through colour only and is not announced. Do not rely on colour alone to convey meaning; let the label text carry the status.
+- An icon without a `title` is hidden from screen readers. Keep it that way: the text already says what the badge means.
 
 ## Related components
 
