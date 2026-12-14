@@ -305,6 +305,7 @@ async function apply(entryIds: string[], recordIds?: Set<string>) {
       new Set(entryIds),
       (done, total) => post({ type: 'apply-progress', done, total }),
       recordIds,
+      lastScan.summary.entries,
     )
     // A Manual fix that failed goes back to being one, so the designer sees
     // it again instead of an accepted fix that will fail the same way.
@@ -697,6 +698,7 @@ figma.ui.onmessage = async (message: UiToPlugin) => {
                 : new Set(message.entryIds ?? []),
               recordIds,
               lastScan.oldInstances,
+              lastScan.summary.entries,
             ),
           })
         }

@@ -12,6 +12,7 @@ import type {
   CarriedComponent,
   ConversionPreview,
   KeptModePreview,
+  RealiasPlace,
   RemovedModePreview,
   RunPreview,
 } from '../scan/apply-plan'
@@ -160,15 +161,58 @@ export function previewLines(preview: RunPreview): string[] {
 }
 
 /**
+ * Where Revert puts a re-alias back, as the window names it, and the button
+ * that does it there.
+ */
+function revertPlace(place: RealiasPlace): { where: string; revert: string } {
+  if (place.kind === 'component') {
+    return {
+      where: `the main component ${place.name}`,
+      revert: 'Revert main component',
+    }
+  }
+  if (place.kind === 'loose') {
+    return {
+      where: `the loose layers in ${place.name}`,
+      revert: 'Revert frame',
+    }
+  }
+  return { where: `the frame ${place.name}`, revert: 'Revert frame' }
+}
+
+/**
  * What a re-alias does besides the layers the run lists: the variable
  * changes in this file, so every layer that uses it changes, also outside
- * the scan. One line per variable, with the layers in the scan that use it.
+ * the scan. One line per variable, with the layers in the scan that use it
+ * and the one place Revert puts it back: the change log is on one layer,
+ * so a Revert anywhere else leaves the variable as it is.
  */
 export function realiasLines(preview: RunPreview): string[] {
-  return (preview.realiased ?? []).map(
-    ({ name, layers }) =>
-      `Re-aliasing ${name} changes the variable in this file: the ${count(layers, 'layer', 'layers')} in the scan that use it change, and so does every layer outside the scan that uses it.`,
+  return (preview.realiased ?? []).map(({ name, layers, place }) => {
+    const line = `Re-aliasing ${name} changes the variable in this file: the ${count(layers, 'layer', 'layers')} in the scan that ${layers === 1 ? 'uses it changes' : 'use it change'}, and so does every layer outside the scan that uses it.`
+    if (!place) return line
+    const { where, revert } = revertPlace(place)
+    return `${line} The plugin notes this change only in ${where}: ${revert} there puts the variable back for every layer that uses it, and a Revert anywhere else leaves it as it is.`
+  })
+}
+
+/**
+ * After a run: where Revert puts the re-aliased variables back, one place
+ * for all of them when they share it. Empty when a place is not known.
+ */
+function realiasRevertLine(
+  realiased: NonNullable<ApplyResult['realiased']>,
+): string {
+  const named = realiased.flatMap(({ place }) =>
+    place ? [revertPlace(place)] : [],
   )
+  if (named.length === 0 || named.length < realiased.length) return ''
+  if (named.every((place) => place.where === named[0].where)) {
+    return realiased.length === 1
+      ? `Its change is noted in ${named[0].where}, so ${named[0].revert} there puts it back.`
+      : `Their changes are noted in ${named[0].where}, so ${named[0].revert} there puts them back.`
+  }
+  return `Revert puts each back where its change is noted: ${realiased.map(({ name }, index) => `${name} in ${named[index].where}`).join(', ')}.`
 }
 
 /** True when the run changes a layer inside an instance: a value an instance overrides, or a reset. */
@@ -520,8 +564,10 @@ export function runSummary(run: Run): string {
           ]
     if (realiased.length > 0) {
       parts.push(
-        `Re-aliased ${realiased.length === 1 ? realiased[0] : `${realiased.length} variables`} to EDS Beta in this file, so every layer that uses ${realiased.length === 1 ? 'it' : 'them'} changes.`,
+        `Re-aliased ${realiased.length === 1 ? realiased[0].name : `${realiased.length} variables`} to EDS Beta in this file, so every layer that uses ${realiased.length === 1 ? 'it' : 'them'} changes.`,
       )
+      const revert = realiasRevertLine(realiased)
+      if (revert) parts.push(revert)
     }
     if (modesKept > 0) {
       parts.push(

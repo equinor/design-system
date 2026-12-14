@@ -22,6 +22,7 @@ import { Collector } from '../../src/plugin/scan/collect'
 import { classifyUnits } from '../../src/scan/classify'
 import { buildMappingGroups, REALIAS } from '../../src/scan/mapping'
 import type { Overrides } from '../../src/scan/mapping'
+import { summariseEntries } from '../../src/scan/summary'
 import type { RawUnit } from '../../src/scan/types'
 import { LOG_KEY, NAMESPACE } from '../../src/shared/changelog'
 import type { LogEntry } from '../../src/shared/changelog'
@@ -528,14 +529,37 @@ describe('Re-alias of a variable in this file', () => {
     const targets = record.indirect?.modes.map((mode) => mode.target)
     expect(targets?.every(Boolean)).toBe(true)
 
+    const entries = summariseEntries(
+      [
+        {
+          id: root.id as string,
+          kind: 'frame',
+          name: root.name as string,
+          pageId: 'p',
+          pageName: 'Components',
+          sections: [],
+          nodeIds: [root.id as string],
+        },
+      ],
+      records,
+      [],
+    )
     const result = await applyChanges(
       records,
       overrides,
       new Set([root.id as string]),
       () => undefined,
+      undefined,
+      entries,
     )
     expect(result.failed).toEqual([])
-    expect(result.realiased).toEqual(['Header Border'])
+    // The window names the frame whose Revert puts the variable back.
+    expect(result.realiased).toEqual([
+      {
+        name: 'Header Border',
+        place: { kind: 'frame', name: '.Component Card [EDS]' },
+      },
+    ])
     expect(result.applied).toBe(1)
     const after = (modeId: string) =>
       variables.get((helper.valuesByMode[modeId] as VariableAlias).id)?.name

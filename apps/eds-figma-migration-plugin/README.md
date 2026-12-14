@@ -234,7 +234,10 @@ health.
   checks every mode before it writes, reads each one back, and puts back what
   it wrote when Figma did not keep one. It is logged once per variable, as an
   `aliases` entry, on a layer in the run that uses it, outside an instance
-  where there is one, so Revert frame on that frame puts the aliases back. A
+  where there is one, so Revert frame on that frame puts the aliases back.
+  A Revert anywhere else leaves the variable as it is, so the Apply
+  confirmation and the result of the run name that frame or main component
+  (`realiasHolder` and `realiasPlace` in `src/scan/apply-plan.ts`). A
   variable in this file that is not published cannot be imported by its key,
   so the change log keeps its id, and Revert finds it by id.
 - **The safety net** (`src/scan/unexplained.ts`): `resolvedVariableModes`

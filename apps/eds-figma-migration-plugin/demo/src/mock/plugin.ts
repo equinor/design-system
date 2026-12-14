@@ -1065,6 +1065,7 @@ export class DemoPlugin {
             entryIds,
             recordIds,
             scan.oldInstances,
+            scan.summary.entries,
           ),
         })
         return

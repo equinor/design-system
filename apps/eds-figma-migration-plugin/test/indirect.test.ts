@@ -41,7 +41,9 @@ import type {
   ScanSummary,
 } from '../src/scan/types'
 import { unexplainedReads } from '../src/scan/unexplained'
+import type { ApplyResult } from '../src/shared/messages'
 import { nothingLeftText } from '../src/ui/labels'
+import { realiasLines, runSummary } from '../src/ui/preview'
 import { ROOT } from './helpers'
 
 /** Internal Helper Variables, in the library Internal Helper Components */
@@ -363,6 +365,79 @@ describe('Indirect values: the Mapping tab and the choices', () => {
     expect(preview.changes).toBe(2)
     expect(preview.variables).toBe(0)
     expect(preview.realiased).toEqual([{ name: 'Header Border', layers: 2 }])
+  })
+
+  it('names the one place whose Revert puts a re-alias back, in the confirmation and after the run', () => {
+    const local = records([
+      shadow('1:8', headerBorder({ remote: false, libraryName: undefined })),
+    ])
+    const rows = Object.fromEntries(
+      buildMappingGroups(local)[0].rows.map((row) => [row.key, REALIAS]),
+    )
+    const overrides: Overrides = { records: {}, rows }
+    const entries = summariseEntries(
+      [
+        {
+          id: 'card',
+          kind: 'component',
+          name: 'Card',
+          pageId: 'p',
+          pageName: 'Helper Components',
+          sections: [],
+          nodeIds: ['card'],
+        },
+      ],
+      local,
+      [],
+    )
+    const place = { kind: 'component' as const, name: 'Card' }
+    const preview = previewRun(
+      local,
+      overrides,
+      new Set(['card']),
+      undefined,
+      [],
+      entries,
+    )
+    expect(preview.realiased).toEqual([
+      { name: 'Header Border', layers: 1, place },
+    ])
+    expect(realiasLines(preview)).toEqual([
+      'Re-aliasing Header Border changes the variable in this file: the 1 layer in the scan that uses it changes, and so does every layer outside the scan that uses it. The plugin notes this change only in the main component Card: Revert main component there puts the variable back for every layer that uses it, and a Revert anywhere else leaves it as it is.',
+    ])
+    const result: ApplyResult = {
+      planned: 1,
+      applied: 1,
+      values: 0,
+      numbers: 0,
+      modes: 0,
+      layers: 1,
+      modesKept: 0,
+      resets: 0,
+      failedFixes: [],
+      realiased: [{ name: 'Header Border', place }],
+      failed: [],
+    }
+    expect(runSummary({ kind: 'apply', result })).toBe(
+      'Re-aliased Header Border to EDS Beta in this file, so every layer that uses it changes. Its change is noted in the main component Card, so Revert main component there puts it back.',
+    )
+    expect(
+      runSummary({
+        kind: 'apply',
+        result: {
+          ...result,
+          realiased: [
+            { name: 'Header Border', place },
+            {
+              name: 'Footer Border',
+              place: { kind: 'frame', name: 'Footer' },
+            },
+          ],
+        },
+      }),
+    ).toBe(
+      'Re-aliased 2 variables to EDS Beta in this file, so every layer that uses them changes. Revert puts each back where its change is noted: Header Border in the main component Card, Footer Border in the frame Footer.',
+    )
   })
 
   it('keeps a legacy 🌗 Color scheme mode above an Indirect value that stays', () => {

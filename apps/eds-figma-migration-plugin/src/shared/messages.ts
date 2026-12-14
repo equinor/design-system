@@ -5,7 +5,11 @@
  */
 import type { DisplaySettings } from './window'
 import type { FilePage } from './pages'
-import type { ConversionPreview, RunPreview } from '../scan/apply-plan'
+import type {
+  ConversionPreview,
+  RealiasPlace,
+  RunPreview,
+} from '../scan/apply-plan'
 import type {
   KeptModes,
   MappingGroup,
@@ -70,8 +74,11 @@ export type ApplyResult = {
   resets: number
   /** Manual fixes that failed: their acceptance is withdrawn, so they are Manual fixes again */
   failedFixes: string[]
-  /** Variables in this file re-aliased to EDS Beta (REALIAS), by name; left out when there are none */
-  realiased?: string[]
+  /**
+   * Variables in this file re-aliased to EDS Beta (REALIAS), by name, with
+   * where Revert puts each back; left out when there are none
+   */
+  realiased?: { name: string; place?: RealiasPlace }[]
   failed: ChangeFailure[]
 }
 

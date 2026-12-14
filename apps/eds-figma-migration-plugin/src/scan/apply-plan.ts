@@ -21,7 +21,13 @@ import {
   REALIAS,
 } from './mapping'
 import type { KeptModes, Overrides } from './mapping'
-import type { BindingRecord, Category, OldInstance } from './types'
+import type {
+  BindingRecord,
+  Category,
+  EntryKind,
+  EntrySummary,
+  OldInstance,
+} from './types'
 
 /** How a change came about, for the change log. */
 export type ChangeOutcome =
@@ -471,6 +477,59 @@ export type RemovedModePreview = {
   below: string
 }
 
+/**
+ * The re-alias changes of a plan (REALIAS), by the variable they re-alias:
+ * the variable changes once for all the values that chose it.
+ */
+export function realiasGroups(
+  plan: PlannedChange[],
+): Map<string, PlannedChange[]> {
+  const groups = new Map<string, PlannedChange[]>()
+  for (const change of plan) {
+    if (change.target !== REALIAS) continue
+    const id = change.record.indirect?.variable.id ?? change.record.id
+    groups.set(id, [...(groups.get(id) ?? []), change])
+  }
+  return groups
+}
+
+/**
+ * The change whose layer holds the change log of a re-alias: one outside an
+ * instance where there is one, so the note is not an override. Revert finds
+ * the re-alias only in the frame or main component of that layer.
+ */
+export function realiasHolder(changes: PlannedChange[]): PlannedChange {
+  return changes.find((change) => !change.record.instanceId) ?? changes[0]
+}
+
+/**
+ * Where Revert puts a re-alias back: the frame, main component or loose
+ * layers whose change log holds it, named as the window lists them.
+ */
+export type RealiasPlace = {
+  kind: EntryKind
+  /** The frame or main component, or the section or page of loose layers */
+  name: string
+}
+
+/** The place of the layer that holds a re-alias's change log, from the entries of the scan. */
+export function realiasPlace(
+  holder: PlannedChange,
+  entries: EntrySummary[],
+): RealiasPlace | undefined {
+  const entry = entries.find(
+    (candidate) => candidate.id === holder.record.entryId,
+  )
+  if (!entry) return undefined
+  return {
+    kind: entry.kind,
+    name:
+      entry.kind === 'loose'
+        ? (entry.sections[entry.sections.length - 1] ?? entry.pageName)
+        : entry.name,
+  }
+}
+
 /** What a run will do, counted from its plan, for the Apply confirmations. */
 export type RunPreview = {
   /**
@@ -499,10 +558,11 @@ export type RunPreview = {
   resets: number
   /**
    * Variables in this file the run re-aliases to EDS Beta (REALIAS), each
-   * with how many layers in the scan use it. Every layer that uses one
+   * with how many layers in the scan use it, and where Revert puts it back
+   * (left out when the entries are not given). Every layer that uses one
    * changes, also outside the scan. Left out when there are none.
    */
-  realiased?: { name: string; layers: number }[]
+  realiased?: { name: string; layers: number; place?: RealiasPlace }[]
   /** Of the changes, values an instance overrides, which change in the instance */
   inInstances: number
   /**
@@ -527,6 +587,7 @@ function modeLabel(record: BindingRecord): string {
  * (planChanges) and the same kept modes (keptModes), so the confirmation
  * says what Apply then does. With `recordIds`, Apply on the selected
  * values, and the kept modes name the values below that are not selected.
+ * The scan's `entries` name where Revert puts each re-alias back.
  */
 export function previewRun(
   records: BindingRecord[],
@@ -534,6 +595,7 @@ export function previewRun(
   entryIds: Set<string>,
   recordIds?: Set<string>,
   oldInstances: OldInstance[] = [],
+  entries: EntrySummary[] = [],
 ): RunPreview {
   const plan = planChanges(records, overrides, entryIds, recordIds)
   const kept = new Map(
@@ -567,24 +629,12 @@ export function previewRun(
     else preview.fromMain.file += 1
   }
   const reset = new Set<string>()
-  const realiased = new Map<string, { name: string; layers: number }>()
   for (const change of plan) {
     const { record, target } = change
     const keep = kept.get(record.id)
     if (target === REALIAS) {
       // One change of the variable, counted once for each value that
-      // chose it, as the Ready count does
-      const variable = record.indirect?.variable
-      if (variable && !realiased.has(variable.id)) {
-        realiased.set(variable.id, {
-          name: variable.name,
-          layers: new Set(
-            records
-              .filter((other) => other.indirect?.variable.id === variable.id)
-              .map((other) => other.nodeId),
-          ).size,
-        })
-      }
+      // chose it, as the Ready count does. The variables are listed below.
     } else if (isModeChange(change)) {
       const setsMode = parseModeTarget(target) !== null
       if (setsMode) preview.modesSet += 1
@@ -627,7 +677,23 @@ export function previewRun(
     if (record.override && target !== REALIAS) preview.inInstances += 1
   }
   preview.resets = reset.size
-  if (realiased.size > 0) preview.realiased = [...realiased.values()]
+  const realiased = [...realiasGroups(plan).values()].flatMap((changes) => {
+    const variable = changes[0].record.indirect?.variable
+    if (!variable) return []
+    const place = realiasPlace(realiasHolder(changes), entries)
+    return [
+      {
+        name: variable.name,
+        layers: new Set(
+          records
+            .filter((other) => other.indirect?.variable.id === variable.id)
+            .map((other) => other.nodeId),
+        ).size,
+        ...(place ? { place } : {}),
+      },
+    ]
+  })
+  if (realiased.length > 0) preview.realiased = realiased
   return preview
 }
 

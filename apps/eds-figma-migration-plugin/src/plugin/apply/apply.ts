@@ -14,12 +14,15 @@ import {
   keptModeChanges,
   parseModeTarget,
   planChanges,
+  realiasGroups,
+  realiasHolder,
+  realiasPlace,
 } from '../../scan/apply-plan'
 import type { PlannedChange } from '../../scan/apply-plan'
 import { propertyLabel } from '../../scan/labels'
 import { REALIAS } from '../../scan/mapping'
 import type { Overrides } from '../../scan/mapping'
-import type { BindingRecord } from '../../scan/types'
+import type { BindingRecord, EntrySummary } from '../../scan/types'
 import type {
   LogEntry,
   LoggedAliases,
@@ -556,6 +559,7 @@ export async function applyChanges(
   entryIds: Set<string>,
   onProgress: (done: number, total: number) => void,
   recordIds?: Set<string>,
+  entries: EntrySummary[] = [],
 ): Promise<ApplyResult> {
   const plan = planChanges(records, overrides, entryIds, recordIds)
   const targets = new Targets()
@@ -580,7 +584,7 @@ export async function applyChanges(
   let numbers = 0
   let modeChanges = 0
   let done = 0
-  const realiased: string[] = []
+  const realiased: NonNullable<ApplyResult['realiased']> = []
 
   const step = async () => {
     done += 1
@@ -597,18 +601,10 @@ export async function applyChanges(
 
   // Re-aliases first, once per variable for all the values that chose it.
   // The variable changes, not the layers, so the change is logged once, on
-  // a layer that uses it, outside an instance where there is one, so the
-  // note is not an override. Revert frame on that layer's frame puts the
-  // aliases back.
-  const realiases = new Map<string, PlannedChange[]>()
-  for (const change of plan) {
-    if (change.target !== REALIAS) continue
-    const id = change.record.indirect?.variable.id ?? change.record.id
-    realiases.set(id, [...(realiases.get(id) ?? []), change])
-  }
-  for (const changes of realiases.values()) {
-    const holder =
-      changes.find((change) => !change.record.instanceId) ?? changes[0]
+  // a layer that uses it (realiasHolder). Revert frame on that layer's
+  // frame puts the aliases back, which the result names.
+  for (const changes of realiasGroups(plan).values()) {
+    const holder = realiasHolder(changes)
     try {
       const found = await node(holder.record.nodeId)
       if (
@@ -635,7 +631,11 @@ export async function applyChanges(
         inherited,
       )
       layers.add(found.id)
-      realiased.push(aliases.old.variable.name)
+      const place = realiasPlace(holder, entries)
+      realiased.push({
+        name: aliases.old.variable.name,
+        ...(place ? { place } : {}),
+      })
       for (const change of changes) changed.add(change.record.id)
     } catch (error) {
       if (error instanceof Error && error.message === LIBRARY_MISSING) {
