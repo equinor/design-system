@@ -1,6 +1,10 @@
-import React from "react";
+import React, { PropsWithChildren } from "react";
+import { theme as comfortableTheme } from "@equinor/eds-tokens/next/ts/light-comfortable";
 import { theme } from "@equinor/eds-tokens/next/ts/light-compact";
+import { theme as relaxedTheme } from "@equinor/eds-tokens/next/ts/light-relaxed";
 import { render, screen } from "test-utils";
+import { EDSProvider } from "../EDSProvider";
+import type { Density } from "../../styling/types";
 import { Icon } from "./index";
 
 // test-utils renders with the light colour scheme and the `compact` density.
@@ -12,10 +16,25 @@ describe("Icon", () => {
         expect(screen.getByTestId("icon-home")).toBeTruthy();
     });
 
-    it("defaults to the xl spacing token for its size", async () => {
-        await render(<Icon name="home" />);
-        expect(screen.getByTestId("icon-home")).toHaveProp("size", spacing.xl);
-    });
+    it.each([
+        ["compact", theme.spacing.xl],
+        ["comfortable", comfortableTheme.spacing.xl],
+        ["relaxed", relaxedTheme.spacing.xl],
+    ] as const)(
+        "defaults to the xl spacing token for its size in %s",
+        async (density: Density, expected) => {
+            const wrapper = ({ children }: PropsWithChildren) => (
+                <EDSProvider colorScheme="light" density={density}>
+                    {children}
+                </EDSProvider>
+            );
+            await render(<Icon name="home" />, { wrapper });
+            expect(screen.getByTestId("icon-home")).toHaveProp(
+                "size",
+                expected
+            );
+        }
+    );
 
     it("defaults to the primary icon colour", async () => {
         await render(<Icon name="home" />);
