@@ -3,7 +3,7 @@
 ## Features
 
 - Draws an icon from the Material Community Icons set by `name`, and the `IconName` type lists the valid names.
-- Takes its default size and colour from the EDS tokens, so the colour follows the colour scheme.
+- Takes its default size and colour from the EDS tokens, so the size follows the density and the colour follows the colour scheme.
 - Takes every React Native text prop too, such as `accessibilityLabel`, and passes it on to the icon.
 
 ## Usage
@@ -22,9 +22,9 @@ import { Icon } from '@equinor/eds-mobile-components'
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `number` | None | The size of the icon, in points. Defaults to the EDS icon size. |
+| `size` | `number` | None | The size of the icon, in points. Defaults to `token.theme.spacing.xl`, which follows the density: 20 in compact, 24 in comfortable and 28 in relaxed. |
 | `name` | `IconName` | None | The name of the icon, from the Material Community Icons set. Required. |
-| `color` | `string` | None | The colour of the icon. Defaults to the strong neutral text colour. |
+| `color` | `string` | None | The colour of the icon. Defaults to `token.theme.icon.primary`, which follows the colour scheme. |
 
 Also accepts all React Native [`TextProps`](https://reactnative.dev/docs/text#props).
 
@@ -32,21 +32,22 @@ Also accepts all React Native [`TextProps`](https://reactnative.dev/docs/text#pr
 
 ### Sizes
 
-Set `size` in points. Without it, the icon uses the EDS icon size.
+Without `size`, the icon is `theme.spacing.xl`, which follows the density. Set `size` from the same spacing scale, read with `useToken()`, so it follows the density too.
 
 ```tsx
-<Icon name="home" size={16} />
-<Icon name="home" size={24} />
-<Icon name="home" size={32} />
+<Icon name="home" size={theme.spacing.md} />
+<Icon name="home" />
+<Icon name="home" size={theme.spacing.threeXl} />
 ```
 
 ### Colors
 
-Without `color`, the icon uses the strong neutral text colour, which follows the colour scheme. Set `color` to use another colour, and check its contrast against the background in both schemes.
+Without `color`, the icon uses `theme.icon.primary`, which follows the colour scheme. Set `color` from the other `theme.icon` tokens, read with `useToken()`, and check its contrast against the background in both colour schemes.
 
 ```tsx
 <Icon name="check-circle" />
-<Icon name="check-circle" color="seagreen" />
+<Icon name="check-circle" color={theme.icon.secondary} />
+<Icon name="check-circle" color={theme.icon.onDefault.success} />
 ```
 
 ### With label
@@ -63,4 +64,4 @@ Give an icon that carries meaning on its own an `accessibilityLabel`. Hide a dec
 - Icon sets no accessibility props of its own. Anything you pass, such as `accessibilityLabel`, goes straight to the icon.
 - An icon that carries meaning on its own, such as one inside an icon-only action, needs an `accessibilityLabel`.
 - A decorative icon that only repeats the text beside it can be hidden from screen readers with `accessibilityElementsHidden`.
-- The default colour is a text colour, so it meets the contrast of the surrounding text. A `color` you set yourself needs enough contrast against the background in both colour schemes.
+- The default colour is `theme.icon.primary`, which has the same contrast as the primary text colour. A `color` you set yourself needs enough contrast against the background in both colour schemes, at least 3:1 for an icon that carries meaning.

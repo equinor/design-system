@@ -33,7 +33,7 @@ export default function SelectionControlsScreen() {
             </Section>
 
             <Section style={styles.groupHeader}>
-                <Typography.Header size="lg" weight="bolder">
+                <Typography.Header size="lg">
                     Radio Buttons
                 </Typography.Header>
             </Section>
@@ -94,7 +94,7 @@ export default function SelectionControlsScreen() {
             </Surface>
 
             <Section style={styles.groupHeader}>
-                <Typography.Header size="lg" weight="bolder">
+                <Typography.Header size="lg">
                     Switch
                 </Typography.Header>
             </Section>
@@ -127,7 +127,7 @@ export default function SelectionControlsScreen() {
             </Surface>
 
             <Section style={styles.groupHeader}>
-                <Typography.Header size="lg" weight="bolder">
+                <Typography.Header size="lg">
                     Checkboxes
                 </Typography.Header>
             </Section>

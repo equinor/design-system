@@ -43,7 +43,7 @@ These are the patterns most often forgotten. The full rationale is in the canoni
 - Elements with `data-color-appearance` must set a `color` (or `background-color`) using a dynamic token.
 - For disabled icons that were accent when enabled: change `data-color-appearance` to `neutral` and use `--eds-color-text-disabled`. Never use `opacity` for disabled.
 - `data-space-proportions` is calculated from Figma padding (horizontal vs vertical), not copied from a similar component.
-- `data-baseline="center"` enables text-box-trim so component height matches Figma.
+- Text is not trimmed: no `data-baseline` and no `text-box`, so the height is the line height plus the padding ([ADR-0027 § Text trim](../../documentation/adr/0027-token-variable-architecture-typography-roles.md#text-trim)).
 - Use EXACT `--eds-*` tokens from `figma_get_variable_defs` — never hardcode hex or pixel values.
 - Never put `data-font-family` on a flex container — it sets `display: block` and breaks layout.
 

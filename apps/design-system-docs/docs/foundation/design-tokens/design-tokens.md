@@ -1,7 +1,7 @@
 ---
 title: Design tokens
 hide_title: true
-description: 'Design tokens are the named values behind every EDS component: colour, spacing, typography, corner radius and elevation. Designers and developers use the same names, in Figma and in code.'
+description: 'Design tokens are the named values behind every EDS component: colour, spacing, typography, corner radius, elevation and duration. Designers and developers use the same names, in Figma and in code.'
 ---
 
 ## How tokens work
@@ -30,3 +30,4 @@ Set the attribute on a container, and everything inside it follows. In Figma, se
 | [Typography](/docs/Next/foundation/design-tokens/typography)                                    | Font families, sizes, line heights and weights                              |
 | [Corner radius](/docs/Next/foundation/design-tokens/spacing#corner-radius-travels-with-spacing) | Rounded corners, which follow the density like spacing does                 |
 | [Elevation](/docs/Next/foundation/design-tokens/elevation)                                      | Shadows for UI that floats above the page                                   |
+| [Duration](/docs/Next/foundation/design-tokens/duration)                                        | How long transitions take, such as a colour change on hover                 |

@@ -38,12 +38,12 @@ export default function DividerScreen() {
                     language across all digital products.
                 </Typography>
                 <Divider style={styles.dividerSpacing} />
-                <Typography.Header size="md" weight="bolder">
+                <Typography.Header size="md">
                     Themes and Density
                 </Typography.Header>
                 <Typography size="md">
                     Components are built to support both light and dark themes
-                    and adapt to the comfortable, spacious and relaxed density modes.
+                    and adapt to the compact, comfortable and relaxed density modes.
                 </Typography>
             </Surface>
         </ScrollView>

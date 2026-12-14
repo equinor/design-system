@@ -12,11 +12,13 @@ Typography in the beta tokens has three roles on two typefaces. You pick a role 
 - [Using typography](https://eds.equinor.com/docs/Next/foundation/design-tokens/typography-usage): the role and step for each case, heading levels and common mistakes
 - [Token reference](https://eds.equinor.com/docs/Next/foundation/design-tokens/typography-reference): every token, with its value in all three densities
 
+EDS Mobile has its own Typography component, with the same three roles. Its documentation is on the <a href="/?path=/docs/mobile-components-typography--docs" target="_top">Mobile Typography</a> page.
+
 The custom properties come from the beta token bundle, `@equinor/eds-tokens/next/css/variables.css`. The decisions behind them are recorded in [ADR-0027](https://github.com/equinor/design-system/blob/main/documentation/adr/0027-token-variable-architecture-typography-roles.md) for the tokens and [ADR-0029](https://github.com/equinor/design-system/blob/main/documentation/adr/0029-typography-approach-for-eds-2-web.md) for the web.
 
 ## Status in the beta
 
-The components in this Storybook are being migrated to these tokens one component at a time ([#5119](https://github.com/equinor/design-system/issues/5119)). Until a component has been migrated, it reads the 2.x token names and may trim text with `text-box`. Defaults for `h1` to `h6` and `p` ([#5477](https://github.com/equinor/design-system/issues/5477)) and a class for each text style ([#5501](https://github.com/equinor/design-system/issues/5501)) have not shipped yet, so the examples on this page set the custom properties directly.
+The components in this Storybook are being migrated to these tokens one component at a time. Until a component has been migrated, it reads the 2.x token names and may trim text with `text-box`. Defaults for `h1` to `h6`, `p` and lists are in the component stylesheet and apply inside an `.eds-elements` wrapper, as the [Elements](?path=/docs/beta-foundation-elements--docs) page describes. There is no class for each text style yet, so the examples on this page set the custom properties directly.
 
 ## Three roles
 

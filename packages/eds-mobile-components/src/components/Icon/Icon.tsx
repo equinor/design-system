@@ -13,11 +13,13 @@ export type IconProps = MaterialCommunityIconProps & {
      */
     name: IconName;
     /**
-     * The size of the icon, in points. Defaults to the EDS icon size.
+     * The size of the icon, in points. Defaults to `token.theme.spacing.xl`,
+     * which follows the density: 20 in compact, 24 in comfortable and 28 in relaxed.
      */
     size?: number;
     /**
-     * The colour of the icon. Defaults to the strong neutral text colour.
+     * The colour of the icon. Defaults to `token.theme.icon.primary`, which
+     * follows the colour scheme.
      */
     color?: string;
 } & TextProps;
@@ -27,9 +29,9 @@ export const Icon = ({ name, size, color, ...rest }: IconProps) => {
     return (
         <MaterialCommunityIcons
             name={name}
-            size={size ?? token.geometry.dimension.icon.size}
+            size={size ?? token.theme.spacing.xl}
             {...rest}
-            color={color ?? token.colors.text.neutral.strong}
+            color={color ?? token.theme.icon.primary}
         />
     );
 };

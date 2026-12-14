@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 
 ## Package Overview
 
-This package is the core React Native component library implementing the Equinor Design System. It provides UI components with full support for light/dark theming and the comfortable, spacious and relaxed density modes.
+This package is the core React Native component library implementing the Equinor Design System. It provides UI components with full support for light/dark theming and the compact, comfortable and relaxed density modes.
 
 ## Local Development
 
@@ -46,7 +46,7 @@ The library uses a token-based theming system sourced from `@equinor/eds-tokens`
 **Theme Context:**
 
 - `EDSProvider` wraps the app and provides theme context via React Context
-- Accepts `colorScheme` ("light" | "dark") and `density` ("comfortable" | "spacious" | "relaxed")
+- Accepts `colorScheme` ("light" | "dark") and `density` ("compact" | "comfortable" | "relaxed")
 - Creates a `MasterToken` that resolves theme values based on current scheme/density
 - Internally wraps app in `GestureHandlerRootView`, `PortalProvider`, `ScrimProvider`, and `DialogServiceProvider`
 
@@ -169,8 +169,8 @@ export default function App() {
 1. Make changes in `src/`
 2. Run `pnpm dev` for watch mode (auto-rebuilds)
 3. Test changes in storybook app: `cd ../../ && pnpm dev:mobile` (requires macOS/Xcode — use `pnpm start:mobile` for the cross-platform Metro bundler instead)
-4. **Always use tokens** for new work: `token.colors`, `token.spacing` and `token.typography`, or `token.theme` for a component that has moved to the Tokens Studio tokens
-5. All components must support light/dark mode and every density (comfortable, spacious and relaxed)
+4. **Always use tokens** for new work, and read `token.theme` only. The old `token.colors`, `token.spacing` and `token.typography` are for components that have not moved yet (tracked in #5912)
+5. All components must support light/dark mode and every density (compact, comfortable and relaxed)
 
 ### Logging Migration Findings
 
@@ -244,6 +244,8 @@ The checks to run before finishing, and the anti-patterns to avoid, are in [`BUI
 
 ## Component Migration (Figma → Mobile)
 
+To change a component in the first set onto the new tokens, follow [`MIGRATING_MOBILE_TO_BETA_TOKENS.md`](../../documentation/agent-instructions/MIGRATING_MOBILE_TO_BETA_TOKENS.md).
+
 All components are being redesigned to match the EDS Figma design. The design is shared with web, and the principles for matching it on mobile (tokens, pressed state, touch targets, scale) are in [`BUILDING_EDS_MOBILE_COMPONENTS.md`](../../documentation/agent-instructions/BUILDING_EDS_MOBILE_COMPONENTS.md). Run `/new-component <Name> mobile` to follow the flow.
 
 ## Migration Notes
@@ -253,7 +255,7 @@ A core goal of the component migration is integrating the colour, spacing, and t
 **When migrating or creating components:**
 
 - **Replace hardcoded values** (hex colors, spacing numbers, font sizes) with semantic tokens where an equivalent exists
-- **Use `token.colors.*`, `token.spacing.*` and `token.typography.*`**, or `token.theme.*` for a component that has moved to the Tokens Studio tokens (tracked in #5912). These are the only token paths
+- **Use `token.theme.*`** in new and rebuilt components. A component that has not moved yet still reads `token.colors.*`, `token.spacing.*` and `token.typography.*` until it does (tracked in #5912). These are the only token paths
 - Check recent commits for migration patterns
 
 **Unmigrated components (Slice 2–4):** these are excluded from `tsconfig.json` type-checking during the migration period. Removing a component directory from the `exclude` list in `tsconfig.json` is the signal that it has been migrated.

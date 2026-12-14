@@ -59,6 +59,7 @@
     "check:css:references": "node scripts/assert-css-references.mjs",
     "check:css:ladders": "node scripts/assert-colour-ladders.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "check:code-syntax": "node scripts/assert-code-syntax.mjs",
     "prettier:check": "prettier --check src/",
     "build:variables:color-scheme": "build-color-scheme-variables",
     "build:variables:semantic:static": "build-semantic-static-variables",
@@ -104,7 +105,7 @@
     "@equinor/eds-color-palette-generator": "workspace:^",
     "@equinor/eds-tokens-build": "workspace:^",
     "@equinor/eds-tokens-sync": "workspace:^",
-    "@rollup/plugin-babel": "^7.1.0",
+    "@rollup/plugin-babel": "^7.2.0",
     "@rollup/plugin-commonjs": "^29.0.3",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@tokens-studio/studio-cli": "^0.3.2",
@@ -113,12 +114,12 @@
     "lightningcss-cli": "^1.33.0",
     "prettier": "3.10.1",
     "rimraf": "^6.1.4",
-    "rollup": "^4.68.8",
+    "rollup": "^4.69.2",
     "rollup-plugin-delete": "^3.0.2",
     "style-dictionary": "^5.8.0",
     "style-dictionary-utils": "^6.0.1",
     "typescript": "^5.9.3",
-    "vite": "^8.3.8",
-    "vitest": "^4.1.12"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   }
 }

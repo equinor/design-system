@@ -47,8 +47,6 @@ const NO_DEMO_SCREEN = {
   ErrorBoundary: 'infrastructure, renders nothing of its own',
   Portal: 'infrastructure, mounts children elsewhere',
   PressableHighlight: 'internal building block of other components',
-  // TODO: remove when the Icon screen lands (#5560), the check then enforces it.
-  Icon: 'temporary, screen not yet written',
 }
 
 // Files in the screens folder that are routes' plumbing, not demo screens.
