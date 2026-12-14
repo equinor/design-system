@@ -4,9 +4,9 @@
      * uses a plain 1px stroke (#5692). */
     --_stroke-width: 1px;
 
-    /* TODO: replace 150ms with a motion token once one exists. Same duration
-     * as Button and Chip. */
-    --_transition-duration: 150ms;
+    /* The short step is for colour changes between states. It is 0s when
+     * people ask to reduce motion, at the end of this file. */
+    --_transition-duration: var(--eds-duration-short);
 
     /* Colours from the eds-tokens beta semantic layer. Link has one colour
      * set and no tones. */
@@ -114,6 +114,12 @@
       inset-block-end: calc(-3 * var(--_stroke-width));
 
       border: var(--_stroke-width) solid var(--eds-border-interactive-focus);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eds-link {
+      --_transition-duration: 0s;
     }
   }
 }
