@@ -106,7 +106,7 @@ Two typefaces are used: **Equinor** for the `header` role, **Inter** for `label`
 
 ### Text-box trimming
 
-ADR-0018's `@supports` trim pattern is dropped, and the web does not trim text. The Figma text styles have trim set to None (ADR-0027), and the web renders the same line box: no `text-box` trim, and no line-height or padding adjusted to compensate for trimming. Text stays on the 4px grid through the line-height tokens, which are all multiples of 4px. Component padding is set for untrimmed text, as part of the repad work in [#5119](https://github.com/equinor/design-system/issues/5119).
+ADR-0018's `@supports` trim pattern is dropped, and the web does not trim text. The Figma text styles have trim set to None (ADR-0027), and the web renders the same line box: no `text-box` trim, and no line-height or padding adjusted to compensate for trimming. Text stays on the 4px grid through the line-height tokens, which are all multiples of 4px. Component padding is set for untrimmed text, as part of the repad work in [#5119](https://github.com/equinor/design-system/issues/5119). [ADR-0027 § Text trim](./0027-token-variable-architecture-typography-roles.md#text-trim) records why text is not trimmed, on the web and in React Native.
 
 ### Consequences
 

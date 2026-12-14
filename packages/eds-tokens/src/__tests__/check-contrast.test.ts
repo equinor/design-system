@@ -21,8 +21,9 @@ import { theme as committedDark } from '../tokens/ts/dark-comfortable'
  * The other cases set the colours they test in a copy of the committed
  * modules and assert on those, so each one tests one rule against the
  * full pairing list. The copies start from categorical data visualisation
- * colours that pass (see `runEdited`), so a categorical value in the
- * committed tokens cannot decide a case about another rule.
+ * colours and a focus ring that pass (see `runEdited`), so a categorical
+ * value or the focus colour in the committed tokens cannot decide a case
+ * about another rule.
  */
 
 const packageRoot = path.resolve(
@@ -58,7 +59,10 @@ const runEdited = (
     light: structuredClone(committedLight) as unknown as Tree,
     dark: structuredClone(committedDark) as unknown as Tree,
   }
-  for (const tree of Object.values(schemes)) passingCategorical(tree)
+  for (const tree of Object.values(schemes)) {
+    passingCategorical(tree)
+    passingFocusRing(tree)
+  }
   edit(schemes)
 
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'eds-contrast-'))
@@ -115,6 +119,13 @@ const passingCategorical = (tree: Tree) => {
       )
 }
 
+/**
+ * A focus ring that meets 3:1 against the canvas, the surface and the
+ * neutral selected fill: text.primary, which meets 4.5:1 on all three.
+ */
+const passingFocusRing = (tree: Tree) =>
+  set(tree, 'border.interactive.focus', get(tree, 'text.primary'))
+
 describe('check-contrast', () => {
   afterAll(() => {
     for (const root of tempRoots)
@@ -130,6 +141,7 @@ describe('check-contrast', () => {
     it('meet the minimum on every documented and categorical pair outside the exceptions', () => {
       expect(result.status).toBe(0)
       expect(result.stdout).toContain('158 documented pairs')
+      expect(result.stdout).toContain('3 focus ring pairs')
       expect(result.stdout).toContain('60 categorical data visualisation pairs')
       expect(result.stdout).toContain('20 chart goals')
     })
@@ -212,6 +224,40 @@ describe('check-contrast', () => {
     it('fails the run when on-default drops below the minimum on the surface', () => {
       expect(result.stderr).toContain(
         'dark   icon.on-default.warning on background.surface',
+      )
+    })
+  })
+
+  describe('the focus ring', () => {
+    let result: RunResult
+    beforeAll(() => {
+      // The light value of info.7, which the ring used before #5895
+      result = runEdited(({ light }) =>
+        set(light, 'border.interactive.focus', '#5cade5'),
+      )
+    })
+
+    it('fails the run below 3:1 against each background next to the ring', () => {
+      expect(result.status).toBe(1)
+      for (const background of [
+        'background.canvas',
+        'background.surface',
+        'background.interactive.neutral.selected.default',
+      ])
+        expect(result.stderr).toContain(
+          `light  border.interactive.focus on ${background}`,
+        )
+    })
+
+    it('names the measured values against the 3:1 minimum', () => {
+      expect(result.stderr).toMatch(
+        /light {2}border\.interactive\.focus on background\.surface {2}#5cade5 on #ffffff {2}2\.45:1 \(minimum 3:1\)/,
+      )
+    })
+
+    it('is not measured against the hover fills, which the 1px offset keeps apart from the ring', () => {
+      expect(result.stderr).not.toMatch(
+        /border\.interactive\.focus on background\.interactive\.\w+\.muted/,
       )
     })
   })

@@ -42,7 +42,7 @@ export const foundationTopics: FoundationTopic[] = [
     docIdByVersion: { '1.1.0': 'foundation/design-tokens/grid' },
     to: 'docs/foundation/design-tokens/grid',
     description:
-      'Colour, spacing, typography, shape, and elevation tokens that power EDS components.',
+      'Colour, spacing, typography, shape, elevation and duration tokens that power EDS components.',
     icon: tune,
   },
   {

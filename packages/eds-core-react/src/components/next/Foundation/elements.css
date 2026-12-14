@@ -1,440 +1,449 @@
+/*
+ * Default styles for plain HTML text elements.
+ *
+ * Opt-in: nothing outside an element with the class `eds-elements` is
+ * styled. Wrap the content area of a page in it and write plain h1-h6, p,
+ * ul, ol and li. This file:
+ *
+ * - sets the body type and the primary text colour on the wrapper itself,
+ *   for the elements inside that set none of their own to inherit
+ * - sets the header step for each heading level, and body.lg for
+ *   paragraphs, lists and list items
+ * - removes the browser's margins and padding from those elements, gives
+ *   the lists room for their markers and brings the markers back if a
+ *   reset in an earlier layer has removed them
+ * - adds the flow spacing between the direct children of the wrapper
+ *
+ * Other elements, such as blockquote, pre, table, figure and dl, inherit the
+ * body type and the colour from the wrapper. They keep the browser's
+ * margins, apart from the space above a direct child of the wrapper, which
+ * comes from the flow spacing.
+ *
+ * The defaults stop at components. They style the plain elements a page is
+ * written in, and a component styles what it renders itself, so the type
+ * and the margin reset do not reach inside an element whose class starts
+ * with `eds-`, or inside the text components that set `data-font-family`.
+ * A component placed in the wrapper still gets the space above it, since
+ * that positions it on the page. Put `eds-elements` on a container inside
+ * a component, such as a dialog's content, to get the defaults there.
+ *
+ * The values come from the token bundle,
+ * @equinor/eds-tokens/next/css/variables.css, which has to be loaded with
+ * this stylesheet. Density follows `data-density` on an ancestor, the same
+ * as for every token, so nothing here is written per density. Text is not
+ * trimmed with `text-box` (ADR-0029).
+ *
+ * Layer and specificity, which classes for text styles depend on:
+ * the rules sit in `@layer eds-elements`, which next/index.css orders before
+ * `eds-components`. A component's own CSS therefore beats these defaults
+ * whatever its selector, and unlayered CSS beats both. Inside the layer,
+ * every selector is wrapped in `:where()`, the `.eds-elements` scope too, so
+ * every rule has no specificity (0,0,0), and `@scope` adds none. A class
+ * therefore overrides these defaults in this layer or a later one, whichever
+ * file loads first, and a class in a layer ordered before `eds-elements`
+ * loses to them. Keep every part of a selector inside `:where()` when you
+ * change this file. The rules here all have the same specificity, so a later
+ * rule in the file wins over an earlier one, which is how the space after a
+ * heading replaces the space above an element.
+ *
+ * The custom properties are named `--_elements-*`, so they do not collide
+ * with the `--_` names a component reads, since they inherit into anything
+ * placed in a heading or a direct child.
+ */
+
 @layer eds-elements {
-  .eds-elements {
-    --_body-font-family: var(--eds-typography-ui-body-font-family);
-    --_headings-font-family: var(--eds-typography-header-font-family);
-    --_code-font-family: 'CommitMono', monospace;
-  }
+  @scope (.eds-elements) to ([class^='eds-'], [class*=' eds-'], [data-font-family]) {
+    /* The wrapper itself gets the body type and the primary text colour.
+       The elements below set their own type, and every other element in
+       the wrapper, such as blockquote, pre, table, figure or dl, inherits
+       this instead of the page's type and colour. Those elements keep the
+       browser's margins, apart from the flow spacing above them. */
+    :where(:scope) {
+      font-family: var(--eds-font-family-ui);
+      font-size: var(--eds-typography-body-lg-font-size);
+      font-weight: var(--eds-font-weight-normal);
+      line-height: var(--eds-typography-body-lg-line-height);
+    }
 
-  /* ===== RESET ===== */
+    /* The colour is set again where the colour scheme changes, because an
+       inherited colour keeps the value of the scheme it was resolved in, so
+       text in a dark section of a light page would stay dark */
+    :where(:scope, [data-color-scheme]) {
+      color: var(--eds-text-primary);
+    }
 
-  /* prettier-ignore */
-  .eds-elements :where(h1, h2, h3, h4, h5, h6,
-  p, blockquote, figure, figcaption, address,
-  ul, ol, dl, li, dt, dd,
-  table, pre,
-  fieldset) {
-    margin: 0;
-    padding: 0;
-  }
+    /* Remove the browser's margins, so the flow spacing below is the only
+       space between these elements */
+    :where(h1, h2, h3, h4, h5, h6, p, ul, ol, li) {
+      margin: 0;
+      padding: 0;
+    }
 
-  /* ===== HEADINGS ===== */
-  /* Equinor typeface, larger sizes from the scale */
+    /* ===== Headings: the header role, in Equinor, always medium ===== */
 
-  /* prettier-ignore */
-  .eds-elements :where(h1, h2, h3, h4, h5, h6) {
-    font-family: var(--_headings-font-family);
+    :where(h1, h2, h3, h4, h5, h6) {
+      font-family: var(--eds-font-family-header);
+      font-weight: var(--eds-font-weight-medium);
+    }
 
-    @supports (text-box: trim-both ex alphabetic) {
-      padding-top: var(--eds-padding-top-baseline);
-      padding-bottom: var(--eds-padding-bottom-baseline);
+    /* One header step per level, as on the Using typography page */
+    :where(h1) {
+      font-size: var(--eds-typography-header-4xl-font-size);
+      line-height: var(--eds-typography-header-4xl-line-height);
+    }
 
-      text-box: trim-both ex alphabetic;
+    :where(h2) {
+      font-size: var(--eds-typography-header-3xl-font-size);
+      line-height: var(--eds-typography-header-3xl-line-height);
+    }
+
+    :where(h3) {
+      font-size: var(--eds-typography-header-2xl-font-size);
+      line-height: var(--eds-typography-header-2xl-line-height);
+    }
+
+    :where(h4) {
+      font-size: var(--eds-typography-header-xl-font-size);
+      line-height: var(--eds-typography-header-xl-line-height);
+    }
+
+    :where(h5) {
+      font-size: var(--eds-typography-header-lg-font-size);
+      line-height: var(--eds-typography-header-lg-line-height);
+    }
+
+    :where(h6) {
+      font-size: var(--eds-typography-header-md-font-size);
+      line-height: var(--eds-typography-header-md-line-height);
+    }
+
+    /* ===== Running text: the body role, in Inter, normal weight ===== */
+
+    /* The lists get the type as well as the items, so the em below is
+       measured in the same font size as the markers */
+    :where(p, ul, ol, li) {
+      font-family: var(--eds-font-family-ui);
+      font-size: var(--eds-typography-body-lg-font-size);
+      font-weight: var(--eds-font-weight-normal);
+      line-height: var(--eds-typography-body-lg-line-height);
+    }
+
+    /* A reset or a framework's base styles often remove the markers with
+       `list-style: none`. Reverting to the browser's value brings them
+       back, including the circle and square of nested lists, when that
+       reset sits in a layer ordered before this one. */
+    :where(ul, ol) {
+      list-style-type: revert;
+    }
+
+    /* Room for the markers, in em because a marker is text and grows with
+       the font size. A numbered list needs more, since a two-digit number
+       is clipped at 1.5em. */
+    :where(ul) {
+      padding-inline-start: 1.5em;
+    }
+
+    :where(ol) {
+      padding-inline-start: 2em;
+    }
+
+    /* Between list items, and above a list nested in an item */
+    :where(li + li, li > ul, li > ol) {
+      margin-block-start: var(--eds-spacing-xs);
     }
   }
 
-  /* prettier-ignore */
-  .eds-elements :where(h1), .eds-elements .eds-heading-1 {
-    --_font-weight-lighter: var(--eds-typography-header-5xl-font-weight-lighter);
-    --_font-weight-bolder: var(--eds-typography-header-5xl-font-weight-bolder);
-    --_flow-space: var(--eds-spacing-vertical-3xl);
+  /* ===== Flow spacing =====
+   * Space goes above an element that follows another, never below one, so
+   * the first child gets none and the wrapper adds nothing at its edges.
+   * Each element sets the space above itself in --_elements-flow, and one
+   * rule turns it into margin-block-start.
+   *
+   * The flow applies to direct children of .eds-elements only, and it sits
+   * outside the @scope above so that it also reaches a component placed in
+   * the wrapper: the space above a component positions it on the page. A
+   * card or any other container inside the wrapper keeps its own layout.
+   */
 
-    font-size: var(--eds-typography-ui-body-5xl-font-size);
-    font-weight: var(--eds-typography-header-5xl-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-5xl-line-height-default);
+  /* Any element that follows another gets the space between paragraphs,
+     so an image or a component in running text sits as a paragraph would.
+     A component that sets its own margin keeps it, from its later layer. */
+  :where(.eds-elements) > * {
+    --_elements-flow: var(--eds-spacing-lg);
   }
 
-  /* prettier-ignore */
-  .eds-elements :where(h2), .eds-elements .eds-heading-2 {
-    --_font-weight-lighter: var(--eds-typography-header-4xl-font-weight-lighter);
-    --_font-weight-bolder: var(--eds-typography-header-4xl-font-weight-bolder);
-    --_flow-space: var(--eds-spacing-vertical-2xl);
-
-    font-size: var(--eds-typography-ui-body-4xl-font-size);
-    font-weight: var(--eds-typography-header-4xl-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-4xl-line-height-default);
+  /* More space above a heading, the more so the higher its level */
+  :where(.eds-elements) > :where(h1) {
+    --_elements-flow: var(--eds-spacing-5xl);
   }
 
-  /* prettier-ignore */
-  .eds-elements :where(h3), .eds-elements .eds-heading-3 {
-    --_font-weight-lighter: var(--eds-typography-header-3xl-font-weight-lighter);
-    --_font-weight-bolder: var(--eds-typography-header-3xl-font-weight-bolder);
-    --_flow-space: var(--eds-spacing-vertical-xl);
-
-    font-size: var(--eds-typography-ui-body-3xl-font-size);
-    font-weight: var(--eds-typography-header-3xl-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-3xl-line-height-default);
+  :where(.eds-elements) > :where(h2) {
+    --_elements-flow: var(--eds-spacing-4xl);
   }
 
-  /* prettier-ignore */
-  .eds-elements :where(h4), .eds-elements .eds-heading-4 {
-    --_font-weight-lighter: var(--eds-typography-header-2xl-font-weight-lighter);
-    --_font-weight-bolder: var(--eds-typography-header-2xl-font-weight-bolder);
-    --_flow-space: var(--eds-spacing-vertical-xl);
-
-    font-size: var(--eds-typography-ui-body-2xl-font-size);
-    font-weight: var(--eds-typography-header-2xl-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-2xl-line-height-default);
+  :where(.eds-elements) > :where(h3) {
+    --_elements-flow: var(--eds-spacing-3xl);
   }
 
-  /* prettier-ignore */
-  .eds-elements :where(h5), .eds-elements .eds-heading-5 {
-    --_font-weight-lighter: var(--eds-typography-header-xl-font-weight-lighter);
-    --_font-weight-bolder: var(--eds-typography-header-xl-font-weight-bolder);
-    --_flow-space: var(--eds-spacing-vertical-xl);
-
-    font-size: var(--eds-typography-ui-body-xl-font-size);
-    font-weight: var(--eds-typography-header-xl-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-xl-line-height-default);
+  :where(.eds-elements) > :where(h4) {
+    --_elements-flow: var(--eds-spacing-2xl);
   }
 
-  /* prettier-ignore */
-  .eds-elements :where(h6), .eds-elements .eds-heading-6 {
-    --_font-weight-lighter: var(--eds-typography-header-lg-font-weight-lighter);
-    --_font-weight-bolder: var(--eds-typography-header-lg-font-weight-bolder);
-    --_flow-space: var(--eds-spacing-vertical-lg);
-
-    font-size: var(--eds-typography-ui-body-lg-font-size);
-    font-weight: var(--eds-typography-header-lg-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-lg-line-height-default);
+  :where(.eds-elements) > :where(h5, h6) {
+    --_elements-flow: var(--eds-spacing-xl);
   }
 
-  .eds-elements .eds-heading-bold {
-    font-weight: var(--_font-weight-bolder, 500);
-  }
-
-  .eds-elements .eds-heading-light {
-    font-weight: var(--_font-weight-lighter, 300);
-  }
-
-  /* ===== BODY TEXT ===== */
-  /* Inter typeface, default line-height */
-
-  /* prettier-ignore */
-  .eds-elements :where(p, blockquote, figcaption, address,
-  caption, th, td,
-  li, dt, dd,
-  label, legend) {
-    font-family: var(--_body-font-family);
-
-    @supports (text-box: trim-both ex alphabetic) {
-      padding-top: var(--eds-padding-top-baseline);
-      padding-bottom: var(--eds-padding-bottom-baseline);
-
-      text-box: trim-both ex alphabetic;
-    }
-  }
-
-  .eds-elements :where(p) {
-    --_font-weight-lighter: var(
-      --eds-typography-ui-body-lg-font-weight-lighter
-    );
-    --_font-weight-bolder: var(--eds-typography-ui-body-lg-font-weight-bolder);
-    --_flow-space: var(--eds-spacing-vertical-lg);
-
-    font-size: var(--eds-typography-ui-body-lg-font-size);
-    font-weight: var(--eds-typography-ui-body-lg-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-lg-line-height-default);
-  }
-
-  .eds-elements :where(blockquote) {
-    --_font-weight-lighter: var(
-      --eds-typography-ui-body-lg-font-weight-lighter
-    );
-    --_font-weight-bolder: var(--eds-typography-ui-body-lg-font-weight-bolder);
-    --_flow-space: var(--eds-spacing-vertical-lg);
-
-    padding-left: var(--eds-spacing-horizontal-md);
-    border-left: var(--eds-sizing-stroke-thick) solid
-      var(--eds-color-border-medium);
-
-    font-size: var(--eds-typography-ui-body-lg-font-size);
-    font-weight: var(--eds-typography-ui-body-lg-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-lg-line-height-default);
-  }
-
-  .eds-elements :where(figcaption) {
-    --_font-weight-lighter: var(
-      --eds-typography-ui-body-sm-font-weight-lighter
-    );
-    --_font-weight-bolder: var(--eds-typography-ui-body-sm-font-weight-bolder);
-
-    margin-top: var(--eds-spacing-vertical-xs);
-
-    font-size: var(--eds-typography-ui-body-sm-font-size);
-    font-weight: var(--eds-typography-ui-body-sm-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-sm-line-height-default);
-    text-align: left;
-  }
-
-  .eds-elements :where(address) {
-    --_font-weight-lighter: var(
-      --eds-typography-ui-body-lg-font-weight-lighter
-    );
-    --_font-weight-bolder: var(--eds-typography-ui-body-lg-font-weight-bolder);
-    --_flow-space: var(--eds-spacing-vertical-lg);
-
-    font-size: var(--eds-typography-ui-body-lg-font-size);
-    font-weight: var(--eds-typography-ui-body-lg-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-lg-line-height-default);
-  }
-
-  /* ===== INLINE TEXT ===== */
-
-  .eds-elements :where(strong) {
-    font-weight: var(--_font-weight-bolder, 500);
-  }
-
-  .eds-elements :where(em) {
-    /* TODO */
-  }
-
-  .eds-elements :where(small) {
-    font-size: var(--eds-typography-ui-body-md-font-size);
-  }
-
-  .eds-elements :where(s) {
-    /* TODO */
-  }
-
-  .eds-elements :where(del) {
-    /* TODO */
-  }
-
-  .eds-elements :where(ins) {
-    /* TODO */
-  }
-
-  .eds-elements :where(mark) {
-    /* TODO: add --eds-color-bg-highlight token once Brand Midnight Sun
-     * goes through the colour generator (needs light + dark variants) */
-  }
-
-  .eds-elements :where(abbr) {
-    /* TODO */
-  }
-
-  .eds-elements :where(cite) {
-    /* TODO */
-  }
-
-  .eds-elements :where(q) {
-    /* TODO */
-  }
-
-  .eds-elements :where(sub) {
-    font-size: var(--eds-typography-ui-body-sm-font-size);
-  }
-
-  .eds-elements :where(sup) {
-    font-size: var(--eds-typography-ui-body-sm-font-size);
-  }
-
-  .eds-elements :where(time) {
-    /* TODO */
-  }
-
-  /* ===== CODE / MONOSPACE ===== */
-
-  /* prettier-ignore */
-  .eds-elements :where(code, pre, kbd, samp) {
-    font-family: var(--_code-font-family);
-  }
-
-  .eds-elements :where(pre) {
-    font-size: var(--eds-typography-ui-body-md-font-size);
-    line-height: var(--eds-typography-ui-body-md-line-height-default);
-  }
-
-  /* ===== TABLE TEXT ===== */
-
-  .eds-elements :where(table) {
-    border-collapse: collapse;
-  }
-
-  .eds-elements :where(caption) {
-    caption-side: bottom;
-
-    margin-top: var(--eds-spacing-vertical-sm);
-
-    font-size: var(--eds-typography-ui-body-sm-font-size);
-    font-weight: var(--eds-typography-ui-body-sm-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-sm-line-height-default);
-    text-align: left;
-  }
-
-  .eds-elements :where(th) {
-    --_font-weight-lighter: var(
-      --eds-typography-ui-body-md-font-weight-lighter
-    );
-    --_font-weight-bolder: var(--eds-typography-ui-body-md-font-weight-bolder);
-
-    padding-block: var(--eds-spacing-inset-md-vertical-squared);
-    padding-inline: var(--eds-spacing-inset-md-horizontal);
-
-    font-size: var(--eds-typography-ui-body-md-font-size);
-    font-weight: var(--eds-typography-ui-body-md-font-weight-bolder);
-    line-height: var(--eds-typography-ui-body-md-line-height-squished);
-    text-align: left;
-
-    background-color: var(--eds-color-neutral-3);
-    box-shadow: inset 0 calc(-1 * var(--eds-sizing-stroke-thick)) 0
-      var(--eds-color-neutral-7);
-
-    @supports (text-box: trim-both ex alphabetic) {
-      padding-top: calc(
-        var(--eds-spacing-inset-md-vertical-squared) +
-          var(--eds-padding-top-baseline)
-      );
-      padding-bottom: calc(
-        var(--eds-spacing-inset-md-vertical-squared) +
-          var(--eds-padding-bottom-baseline)
-      );
-
-      text-box: trim-both ex alphabetic;
-    }
-
-  }
-
-  .eds-elements :where(td) {
-    --_font-weight-lighter: var(
-      --eds-typography-ui-body-md-font-weight-lighter
-    );
-    --_font-weight-bolder: var(--eds-typography-ui-body-md-font-weight-bolder);
-
-    padding-block: var(--eds-spacing-inset-md-vertical-squared);
-    padding-inline: var(--eds-spacing-inset-md-horizontal);
-
-    font-size: var(--eds-typography-ui-body-md-font-size);
-    font-feature-settings:
-      'tnum' on,
-      'lnum' on;
-    font-weight: var(--eds-typography-ui-body-md-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-md-line-height-default);
-
-    box-shadow: inset 0 calc(-1 * var(--eds-sizing-stroke-thin)) 0
-      var(--eds-color-neutral-6);
-
-    @supports (text-box: trim-both ex alphabetic) {
-      padding-top: calc(
-        var(--eds-spacing-inset-md-vertical-squared) +
-          var(--eds-padding-top-baseline)
-      );
-      padding-bottom: calc(
-        var(--eds-spacing-inset-md-vertical-squared) +
-          var(--eds-padding-bottom-baseline)
-      );
-
-      text-box: trim-both ex alphabetic;
-    }
-
-  }
-
-  /* ===== LISTS ===== */
-
-  .eds-elements :where(ul, ol) {
-    padding-left: 1.5em;
-  }
-
-  /* ===== LIST ITEMS ===== */
-
-  .eds-elements :where(dd) {
-    margin-left: var(--eds-spacing-horizontal-md);
-  }
-
-  .eds-elements :where(li, dt, dd) {
-    --_font-weight-lighter: var(
-      --eds-typography-ui-body-lg-font-weight-lighter
-    );
-    --_font-weight-bolder: var(--eds-typography-ui-body-lg-font-weight-bolder);
-    --_flow-space: var(--eds-spacing-vertical-sm);
-
-    padding-bottom: 0;
-    font-size: var(--eds-typography-ui-body-lg-font-size);
-    font-weight: var(--eds-typography-ui-body-lg-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-lg-line-height-default);
-
-  }
-
-  /* ===== FLOW SPACING ===== */
-  /* Lobotomized owl: spacing between adjacent block-level elements */
-
-  /* prettier-ignore */
-  .eds-elements :where(p, h1, h2, h3, h4, h5, h6, ul, ol, dl, li, dt, dd, table, pre, blockquote, figure, address)
-  + :where(p, h1, h2, h3, h4, h5, h6, ul, ol, dl, li, dt, dd, table, pre, blockquote, figure, address) {
-    margin-top: var(--_flow-space, var(--eds-spacing-vertical-lg));
-  }
-
-  /* ===== FORM ELEMENTS ===== */
-
-  /* prettier-ignore */
-  .eds-elements :where(input):not(
-    [type='checkbox'], [type='radio'],
-    [type='range'], [type='color'], [type='file'], [type='image'],
-    [type='submit'], [type='reset'], [type='button'], .eds-input input
+  /* A group that starts with a heading takes the space of that heading, so
+     a section with its own `eds-elements` class keeps the rhythm of a
+     heading placed directly in the wrapper. Only `section`, `article` and
+     nested wrappers count, so a component that starts with a heading keeps
+     the space between paragraphs. The heading counts as the start when no
+     visible sibling comes before it, with the same list of elements that
+     render nothing as in the flow rule below. */
+  :where(
+    .eds-elements
+      > :is(section, article, .eds-elements):has(
+        > h1:not(
+            :not(
+                [hidden],
+                script,
+                style,
+                template,
+                dialog:not([open]),
+                [popover]:not(:popover-open)
+              )
+              ~ *
+          )
+      )
   ) {
-    --_bg-color: var(--eds-color-bg-input);
-
-    display: block;
-
-    padding-block: var(--eds-spacing-inset-xs-vertical-squared);
-    padding-inline: var(--eds-spacing-inset-xs-horizontal);
-    border: unset;
-
-    font-family: var(--_body-font-family);
-    font-size: var(--eds-typography-ui-body-md-font-size);
-    font-weight: var(--eds-typography-ui-body-md-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-md-line-height-default);
-
-    background-color: var(--_bg-color);
-    box-shadow: inset 0 0 0 var(--eds-sizing-stroke-thin)
-      var(--eds-color-border-subtle);
-
-    label + & {
-      margin-top: var(--eds-spacing-vertical-xs);
-    }
+    --_elements-flow: var(--eds-spacing-5xl);
   }
 
-  .eds-elements :where(label) {
-    --_font-weight-lighter: var(
-      --eds-typography-ui-body-md-font-weight-lighter
-    );
-    --_font-weight-bolder: var(--eds-typography-ui-body-md-font-weight-bolder);
-
-    display: block;
-    font-size: var(--eds-typography-ui-body-md-font-size);
-    font-weight: var(--eds-typography-ui-body-md-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-md-line-height-default);
-
-    label + & {
-      margin-top: var(--eds-spacing-vertical-xs);
-    }
-
-    legend + & {
-      margin-top: var(--eds-spacing-vertical-xl);
-    }
+  :where(
+    .eds-elements
+      > :is(section, article, .eds-elements):has(
+        > h2:not(
+            :not(
+                [hidden],
+                script,
+                style,
+                template,
+                dialog:not([open]),
+                [popover]:not(:popover-open)
+              )
+              ~ *
+          )
+      )
+  ) {
+    --_elements-flow: var(--eds-spacing-4xl);
   }
 
-  .eds-elements :where(fieldset) {
-    padding-block: var(--eds-spacing-inset-lg-vertical-squared);
-    padding-inline: var(--eds-spacing-inset-lg-horizontal);
-    border: unset;
-    box-shadow: inset 0 0 0 var(--eds-sizing-stroke-thin)
-      var(--eds-color-border-subtle);
+  :where(
+    .eds-elements
+      > :is(section, article, .eds-elements):has(
+        > h3:not(
+            :not(
+                [hidden],
+                script,
+                style,
+                template,
+                dialog:not([open]),
+                [popover]:not(:popover-open)
+              )
+              ~ *
+          )
+      )
+  ) {
+    --_elements-flow: var(--eds-spacing-3xl);
   }
 
-  .eds-elements :where(legend) {
-    --_font-weight-lighter: var(
-      --eds-typography-ui-body-md-font-weight-lighter
-    );
-    --_font-weight-bolder: var(--eds-typography-ui-body-md-font-weight-bolder);
+  :where(
+    .eds-elements
+      > :is(section, article, .eds-elements):has(
+        > h4:not(
+            :not(
+                [hidden],
+                script,
+                style,
+                template,
+                dialog:not([open]),
+                [popover]:not(:popover-open)
+              )
+              ~ *
+          )
+      )
+  ) {
+    --_elements-flow: var(--eds-spacing-2xl);
+  }
 
-    float: left;
-    display: block;
+  :where(
+    .eds-elements
+      > :is(section, article, .eds-elements):has(
+        > :is(h5, h6):not(
+            :not(
+                [hidden],
+                script,
+                style,
+                template,
+                dialog:not([open]),
+                [popover]:not(:popover-open)
+              )
+              ~ *
+          )
+      )
+  ) {
+    --_elements-flow: var(--eds-spacing-xl);
+  }
 
-    width: 100%;
+  /* Less space below a heading, so it sits with the section it names.
+     These come after the rules above at the same specificity, so they also
+     win for a heading that directly follows another heading. Up to two
+     elements that render nothing, such as a `hidden` element, may sit
+     between the heading and the element it is above. */
+  :where(
+    .eds-elements
+      > :is(h1, h2, h3)
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      ),
+    .eds-elements
+      > :is(h1, h2, h3)
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      ),
+    .eds-elements
+      > :is(h1, h2, h3)
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+  ) {
+    --_elements-flow: var(--eds-spacing-md);
+  }
 
-    font-size: var(--eds-typography-ui-body-md-font-size);
-    font-weight: var(--eds-typography-ui-body-md-font-weight-normal);
-    line-height: var(--eds-typography-ui-body-md-line-height-default);
+  :where(
+    .eds-elements
+      > :is(h4, h5, h6)
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      ),
+    .eds-elements
+      > :is(h4, h5, h6)
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      ),
+    .eds-elements
+      > :is(h4, h5, h6)
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :is(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+      + :not(
+        [hidden],
+        script,
+        style,
+        template,
+        dialog:not([open]),
+        [popover]:not(:popover-open)
+      )
+  ) {
+    --_elements-flow: var(--eds-spacing-sm);
+  }
+
+  /* An element gets the space above it when a visible sibling comes
+     before it. A hidden element, a script, style or template element and
+     a closed dialog or popover render nothing, so they do not count: an h1 after a
+     `hidden` element is still the first thing on the page and gets no
+     space above it.
+     A dialog or a popover is left out: the browser centres it in the top
+     layer with `margin: auto`, and a top margin from here would move it.
+     Dialog renders its <dialog> where it is placed and sets no margin. */
+  /* In its own @scope, with no limit, so it reaches a component placed in
+     the wrapper. A scoped rule beats an unscoped one in the same layer
+     (scoping proximity), so without this the margin reset above would win.
+     Both scopes start at the same root, so the later rule wins as usual. */
+  @scope (.eds-elements) {
+    :where(
+      :scope
+        > :not(
+          [hidden],
+          script,
+          style,
+          template,
+          dialog:not([open]),
+          [popover]:not(:popover-open)
+        )
+        ~ :not(dialog, [popover])
+    ) {
+      margin-block-start: var(--_elements-flow);
+    }
   }
 }

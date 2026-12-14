@@ -38,6 +38,7 @@ For the project-wide conventions (file structure, code style, CSS layering, test
   - [Outline border + box-shadow focus](#outline-border--box-shadow-focus)
   - [`data-font-family` and `display: block`](#data-font-family-and-display-block)
   - [Text-box-trim for exact heights](#text-box-trim-for-exact-heights)
+- [Components inside `.eds-elements`](#components-inside-eds-elements)
 - [Anti-patterns Checklist](#anti-patterns-checklist)
 - [Implementation Status Report](#implementation-status-report)
 
@@ -613,6 +614,16 @@ Same mechanism as [`data-baseline`](#data-baseline-enables-text-box-trim-for-exa
 
 See `Checkbox/checkbox.css` and `packages/eds-tokens/build/css/typography.css`.
 
+## Components inside `.eds-elements`
+
+Pages write plain text inside an element with the class `eds-elements`, and `elements.css` gives the headings, paragraphs and lists in it their type, margins and list styles, in `@layer eds-elements` below `eds-components`. A component can be placed in that wrapper, or in a container inside it, so write it to look the same there as anywhere else:
+
+- **Give every component root an `eds-` prefixed class.** The element defaults stop at elements whose class starts with `eds-` (and at `[data-font-family]`), so the root class is what keeps them out of the component. For the same reason, a consumer's own classes should not start with `eds-`, because the defaults would stop at the element that carries one.
+- **Decide the root margin per component.** When the component is a direct child of the wrapper, the flow spacing sets `margin-block-start` on its root to place it on the page. A margin on the root in the component CSS, including `margin: 0`, replaces that space, because `eds-components` comes after `eds-elements`. Divider sets `margin: 0` and gets no space above it, while a Checkbox root sets no margin and gets the space between paragraphs.
+- **Style everything the component renders, including consumer content.** The defaults do not reach inside the root, so a `p`, `ul` or heading the component renders, or one a consumer passes in as children, keeps the browser's margins and inherits the type and colour of the wrapper unless the component sets them.
+- **Do not read the `--_elements-*` names.** They belong to `elements.css` and inherit into the direct children of the wrapper, so a component that reads them would change with its position on the page.
+- **No `!important`.** The component layer wins over the defaults whatever the selector, so it is never needed, and an important declaration in a layer wins over the consumer's unlayered CSS, even their own `!important`, so they could not override it.
+
 ## Anti-patterns Checklist
 
 A quick checklist to scan before considering a component done:
@@ -628,6 +639,7 @@ A quick checklist to scan before considering a component done:
 - Copying data-attribute values from a similar component without verifying Figma
 - The tokens of the 2.x components (`--eds-color-interactive-primary`, `--eds-color-text-error`)
 - Re-implementing from scratch instead of composing `Field.Label`, `Icon`, `Input`, `Button`
+- Relying on `.eds-elements` for anything inside the component: a root without an `eds-` prefixed class, consumer `p`, `ul` or headings left unstyled, a root margin set without deciding the space above the component, reading `--_elements-*`, or `!important` ([Components inside `.eds-elements`](#components-inside-eds-elements))
 - Writing a beta callout, import snippet or description in the story file, or editing the generated `ComponentName.docs.mdx`
 - Changing a published `/next` prop, value, sub-component or markup contract without bringing `packages/eds-core-react/stories/docs/BreakingChanges.mdx` up to date — that page describes what someone using the 2.x component meets in the beta, so it goes stale the moment the beta moves. CI fails any PR that edits a `.ts` or `.tsx` file of a published component and leaves the page alone, marked breaking or not (`.github/workflows/breaking-changes-doc-check.yml`); the `skip-breaking-changes-doc` label is for a change that leaves the answer for 2.x to the beta as it was
 - Exporting a new `/next` component from the barrel without giving it a section on that page — the difference from 2.x arrives as a plain `feat:`, never marked breaking, so the coverage check in `checks.yaml` is what catches it
