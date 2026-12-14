@@ -4,6 +4,7 @@ import {
   UseMultipleSelectionProps,
   useMultipleSelection,
   UseComboboxProps,
+  UseComboboxStateChangeTypes,
   useCombobox,
 } from 'downshift'
 import {
@@ -28,6 +29,13 @@ import {
   multiSelect as multiSelectTokens,
 } from './Autocomplete.tokens'
 import { findNextIndex, findPrevIndex, mergeEventsFromRight } from './utils'
+
+/** Input value changes caused by picking an option, not reported through
+ * onInputChange (#4879) */
+const PICK_CHANGE_TYPES: UseComboboxStateChangeTypes[] = [
+  useCombobox.stateChangeTypes.ItemClick,
+  useCombobox.stateChangeTypes.InputKeyDownEnter,
+]
 
 export const useAutocomplete = <T>({
   options = [],
@@ -305,8 +313,14 @@ export const useAutocomplete = <T>({
     },
     itemToKey,
     itemToString: getLabel,
-    onInputValueChange: ({ inputValue }) => {
-      onInputChange && onInputChange(inputValue)
+    onInputValueChange: ({ inputValue, type }) => {
+      // Picking an option writes its label into the input (single) or
+      // empties it (multiple). Reporting that made async search run again
+      // after every pick (#4879), so picks are not reported. Typing, blur
+      // and clear still are, so a search can reset on clear.
+      if (!PICK_CHANGE_TYPES.includes(type)) {
+        onInputChange?.(inputValue)
+      }
       setAvailableItems(
         options.filter((item) => {
           if (optionsFilter) {

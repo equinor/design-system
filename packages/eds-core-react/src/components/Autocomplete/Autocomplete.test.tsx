@@ -1120,3 +1120,78 @@ describe('Autocomplete: Multiple input click area', () => {
     expect(input).toHaveAttribute('aria-expanded', 'false')
   })
 })
+
+describe('Autocomplete: onInputChange', () => {
+  // Picking an option must not report the input value, which re-ran async
+  // search (#4879). Typing, blur and clear still report it.
+  const setup = (props: { multiple?: boolean } = {}) => {
+    const onInputChange = jest.fn()
+    render(
+      <StyledAutocomplete
+        label={labelText}
+        options={items}
+        onInputChange={onInputChange}
+        {...props}
+      />,
+    )
+    const input = screen.getByRole('combobox')
+    return { onInputChange, input }
+  }
+
+  const pickOption = async (name: string) => {
+    const option = await screen.findByRole('option', { name })
+    await userEvent.click(option)
+  }
+
+  it('is called with the text the user types', async () => {
+    const { onInputChange, input } = setup()
+    await userEvent.type(input, 'Tw')
+    expect(onInputChange).toHaveBeenLastCalledWith('Tw')
+    expect(onInputChange).toHaveBeenCalledTimes(2)
+  })
+
+  it('is not called when an option is picked with a click', async () => {
+    const { onInputChange, input } = setup()
+    await userEvent.type(input, 'Tw')
+    onInputChange.mockClear()
+    await pickOption('Two')
+    expect(input).toHaveValue('Two')
+    expect(onInputChange).not.toHaveBeenCalled()
+  })
+
+  it('is not called when an option is picked with Enter', async () => {
+    const { onInputChange, input } = setup()
+    await userEvent.type(input, 'Tw')
+    onInputChange.mockClear()
+    await userEvent.keyboard('{ArrowDown}{Enter}')
+    expect(input).toHaveValue('Two')
+    expect(onInputChange).not.toHaveBeenCalled()
+  })
+
+  it('is called with an empty string when the field is cleared', async () => {
+    const { onInputChange, input } = setup()
+    await userEvent.type(input, 'Tw')
+    await pickOption('Two')
+    onInputChange.mockClear()
+    await userEvent.click(screen.getByLabelText('clear options'))
+    expect(input).toHaveValue('')
+    expect(onInputChange).toHaveBeenCalledWith('')
+  })
+
+  it('is called when leaving the field resets typed text', async () => {
+    const { onInputChange, input } = setup()
+    await userEvent.type(input, 'Tw')
+    onInputChange.mockClear()
+    await userEvent.tab()
+    expect(input).toHaveValue('')
+    expect(onInputChange).toHaveBeenCalledWith('')
+  })
+
+  it('is not called when the input empties after a pick in multiple mode', async () => {
+    const { onInputChange, input } = setup({ multiple: true })
+    await userEvent.type(input, 'Tw')
+    onInputChange.mockClear()
+    await pickOption('Two')
+    expect(onInputChange).not.toHaveBeenCalled()
+  })
+})
