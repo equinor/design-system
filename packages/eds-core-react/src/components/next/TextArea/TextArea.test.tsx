@@ -68,6 +68,40 @@ describe('TextArea (next)', () => {
       // eslint-disable-next-line testing-library/no-node-access
       expect(container.firstChild).toHaveStyle({ marginTop: '8px' })
     })
+
+    it('does not set the legacy foundation attributes', () => {
+      const { container } = render(
+        <TextArea
+          label="Notes"
+          labelInfo="More about this field"
+          description="Description text"
+          helperMessage="Helper message"
+          showCharacterCount
+          maxLength={100}
+          invalid
+        />,
+      )
+      const legacy = [
+        'data-color-appearance',
+        'data-selectable-space',
+        'data-space-proportions',
+        'data-font-family',
+        'data-font-size',
+        'data-line-height',
+        'data-baseline',
+      ]
+      // Tooltip is not migrated yet (#5268), so its popover is left out
+      /* eslint-disable testing-library/no-container, testing-library/no-node-access */
+      const elements = Array.from(container.querySelectorAll('*')).filter(
+        (element) => !element.closest('.eds-tooltip'),
+      )
+      /* eslint-enable testing-library/no-container, testing-library/no-node-access */
+      for (const element of elements) {
+        for (const attribute of legacy) {
+          expect(element).not.toHaveAttribute(attribute)
+        }
+      }
+    })
   })
 
   describe('Character count', () => {

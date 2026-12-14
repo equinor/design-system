@@ -3,7 +3,7 @@ import { render, RenderOptions } from "@testing-library/react-native";
 import { EDSProvider } from "./src/components/EDSProvider";
 
 const Providers = ({ children }: PropsWithChildren) => (
-    <EDSProvider colorScheme="light" density="comfortable">
+    <EDSProvider colorScheme="light" density="compact">
         {children}
     </EDSProvider>
 );

@@ -1,20 +1,23 @@
 ## Features
 
-- Two components: `Typography` for body and UI text, `Typography.Header` for headings and titles.
-- `Typography` uses the Inter typeface. `Typography.Header` uses the Equinor typeface.
-- Both share the same size scale (`xs` through `sixXl`) and support `weight`, `lineHeight`, and `tracking` modifiers.
-- Default color is `text.neutral.strong`, which adapts to light and dark mode automatically.
+- Three components: `Typography` for single-line text such as labels, `Typography.Header` for headings and titles, and `Typography.Body` for text that wraps over several lines.
+- `Typography` and `Typography.Body` use the Inter typeface. `Typography.Header` uses the Equinor typeface.
+- Font sizes and line heights come from the typography tokens, and they follow the `density` of the provider.
+- The default colour is `text.primary`, which adapts to light and dark mode automatically.
 
 ## Usage
 
 ```tsx
 import { Typography } from '@equinor/eds-mobile-components'
 
-<Typography>Body text</Typography>
+<Typography>Label text</Typography>
 <Typography.Header>Heading text</Typography.Header>
+<Typography.Body>A paragraph that wraps over several lines.</Typography.Body>
 ```
 
-`Typography` defaults to size `lg`. `Typography.Header` defaults to size `xl`.
+`Typography` defaults to size `lg`, `Typography.Header` to size `xl` and `Typography.Body` to size `md`.
+
+Use `Typography` for text that stays on one line, such as the label of a button or a field. Use `Typography.Body` for text that wraps, because its lines are taller and easier to read over several lines. If `Typography` wraps over several lines, its lines look tight, so use `Typography.Body` there.
 
 ## Examples
 
@@ -23,40 +26,35 @@ import { Typography } from '@equinor/eds-mobile-components'
 ```tsx
 <Typography.Header size="twoXl">Screen title</Typography.Header>
 <Typography.Header size="lg">Section heading</Typography.Header>
-<Typography size="sm">Supporting copy</Typography>
+<Typography.Body size="sm">Supporting copy</Typography.Body>
 ```
 
 ### Adjusting weight
 
-```tsx
-<Typography weight="bolder">Highlighted value</Typography>
-<Typography.Header size="lg" weight="lighter">Subtle heading</Typography.Header>
-```
-
-### Adjusting tracking
+`Typography` has three weights: `normal` (400), `medium` (500) and `bold` (700). `Typography.Body` has two: `normal` and `bold`. `Typography.Header` has no `weight` prop, because a header is always medium (500).
 
 ```tsx
-<Typography tracking="wide">Spaced out label</Typography>
-<Typography.Header size="xl" tracking="tight">Compact title</Typography.Header>
+<Typography weight="medium">Highlighted value</Typography>
+<Typography.Body weight="bold">Important sentence.</Typography.Body>
 ```
 
-### Overriding color
+### Overriding colour
 
-Use `style={{ color }}` with the color tokens for semantic coloring.
+Use `style={{ color }}` with the theme tokens for semantic colouring.
 
 ```tsx
 import { Typography, useToken } from '@equinor/eds-mobile-components'
 
-const { colors } = useToken()
+const { theme } = useToken()
 
-<Typography style={{ color: colors.text.danger.strong }}>
+<Typography style={{ color: theme.text.onDefault.danger }}>
   Something went wrong.
 </Typography>
 ```
 
 ### Inheriting Text props
 
-`Typography` and `Typography.Header` extend React Native's `Text`, so all native props pass through.
+All three components extend React Native's `Text`, so all native props pass through.
 
 ```tsx
 <Typography numberOfLines={2} onPress={handlePress}>
@@ -66,54 +64,73 @@ const { colors } = useToken()
 
 ## Sizes
 
-Font sizes and line heights are fixed — they do not change with the `density` prop. Only spacing tokens respond to density.
+Each cell shows the font size and the line height in points. Both follow the `density` of the provider, so the same size step is smaller in `compact` than in `comfortable`.
 
-### Typography.Header — Equinor typeface
+### Typography.Header, Equinor typeface
 
-| Size | Font size | Line height |
-|---|---|---|
-| `xs` | 12 | 16 |
-| `sm` | 14 | 16 |
-| `md` | 16 | 20 |
-| `lg` | 18 | 24 |
-| `xl` | 21 | 24 |
-| `twoXl` | 24 | 28 |
-| `threeXl` | 27.5 | 32 |
-| `fourXl` | 31.5 | 32 |
-| `fiveXl` | 36.5 | 36 |
-| `sixXl` | 42 | 40 |
+| Size | `compact` | `comfortable` | `relaxed` |
+|---|---|---|---|
+| `xs` | 10 / 12 | 12 / 16 | 14 / 20 |
+| `sm` | 12 / 16 | 14 / 20 | 16 / 20 |
+| `md` | 14 / 20 | 16 / 20 | 18 / 24 |
+| `lg` | 16 / 20 | 18 / 24 | 21 / 28 |
+| `xl` | 18 / 24 | 21 / 28 | 24 / 32 |
+| `twoXl` | 21 / 28 | 24 / 32 | 28 / 36 |
+| `threeXl` | 24 / 32 | 28 / 36 | 32 / 40 |
+| `fourXl` | 28 / 36 | 32 / 40 | 36 / 44 |
 
-### Typography — Inter typeface
+### Typography, Inter typeface
 
-| Size | Font size | Line height |
-|---|---|---|
-| `xs` | 10.5 | 16 |
-| `sm` | 12 | 16 |
-| `md` | 14 | 20 |
-| `lg` | 16 | 24 |
-| `xl` | 18.5 | 24 |
-| `twoXl` | 21 | 28 |
-| `threeXl` | 24.5 | 32 |
-| `fourXl` | 28 | 32 |
-| `fiveXl` | 32 | 36 |
-| `sixXl` | 37 | 40 |
+| Size | `compact` | `comfortable` | `relaxed` |
+|---|---|---|---|
+| `xs` | 9 / 12 | 10 / 16 | 12 / 16 |
+| `sm` | 10 / 12 | 12 / 16 | 14 / 20 |
+| `md` | 12 / 16 | 14 / 20 | 16 / 24 |
+| `lg` | 14 / 20 | 16 / 24 | 18 / 24 |
+| `xl` | 16 / 24 | 18 / 24 | 21 / 28 |
+| `twoXl` | 18 / 24 | 21 / 28 | 24 / 32 |
+| `threeXl` | 21 / 28 | 24 / 32 | 28 / 32 |
+| `fourXl` | 24 / 32 | 28 / 32 | 32 / 36 |
+| `fiveXl` | 28 / 32 | 32 / 36 | 37 / 40 |
+
+### Typography.Body, Inter typeface
+
+| Size | `compact` | `comfortable` | `relaxed` |
+|---|---|---|---|
+| `sm` | 10 / 16 | 12 / 20 | 14 / 24 |
+| `md` | 12 / 20 | 14 / 24 | 16 / 28 |
+| `lg` | 14 / 24 | 16 / 28 | 18 / 28 |
+| `xl` | 16 / 28 | 18 / 28 | 21 / 32 |
+| `twoXl` | 18 / 28 | 21 / 32 | 24 / 36 |
+| `threeXl` | 21 / 32 | 24 / 36 | 28 / 44 |
 
 ## Props
 
-Both `Typography` and `Typography.Header` accept the following props.
+### Typography
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'twoXl' \| 'threeXl' \| 'fourXl' \| 'fiveXl' \| 'sixXl'` | `'lg'` (Typography) / `'xl'` (Typography.Header) | Size variant |
-| `weight` | `'lighter' \| 'normal' \| 'bolder'` | `'normal'` | Font weight |
-| `lineHeight` | `'default' \| 'squished'` | `'default'` | `squished` reduces line height for denser layouts |
-| `tracking` | `'normal' \| 'tight' \| 'wide'` | `'normal'` | Letter spacing — `tight` contracts letters, `wide` spreads them |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'twoXl' \| 'threeXl' \| 'fourXl' \| 'fiveXl'` | `'lg'` | Size step |
+| `weight` | `'normal' \| 'medium' \| 'bold'` | `'normal'` | Font weight |
 
-Both components also accept all React Native [`TextProps`](https://reactnative.dev/docs/text#props).
+### Typography.Header
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'twoXl' \| 'threeXl' \| 'fourXl'` | `'xl'` | Size step |
+
+### Typography.Body
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'twoXl' \| 'threeXl'` | `'md'` | Size step |
+| `weight` | `'normal' \| 'bold'` | `'normal'` | Font weight |
+
+All three components also accept all React Native [`TextProps`](https://reactnative.dev/docs/text#props).
 
 ## Accessibility
 
-- Does not set an `accessibilityRole` — inherits React Native's `Text` defaults.
-- For structural headings (such as screen titles), supply `accessibilityRole="header"` on the element.
-- All native `Text` accessibility props (`accessibilityLabel`, `accessibilityHint`, etc.) pass through.
-- Font scaling follows the OS text-size setting by default; override with `allowFontScaling={false}` if needed.
+- Does not set an `accessibilityRole`, and inherits React Native's `Text` defaults.
+- For structural headings such as screen titles, supply `accessibilityRole="header"` on the element.
+- All native `Text` accessibility props (`accessibilityLabel`, `accessibilityHint` and so on) pass through.
+- Font scaling follows the OS text-size setting by default. Override it with `allowFontScaling={false}` if needed.

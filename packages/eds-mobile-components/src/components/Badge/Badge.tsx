@@ -28,7 +28,7 @@ export const Badge = ({
 
     return (
         <View {...rest} style={[styles.container, rest.style]}>
-            <Typography size="sm" weight="bolder" numberOfLines={1} style={styles.label}>
+            <Typography size="sm" weight="medium" numberOfLines={1} style={styles.label}>
                 {children}
             </Typography>
         </View>
