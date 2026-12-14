@@ -20,11 +20,13 @@ export default function ComponentsLayout() {
                 headerLargeTitle: true,
                 headerLargeTitleShadowVisible: true,
                 headerLargeTitleStyle: {
-                    fontFamily: "Equinor-Bold",
+                    fontFamily: "Equinor",
+                    fontWeight: "700",
                     color: token.colors.text.neutral.strong,
                 },
                 headerTitleStyle: {
-                    fontFamily: "Equinor-Bold",
+                    fontFamily: "Equinor",
+                    fontWeight: "700",
                     color: token.colors.text.neutral.strong,
                 },
                 headerRight: () => <SettingsControls />,

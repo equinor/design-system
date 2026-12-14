@@ -13,14 +13,13 @@ import type {
   DatavizFormulaStep,
   Scheme,
 } from '@/config/tokensStudio'
-import { DEFAULT_CATEGORICAL } from '@/config/dataviz-defaults'
 import {
   datavizRampValues,
   datavizStepSide,
   generateDatavizRamps,
 } from '@/utils/dataviz'
 import {
-  CVD_TOLERANCE,
+  CVD_MIN_DELTA_E,
   DATAVIZ_RAMP_TARGETS as T,
   DATAVIZ_SCORED_SERIES,
   checkDatavizCategory,
@@ -46,9 +45,6 @@ const TH =
   'border-b border-muted px-2 py-1.5 text-left align-bottom text-xs font-medium text-secondary'
 
 const TD = 'border-b border-muted px-2 py-1.5 align-top'
-
-/** The same floor the categorical generator above uses for its CVD audit. */
-const CVD_FLOOR = DEFAULT_CATEGORICAL.minDeltaE * CVD_TOLERANCE
 
 const TOTAL_VALUES = SCHEMES.length * TS_DATAVIZ_FORMULA.bases.length * 5
 
@@ -259,7 +255,7 @@ export function DatavizFormulaPanel() {
       c.step4OnCanvas >= T.borderRatio && c.step4OnSurface >= T.borderRatio,
   ).length
   const cvdScores = cvd.flatMap(({ scores }) => scores)
-  const cvdMet = cvdScores.filter((s) => s.minDeltaE >= CVD_FLOOR).length
+  const cvdMet = cvdScores.filter((s) => s.minDeltaE >= CVD_MIN_DELTA_E).length
 
   const summary = `Text on steps 1 and 2 reaches ${T.textRatio}:1 in ${textPasses} of ${checks.length} categories, and step 4 reaches ${T.borderRatio}:1 on both canvas and surface in ${borderPasses} of ${checks.length}. The colour-blindness goal is met in ${cvdMet} of ${cvdScores.length} simulations.`
   // Read out by screen readers only when the proposal state or a count
@@ -388,8 +384,8 @@ export function DatavizFormulaPanel() {
                   {s.type} (ΔE {s.minDeltaE.toFixed(3)}, cat.
                   {s.worstPair[0] + 1} and cat.{s.worstPair[1] + 1})
                   <Badge
-                    pass={s.minDeltaE >= CVD_FLOOR}
-                    label={s.minDeltaE >= CVD_FLOOR ? 'Met' : 'Below'}
+                    pass={s.minDeltaE >= CVD_MIN_DELTA_E}
+                    label={s.minDeltaE >= CVD_MIN_DELTA_E ? 'Met' : 'Below'}
                   />
                 </span>
               ))}
@@ -397,7 +393,7 @@ export function DatavizFormulaPanel() {
           ))}
           <p className="m-0 text-xs text-secondary">
             The closest pair of the five series after simulation. The goal is a
-            ΔE of {CVD_FLOOR.toFixed(2)} or more, the same floor as the
+            ΔE of {CVD_MIN_DELTA_E.toFixed(2)} or more, the same floor as the
             categorical generator above. It is a goal, so a pair below it is
             reported and does not fail the ramps.
           </p>

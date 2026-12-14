@@ -1,5 +1,37 @@
 {
   "primitives": {
+    "duration": {
+      "150": {
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "WEB": "var(--eds-primitives-duration-150)"
+            },
+            "hiddenFromPublishing": true
+          }
+        },
+        "$type": "duration",
+        "$value": {
+          "unit": "ms",
+          "value": 150
+        }
+      },
+      "200": {
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": {
+              "WEB": "var(--eds-primitives-duration-200)"
+            },
+            "hiddenFromPublishing": true
+          }
+        },
+        "$type": "duration",
+        "$value": {
+          "unit": "ms",
+          "value": 200
+        }
+      }
+    },
     "font-family": {
       "commitmono": {
         "$extensions": {

@@ -1,0 +1,375 @@
+/* Live examples on the Duration foundation page. The shapes illustrate timing and do not reproduce
+ * any EDS component. Every duration comes from a duration token through --_duration, and each
+ * example root carries data-motion from the Standard / Reduced switch, which sets --_duration to 0s
+ * for reduced. The switch replaces a prefers-reduced-motion query here, because it starts at the
+ * reader's operating system setting and lets them choose Standard to watch the transitions. */
+
+/* The frame around each example, as on the data visualisation examples */
+.docs-duration-demo {
+  margin-block: var(--eds-spacing-xl) var(--eds-spacing-2xl);
+  padding: var(--eds-spacing-md);
+  border: 1px solid var(--eds-border-non-interactive-neutral-muted);
+  border-radius: var(--eds-corner-radius-rounded);
+
+  color: var(--eds-text-primary);
+
+  background: var(--eds-background-surface);
+}
+
+/* The look of the DensitySwitch control, in tokens. Used by the switch, by Replay and by the buttons
+ * inside the examples. Pressed is the neutral selected background level, the same as the toggles on
+ * the data visualisation page. */
+.docs-duration-control {
+  cursor: pointer;
+
+  display: inline-flex;
+  gap: var(--eds-spacing-2xs);
+  align-items: center;
+
+  padding: var(--eds-spacing-3xs) var(--eds-spacing-sm);
+  border: 1px solid var(--eds-border-interactive-neutral-muted-default);
+  border-radius: var(--eds-corner-radius-rounded);
+
+  font-family: var(--eds-font-family-ui);
+  font-size: var(--eds-typography-label-md-font-size);
+  font-weight: var(--eds-font-weight-normal);
+  line-height: var(--eds-typography-label-md-line-height);
+  color: var(--eds-text-primary);
+
+  background: transparent;
+}
+
+.docs-duration-control:hover {
+  border-color: var(--eds-border-interactive-neutral-muted-hover);
+}
+
+.docs-duration-control:active {
+  border-color: var(--eds-border-interactive-neutral-muted-pressed);
+}
+
+.docs-duration-control[aria-pressed='true'] {
+  font-weight: var(--eds-font-weight-medium);
+  background: var(--eds-background-interactive-neutral-selected-default);
+}
+
+.docs-duration-control[aria-pressed='true']:hover {
+  background: var(--eds-background-interactive-neutral-selected-hover);
+}
+
+.docs-duration-control[aria-pressed='true']:active {
+  background: var(--eds-background-interactive-neutral-selected-pressed);
+}
+
+.docs-duration-control:focus-visible {
+  outline: 1px solid var(--eds-border-interactive-focus);
+  outline-offset: 1px;
+}
+
+/* Standard / Reduced switch */
+.docs-motion-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eds-spacing-3xs);
+  margin-block: var(--eds-spacing-md) var(--eds-spacing-xl);
+}
+
+/* Timeline. The label sits above its track at every width, so the tracks and the scale under them
+ * share one column and the component needs no breakpoint. */
+.docs-duration-timeline {
+  display: grid;
+  gap: var(--eds-spacing-sm);
+  justify-items: start;
+}
+
+.docs-duration-timeline__rows,
+.docs-duration-timeline__scale {
+  justify-self: stretch;
+}
+
+.docs-duration-timeline__rows {
+  display: grid;
+  gap: var(--eds-spacing-sm);
+}
+
+.docs-duration-timeline__row {
+  display: grid;
+  gap: var(--eds-spacing-2xs);
+}
+
+.docs-duration-timeline__label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eds-spacing-none) var(--eds-spacing-sm);
+  align-items: baseline;
+
+  font-family: var(--eds-font-family-ui);
+  font-size: var(--eds-typography-label-sm-font-size);
+  line-height: var(--eds-typography-label-sm-line-height);
+}
+
+/* Inline code is restyled by Infima. The name here is a label, so it drops the chip. */
+.docs-duration-timeline__name {
+  padding: var(--eds-spacing-none);
+  border: none;
+  font-size: var(--eds-typography-label-sm-font-size);
+  background: none;
+}
+
+.docs-duration-timeline__value {
+  font-variant-numeric: tabular-nums;
+  color: var(--eds-text-secondary);
+}
+
+/* The default level, because the muted level is too close to the surface to show the track */
+.docs-duration-timeline__track {
+  position: relative;
+  block-size: var(--eds-spacing-lg);
+  background: var(--eds-background-non-interactive-neutral-default);
+}
+
+.docs-duration-timeline__gridline {
+  position: absolute;
+  inset-block: 0%;
+  inline-size: 1px;
+  background: var(--eds-border-non-interactive-neutral-default);
+}
+
+/* The bar is as wide as its duration on the scale and grows to that width from the inline start.
+ * Every bar fills with linear easing, so they all grow at the same speed. */
+.docs-duration-timeline__bar {
+  --_duration: var(--_step-duration);
+
+  position: absolute;
+  inset-block: 0%;
+  inset-inline-start: 0%;
+  transform-origin: left center;
+
+  inline-size: var(--_extent);
+
+  background: var(--eds-background-non-interactive-accent-emphasis);
+
+  animation: docs-duration-fill var(--_duration) linear both;
+}
+
+.docs-duration-timeline__bar:dir(rtl) {
+  transform-origin: right center;
+}
+
+.docs-duration-timeline[data-motion='reduced'] .docs-duration-timeline__bar {
+  --_duration: 0s;
+}
+
+@keyframes docs-duration-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.docs-duration-timeline__scale {
+  position: relative;
+  block-size: var(--eds-typography-label-sm-line-height);
+}
+
+/* The first and last labels align to the ends of the scale, so they stay inside the frame. The
+ * ones between are centred on their tick. */
+.docs-duration-timeline__tick {
+  position: absolute;
+  inset-block-start: 0%;
+  translate: -50%;
+
+  font-family: var(--eds-font-family-ui);
+  font-size: var(--eds-typography-label-sm-font-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--eds-typography-label-sm-line-height);
+  color: var(--eds-text-secondary);
+  white-space: nowrap;
+}
+
+.docs-duration-timeline__tick:dir(rtl) {
+  translate: 50%;
+}
+
+.docs-duration-timeline__tick:first-child {
+  translate: none;
+}
+
+.docs-duration-timeline__tick:last-child {
+  translate: -100%;
+}
+
+.docs-duration-timeline__tick:last-child:dir(rtl) {
+  translate: 100%;
+}
+
+/* Background change. Three equal columns at every width, so the tiles stay side by side. */
+.docs-duration-background {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0%, 1fr));
+  gap: var(--eds-spacing-sm);
+}
+
+.docs-duration-background__tile {
+  --_bg: var(--eds-background-interactive-accent-emphasis-default);
+  --_duration: 0s;
+
+  cursor: pointer;
+
+  display: grid;
+  place-items: center;
+
+  min-block-size: var(--eds-spacing-8xl);
+  padding: var(--eds-spacing-sm);
+  border: none;
+  border-radius: var(--eds-corner-radius-rounded);
+
+  font-family: var(--eds-font-family-ui);
+  font-size: var(--eds-typography-label-md-font-size);
+  font-weight: var(--eds-font-weight-medium);
+  line-height: var(--eds-typography-label-md-line-height);
+  color: var(--eds-text-on-emphasis-accent);
+  text-align: center;
+
+  background-color: var(--_bg);
+
+  transition: background-color var(--_duration) ease-in-out;
+}
+
+.docs-duration-background__tile[data-step='short'] {
+  --_duration: var(--eds-duration-short);
+}
+
+.docs-duration-background__tile[data-step='medium'] {
+  --_duration: var(--eds-duration-medium);
+}
+
+/* Keyboard focus gives the same fill as hover, so the timing can be seen without a pointer */
+.docs-duration-background__tile:hover,
+.docs-duration-background__tile:focus-visible {
+  --_bg: var(--eds-background-interactive-accent-emphasis-hover);
+}
+
+.docs-duration-background__tile:active {
+  --_bg: var(--eds-background-interactive-accent-emphasis-pressed);
+}
+
+.docs-duration-background__tile:focus-visible {
+  outline: 1px solid var(--eds-border-interactive-focus);
+  outline-offset: 1px;
+}
+
+.docs-duration-background[data-motion='reduced']
+  .docs-duration-background__tile {
+  --_duration: 0s;
+}
+
+/* Movement. The runner is as wide as the track minus the marker, so translating it by 100% of its
+ * own width takes the marker exactly to the far end. */
+.docs-duration-movement {
+  --_duration: var(--eds-duration-short);
+  --_marker-size: var(--eds-spacing-3xl);
+
+  display: grid;
+  gap: var(--eds-spacing-md);
+  justify-items: start;
+}
+
+.docs-duration-movement[data-motion='reduced'] {
+  --_duration: 0s;
+}
+
+.docs-duration-movement__track {
+  justify-self: stretch;
+  block-size: var(--_marker-size);
+  border-radius: var(--eds-corner-radius-rounded);
+  background: var(--eds-background-non-interactive-neutral-default);
+}
+
+.docs-duration-movement__runner {
+  inline-size: calc(100% - var(--_marker-size));
+  block-size: 100%;
+  transition: translate var(--_duration) ease-in-out;
+}
+
+.docs-duration-movement[data-position='end'] .docs-duration-movement__runner {
+  translate: 100%;
+}
+
+.docs-duration-movement[data-position='end']
+  .docs-duration-movement__runner:dir(rtl) {
+  translate: -100%;
+}
+
+.docs-duration-movement__marker {
+  display: block;
+
+  inline-size: var(--_marker-size);
+  block-size: 100%;
+  border-radius: var(--eds-corner-radius-rounded);
+
+  background: var(--eds-background-non-interactive-accent-emphasis);
+}
+
+/* Expand and collapse. The panel moves its single grid row between 0fr and 1fr, which browsers can
+ * transition. Visibility changes with it: a transition between visible and hidden stays visible for
+ * its whole duration, so the panel leaves the accessibility tree only once it has closed, and comes
+ * back at the start of opening. */
+.docs-duration-expand {
+  --_duration: var(--eds-duration-medium);
+
+  display: grid;
+  justify-items: start;
+}
+
+.docs-duration-expand[data-motion='reduced'] {
+  --_duration: 0s;
+}
+
+/* Two classes, so the size wins over the 1em that .docs-icon sets */
+.docs-duration-expand .docs-duration-expand__chevron {
+  inline-size: var(--eds-spacing-lg);
+  block-size: var(--eds-spacing-lg);
+  color: var(--eds-icon-primary);
+  transition: rotate var(--_duration) ease;
+}
+
+.docs-duration-expand[data-open] .docs-duration-expand__chevron {
+  rotate: 180deg;
+}
+
+.docs-duration-expand__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  justify-self: stretch;
+
+  visibility: hidden;
+
+  transition:
+    grid-template-rows var(--_duration) ease,
+    visibility var(--_duration) ease;
+}
+
+.docs-duration-expand[data-open] .docs-duration-expand__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+/* A scroll container's automatic minimum size is zero, so the row can close completely */
+.docs-duration-expand__clip {
+  overflow: hidden;
+}
+
+.docs-duration-expand__body {
+  margin-block: var(--eds-spacing-sm) var(--eds-spacing-none);
+  padding: var(--eds-spacing-md);
+  border: 1px solid var(--eds-border-non-interactive-neutral-muted);
+  border-radius: var(--eds-corner-radius-rounded);
+
+  font-family: var(--eds-font-family-ui);
+  font-size: var(--eds-typography-body-md-font-size);
+  line-height: var(--eds-typography-body-md-line-height);
+  color: var(--eds-text-primary);
+}

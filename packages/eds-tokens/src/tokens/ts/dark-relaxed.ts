@@ -18,8 +18,8 @@ export const theme = {
         },
         muted: {
           default: '#171a1a',
-          hover: '#191d1d',
-          pressed: '#3c6266',
+          hover: '#1d2122',
+          pressed: '#23292a',
         },
         selected: {
           default: '#3b5c5f',
@@ -35,11 +35,11 @@ export const theme = {
         },
         muted: {
           default: '#1f1717',
-          hover: '#221919',
-          pressed: '#923a3c',
+          hover: '#281d1d',
+          pressed: '#332322',
         },
       },
-      disabled: '#1b1c1d',
+      disabled: '#1f2122',
       info: {
         emphasis: {
           default: '#87cdff',
@@ -48,8 +48,8 @@ export const theme = {
         },
         muted: {
           default: '#171a1c',
-          hover: '#191d1f',
-          pressed: '#33607e',
+          hover: '#1c2125',
+          pressed: '#22292e',
         },
       },
       neutral: {
@@ -60,16 +60,16 @@ export const theme = {
         },
         muted: {
           default: '#191a1a',
-          hover: '#1b1c1d',
-          pressed: '#525c65',
+          hover: '#1f2122',
+          pressed: '#262829',
         },
         selected: {
-          default: '#3c6266',
+          default: '#23292a',
           hover: '#273030',
           pressed: '#3b5c5f',
         },
       },
-      readOnly: '#1b1c1d',
+      readOnly: '#1f2122',
       success: {
         emphasis: {
           default: '#8cdb87',
@@ -78,8 +78,8 @@ export const theme = {
         },
         muted: {
           default: '#171b17',
-          hover: '#191d19',
-          pressed: '#3c673a',
+          hover: '#1d221d',
+          pressed: '#232a22',
         },
       },
       warning: {
@@ -90,40 +90,40 @@ export const theme = {
         },
         muted: {
           default: '#1d1916',
-          hover: '#201b17',
-          pressed: '#7e4e25',
+          hover: '#251f1b',
+          pressed: '#2e261f',
         },
       },
     },
     inverted: '#e9f3fc',
     nonInteractive: {
       accent: {
-        default: '#3c6266',
+        default: '#23292a',
         emphasis: '#8cd2da',
         muted: '#171a1a',
       },
       danger: {
-        default: '#923a3c',
+        default: '#332322',
         emphasis: '#ffaaa8',
         muted: '#1f1717',
       },
       info: {
-        default: '#33607e',
+        default: '#22292e',
         emphasis: '#87cdff',
         muted: '#171a1c',
       },
       neutral: {
-        default: '#525c65',
+        default: '#262829',
         emphasis: '#b4c7d7',
         muted: '#191a1a',
       },
       success: {
-        default: '#3c673a',
+        default: '#232a22',
         emphasis: '#8cdb87',
         muted: '#171b17',
       },
       warning: {
-        default: '#7e4e25',
+        default: '#2e261f',
         emphasis: '#ffb070',
         muted: '#1d1916',
       },
@@ -157,7 +157,7 @@ export const theme = {
         },
       },
       disabled: '#2c2e30',
-      focus: '#2d8bc5',
+      focus: '#87cdff',
       info: {
         emphasis: {
           default: '#87cdff',
@@ -344,6 +344,10 @@ export const theme = {
       '6': '#5dd8e5',
       '7': '#acf3fb',
     },
+  },
+  duration: {
+    medium: 200,
+    short: 150,
   },
   elevation: {
     high: {

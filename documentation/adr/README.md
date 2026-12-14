@@ -16,7 +16,7 @@ dated entry under `## Amendments` when a detail changes but the decision
 holds. A changed decision gets a new record that supersedes the old one in
 full. See [ADR-0001](./0001-use-adr-for-architecture-decisions.md#changing-an-accepted-adr).
 
-Records: 30
+Records: 31
 
 | ADR | Title | Scope | Status | Date | Note |
 | --- | ----- | ----- | ------ | ---- | ---- |
@@ -50,6 +50,7 @@ Records: 30
 | [0028](./0028-token-code-output-architecture-typography-roles.md) | Token code / output architecture for the redefined token system, with header, label and body roles | Tokens | Accepted | 2026-10-08 |  |
 | [0029](./0029-typography-approach-for-eds-2-web.md) | Typography approach for EDS 2.0 web, with weights that do not vary by size | Web | Accepted | 2026-10-08 |  |
 | [0030](./0030-cli-first-for-ai-agents.md) | Expose EDS to AI agents through a CLI first | Web, Mobile | Accepted | 2026-10-21 |  |
+| [0031](./0031-rem-for-spacing-and-font-sizes-in-token-css.md) | Use rem for spacing and font sizes in the token CSS bundle | Tokens | Accepted | 2026-11-12 |  |
 
 ## Statuses outside the template
 

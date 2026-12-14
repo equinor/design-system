@@ -1,19 +1,9 @@
 import { Primary, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import * as TypographyNewStories from './Typography.new.stories'
-import { Links, PlatformTabs } from './../../../.storybook/components'
-import MobileDocs from '@equinor/eds-mobile-components/docs/Typography.mdx'
 
 <Meta of={TypographyNewStories} />
 
 # TypographyNext
-
-<PlatformTabs mobile={<>
-  <Links
-    sourceUrl="https://github.com/equinor/design-system/blob/main/packages/eds-mobile-components/src/components/Typography/index.ts"
-    npmUrl="https://www.npmjs.com/package/@equinor/eds-mobile-components"
-  />
-  <MobileDocs />
-</>}>
 
 > **Deprecated — avoid new adoption.** These components are supported for the 2.x line. A CSS-first replacement is in progress: a base element stylesheet ([#5477](https://github.com/equinor/design-system/issues/5477)) and utility classes per text style ([#5501](https://github.com/equinor/design-system/issues/5501)).
 >
@@ -38,5 +28,3 @@ This mirrors how Figma works today: the team dropped the typography component an
 ### As Link
 
 <Canvas of={TypographyNewStories.AsLink} />
-
-</PlatformTabs>

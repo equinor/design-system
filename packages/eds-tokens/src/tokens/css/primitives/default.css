@@ -1,4 +1,6 @@
 :root {
+  --eds-primitives-duration-150: 150ms;
+  --eds-primitives-duration-200: 200ms;
   --eds-primitives-font-family-commitmono: CommitMono;
   --eds-primitives-font-family-equinor: Equinor;
   --eds-primitives-font-family-inter: Inter;

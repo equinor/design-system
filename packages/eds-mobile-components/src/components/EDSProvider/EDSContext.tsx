@@ -10,8 +10,8 @@ export type EDSContextType = {
      */
     colorScheme: ColorScheme;
     /**
-     * The density value to use for the components. You can configure the conditional for these yourself,
-     * but an advised approach is to treat all screen widths below 576 as `comfortable`.
+     * The density to use for the components: `compact`, `comfortable` or `relaxed`. Choose it from the screen size or a user setting.
+     * `relaxed` is the loosest setting. Components that have not moved to the new tokens yet lay out as `comfortable` in it.
      */
     density: Density;
 

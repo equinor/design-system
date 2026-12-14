@@ -31,10 +31,10 @@ SettingsList.parameters = {
 
 export const BetweenSections = () => (
     <>
-        <Typography weight="bolder">Delivery</Typography>
+        <Typography weight="medium">Delivery</Typography>
         <Typography>Orders placed before 14:00 ship the same day.</Typography>
         <Divider style={{ marginVertical: 16 }} />
-        <Typography weight="bolder">Returns</Typography>
+        <Typography weight="medium">Returns</Typography>
         <Typography>You can return an item within 30 days.</Typography>
     </>
 );
@@ -59,8 +59,8 @@ export const BeforeTheTotal = () => (
         </View>
         <Divider style={{ marginVertical: 16 }} />
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-            <Typography weight="bolder">Total</Typography>
-            <Typography weight="bolder">165 NOK</Typography>
+            <Typography weight="medium">Total</Typography>
+            <Typography weight="medium">165 NOK</Typography>
         </View>
     </>
 );

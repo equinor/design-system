@@ -74,7 +74,7 @@ describe('semanticTokens', () => {
 
   it('describes where a token points', () => {
     expect(tokenTarget('text.primary')).toBe('neutral.13')
-    expect(tokenTarget('border.interactive.focus')).toBe('info.7')
+    expect(tokenTarget('border.interactive.focus')).toBe('info.9')
   })
 
   it('reads the step and tone a token points at', () => {

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { CVD_MATRICES, type CVDType } from '@/utils/cvd'
+import { cvdFilterValues, type CVDType } from '@/utils/cvd'
 
 /**
  * Renders the SVG <filter> definition for a colour-vision-deficiency
@@ -11,10 +11,11 @@ export function CVDFilter({ type }: { type: CVDType }) {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden>
       <defs>
-        {/* SVG filters run in linearRGB by default; simulateCVD applies the
-            matrix to gamma-encoded sRGB, so the preview must do the same */}
-        <filter id={`cvd-${type}`} colorInterpolationFilters="sRGB">
-          <feColorMatrix type="matrix" values={CVD_MATRICES[type]} />
+        {/* simulateCVD applies the matrix to linear RGB, so the filter has to
+            run in linearRGB too. That is the SVG default; the attribute is
+            set anyway so the preview does not depend on the default. */}
+        <filter id={`cvd-${type}`} colorInterpolationFilters="linearRGB">
+          <feColorMatrix type="matrix" values={cvdFilterValues(type)} />
         </filter>
       </defs>
     </svg>

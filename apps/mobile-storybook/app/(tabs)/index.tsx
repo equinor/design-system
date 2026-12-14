@@ -25,7 +25,7 @@ export default function HomeScreen() {
 
     return (
         <View style={styles.container}>
-            <Typography.Header size="fiveXl" weight="normal">
+            <Typography.Header size="fourXl">
                 EDS Mobile
             </Typography.Header>
             <Image

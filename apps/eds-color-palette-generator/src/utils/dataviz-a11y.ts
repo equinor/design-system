@@ -3,12 +3,15 @@ import { simulateCVD, CVD_DICHROMACIES } from './cvd'
 import type { CategoricalConfig, SwatchColor } from '@/config/dataviz-types'
 
 /**
- * Fraction of the normal-vision ΔE floor that must survive under each
- * dichromacy. CVD always compresses separation, so we allow some loss: a
- * well-formed small palette stays comfortably above this, while over-crowded
- * palettes fall below it and are reported as unsafe.
+ * The smallest OKLab ΔE two colours must keep under each simulated
+ * dichromacy (protanopia, deuteranopia and tritanopia) to count as distinct.
+ * It is a fixed value, set apart from the normal-vision floor
+ * (`CategoricalConfig.minDeltaE`) so that changing one does not move the
+ * other. Derived as 0.6 of the normal-vision floor of 0.15, it would be 0.09.
+ * The categorical audit, the generator's audit display and the
+ * colour-blindness goal of the EDS categorical ramps all use this floor.
  */
-export const CVD_TOLERANCE = 0.6
+export const CVD_MIN_DELTA_E = 0.06
 
 /** Minimum WCAG21 contrast ratio across every unordered colour pair. */
 export function minPairContrast(colors: string[]): number {
@@ -108,9 +111,9 @@ export function auditCategorical(
   const minDeltaE = minPairDeltaE(hexes)
   const cvd = scoreCVDSafety(hexes)
 
-  const cvdFloor = cfg.minDeltaE * CVD_TOLERANCE
   const passesDeltaE = minDeltaE >= cfg.minDeltaE
-  const cvdSafe = !cfg.enforceCVD || cvd.every((s) => s.minDeltaE >= cvdFloor)
+  const cvdSafe =
+    !cfg.enforceCVD || cvd.every((s) => s.minDeltaE >= CVD_MIN_DELTA_E)
 
   const failures: string[] = []
   if (!passesDeltaE) {
@@ -120,7 +123,7 @@ export function auditCategorical(
   }
   if (cfg.enforceCVD) {
     cvd
-      .filter((s) => s.minDeltaE < cvdFloor)
+      .filter((s) => s.minDeltaE < CVD_MIN_DELTA_E)
       .forEach((s) => {
         failures.push(
           `${s.type}: colours ${s.worstPair[0] + 1} and ${s.worstPair[1] + 1} collapse (ΔE ${s.minDeltaE.toFixed(3)}).`,

@@ -78,10 +78,10 @@ EDS measures a colour pair on two levels:
 - **The minimum** is WCAG 2.1 AA, which every pair must meet: 4.5:1 for text, and 3:1 for large text and for non-text content such as icons.
 - **The targets** are what EDS measures against and aims for, in APCA: Lc 90 for body text and Lc 60 for secondary text and interactive elements, against `background.surface`.
 
-EDS measures each text and icon token against one background:
+EDS measures each text and icon token against the backgrounds it is made for:
 
 - `text.primary`, `.secondary` and `.tertiary` and the icon equivalents against `background.surface`. They are used on `background.canvas` as well, but the targets are set against the surface, so EDS measures them there and not on the canvas.
-- Each `on-<level>.<tone>` role against the fill of the same level and tone.
+- Each `on-<level>.<tone>` role against the fill of the same level and tone. `on-default.<tone>` is also measured against `background.canvas` and `background.surface`, where it is used with no fill behind it.
 - `text.primary` and `icon.primary` against the selected fills.
 - `text.inverted` and `icon.inverted` against `background.inverted`.
 - The link tokens against `background.surface`.
@@ -92,6 +92,8 @@ Measured that way, every text and icon token meets the minimum in both schemes a
 - `text.primary` on the accent selected fills falls below it on `background.interactive.accent.selected.pressed` in light, and on `.hover` and `.pressed` in dark. `icon.primary` falls below 3:1 on `.pressed` in dark. The neutral selected fills meet the minimum in every state.
 
 WCAG 1.4.11 asks for 3:1 only on what identifies a control or its state. `background.interactive.neutral.muted.default` resolves to the same colour as `background.canvas` in both schemes, because it is the resting state of a ghost control, which its label identifies. It does not need 3:1, so do not swap `muted` for `emphasis` to raise it.
+
+The border of a text field, `border.interactive.neutral.muted.*` and `border.interactive.danger.muted.*` in the error state, stays below 3:1 at rest and on hover, against the field's fill as well (`background.input`, or `background.non-interactive.danger.muted` in the error state). The label or description above the field identifies it, or the icon inside Search, Select and Autocomplete, and an error icon marks the error state, so the border does not need 3:1. A placeholder does not replace a label, because it disappears when people type. Do not swap the border for `emphasis`. A field without a label, description or icon should never occur, because nothing then identifies it.
 
 On any other pairing, check the two colours yourself, in both schemes and every state, and report both the ratio and the Lc. A token name alone does not guarantee contrast. See [Accessibility § Colour](https://eds.equinor.com/docs/Next/foundation/accessibility/#colour) and [Usage § Foreground pairing](https://eds.equinor.com/docs/Next/foundation/colour/usage/#foreground-pairing).
 
