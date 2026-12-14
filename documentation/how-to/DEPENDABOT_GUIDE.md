@@ -1,6 +1,6 @@
 # Dependabot Duty Runbook
 
-How to handle Dependabot duty in this repo. The job is the **open Dependabot PRs**, plus everything on the **Security tab** that did not get a PR: Dependabot alerts for dependencies, and code scanning alerts for our own source. Most PRs take under 5 minutes; the Security tab is the part that tends to get skipped.
+How to handle Dependabot duty in this repo. The job is the **open Dependabot PRs**, plus everything on the **Security tab** that did not get a PR: Dependabot alerts for dependencies, and code scanning alerts for our own source. Last comes the **Radix scan** of the container images we deploy. Most PRs take under 5 minutes; the Security tab and the Radix scan are the parts that tend to get skipped.
 
 An AI agent can do the sweep for you and hand back a report with the commands to run: `/dependabot-duty` in Claude Code, the `dependabot-duty` prompt in Copilot, the `dependabot-duty` agent in OpenCode. The long-form playbook they follow is [`documentation/agent-instructions/DEPENDABOT_DUTY.md`](../agent-instructions/DEPENDABOT_DUTY.md).
 
@@ -8,19 +8,19 @@ An AI agent can do the sweep for you and hand back a report with the commands to
 
 Dependabot opens PRs every **Monday at 05:00 UTC** (07:00 Oslo time). Expect up to ~5 new PRs per week, grouped by category (see below). Security PRs (`npm_and_yarn` group) can arrive any day.
 
-## The 4-step process
+## The 5-step process
 
-Steps 1-3 are per PR. Step 4 is once a week, whether or not there were any PRs.
+Steps 1-3 are per PR. Steps 4 and 5 are once a week, whether or not there were any PRs.
 
 ### 1. Open the PR and check CI status
 
 Go to the PR on GitHub. Three checks must pass:
 
-| Check | What it does |
-|---|---|
-| **PR Title Check** | Validates conventional commit format — always passes for dependabot |
-| **Checks** (build/test/lint/types) | Builds all packages, runs tests, lints, and typechecks |
-| **React 18 compatibility** | Same as above but with React 18 — only runs if `packages/` changed |
+| Check                              | What it does                                                        |
+| ---------------------------------- | ------------------------------------------------------------------- |
+| **PR Title Check**                 | Validates conventional commit format — always passes for dependabot |
+| **Checks** (build/test/lint/types) | Builds all packages, runs tests, lints, and typechecks              |
+| **React 18 compatibility**         | Same as above but with React 18 — only runs if `packages/` changed  |
 
 - ✅ **All green?** → Go to step 2
 - ❌ **CI failed?** → Go to "When CI fails" below
@@ -35,17 +35,17 @@ Check the **Files changed** tab. Dependabot PRs only touch `package.json` and `p
 
 #### PR categories (from our dependabot config)
 
-| Group | What's included | Update type |
-|---|---|---|
-| `all-dependencies` | Everything not in a specific group | Minor + patch only |
-| `all-actions` | GitHub Actions | All versions |
-| `storybook` | @storybook/* | Major only |
-| `react` | react, react-dom, @types/react* | Major only |
-| `react-aria` | @react-aria/*, @react-stately/* | Major only |
-| `eslint` | eslint, @typescript-eslint/* | Major only |
-| `testing` | jest, @testing-library/* | Major only |
-| `rollup` | rollup, @rollup/* | Major only |
-| `tanstack` | @tanstack/* | Major only |
+| Group              | What's included                     | Update type        |
+| ------------------ | ----------------------------------- | ------------------ |
+| `all-dependencies` | Everything not in a specific group  | Minor + patch only |
+| `all-actions`      | GitHub Actions                      | All versions       |
+| `storybook`        | `@storybook/*`                      | Major only         |
+| `react`            | react, react-dom, `@types/react*`   | Major only         |
+| `react-aria`       | `@react-aria/*`, `@react-stately/*` | Major only         |
+| `eslint`           | eslint, `@typescript-eslint/*`      | Major only         |
+| `testing`          | jest, `@testing-library/*`          | Major only         |
+| `rollup`           | rollup, `@rollup/*`                 | Major only         |
+| `tanstack`         | `@tanstack/*`                       | Major only         |
 
 **The `all-dependencies` group** (minor/patch only) is the most common and safest — if CI is green, it's good to merge.
 
@@ -65,6 +65,15 @@ Two lists, both weekly:
 - [Code scanning alerts](https://github.com/equinor/design-system/security/code-scanning?query=is%3Aopen) — CodeQL findings in our own source. Usually empty. See "Code scanning alerts" below.
 
 The duty is not done until this step is done. Merging the PRs alone leaves the alerts that Dependabot cannot auto-fix sitting there.
+
+### 5. Check the Radix scan
+
+Radix scans the container images that `prod` runs and shows the counts in the Vulnerabilities column of the [environments page](https://console.radix.equinor.com/applications/eds/envs). It finds what the Security tab cannot see: packages in the base images, such as nginx, and tools installed into the images, such as pnpm. Read it once a week.
+
+- **Fix available?** Critical and high findings are fixed the same week, usually by moving a Dockerfile to a newer base image or tool version.
+- **Not fixed this week?** Radix cannot dismiss a finding, so it goes on the checklist in the one issue titled `Radix scan findings in prod`. Tick it off once the finding has gone from the scan.
+
+The agent reads the scan with the Radix CLI (`rx`) after you have signed in with `rx login`. Install, commands and triage: [`DEPENDABOT_DUTY.md` § Step 5](../agent-instructions/DEPENDABOT_DUTY.md#step-5--read-the-radix-vulnerability-scan).
 
 ## When CI fails
 
@@ -90,12 +99,12 @@ Often happens with `@types/*` bumps or major framework upgrades. Check the TypeS
 
 ### What to do about failures
 
-| Scenario | Action |
-|---|---|
-| Flaky test | Re-run the failed job (button in GitHub Actions) |
-| Real breakage, easy fix | Check out the branch, fix it, push, let CI re-run |
-| Real breakage, complex fix | Comment on the PR explaining the issue, and close it. We'll handle the upgrade separately. |
-| Security update that fails CI | Prioritize fixing it — tag the team in Slack |
+| Scenario                      | Action                                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| Flaky test                    | Re-run the failed job (button in GitHub Actions)                                           |
+| Real breakage, easy fix       | Check out the branch, fix it, push, let CI re-run                                          |
+| Real breakage, complex fix    | Comment on the PR explaining the issue, and close it. We'll handle the upgrade separately. |
+| Security update that fails CI | Prioritize fixing it — tag the team in Slack                                               |
 
 ### How to check out a dependabot branch locally
 
@@ -154,7 +163,7 @@ Write a real comment either way. A reason on its own means the next person redoe
 
 One catch, and it applies to both alert types: a dismissal is permanent. A Dependabot alert does not reopen when a patch finally ships, and GitHub's own wording for code scanning is that "the same code won't generate an alert" on later runs. So nothing brings a dismissed alert back except someone looking.
 
-The weekly sweep therefore re-reads the dismissed lists: anything parked as *tolerable risk* or *no bandwidth* that has since become fixable, plus a plain list of what is still parked so the pile stays visible. The agent does this automatically. By hand, filter the alerts page on dismissed and skim it.
+The weekly sweep therefore re-reads the dismissed lists: anything parked as _tolerable risk_ or _no bandwidth_ that has since become fixable, plus a plain list of what is still parked so the pile stays visible. The agent does this automatically. By hand, filter the alerts page on dismissed and skim it.
 
 ## FAQ
 
@@ -174,4 +183,4 @@ A: Check why. If CI fails, see "When CI fails". If it just needs a review, revie
 A: Everyone on the team, on a weekly rotation (the Monday Slack reminder names who). We aim to clear the queue, PRs and alerts, within the week they arrive.
 
 **Q: Can I let an AI agent do the sweep?**
-A: Yes. `/dependabot-duty` (Claude Code), the `dependabot-duty` prompt (Copilot) or agent (OpenCode) triages the PRs and both alert lists, and hands back a report with the `gh` commands to run. It does not approve, merge, close or dismiss anything itself; you do, after reading the report.
+A: Yes. `/dependabot-duty` (Claude Code), the `dependabot-duty` prompt (Copilot) or agent (OpenCode) triages the PRs, both alert lists and the Radix scan, and hands back a report with the `gh` commands to run. It does not approve, merge, close or dismiss anything itself; you do, after reading the report.
