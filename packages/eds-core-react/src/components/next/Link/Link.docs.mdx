@@ -15,7 +15,7 @@ Link takes the user to another page or location, either inside a sentence or on 
 
 <PlatformTabs mobile={<>
   <Links
-    figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR?node-id=2010:2899"
+    figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/EDS-Core-Components?node-id=4446-8205"
     documentationUrl="https://eds.equinor.com/docs/Next/components/navigation/link"
     sourceUrl="https://github.com/equinor/design-system/blob/main/packages/eds-mobile-components/src/components/Link/Link.tsx"
     npmUrl="https://www.npmjs.com/package/@equinor/eds-mobile-components"
@@ -24,7 +24,7 @@ Link takes the user to another page or location, either inside a sentence or on 
 </>}>
 
 <Links
-  figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR?node-id=2010:2899"
+  figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/EDS-Core-Components?node-id=4446-8205"
   documentationUrl="https://eds.equinor.com/docs/Next/components/navigation/link"
   ariaUrl="https://www.w3.org/WAI/ARIA/apg/patterns/link/"
   sourceUrl="https://github.com/equinor/design-system/blob/main/packages/eds-core-react/src/components/next/Link/Link.tsx"
@@ -36,7 +36,8 @@ Link takes the user to another page or location, either inside a sentence or on 
 - Comes as an inline link that takes the size of the text around it, or as a standalone link with its own layout for icons.
 - Takes icons as children in the standalone variant, before the text, after it or on both sides.
 - Can render as a router link with `asChild`, keeping the Link styles.
-- Changes colour on hover and shows a focus outline for keyboard users.
+- Follows the density of its parent element in the standalone variant.
+- Changes colour on hover and once visited, and shows a focus outline for keyboard users.
 
 <Canvas of={Stories.Overview} />
 
@@ -70,6 +71,12 @@ Use the inline variant inside a sentence. It takes the font size of the text aro
 Use the standalone variant on its own, outside running text. It sets its own font and layout.
 
 <Canvas of={Stories.Standalone} />
+
+### Density
+
+Set `data-density` on a parent element to change the size of a standalone link. The default is comfortable. An inline link takes the size of the text around it.
+
+<Canvas of={Stories.Density} />
 
 ### With icons
 
