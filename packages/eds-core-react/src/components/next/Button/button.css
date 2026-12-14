@@ -19,9 +19,8 @@
      * 1px for every stroke, so the team agreed on a plain value (#5692). */
     --_stroke-width: 1px;
 
-    /* TODO: replace 150ms with a motion token once one exists. Same duration
-     * as Chip. */
-    --_transition-duration: 150ms;
+    /* Colour changes between states */
+    --_transition-duration: var(--eds-duration-short);
 
     /* Colours from the eds-tokens beta (Tokens Studio) semantic layer.
      * The --_ indirection only exists so data-tone can switch
