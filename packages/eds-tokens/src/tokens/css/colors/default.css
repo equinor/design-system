@@ -1,7 +1,7 @@
 :root {
   --eds-dark-blue-1: oklch(0.215 0.0072 240.68);
-  --eds-dark-blue-2: oklch(0.226 0.0082 240.68);
-  --eds-dark-blue-3: oklch(0.47 0.0701 240.68);
+  --eds-dark-blue-2: oklch(0.245 0.0102 240.68);
+  --eds-dark-blue-3: oklch(0.275 0.0142 240.68);
   --eds-dark-blue-4: oklch(0.3 0.0184 240.68);
   --eds-dark-blue-5: oklch(0.45 0.0622 240.68);
   --eds-dark-blue-6: oklch(0.595 0.1183 240.68);
@@ -81,8 +81,8 @@
   --eds-dark-dataviz-seq-6: #5dd8e5;
   --eds-dark-dataviz-seq-7: #acf3fb;
   --eds-dark-gray-1: oklch(0.215 0 0);
-  --eds-dark-gray-2: oklch(0.226 0 0);
-  --eds-dark-gray-3: oklch(0.47 0 0);
+  --eds-dark-gray-2: oklch(0.245 0 0);
+  --eds-dark-gray-3: oklch(0.275 0 0);
   --eds-dark-gray-4: oklch(0.3 0 0);
   --eds-dark-gray-5: oklch(0.45 0 0);
   --eds-dark-gray-6: oklch(0.595 0 0);
@@ -96,8 +96,8 @@
   --eds-dark-gray-14: oklch(0.33 0 0);
   --eds-dark-gray-15: oklch(0.1 0 0);
   --eds-dark-green-1: oklch(0.215 0.0088 142.98);
-  --eds-dark-green-2: oklch(0.226 0.01 142.98);
-  --eds-dark-green-3: oklch(0.47 0.0856 142.98);
+  --eds-dark-green-2: oklch(0.245 0.0125 142.98);
+  --eds-dark-green-3: oklch(0.275 0.0173 142.98);
   --eds-dark-green-4: oklch(0.3 0.0225 142.98);
   --eds-dark-green-5: oklch(0.45 0.076 142.98);
   --eds-dark-green-6: oklch(0.595 0.1445 142.98);
@@ -111,8 +111,8 @@
   --eds-dark-green-14: oklch(0.33 0.03 142.98);
   --eds-dark-green-15: oklch(0.1 0.0018 142.98);
   --eds-dark-moss-green-1: oklch(0.215 0.0045 204.55);
-  --eds-dark-moss-green-2: oklch(0.226 0.0051 204.55);
-  --eds-dark-moss-green-3: oklch(0.47 0.0438 204.55);
+  --eds-dark-moss-green-2: oklch(0.245 0.0064 204.55);
+  --eds-dark-moss-green-3: oklch(0.275 0.0089 204.55);
   --eds-dark-moss-green-4: oklch(0.3 0.0115 204.55);
   --eds-dark-moss-green-5: oklch(0.45 0.0388 204.55);
   --eds-dark-moss-green-6: oklch(0.595 0.0739 204.55);
@@ -126,8 +126,8 @@
   --eds-dark-moss-green-14: oklch(0.33 0.0153 204.55);
   --eds-dark-moss-green-15: oklch(0.1 0.0009 204.55);
   --eds-dark-north-sea-1: oklch(0.215 0.0019 242.96);
-  --eds-dark-north-sea-2: oklch(0.226 0.0022 242.96);
-  --eds-dark-north-sea-3: oklch(0.47 0.0187 242.96);
+  --eds-dark-north-sea-2: oklch(0.245 0.0027 242.96);
+  --eds-dark-north-sea-3: oklch(0.275 0.0038 242.96);
   --eds-dark-north-sea-4: oklch(0.3 0.0049 242.96);
   --eds-dark-north-sea-5: oklch(0.45 0.0166 242.96);
   --eds-dark-north-sea-6: oklch(0.595 0.0316 242.96);
@@ -141,8 +141,8 @@
   --eds-dark-north-sea-14: oklch(0.33 0.0066 242.96);
   --eds-dark-north-sea-15: oklch(0.1 0.0004 242.96);
   --eds-dark-orange-1: oklch(0.215 0.0087 58.74);
-  --eds-dark-orange-2: oklch(0.226 0.0099 58.74);
-  --eds-dark-orange-3: oklch(0.47 0.085 58.74);
+  --eds-dark-orange-2: oklch(0.245 0.0124 58.74);
+  --eds-dark-orange-3: oklch(0.275 0.0172 58.74);
   --eds-dark-orange-4: oklch(0.3 0.0223 58.74);
   --eds-dark-orange-5: oklch(0.45 0.0754 58.74);
   --eds-dark-orange-6: oklch(0.595 0.1435 58.74);
@@ -156,8 +156,8 @@
   --eds-dark-orange-14: oklch(0.33 0.0297 58.74);
   --eds-dark-orange-15: oklch(0.1 0.0018 58.74);
   --eds-dark-red-1: oklch(0.215 0.0122 21.12);
-  --eds-dark-red-2: oklch(0.226 0.014 21.12);
-  --eds-dark-red-3: oklch(0.47 0.1194 21.12);
+  --eds-dark-red-2: oklch(0.245 0.0174 21.12);
+  --eds-dark-red-3: oklch(0.275 0.0242 21.12);
   --eds-dark-red-4: oklch(0.3 0.0313 21.12);
   --eds-dark-red-5: oklch(0.45 0.1059 21.12);
   --eds-dark-red-6: oklch(0.595 0.2016 21.12);

@@ -1,8 +1,8 @@
 import { ReactNode } from "react";
 import { TextProps } from "react-native";
-import { TypographyToken } from "../../styling/tokens";
+import { TypographyLabelSize } from "../Typography/types";
 
-export type LinkSize = keyof TypographyToken["ui"]["fontFamilySize"];
+export type LinkSize = TypographyLabelSize;
 
 export type LinkVariant = "standalone" | "inline";
 

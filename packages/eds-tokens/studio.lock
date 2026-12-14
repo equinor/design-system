@@ -3,7 +3,7 @@
 # Commit this file to version control.
 
 version = 2
-generated_at = "2026-12-07T13:48:36Z"
+generated_at = "2026-12-08T12:56:40Z"
 cli_version = "dev"
 
 [[dependencies]]
@@ -129,25 +129,25 @@ cli_version = "dev"
   source_ref_type = "branch"
   source_ref_name = "main"
   preset_hash = "sha256:7dcc66c3b5ef5f7de6b47cd3a7555f120815e7908c57ba3683de6c0d5b072dfc"
-  output_hash = "sha256:7c4dc8b61415b65dc9549b34c70985cee1979e1026190964a37b6f6405ca011a"
-  updated_at = "2026-12-07T13:48:36Z"
+  output_hash = "sha256:8121030cf7935ed1e39ff9f2aae54f49b7bd3ee08b02de989d9333237e6aad01"
+  updated_at = "2026-12-08T12:56:40Z"
 
   [[exports.files]]
     path = "color-scheme/dark.css"
-    hash = "sha256:836e2b379f54259524b0091eab8b92e8a2d259c9e32d227ae98d9001bf415778"
-    size = 18382
+    hash = "sha256:359117f3c07a66f88ea20492b05caff75aeb54f290b5ecd9d6f9d9de442d8b6a"
+    size = 18383
     tokens = 0
 
   [[exports.files]]
     path = "color-scheme/light.css"
-    hash = "sha256:757fb08d4f39332276b361e3b815175e6111e70d60765a83ec28a2bb9391875f"
-    size = 18464
+    hash = "sha256:609c23633c8f03ef44e383e1152ec96c9783b885364e781d425ed0c3e9bb135b"
+    size = 18465
     tokens = 0
 
   [[exports.files]]
     path = "colors/default.css"
-    hash = "sha256:abc5dda0c758d769d12a65083003cdcde0beb1e79aebc5a032576cad38cf1015"
-    size = 16997
+    hash = "sha256:0d6be22ba11fb2c664f3c0f46c1064d6229ea2af6fe35d2f6e465b61c12d7b37"
+    size = 17008
     tokens = 0
 
   [[exports.files]]
@@ -199,25 +199,25 @@ cli_version = "dev"
   source_ref_type = "branch"
   source_ref_name = "main"
   preset_hash = "sha256:047c3de5945ae2f7e85725e840721b3dd2df359f35143dfdf75078dcd7c5d468"
-  output_hash = "sha256:d23e5166725043dfe1e47bf331c57227f570ba2284f423f627c3524df212295c"
-  updated_at = "2026-12-07T13:48:36Z"
+  output_hash = "sha256:78a6dbec660129a52591fcfe969252c635194eb20b401b98887af975c7a2753a"
+  updated_at = "2026-12-08T12:56:40Z"
 
   [[exports.files]]
     path = "color-scheme/dark.json"
-    hash = "sha256:57bdf4fdd0403fb8d2aef241714a4076b937144d2c39d751a656b675451011b0"
-    size = 75088
+    hash = "sha256:61cd68ba0e0853eb572cd0617a533397d3f60f31c9d3f910f0d700ff18c8a6aa"
+    size = 75090
     tokens = 0
 
   [[exports.files]]
     path = "color-scheme/light.json"
-    hash = "sha256:33d46d9c6a0d8595bd6b20f261d06256b39b69797a1d4b528b77e95f3a7f1af8"
-    size = 75169
+    hash = "sha256:644c2860369ad7f3b2759244b61be99d004196890b173e977186a2eb0dbfe7e7"
+    size = 75171
     tokens = 0
 
   [[exports.files]]
     path = "colors/default.json"
-    hash = "sha256:fb685603a1e47265c7ef14e960b8266d0bc03f259e066ca0d2ad2b7e1179250d"
-    size = 166536
+    hash = "sha256:0afa75b89a81509a9d17c0b1c739c164379551fef864ed5c8c51959c4ddcfbb3"
+    size = 166547
     tokens = 0
 
   [[exports.files]]
@@ -268,8 +268,8 @@ cli_version = "dev"
   source_ref_type = "branch"
   source_ref_name = "main"
   preset_hash = "sha256:682797888d970f3e50b89ba220d984af170b3ac6035e2e018517aa8912b2561e"
-  output_hash = "sha256:b1e511399decf9a1132e96d4fd021df7e63e913bbfee7ffc0856f46d466dfc12"
-  updated_at = "2026-12-07T13:48:36Z"
+  output_hash = "sha256:7d7df44cec6da678cbffc4052459e91e31fbbfe4dc3c7ea4fa58fc66f0a3a4ee"
+  updated_at = "2026-12-08T12:56:40Z"
 
   [[exports.files]]
     path = "$metadata.json"
@@ -357,8 +357,8 @@ cli_version = "dev"
 
   [[exports.files]]
     path = "input/scale.json"
-    hash = "sha256:03829a2673f1bae09b323db07b19e4917bdb8177b7f3df0fbce4e3a3f9594049"
-    size = 8611
+    hash = "sha256:de38c747934721a44f1f0a747ce259c8947622f7e61baccc7bc0a475e34417b1"
+    size = 8612
     tokens = 0
 
   [[exports.files]]
@@ -399,8 +399,8 @@ cli_version = "dev"
   source_ref_type = "branch"
   source_ref_name = "main"
   preset_hash = "sha256:5460079f7cccbf8686d9825867194739c353ef7cf620fd873132b6c038795209"
-  output_hash = "sha256:86661b96079618fb5f65f735aac27578109668e69f05b1edf6d1bd2c60f6423f"
-  updated_at = "2026-12-07T13:48:36Z"
+  output_hash = "sha256:4ed541f169d4ee107de207aecfdc5341dd132ac05471c4f2ce280e4e376bb579"
+  updated_at = "2026-12-08T12:56:40Z"
 
   [[exports.files]]
     path = "__meta__.cjs"
@@ -410,20 +410,20 @@ cli_version = "dev"
 
   [[exports.files]]
     path = "dark-comfortable.cjs"
-    hash = "sha256:66712d9fffedce988bba633f5d8ba09273e16c09f09b2eb45d25384df14873e8"
-    size = 34912
+    hash = "sha256:b71d68d2ce63504601441e76f6193b119ff019948cfc4066c27b2ab5609f4297"
+    size = 34914
     tokens = 0
 
   [[exports.files]]
     path = "dark-compact.cjs"
-    hash = "sha256:e32a864aa535a406ea3cc4e82dbffd8775f7125144989f8afc535bfee75a647a"
-    size = 34910
+    hash = "sha256:dc4aadee7f40b260da4c74a6c2320f7548ec4ff0449ddfff795b417c8d8db40b"
+    size = 34912
     tokens = 0
 
   [[exports.files]]
     path = "dark-relaxed.cjs"
-    hash = "sha256:4613ffd3e66225969f6b0180d7c593ea7f07cf39f944cafc8375cdf27e766d75"
-    size = 34916
+    hash = "sha256:c30edbfa10ef4ef01b5b2f401cfaa6ba24d5c05a044b6dcd8416677841ebb31c"
+    size = 34918
     tokens = 0
 
   [[exports.files]]
@@ -434,20 +434,20 @@ cli_version = "dev"
 
   [[exports.files]]
     path = "light-comfortable.cjs"
-    hash = "sha256:80635099d69d3220870770ddd08fb44b7ade0e18d91de39cdc7122f9c526feb5"
-    size = 34912
+    hash = "sha256:07c9ff812ef048a579e837bbc1e100fb54d21613b775a852ed17bf31db4b2bda"
+    size = 34914
     tokens = 0
 
   [[exports.files]]
     path = "light-compact.cjs"
-    hash = "sha256:f1565f0a4cc589c209185d1421b1122e32d3df77e1d7b98f042fe64698dc1419"
-    size = 34910
+    hash = "sha256:eac1a6343b26ac5f3bdaf4a0045de198e7d9c278f745dc3d410a9e027c50df89"
+    size = 34912
     tokens = 0
 
   [[exports.files]]
     path = "light-relaxed.cjs"
-    hash = "sha256:f629fe814e0fc91fc2f6f32a77ab54d3cd5ff9d4ad10d544de60ac3a1022e05e"
-    size = 34916
+    hash = "sha256:850843f23c41ab25694824376b6b383d3991fda1e344ac57fdfcf73c44c6aa8b"
+    size = 34918
     tokens = 0
 
   [[exports.files]]
@@ -457,5 +457,5 @@ cli_version = "dev"
     tokens = 0
 
 [integrity]
-  lockfile_hash = "sha256:30976af6a0f1a1aec2ee0bc433586945b3e1cad5ec30bfb320a5ac4a8c28099f"
+  lockfile_hash = "sha256:9c9d2cf7927ad04729888071d5dfc73cd4f97fb2ea0a8988b37f77e6b1ec87cc"
   algorithm = "sha256"

@@ -30,12 +30,9 @@ const SCHEMES = [
     { value: "dark", label: "Dark" },
 ] as const;
 
-// The provider's density names differ from the token export's: the provider's
-// `comfortable` is the export's `compact`, and its `spacious` is the export's
-// `comfortable`. See `resolveThemeToken` in the library.
 const DENSITIES: { value: Density; label: string }[] = [
+    { value: "compact", label: "Compact" },
     { value: "comfortable", label: "Comfortable" },
-    { value: "spacious", label: "Spacious" },
     { value: "relaxed", label: "Relaxed" },
 ];
 
@@ -71,14 +68,14 @@ const closePanel = () => router.back();
  * The panel is a frosted blur of what is behind it, so the page shows through
  * softly while the text stays readable.
  *
- * The panel itself always uses the comfortable density, so its rows do not
+ * The panel itself always uses the compact density, so its rows do not
  * move or change size while the density is being chosen.
  */
 export default function SettingsScreen() {
     const scheme = useUserScheme();
 
     return (
-        <EDSProvider colorScheme={scheme} density="comfortable">
+        <EDSProvider colorScheme={scheme} density="compact">
             <SettingsPanel scheme={scheme} />
         </EDSProvider>
     );
@@ -188,7 +185,7 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
                     </View>
                     <View style={styles.grabber} />
                     <View style={styles.header}>
-                        <Typography.Header size="lg" weight="bolder">
+                        <Typography.Header size="lg">
                             Settings
                         </Typography.Header>
                         <Pressable
@@ -198,7 +195,7 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
                             onPress={slideOutAndClose}
                         >
                             <Typography
-                                weight="bolder"
+                                weight="medium"
                                 style={{
                                     color: token.colors.text.accent.subtle,
                                 }}
