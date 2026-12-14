@@ -115,4 +115,8 @@ The library is actively growing and more components will be added with each rele
 
 ## License
 
-MIT
+The code is licensed under MIT. The bundled Inter font files are licensed under the SIL Open Font License 1.1. The licence text is in [`src/assets/fonts/Inter-LICENSE.txt`](./src/assets/fonts/Inter-LICENSE.txt).
+
+### Fonts in your app
+
+`useEDS` bundles Inter into your app, so the app distributes the font. List Inter in your app's third-party notices, with its copyright notice and the OFL 1.1 text. Both are in `Inter-LICENSE.txt`, which ships with the package.

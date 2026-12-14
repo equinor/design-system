@@ -42,7 +42,7 @@
         "typescript",
         "ui"
     ],
-    "license": "MIT",
+    "license": "(MIT AND OFL-1.1)",
     "main": "./dist/index.js",
     "peerDependencies": {
         "@expo/vector-icons": "^15.1.1",
