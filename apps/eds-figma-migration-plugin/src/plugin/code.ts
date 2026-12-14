@@ -29,8 +29,6 @@ import type {
 import { applyChanges } from './apply/apply'
 import { convertTypography } from './apply/convert'
 import { revertRoots } from './apply/revert'
-import { collectFixture } from './dev/export-fixture'
-import { exportInventory } from './dev/export-inventory'
 import { ScanCancelled } from './scan/collect'
 import {
   componentInstances,
@@ -65,14 +63,7 @@ import {
   WINDOW_SIZE_KEY,
 } from '../shared/window'
 
-const COMMANDS: Command[] = [
-  'open',
-  'dev-export-inventory',
-  'dev-export-fixture',
-]
-const command: Command = COMMANDS.includes(figma.command as Command)
-  ? (figma.command as Command)
-  : 'open'
+const command: Command = 'open'
 
 figma.showUI(__html__, {
   themeColors: true,
@@ -550,35 +541,6 @@ async function entryDetail(entryId: string) {
   })
 }
 
-async function runDevExportInventory() {
-  const { files, notes } = await exportInventory()
-  post({ type: 'dev-export', files, notes })
-}
-
-async function runDevExportFixture() {
-  const node = figma.currentPage.selection[0]
-  if (!node) {
-    post({
-      type: 'dev-export',
-      files: [],
-      notes: ['Select the frame to export, then run the command again.'],
-    })
-    return
-  }
-  const fixture = await collectFixture(node)
-  post({
-    type: 'dev-export',
-    files: [
-      {
-        fileName: 'test-frame.json',
-        path: 'test/fixtures/test-frame.json',
-        json: `${JSON.stringify(fixture, null, 2)}\n`,
-      },
-    ],
-    notes: [],
-  })
-}
-
 figma.ui.onmessage = async (message: UiToPlugin) => {
   try {
     switch (message.type) {
@@ -610,8 +572,6 @@ figma.ui.onmessage = async (message: UiToPlugin) => {
           const saved = loadHealth()
           if (saved) post({ type: 'saved-health', saved })
         }
-        if (command === 'dev-export-inventory') await runDevExportInventory()
-        if (command === 'dev-export-fixture') await runDevExportFixture()
         break
       case 'scan':
         await scan(currentTarget(message.scope, leftOutPages))
@@ -811,12 +771,6 @@ figma.ui.onmessage = async (message: UiToPlugin) => {
             }),
           })
         }
-        break
-      case 'run-dev-export-inventory':
-        await runDevExportInventory()
-        break
-      case 'run-dev-export-fixture':
-        await runDevExportFixture()
         break
       case 'notify':
         figma.notify(message.message)

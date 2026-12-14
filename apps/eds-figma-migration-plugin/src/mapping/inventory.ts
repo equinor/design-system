@@ -41,8 +41,6 @@ export type CollectionInfo = {
   libraryName: string
 }
 
-export const NEW_LIBRARY = newLibrary.library
-
 export const NEW_VARIABLES = newLibrary.variables as NewVariable[]
 export const NEW_TEXT_STYLES = newLibrary.textStyles as NewTextStyle[]
 

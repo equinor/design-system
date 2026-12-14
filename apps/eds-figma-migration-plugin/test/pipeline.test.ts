@@ -4,9 +4,9 @@
  * read from Figma, classified by the same code as in the plugin, checked
  * against the answer key.
  *
- * The fixture is exported from Figma with Plugins → Development → EDS
- * variable migration → Developer → Export scan of selected frame as fixture,
- * with the test frame selected, and saved as test/fixtures/test-frame.json.
+ * The fixture is exported from Figma with dist/collect-fixture.js
+ * (pnpm run build:fixture-script) run on the test frame, and saved as
+ * test/fixtures/test-frame.json.
  * Until it is there, these tests are skipped.
  */
 import { existsSync, readFileSync } from 'node:fs'

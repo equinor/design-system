@@ -1,6 +1,6 @@
 /**
- * Entry for dist/collect-fixture.js (vite.fixture.config.ts): the fixture
- * export without the plugin window, as one function on the global object. It
+ * Entry for dist/collect-fixture.js (vite.fixture.config.ts): the scan of one
+ * frame as a test fixture, as one function on the global object. It
  * lets a script that runs Plugin API code in a file, such as the Figma MCP
  * server, export the scan of a frame:
  *

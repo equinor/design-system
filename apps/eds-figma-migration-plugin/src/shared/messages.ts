@@ -28,17 +28,9 @@ import type {
 } from '../scan/types'
 
 /** The menu commands in manifest.json. */
-export type Command = 'open' | 'dev-export-inventory' | 'dev-export-fixture'
+export type Command = 'open'
 
 export type Scope = 'selection' | 'page' | 'file'
-
-export type DevExportFile = {
-  /** File name for a download, such as new-library.json */
-  fileName: string
-  /** Where the file goes in the repository */
-  path: string
-  json: string
-}
 
 export type OverrideTarget =
   { type: 'record'; id: string } | { type: 'row'; key: string }
@@ -260,12 +252,6 @@ export type PluginToUi =
       /** For a main component, or a layer inside one: every instance in it */
       instances?: ComponentInstance[]
     }
-  | {
-      type: 'dev-export'
-      files: DevExportFile[]
-      /** What could not be exported, and why */
-      notes: string[]
-    }
   | { type: 'error'; message: string }
 
 export type UiToPlugin =
@@ -354,6 +340,4 @@ export type UiToPlugin =
       done: boolean
       fit?: true
     }
-  | { type: 'run-dev-export-inventory' }
-  | { type: 'run-dev-export-fixture' }
   | { type: 'notify'; message: string }

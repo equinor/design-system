@@ -1148,16 +1148,6 @@ export class DemoPlugin {
           this.options.onCanvas({ type: 'resize' })
         }
         return
-      case 'run-dev-export-inventory':
-      case 'run-dev-export-fixture':
-        this.post({
-          type: 'dev-export',
-          files: [],
-          notes: [
-            'The developer commands read a Figma file, so the demo has none.',
-          ],
-        })
-        return
       case 'notify':
         this.options.onCanvas({ type: 'notify', message: message.message })
         return

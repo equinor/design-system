@@ -842,10 +842,7 @@ Figma's documentation and forum disagree on whether any member or only an
 admin can publish a private plugin. If Publish is not offered, ask the Figma
 admin.
 
-The published plugin keeps the Developer menu. Both commands only read
-the file.
-
-## Developer command: export the inventories
+## The inventories
 
 The mapping is checked against two generated files in
 `src/mapping/inventory/`:
@@ -855,25 +852,25 @@ The mapping is checked against two generated files in
   [EDS Beta].
 - `old-libraries.json`: the collection keys of the deprecated libraries.
 
-To regenerate them, run **Plugins → Development → EDS variable migration →
-Developer → Export EDS inventories**:
-
-- in EDS Foundation [EDS Beta] for `new-library.json`, because the plugin API
-  cannot list the text styles of a library from another file;
-- in a file where the deprecated libraries are enabled for
-  `old-libraries.json`. The API only lists published collections, so the
-  unpublished ones the legacy variables alias through are carried over from the
-  current file.
-
-Copy or download each file, replace it in the repository, run the tests and
+The plugin has no command that regenerates them. Whoever regenerates one with
+Plugin API code has to read `new-library.json` in EDS Foundation [EDS Beta]
+itself, because the plugin API cannot list the text styles of a library from
+another file, and `old-libraries.json` in a file where the deprecated
+libraries are enabled. The API only lists published collections, so the
+unpublished ones the legacy variables alias through have to be carried over
+from the current file. Replace the file in the repository, run the tests and
 raise `MAPPING_VERSION` in `src/mapping/version.ts`.
 
-## Developer command: export the test frame as a fixture
+## Export the test frame as a fixture
 
-Select the test frame and run **Developer → Export scan of selected frame as
-fixture**. Save the file as `test/fixtures/test-frame.json`. The pipeline test
-then runs the same classification as the plugin on what the scanner read, and
-checks it against the answer key; until the file is there, it is skipped.
+`pnpm run build:fixture-script` builds the scanner's reader as a standalone
+script, `dist/collect-fixture.js`, for tools that run Plugin API code in a
+file, such as the Figma MCP server's `use_figma`. The script defines
+`edsCollectFixture(nodeId, densityKey, oldKeys)`, which returns the scan of
+the layer as JSON. Run it on the test frame and save the result as
+`test/fixtures/test-frame.json`. The pipeline test then runs the same
+classification as the plugin on what the scanner read, and checks it against
+the answer key; until the file is there, it is skipped.
 
 The export records the names of the file and the frame. The demo is built from
 the fixtures and published on a public site, so the fixtures in the repository
@@ -884,9 +881,8 @@ in a new export, before it is committed; `test/demo-sample.test.ts` fails on
 another file name, and `test/pipeline.test.ts` looks for the frame as Well
 overview.
 
-`pnpm run build:fixture-script` builds the same reader as a standalone script,
-`dist/collect-fixture.js`, for tools that run Plugin API code in a file. It
-takes the collection keys as arguments, so it carries no inventory, and it
+The script takes the collection keys as arguments, from
+`src/mapping/inventory/old-libraries.json`, so it carries no inventory, and it
 must stay below the 50 kB code limit of the Figma MCP server's `use_figma`:
 the reader imports nothing from the rules (`INSTANCE_LOCKED_FIELDS` lives in
 `src/scan/locked-fields.ts` for that reason; imported from
@@ -1009,14 +1005,14 @@ of the main component in the file. The added layers are written as the
 scanner reads them, and go through the same rules. The demo is published on
 a public site, so it must not contain the names of internal files or of
 people, or Figma file keys. The fixtures carry neutral names for that reason
-(see the developer command above). When the demo is built,
+(see [Export the test frame as a fixture](#export-the-test-frame-as-a-fixture)). When the demo is built,
 `demo/sample/sanitise.ts` gives every layer of a fixture a new id of the same
 shape under one prefix, `10:n` for the test frame and `20:n` for the frame
 with the details panel, and every variable a `sample-…` id and key.
 `sample.ts` copies layers of the test frame under the prefixes 11, 12 and 13,
 and gives the layers it adds `21:n` ids, so no two layers share an id. The
 build of the window and of the page leaves out the file and library keys of
-the inventories, which only the developer export uses. Check any name you add
+the inventories, which the rules and the window do not use. Check any name you add
 to the sample file before it goes on the site.
 
 **Images.** `demo:images` opens the built demo with Playwright at each step,
@@ -1078,7 +1074,7 @@ font; everything else works.
 manifest.json
 src/mapping/     rules, role guesses, inventories; pure, tested without Figma
 src/scan/        classification, counting and the fixture format; pure
-src/plugin/      the main thread (code.ts), the scanner, apply and revert, and the developer commands
+src/plugin/      the main thread (code.ts), the scanner, apply and revert, and the fixture script
 src/shared/      message types between the main thread and the window
 src/ui/          the plugin window, React and the EDS Beta components
 docs/            mapping-rules.md, the source for the rules, and designer-guide.md

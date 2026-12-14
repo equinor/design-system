@@ -15,8 +15,8 @@ const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 /**
  * The inventories name the EDS Foundation file by its key, and every library
  * by its library key. The rules and the window only use the collection,
- * variable and text style keys, and the published plugin keeps the file key
- * for the developer export, so the demo leaves the file and library keys out.
+ * variable and text style keys, so the demo leaves the file and library keys
+ * out.
  */
 export function stripLibraryKeys(): Plugin {
   return {

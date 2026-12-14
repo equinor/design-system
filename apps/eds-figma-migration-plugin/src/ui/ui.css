@@ -177,37 +177,6 @@ body {
   border-block-start: 1px solid var(--eds-border-non-interactive-neutral-muted);
 }
 
-.export-file {
-  display: flex;
-  flex-direction: column;
-  gap: var(--eds-spacing-xs);
-}
-
-.export-file-header {
-  display: flex;
-  gap: var(--eds-spacing-sm);
-  align-items: center;
-  justify-content: space-between;
-}
-
-.export-file-actions {
-  display: flex;
-  gap: var(--eds-spacing-xs);
-}
-
-.export-json {
-  width: 100%;
-  padding: var(--eds-spacing-xs);
-  font-family: var(--eds-font-family-mono);
-  font-size: var(--eds-typography-label-sm-font-size);
-  line-height: var(--eds-typography-label-sm-line-height);
-  color: var(--eds-text-primary);
-  resize: vertical;
-  background-color: var(--eds-background-input);
-  border: 1px solid var(--eds-border-interactive-neutral-muted-default);
-  border-radius: var(--eds-corner-radius-rounded);
-}
-
 code {
   font-family: var(--eds-font-family-mono);
 }

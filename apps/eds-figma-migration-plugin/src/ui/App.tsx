@@ -48,7 +48,6 @@ import type {
 } from '../scan/types'
 import type {
   Command,
-  DevExportFile,
   OverrideChange,
   PluginToUi,
   SavedHealth as Saved,
@@ -60,7 +59,6 @@ import { pagesToScan, scannablePages } from '../shared/pages'
 import type { FilePage } from '../shared/pages'
 import { ApplyActions } from './components/ApplyActions'
 import { BulkBar } from './components/BulkBar'
-import { DevExport } from './components/DevExport'
 import { ExportReport } from './components/ExportReport'
 import { EntryList } from './components/EntryList'
 import { HealthBar, HealthLegend } from './components/HealthBar'
@@ -598,10 +596,6 @@ export function App() {
   // with what clearing it waits for, for the pickers and Review.
   const [blocked, setBlocked] = useState<Record<string, string>>({})
   const [picker, setPicker] = useState<PickerRequest>()
-  const [devExport, setDevExport] = useState<{
-    files: DevExportFile[]
-    notes: string[]
-  }>()
   const [error, setError] = useState<string>()
   const [applying, setApplying] = useState<{ done: number; total: number }>()
   const [run, setRun] = useState<Run>()
@@ -835,9 +829,6 @@ export function App() {
             oldInstances: message.oldInstances,
             ...(message.instances ? { instances: message.instances } : {}),
           })
-          break
-        case 'dev-export':
-          setDevExport({ files: message.files, notes: message.notes })
           break
         case 'error':
           setScanning(false)
@@ -1160,9 +1151,6 @@ export function App() {
   }
   const openEntry = summary?.entries.find((entry) => entry.id === openEntryId)
 
-  const isDevCommand =
-    command === 'dev-export-inventory' || command === 'dev-export-fixture'
-
   return (
     <div className="app">
       <header className="app-header">
@@ -1213,16 +1201,6 @@ export function App() {
             }
           />
         )}
-        {isDevCommand &&
-          (devExport ? (
-            <DevExport
-              files={devExport.files}
-              notes={devExport.notes}
-              command={command}
-            />
-          ) : (
-            <p className="muted">Exporting…</p>
-          ))}
         {command === 'open' && (
           <>
             {/* The first scan after the window opens takes the whole window,
