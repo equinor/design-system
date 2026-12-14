@@ -13,7 +13,7 @@
           }
         },
         "2": {
-          "$value": 0.226,
+          "$value": 0.245,
           "$type": "number",
           "$description": "bg-surface",
           "$extensions": {
@@ -23,7 +23,7 @@
           }
         },
         "3": {
-          "$value": 0.47,
+          "$value": 0.275,
           "$type": "number",
           "$description": "bg-fill-muted-default",
           "$extensions": {

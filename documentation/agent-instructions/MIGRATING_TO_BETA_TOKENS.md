@@ -39,6 +39,7 @@ Also list what has to disappear:
 - per-size font weights such as `--_font-weight-bolder`
 - the local data attributes in step 7
 - `data-density='spacious'`
+- a hard-coded transition duration and its `TODO` comment: set `--_transition-duration` to `var(--eds-duration-short)` for state changes such as colour on hover and focus, or to `var(--eds-duration-medium)` when the component expands, collapses or turns an indicator, and keep the `0s` override under `prefers-reduced-motion: reduce`
 
 ## 3. Read the values per state from Figma
 
@@ -158,8 +159,6 @@ Rename or remove the foundation attributes the component sets on its own element
 2. Search the existing issues, then open one issue per missing token in plain language: what the user sees, which token is missing and which component is blocked.
 3. The PR stays in draft and lists the blocking issues. It moves to ready for review only when every token exists in a published `eds-tokens` beta release.
 
-There is no motion token yet. Button and Chip use `150ms` with a `TODO` comment; do the same.
-
 ## 9. Verify
 
 1. Every token name exists in the beta bundle. Grep each one; never assume a name from the pattern.
@@ -193,3 +192,4 @@ There is no motion token yet. Button and Chip use `150ms` with a `TODO` comment;
 | Only `comfortable` checked                                 | Check `compact` and `relaxed` too                     |
 | Contrast number copied from an old thread                  | Measure it again                                      |
 | Only colour migrated                                       | Colour, spacing and typography in one pass            |
+| `150ms` or `200ms` kept in the CSS                         | `--eds-duration-short` or `--eds-duration-medium`     |

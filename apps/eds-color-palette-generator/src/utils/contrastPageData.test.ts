@@ -55,7 +55,7 @@ describe('buildPatternGroups', () => {
   it('labels each colour with its token path and target', () => {
     expect(tokenLabel('text.primary')).toBe('text.primary · neutral.13')
     expect(tokenLabel('border.interactive.focus')).toBe(
-      'border.interactive.focus · info.7',
+      'border.interactive.focus · info.9',
     )
   })
 

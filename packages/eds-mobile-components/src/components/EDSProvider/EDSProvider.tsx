@@ -8,6 +8,7 @@ import {
     darkColorToken,
     geometryToken,
     lightColorToken,
+    resolveThemeToken,
     spaciousSpacingToken,
     timingToken,
     typographyToken,
@@ -24,15 +25,19 @@ export type EDSProviderProps = {
      */
     colorScheme: ColorScheme;
     /**
-     * The density value to use for the components. You can configure the conditional for these yourself,
-     * but an advised approach is to treat all screen widths below 576 as `comfortable`.
+     * The density to use for the components: `compact`, `comfortable` or `relaxed`. Choose it from the screen size or a user setting.
+     * `relaxed` is the loosest setting. Components that have not moved to the new tokens yet lay out as `comfortable` in it.
      */
     density: Density;
 };
 
 export const EDSProvider = (props: PropsWithChildren<EDSProviderProps>) => {
     const spacingToken: SpacingToken = useMemo(() => {
-        if (props.density === "comfortable") {
+        // The old spacing keeps its own names until the last component has moved
+        // to the theme token: its comfortable set is `compact` here and its
+        // spacious set is `comfortable`. It has no relaxed set, so `relaxed` uses
+        // the spacious one. The theme token has all three. A test pins this.
+        if (props.density === "compact") {
             return comfortableSpacingToken;
         }
         return spaciousSpacingToken;
@@ -45,6 +50,11 @@ export const EDSProvider = (props: PropsWithChildren<EDSProviderProps>) => {
         return darkColorToken;
     }, [props.colorScheme]);
 
+    const themeToken = useMemo(
+        () => resolveThemeToken(props.colorScheme, props.density),
+        [props.colorScheme, props.density]
+    );
+
     const masterToken = useMemo(
         () =>
             ({
@@ -53,8 +63,9 @@ export const EDSProvider = (props: PropsWithChildren<EDSProviderProps>) => {
                 typography: typographyToken,
                 geometry: geometryToken,
                 timing: timingToken,
+                theme: themeToken,
             }) satisfies MasterToken,
-        [colorToken, spacingToken]
+        [colorToken, spacingToken, themeToken]
     );
 
     return (

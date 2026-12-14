@@ -108,14 +108,14 @@ setScheme(null);      // Follow system
 
 Component screens follow a consistent two-level hierarchy:
 
-- **Group headers** (`Typography.Header size="lg" weight="bolder"`) — top-level divisions within a screen (e.g. "Radio Buttons", "Typography UI"). Use a `Section` with extra `paddingTop` to visually separate from the preceding group.
+- **Group headers** (`Typography.Header size="lg"`) — top-level divisions within a screen (e.g. "Radio Buttons", "Typography UI"). Use a `Section` with extra `paddingTop` to visually separate from the preceding group.
 - **Subsection labels** (`Section title="..."`) — describe what follows (e.g. "With labels", "Sizes"). Rendered as subtle uppercase small text.
 - **Descriptions** (`Section` with `Typography` children) — body text explaining the section.
 - **Demos** (`Surface`) — wraps the actual component examples with an elevated background.
 
 ```tsx
 <Section style={styles.groupHeader}>
-    <Typography.Header size="lg" weight="bolder">Group Name</Typography.Header>
+    <Typography.Header size="lg">Group Name</Typography.Header>
 </Section>
 
 <Section title="Subsection label">
@@ -162,6 +162,8 @@ export default function MyComponentScreen() {
 { name: "My Component", route: "mycomponent", group: "Data Entry" },
 ```
 The Components list and the screen's header title are both built from this entry, so there is nothing else to edit. `route` is the screen file name without extension and must be the lowercased name of the component's folder in `eds-mobile-components` (`SelectionControls` becomes `selectioncontrols`).
+
+A screen that shows a design token and not a component, such as Elevation, goes in the same folder with a registry entry in the `Foundations` group. Its route is its own name, and `check-screens:mobile` does not look for a component folder for it.
 
 3. **Export the component** from `packages/eds-mobile-components/src/index.ts` if not already exported.
 
@@ -256,7 +258,7 @@ const { typography } = useToken();
 
 ### Theme and Density Controls
 
-Theme (light/dark) and density (spacious/comfortable) are controlled by `SettingsControls`, which is mounted in the stack header via `_layout.tsx`. It reads/writes the Zustand store in `lib/store.ts`. No action needed in individual screens.
+Theme (light/dark) and density (compact/comfortable/relaxed) are chosen in the settings sheet (`app/settings.tsx`). `SettingsControls` is the cog in the stack header, mounted via `_layout.tsx`, and it opens that sheet. The sheet reads and writes the Zustand store in `lib/store.ts`. No action needed in individual screens.
 
 ### Accessing Design Tokens
 

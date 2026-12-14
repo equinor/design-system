@@ -21,8 +21,9 @@ import { theme as committedDark } from '../tokens/ts/dark-comfortable'
  * The other cases set the colours they test in a copy of the committed
  * modules and assert on those, so each one tests one rule against the
  * full pairing list. The copies start from categorical data visualisation
- * colours that pass (see `runEdited`), so a categorical value in the
- * committed tokens cannot decide a case about another rule.
+ * colours and a focus ring that pass (see `runEdited`), so a categorical
+ * value or the focus colour in the committed tokens cannot decide a case
+ * about another rule.
  */
 
 const packageRoot = path.resolve(
@@ -58,7 +59,10 @@ const runEdited = (
     light: structuredClone(committedLight) as unknown as Tree,
     dark: structuredClone(committedDark) as unknown as Tree,
   }
-  for (const tree of Object.values(schemes)) passingCategorical(tree)
+  for (const tree of Object.values(schemes)) {
+    passingCategorical(tree)
+    passingFocusRing(tree)
+  }
   edit(schemes)
 
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'eds-contrast-'))
@@ -115,6 +119,13 @@ const passingCategorical = (tree: Tree) => {
       )
 }
 
+/**
+ * A focus ring that meets 3:1 against the canvas, the surface and the
+ * neutral selected fill: text.primary, which meets 4.5:1 on all three.
+ */
+const passingFocusRing = (tree: Tree) =>
+  set(tree, 'border.interactive.focus', get(tree, 'text.primary'))
+
 describe('check-contrast', () => {
   afterAll(() => {
     for (const root of tempRoots)
@@ -130,7 +141,8 @@ describe('check-contrast', () => {
     it('meet the minimum on every documented and categorical pair outside the exceptions', () => {
       expect(result.status).toBe(0)
       expect(result.stdout).toContain('158 documented pairs')
-      expect(result.stdout).toContain('40 categorical data visualisation pairs')
+      expect(result.stdout).toContain('3 focus ring pairs')
+      expect(result.stdout).toContain('60 categorical data visualisation pairs')
       expect(result.stdout).toContain('20 chart goals')
     })
 
@@ -212,6 +224,40 @@ describe('check-contrast', () => {
     it('fails the run when on-default drops below the minimum on the surface', () => {
       expect(result.stderr).toContain(
         'dark   icon.on-default.warning on background.surface',
+      )
+    })
+  })
+
+  describe('the focus ring', () => {
+    let result: RunResult
+    beforeAll(() => {
+      // The light value of info.7, which the ring used before #5895
+      result = runEdited(({ light }) =>
+        set(light, 'border.interactive.focus', '#5cade5'),
+      )
+    })
+
+    it('fails the run below 3:1 against each background next to the ring', () => {
+      expect(result.status).toBe(1)
+      for (const background of [
+        'background.canvas',
+        'background.surface',
+        'background.interactive.neutral.selected.default',
+      ])
+        expect(result.stderr).toContain(
+          `light  border.interactive.focus on ${background}`,
+        )
+    })
+
+    it('names the measured values against the 3:1 minimum', () => {
+      expect(result.stderr).toMatch(
+        /light {2}border\.interactive\.focus on background\.surface {2}#5cade5 on #ffffff {2}2\.45:1 \(minimum 3:1\)/,
+      )
+    })
+
+    it('is not measured against the hover fills, which the 1px offset keeps apart from the ring', () => {
+      expect(result.stderr).not.toMatch(
+        /border\.interactive\.focus on background\.interactive\.\w+\.muted/,
       )
     })
   })
@@ -308,53 +354,57 @@ describe('check-contrast', () => {
   })
 
   describe('the categorical data visualisation colours', () => {
-    it('fail the run when neither text colour meets 4.5:1 on a fill', () => {
-      // Mid grey is about 3.2:1 with near-black text and 3.7:1 with near
-      // white text
+    it('fail the run when text.primary is below 4.5:1 on a fill', () => {
+      // Mid grey is about 3.2:1 with the near-black text.primary in light,
+      // which is enough for icon.primary at 3:1
       const result = runEdited(({ light }) =>
         set(light, 'dataVisualization.cat.3.2', '#808080'),
       )
       expect(result.status).toBe(1)
       expect(result.stderr).toMatch(
-        /light {2}text\.primary or text\.inverted on data-visualization\.cat\.3\.2 {2}text\.(primary|inverted) #[0-9a-f]{6} on #808080 {2}\d\.\d{2}:1 \(minimum 4\.5:1\)[^\n]*\(other: text\.(primary|inverted)/,
+        /light {2}text\.primary on data-visualization\.cat\.3\.2 {2}#[0-9a-f]{6} on #808080 {2}\d\.\d{2}:1 \(minimum 4\.5:1\)/,
+      )
+      expect(result.stderr).not.toContain(
+        'icon.primary on data-visualization.cat.3.2',
       )
     })
 
-    it('pass when only one of the two text colours meets 4.5:1, on both steps', () => {
-      // text.primary on its own colour is 1:1, text.inverted is far above
+    it('fail the run when only text.inverted would meet 4.5:1, on both steps', () => {
+      // The docs prescribe text.primary, so fills in its own colour fail
+      // even though text.inverted is far above the minimum on both
       const result = runEdited(({ light }) => {
         set(light, 'dataVisualization.cat.3.1', get(light, 'text.primary'))
         set(light, 'dataVisualization.cat.3.2', get(light, 'text.primary'))
       })
-      expect(result.status).toBe(0)
-      expect(result.stderr).not.toContain('data-visualization.cat.3')
+      expect(result.status).toBe(1)
+      for (const step of [1, 2])
+        expect(result.stderr).toMatch(
+          new RegExp(
+            `light {2}text\\.primary on data-visualization\\.cat\\.3\\.${step} {2}#[0-9a-f]{6} on #[0-9a-f]{6} {2}1\\.00:1 \\(minimum 4\\.5:1\\)`,
+          ),
+        )
     })
 
-    it('fail the run when no single text colour meets 4.5:1 on both steps', () => {
-      // Step 1 keeps the surface colour, where only text.primary passes;
-      // on step 2, text.primary's own colour, only text.inverted passes
-      const result = runEdited(({ light }) =>
-        set(light, 'dataVisualization.cat.3.2', get(light, 'text.primary')),
+    it('fail the run when icon.primary is below 3:1 on a fill', () => {
+      // Light grey is about 2.5:1 with the near-white icon.primary in dark
+      const result = runEdited(({ dark }) =>
+        set(dark, 'dataVisualization.cat.4.2', '#a0a0a0'),
       )
       expect(result.status).toBe(1)
       expect(result.stderr).toMatch(
-        /light {2}text\.primary or text\.inverted on data-visualization\.cat\.3\.1 and data-visualization\.cat\.3\.2: no single text colour reaches 4\.5:1 on both steps \(text\.primary #[0-9a-f]{6} \d+\.\d{2}:1 and 1\.00:1, text\.inverted #[0-9a-f]{6} \d+\.\d{2}:1 and \d+\.\d{2}:1\)/,
+        /dark {3}icon\.primary on data-visualization\.cat\.4\.2 {2}#[0-9a-f]{6} on #a0a0a0 {2}\d\.\d{2}:1 \(minimum 3:1\)/,
       )
-      // Each step on its own passes, so neither is reported as a pair
-      expect(result.stderr).not.toContain('on data-visualization.cat.3.2  ')
     })
 
-    it('report the text colour used when it is below Lc 60', () => {
-      // In dark, only the dark text.inverted meets 4.5:1 on #a28200, at
-      // about Lc 38. Step 1 takes a pale colour so that text.inverted also
-      // passes there, as one text colour has to work on both steps.
-      const result = runEdited(({ dark }) => {
-        set(dark, 'dataVisualization.cat.2.1', '#f9eab5')
-        set(dark, 'dataVisualization.cat.2.2', '#a28200')
-      })
+    it('report text.primary below Lc 60 without failing', () => {
+      // The near-black text.primary in light is above 4.5:1 on light grey
+      // but below Lc 60
+      const result = runEdited(({ light }) =>
+        set(light, 'dataVisualization.cat.2.2', '#a0a0a0'),
+      )
       expect(result.status).toBe(0)
       expect(result.stdout).toMatch(
-        /Below the APCA target[\s\S]*dark {3}text\.primary or text\.inverted on data-visualization\.cat\.2\.2 {2}text\.inverted #[0-9a-f]{6} on #a28200 {2}\d\.\d{2}:1 \(minimum 4\.5:1\) {2}Lc [\d.]+ \(target Lc 60, assumed\) {2}\(other: text\.primary/,
+        /Below the APCA target[\s\S]*light {2}text\.primary on data-visualization\.cat\.2\.2 {2}#[0-9a-f]{6} on #a0a0a0 {2}\d\.\d{2}:1 \(minimum 4\.5:1\) {2}Lc [\d.]+ \(target Lc 60, assumed\)/,
       )
     })
 
