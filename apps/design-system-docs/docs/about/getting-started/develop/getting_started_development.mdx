@@ -71,13 +71,13 @@ function App() {
 New components live under the `/next` export, published on the `beta` dist-tag. They use vanilla CSS with design tokens instead of styled-components:
 
 ```bash
-npm install @equinor/eds-core-react@beta
+npm install @equinor/eds-core-react@beta @equinor/eds-tokens@beta
 ```
 
 ```tsx
 import { Button } from '@equinor/eds-core-react/next'
 import '@equinor/eds-core-react/next/index.css'
-import '@equinor/eds-tokens/css/variables'
+import '@equinor/eds-tokens/next/css/variables.css'
 
 function App() {
   return <Button variant="primary">Get Started</Button>
@@ -96,12 +96,12 @@ Beta here means safe to adopt alongside the Latest components, not "wait and see
 
 The docs and Storybook name the versions after their release status, the same as the `latest` and `beta` dist-tags on npm:
 
-|                           | Latest                                | Beta                                       |
-| ------------------------- | ------------------------------------- | ------------------------------------------ |
-| `@equinor/eds-core-react` | 2.x                                   | 3.0.0 beta, with the components in `/next` |
-| `@equinor/eds-tokens`     | 2.x                                   | 3.0.0 beta                                 |
-| Install                   | `npm install @equinor/eds-core-react` | `npm install @equinor/eds-core-react@beta` |
-| Storybook                 | The top-level sections                | The Beta section                           |
+|                           | Latest                                | Beta                                                                |
+| ------------------------- | ------------------------------------- | ------------------------------------------------------------------- |
+| `@equinor/eds-core-react` | 2.x                                   | 3.0.0 beta, with the components in `/next`                          |
+| `@equinor/eds-tokens`     | 2.x                                   | 3.0.0 beta                                                          |
+| Install                   | `npm install @equinor/eds-core-react` | `npm install @equinor/eds-core-react@beta @equinor/eds-tokens@beta` |
+| Storybook                 | The top-level sections                | The Beta section                                                    |
 
 The other packages, such as `@equinor/eds-icons`, are not split into Latest and Beta.
 
