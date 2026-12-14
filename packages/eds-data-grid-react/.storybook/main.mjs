@@ -49,6 +49,7 @@ const config = {
   features: {
     actions: false,
   },
+  storySorts: [{ method: '' }],
 }
 
 export default config

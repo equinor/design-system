@@ -35,7 +35,7 @@ export default function AboutScreen() {
             contentInsetAdjustmentBehavior="automatic"
         >
             <View style={styles.header}>
-                <Typography.Header size="twoXl" weight="bolder">
+                <Typography.Header size="twoXl">
                     EDS Mobile
                 </Typography.Header>
                 <Typography.Header size="lg">

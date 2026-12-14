@@ -4,7 +4,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-background-canvas)"
+            "WEB": "var(--eds-background-canvas)",
+            "iOS": "theme.background.canvas"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -20,7 +21,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-background-dialog)"
+            "WEB": "var(--eds-background-dialog)",
+            "iOS": "theme.background.dialog"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -36,7 +38,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-background-floating)"
+            "WEB": "var(--eds-background-floating)",
+            "iOS": "theme.background.floating"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -52,7 +55,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-background-input)"
+            "WEB": "var(--eds-background-input)",
+            "iOS": "theme.background.input"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -71,7 +75,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-accent-emphasis-default)"
+                  "WEB": "var(--eds-background-interactive-accent-emphasis-default)",
+                  "iOS": "theme.background.interactive.accent.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -87,7 +92,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-accent-emphasis-hover)"
+                  "WEB": "var(--eds-background-interactive-accent-emphasis-hover)",
+                  "iOS": "theme.background.interactive.accent.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -103,7 +109,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-accent-emphasis-pressed)"
+                  "WEB": "var(--eds-background-interactive-accent-emphasis-pressed)",
+                  "iOS": "theme.background.interactive.accent.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -121,7 +128,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-accent-muted-default)"
+                  "WEB": "var(--eds-background-interactive-accent-muted-default)",
+                  "iOS": "theme.background.interactive.accent.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -137,7 +145,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-accent-muted-hover)"
+                  "WEB": "var(--eds-background-interactive-accent-muted-hover)",
+                  "iOS": "theme.background.interactive.accent.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -153,7 +162,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-accent-muted-pressed)"
+                  "WEB": "var(--eds-background-interactive-accent-muted-pressed)",
+                  "iOS": "theme.background.interactive.accent.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -171,7 +181,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-accent-selected-default)"
+                  "WEB": "var(--eds-background-interactive-accent-selected-default)",
+                  "iOS": "theme.background.interactive.accent.selected.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -187,7 +198,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-accent-selected-hover)"
+                  "WEB": "var(--eds-background-interactive-accent-selected-hover)",
+                  "iOS": "theme.background.interactive.accent.selected.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -203,7 +215,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-accent-selected-pressed)"
+                  "WEB": "var(--eds-background-interactive-accent-selected-pressed)",
+                  "iOS": "theme.background.interactive.accent.selected.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -223,7 +236,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-danger-emphasis-default)"
+                  "WEB": "var(--eds-background-interactive-danger-emphasis-default)",
+                  "iOS": "theme.background.interactive.danger.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -239,7 +253,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-danger-emphasis-hover)"
+                  "WEB": "var(--eds-background-interactive-danger-emphasis-hover)",
+                  "iOS": "theme.background.interactive.danger.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -255,7 +270,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-danger-emphasis-pressed)"
+                  "WEB": "var(--eds-background-interactive-danger-emphasis-pressed)",
+                  "iOS": "theme.background.interactive.danger.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -273,7 +289,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-danger-muted-default)"
+                  "WEB": "var(--eds-background-interactive-danger-muted-default)",
+                  "iOS": "theme.background.interactive.danger.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -289,7 +306,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-danger-muted-hover)"
+                  "WEB": "var(--eds-background-interactive-danger-muted-hover)",
+                  "iOS": "theme.background.interactive.danger.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -305,7 +323,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-danger-muted-pressed)"
+                  "WEB": "var(--eds-background-interactive-danger-muted-pressed)",
+                  "iOS": "theme.background.interactive.danger.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -323,7 +342,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-background-interactive-disabled)"
+              "WEB": "var(--eds-background-interactive-disabled)",
+              "iOS": "theme.background.interactive.disabled"
             },
             "hiddenFromPublishing": false,
             "scopes": [
@@ -341,7 +361,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-info-emphasis-default)"
+                  "WEB": "var(--eds-background-interactive-info-emphasis-default)",
+                  "iOS": "theme.background.interactive.info.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -357,7 +378,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-info-emphasis-hover)"
+                  "WEB": "var(--eds-background-interactive-info-emphasis-hover)",
+                  "iOS": "theme.background.interactive.info.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -373,7 +395,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-info-emphasis-pressed)"
+                  "WEB": "var(--eds-background-interactive-info-emphasis-pressed)",
+                  "iOS": "theme.background.interactive.info.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -391,7 +414,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-info-muted-default)"
+                  "WEB": "var(--eds-background-interactive-info-muted-default)",
+                  "iOS": "theme.background.interactive.info.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -407,7 +431,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-info-muted-hover)"
+                  "WEB": "var(--eds-background-interactive-info-muted-hover)",
+                  "iOS": "theme.background.interactive.info.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -423,7 +448,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-info-muted-pressed)"
+                  "WEB": "var(--eds-background-interactive-info-muted-pressed)",
+                  "iOS": "theme.background.interactive.info.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -443,7 +469,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-neutral-emphasis-default)"
+                  "WEB": "var(--eds-background-interactive-neutral-emphasis-default)",
+                  "iOS": "theme.background.interactive.neutral.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -459,7 +486,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-neutral-emphasis-hover)"
+                  "WEB": "var(--eds-background-interactive-neutral-emphasis-hover)",
+                  "iOS": "theme.background.interactive.neutral.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -475,7 +503,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-neutral-emphasis-pressed)"
+                  "WEB": "var(--eds-background-interactive-neutral-emphasis-pressed)",
+                  "iOS": "theme.background.interactive.neutral.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -493,7 +522,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-neutral-muted-default)"
+                  "WEB": "var(--eds-background-interactive-neutral-muted-default)",
+                  "iOS": "theme.background.interactive.neutral.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -509,7 +539,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-neutral-muted-hover)"
+                  "WEB": "var(--eds-background-interactive-neutral-muted-hover)",
+                  "iOS": "theme.background.interactive.neutral.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -525,7 +556,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-neutral-muted-pressed)"
+                  "WEB": "var(--eds-background-interactive-neutral-muted-pressed)",
+                  "iOS": "theme.background.interactive.neutral.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -543,7 +575,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-neutral-selected-default)"
+                  "WEB": "var(--eds-background-interactive-neutral-selected-default)",
+                  "iOS": "theme.background.interactive.neutral.selected.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -559,7 +592,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-neutral-selected-hover)"
+                  "WEB": "var(--eds-background-interactive-neutral-selected-hover)",
+                  "iOS": "theme.background.interactive.neutral.selected.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -575,7 +609,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-neutral-selected-pressed)"
+                  "WEB": "var(--eds-background-interactive-neutral-selected-pressed)",
+                  "iOS": "theme.background.interactive.neutral.selected.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -593,7 +628,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-background-interactive-read-only)"
+              "WEB": "var(--eds-background-interactive-read-only)",
+              "iOS": "theme.background.interactive.readOnly"
             },
             "hiddenFromPublishing": false,
             "scopes": [
@@ -611,7 +647,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-success-emphasis-default)"
+                  "WEB": "var(--eds-background-interactive-success-emphasis-default)",
+                  "iOS": "theme.background.interactive.success.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -627,7 +664,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-success-emphasis-hover)"
+                  "WEB": "var(--eds-background-interactive-success-emphasis-hover)",
+                  "iOS": "theme.background.interactive.success.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -643,7 +681,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-success-emphasis-pressed)"
+                  "WEB": "var(--eds-background-interactive-success-emphasis-pressed)",
+                  "iOS": "theme.background.interactive.success.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -661,7 +700,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-success-muted-default)"
+                  "WEB": "var(--eds-background-interactive-success-muted-default)",
+                  "iOS": "theme.background.interactive.success.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -677,7 +717,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-success-muted-hover)"
+                  "WEB": "var(--eds-background-interactive-success-muted-hover)",
+                  "iOS": "theme.background.interactive.success.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -693,7 +734,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-success-muted-pressed)"
+                  "WEB": "var(--eds-background-interactive-success-muted-pressed)",
+                  "iOS": "theme.background.interactive.success.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -713,7 +755,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-warning-emphasis-default)"
+                  "WEB": "var(--eds-background-interactive-warning-emphasis-default)",
+                  "iOS": "theme.background.interactive.warning.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -729,7 +772,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-warning-emphasis-hover)"
+                  "WEB": "var(--eds-background-interactive-warning-emphasis-hover)",
+                  "iOS": "theme.background.interactive.warning.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -745,7 +789,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-warning-emphasis-pressed)"
+                  "WEB": "var(--eds-background-interactive-warning-emphasis-pressed)",
+                  "iOS": "theme.background.interactive.warning.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -763,7 +808,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-warning-muted-default)"
+                  "WEB": "var(--eds-background-interactive-warning-muted-default)",
+                  "iOS": "theme.background.interactive.warning.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -779,7 +825,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-warning-muted-hover)"
+                  "WEB": "var(--eds-background-interactive-warning-muted-hover)",
+                  "iOS": "theme.background.interactive.warning.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -795,7 +842,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-background-interactive-warning-muted-pressed)"
+                  "WEB": "var(--eds-background-interactive-warning-muted-pressed)",
+                  "iOS": "theme.background.interactive.warning.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -814,7 +862,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-background-inverted)"
+            "WEB": "var(--eds-background-inverted)",
+            "iOS": "theme.background.inverted"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -833,7 +882,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-accent-default)"
+                "WEB": "var(--eds-background-non-interactive-accent-default)",
+                "iOS": "theme.background.nonInteractive.accent.default"
               }
             }
           },
@@ -845,7 +895,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-accent-emphasis)"
+                "WEB": "var(--eds-background-non-interactive-accent-emphasis)",
+                "iOS": "theme.background.nonInteractive.accent.emphasis"
               }
             }
           },
@@ -857,7 +908,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-accent-muted)"
+                "WEB": "var(--eds-background-non-interactive-accent-muted)",
+                "iOS": "theme.background.nonInteractive.accent.muted"
               }
             }
           },
@@ -871,7 +923,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-danger-default)"
+                "WEB": "var(--eds-background-non-interactive-danger-default)",
+                "iOS": "theme.background.nonInteractive.danger.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -888,7 +941,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-danger-emphasis)"
+                "WEB": "var(--eds-background-non-interactive-danger-emphasis)",
+                "iOS": "theme.background.nonInteractive.danger.emphasis"
               }
             }
           },
@@ -900,7 +954,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-danger-muted)"
+                "WEB": "var(--eds-background-non-interactive-danger-muted)",
+                "iOS": "theme.background.nonInteractive.danger.muted"
               }
             }
           },
@@ -914,7 +969,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-info-default)"
+                "WEB": "var(--eds-background-non-interactive-info-default)",
+                "iOS": "theme.background.nonInteractive.info.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -931,7 +987,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-info-emphasis)"
+                "WEB": "var(--eds-background-non-interactive-info-emphasis)",
+                "iOS": "theme.background.nonInteractive.info.emphasis"
               }
             }
           },
@@ -943,7 +1000,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-info-muted)"
+                "WEB": "var(--eds-background-non-interactive-info-muted)",
+                "iOS": "theme.background.nonInteractive.info.muted"
               }
             }
           },
@@ -957,7 +1015,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-neutral-default)"
+                "WEB": "var(--eds-background-non-interactive-neutral-default)",
+                "iOS": "theme.background.nonInteractive.neutral.default"
               }
             }
           },
@@ -969,7 +1028,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-neutral-emphasis)"
+                "WEB": "var(--eds-background-non-interactive-neutral-emphasis)",
+                "iOS": "theme.background.nonInteractive.neutral.emphasis"
               }
             }
           },
@@ -981,7 +1041,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-neutral-muted)"
+                "WEB": "var(--eds-background-non-interactive-neutral-muted)",
+                "iOS": "theme.background.nonInteractive.neutral.muted"
               }
             }
           },
@@ -995,7 +1056,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-success-default)"
+                "WEB": "var(--eds-background-non-interactive-success-default)",
+                "iOS": "theme.background.nonInteractive.success.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1012,7 +1074,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-success-emphasis)"
+                "WEB": "var(--eds-background-non-interactive-success-emphasis)",
+                "iOS": "theme.background.nonInteractive.success.emphasis"
               }
             }
           },
@@ -1024,7 +1087,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-success-muted)"
+                "WEB": "var(--eds-background-non-interactive-success-muted)",
+                "iOS": "theme.background.nonInteractive.success.muted"
               }
             }
           },
@@ -1038,7 +1102,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-warning-default)"
+                "WEB": "var(--eds-background-non-interactive-warning-default)",
+                "iOS": "theme.background.nonInteractive.warning.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1055,7 +1120,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-warning-emphasis)"
+                "WEB": "var(--eds-background-non-interactive-warning-emphasis)",
+                "iOS": "theme.background.nonInteractive.warning.emphasis"
               }
             }
           },
@@ -1067,7 +1133,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-background-non-interactive-warning-muted)"
+                "WEB": "var(--eds-background-non-interactive-warning-muted)",
+                "iOS": "theme.background.nonInteractive.warning.muted"
               }
             }
           },
@@ -1080,7 +1147,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-background-surface)"
+            "WEB": "var(--eds-background-surface)",
+            "iOS": "theme.background.surface"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -1102,7 +1170,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-accent-emphasis-default)"
+                  "WEB": "var(--eds-border-interactive-accent-emphasis-default)",
+                  "iOS": "theme.border.interactive.accent.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1117,7 +1186,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-accent-emphasis-hover)"
+                  "WEB": "var(--eds-border-interactive-accent-emphasis-hover)",
+                  "iOS": "theme.border.interactive.accent.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1132,7 +1202,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-accent-emphasis-pressed)"
+                  "WEB": "var(--eds-border-interactive-accent-emphasis-pressed)",
+                  "iOS": "theme.border.interactive.accent.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1149,7 +1220,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-accent-muted-default)"
+                  "WEB": "var(--eds-border-interactive-accent-muted-default)",
+                  "iOS": "theme.border.interactive.accent.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1164,7 +1236,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-accent-muted-hover)"
+                  "WEB": "var(--eds-border-interactive-accent-muted-hover)",
+                  "iOS": "theme.border.interactive.accent.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1179,7 +1252,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-accent-muted-pressed)"
+                  "WEB": "var(--eds-border-interactive-accent-muted-pressed)",
+                  "iOS": "theme.border.interactive.accent.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1198,7 +1272,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-danger-emphasis-default)"
+                  "WEB": "var(--eds-border-interactive-danger-emphasis-default)",
+                  "iOS": "theme.border.interactive.danger.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1213,7 +1288,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-danger-emphasis-hover)"
+                  "WEB": "var(--eds-border-interactive-danger-emphasis-hover)",
+                  "iOS": "theme.border.interactive.danger.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1228,7 +1304,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-danger-emphasis-pressed)"
+                  "WEB": "var(--eds-border-interactive-danger-emphasis-pressed)",
+                  "iOS": "theme.border.interactive.danger.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1245,7 +1322,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-danger-muted-default)"
+                  "WEB": "var(--eds-border-interactive-danger-muted-default)",
+                  "iOS": "theme.border.interactive.danger.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1260,7 +1338,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-danger-muted-hover)"
+                  "WEB": "var(--eds-border-interactive-danger-muted-hover)",
+                  "iOS": "theme.border.interactive.danger.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1275,7 +1354,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-danger-muted-pressed)"
+                  "WEB": "var(--eds-border-interactive-danger-muted-pressed)",
+                  "iOS": "theme.border.interactive.danger.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1292,7 +1372,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-border-interactive-disabled)"
+              "WEB": "var(--eds-border-interactive-disabled)",
+              "iOS": "theme.border.interactive.disabled"
             },
             "hiddenFromPublishing": false,
             "scopes": [
@@ -1307,7 +1388,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-border-interactive-focus)"
+              "WEB": "var(--eds-border-interactive-focus)",
+              "iOS": "theme.border.interactive.focus"
             },
             "hiddenFromPublishing": false,
             "scopes": [
@@ -1316,7 +1398,7 @@
           }
         },
         "$type": "color",
-        "$value": "{info.7}"
+        "$value": "{info.9}"
       },
       "info": {
         "emphasis": {
@@ -1324,7 +1406,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-info-emphasis-default)"
+                  "WEB": "var(--eds-border-interactive-info-emphasis-default)",
+                  "iOS": "theme.border.interactive.info.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1339,7 +1422,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-info-emphasis-hover)"
+                  "WEB": "var(--eds-border-interactive-info-emphasis-hover)",
+                  "iOS": "theme.border.interactive.info.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1354,7 +1438,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-info-emphasis-pressed)"
+                  "WEB": "var(--eds-border-interactive-info-emphasis-pressed)",
+                  "iOS": "theme.border.interactive.info.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1371,7 +1456,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-info-muted-default)"
+                  "WEB": "var(--eds-border-interactive-info-muted-default)",
+                  "iOS": "theme.border.interactive.info.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1386,7 +1472,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-info-muted-hover)"
+                  "WEB": "var(--eds-border-interactive-info-muted-hover)",
+                  "iOS": "theme.border.interactive.info.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1401,7 +1488,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-info-muted-pressed)"
+                  "WEB": "var(--eds-border-interactive-info-muted-pressed)",
+                  "iOS": "theme.border.interactive.info.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1419,7 +1507,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-interactive-link-default)"
+                "WEB": "var(--eds-border-interactive-link-default)",
+                "iOS": "theme.border.interactive.link.default"
               }
             }
           },
@@ -1430,7 +1519,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-interactive-link-hover)"
+                "WEB": "var(--eds-border-interactive-link-hover)",
+                "iOS": "theme.border.interactive.link.hover"
               }
             }
           },
@@ -1441,7 +1531,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-interactive-link-pressed)"
+                "WEB": "var(--eds-border-interactive-link-pressed)",
+                "iOS": "theme.border.interactive.link.pressed"
               }
             }
           },
@@ -1455,7 +1546,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-neutral-emphasis-default)"
+                  "WEB": "var(--eds-border-interactive-neutral-emphasis-default)",
+                  "iOS": "theme.border.interactive.neutral.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1470,7 +1562,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-neutral-emphasis-hover)"
+                  "WEB": "var(--eds-border-interactive-neutral-emphasis-hover)",
+                  "iOS": "theme.border.interactive.neutral.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1485,7 +1578,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-neutral-emphasis-pressed)"
+                  "WEB": "var(--eds-border-interactive-neutral-emphasis-pressed)",
+                  "iOS": "theme.border.interactive.neutral.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1502,7 +1596,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-neutral-muted-default)"
+                  "WEB": "var(--eds-border-interactive-neutral-muted-default)",
+                  "iOS": "theme.border.interactive.neutral.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1517,7 +1612,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-neutral-muted-hover)"
+                  "WEB": "var(--eds-border-interactive-neutral-muted-hover)",
+                  "iOS": "theme.border.interactive.neutral.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1532,7 +1628,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-neutral-muted-pressed)"
+                  "WEB": "var(--eds-border-interactive-neutral-muted-pressed)",
+                  "iOS": "theme.border.interactive.neutral.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1551,7 +1648,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-success-emphasis-default)"
+                  "WEB": "var(--eds-border-interactive-success-emphasis-default)",
+                  "iOS": "theme.border.interactive.success.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1566,7 +1664,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-success-emphasis-hover)"
+                  "WEB": "var(--eds-border-interactive-success-emphasis-hover)",
+                  "iOS": "theme.border.interactive.success.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1581,7 +1680,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-success-emphasis-pressed)"
+                  "WEB": "var(--eds-border-interactive-success-emphasis-pressed)",
+                  "iOS": "theme.border.interactive.success.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1598,7 +1698,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-success-muted-default)"
+                  "WEB": "var(--eds-border-interactive-success-muted-default)",
+                  "iOS": "theme.border.interactive.success.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1613,7 +1714,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-success-muted-hover)"
+                  "WEB": "var(--eds-border-interactive-success-muted-hover)",
+                  "iOS": "theme.border.interactive.success.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1628,7 +1730,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-success-muted-pressed)"
+                  "WEB": "var(--eds-border-interactive-success-muted-pressed)",
+                  "iOS": "theme.border.interactive.success.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1647,7 +1750,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-warning-emphasis-default)"
+                  "WEB": "var(--eds-border-interactive-warning-emphasis-default)",
+                  "iOS": "theme.border.interactive.warning.emphasis.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1662,7 +1766,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-warning-emphasis-hover)"
+                  "WEB": "var(--eds-border-interactive-warning-emphasis-hover)",
+                  "iOS": "theme.border.interactive.warning.emphasis.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1677,7 +1782,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-warning-emphasis-pressed)"
+                  "WEB": "var(--eds-border-interactive-warning-emphasis-pressed)",
+                  "iOS": "theme.border.interactive.warning.emphasis.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1694,7 +1800,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-warning-muted-default)"
+                  "WEB": "var(--eds-border-interactive-warning-muted-default)",
+                  "iOS": "theme.border.interactive.warning.muted.default"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1709,7 +1816,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-warning-muted-hover)"
+                  "WEB": "var(--eds-border-interactive-warning-muted-hover)",
+                  "iOS": "theme.border.interactive.warning.muted.hover"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1724,7 +1832,8 @@
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {
-                  "WEB": "var(--eds-border-interactive-warning-muted-pressed)"
+                  "WEB": "var(--eds-border-interactive-warning-muted-pressed)",
+                  "iOS": "theme.border.interactive.warning.muted.pressed"
                 },
                 "hiddenFromPublishing": false,
                 "scopes": [
@@ -1745,7 +1854,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-accent-default)"
+                "WEB": "var(--eds-border-non-interactive-accent-default)",
+                "iOS": "theme.border.nonInteractive.accent.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1761,7 +1871,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-accent-emphasis)"
+                "WEB": "var(--eds-border-non-interactive-accent-emphasis)",
+                "iOS": "theme.border.nonInteractive.accent.emphasis"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1777,7 +1888,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-accent-muted)"
+                "WEB": "var(--eds-border-non-interactive-accent-muted)",
+                "iOS": "theme.border.nonInteractive.accent.muted"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1795,7 +1907,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-danger-default)"
+                "WEB": "var(--eds-border-non-interactive-danger-default)",
+                "iOS": "theme.border.nonInteractive.danger.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1811,7 +1924,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-danger-emphasis)"
+                "WEB": "var(--eds-border-non-interactive-danger-emphasis)",
+                "iOS": "theme.border.nonInteractive.danger.emphasis"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1827,7 +1941,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-danger-muted)"
+                "WEB": "var(--eds-border-non-interactive-danger-muted)",
+                "iOS": "theme.border.nonInteractive.danger.muted"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1845,7 +1960,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-info-default)"
+                "WEB": "var(--eds-border-non-interactive-info-default)",
+                "iOS": "theme.border.nonInteractive.info.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1861,7 +1977,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-info-emphasis)"
+                "WEB": "var(--eds-border-non-interactive-info-emphasis)",
+                "iOS": "theme.border.nonInteractive.info.emphasis"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1877,7 +1994,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-info-muted)"
+                "WEB": "var(--eds-border-non-interactive-info-muted)",
+                "iOS": "theme.border.nonInteractive.info.muted"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1895,7 +2013,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-neutral-default)"
+                "WEB": "var(--eds-border-non-interactive-neutral-default)",
+                "iOS": "theme.border.nonInteractive.neutral.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1911,7 +2030,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-neutral-emphasis)"
+                "WEB": "var(--eds-border-non-interactive-neutral-emphasis)",
+                "iOS": "theme.border.nonInteractive.neutral.emphasis"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1927,7 +2047,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-neutral-muted)"
+                "WEB": "var(--eds-border-non-interactive-neutral-muted)",
+                "iOS": "theme.border.nonInteractive.neutral.muted"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1945,7 +2066,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-success-default)"
+                "WEB": "var(--eds-border-non-interactive-success-default)",
+                "iOS": "theme.border.nonInteractive.success.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1961,7 +2083,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-success-emphasis)"
+                "WEB": "var(--eds-border-non-interactive-success-emphasis)",
+                "iOS": "theme.border.nonInteractive.success.emphasis"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1977,7 +2100,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-success-muted)"
+                "WEB": "var(--eds-border-non-interactive-success-muted)",
+                "iOS": "theme.border.nonInteractive.success.muted"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -1995,7 +2119,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-warning-default)"
+                "WEB": "var(--eds-border-non-interactive-warning-default)",
+                "iOS": "theme.border.nonInteractive.warning.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -2011,7 +2136,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-warning-emphasis)"
+                "WEB": "var(--eds-border-non-interactive-warning-emphasis)",
+                "iOS": "theme.border.nonInteractive.warning.emphasis"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -2027,7 +2153,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-border-non-interactive-warning-muted)"
+                "WEB": "var(--eds-border-non-interactive-warning-muted)",
+                "iOS": "theme.border.nonInteractive.warning.muted"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -2046,7 +2173,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-corner-radius-none)"
+            "WEB": "var(--eds-corner-radius-none)",
+            "iOS": "theme.cornerRadius.none"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -2061,7 +2189,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-corner-radius-pill)"
+            "WEB": "var(--eds-corner-radius-pill)",
+            "iOS": "theme.cornerRadius.pill"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -2076,7 +2205,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-corner-radius-rounded)"
+            "WEB": "var(--eds-corner-radius-rounded)",
+            "iOS": "theme.cornerRadius.rounded"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -2091,7 +2221,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-corner-radius-rounded-outer)"
+            "WEB": "var(--eds-corner-radius-rounded-outer)",
+            "iOS": "theme.cornerRadius.roundedOuter"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -2110,7 +2241,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-1-1)"
+                "WEB": "var(--eds-data-visualization-cat-1-1)",
+                "iOS": "theme.dataVisualization.cat[1][1]"
               },
               "hiddenFromPublishing": false
             }
@@ -2122,7 +2254,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-1-2)"
+                "WEB": "var(--eds-data-visualization-cat-1-2)",
+                "iOS": "theme.dataVisualization.cat[1][2]"
               },
               "hiddenFromPublishing": false
             }
@@ -2134,7 +2267,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-1-3)"
+                "WEB": "var(--eds-data-visualization-cat-1-3)",
+                "iOS": "theme.dataVisualization.cat[1][3]"
               },
               "hiddenFromPublishing": false
             }
@@ -2146,7 +2280,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-1-4)"
+                "WEB": "var(--eds-data-visualization-cat-1-4)",
+                "iOS": "theme.dataVisualization.cat[1][4]"
               },
               "hiddenFromPublishing": false
             }
@@ -2158,7 +2293,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-1-5)"
+                "WEB": "var(--eds-data-visualization-cat-1-5)",
+                "iOS": "theme.dataVisualization.cat[1][5]"
               },
               "hiddenFromPublishing": false
             }
@@ -2172,7 +2308,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-2-1)"
+                "WEB": "var(--eds-data-visualization-cat-2-1)",
+                "iOS": "theme.dataVisualization.cat[2][1]"
               },
               "hiddenFromPublishing": false
             }
@@ -2184,7 +2321,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-2-2)"
+                "WEB": "var(--eds-data-visualization-cat-2-2)",
+                "iOS": "theme.dataVisualization.cat[2][2]"
               },
               "hiddenFromPublishing": false
             }
@@ -2196,7 +2334,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-2-3)"
+                "WEB": "var(--eds-data-visualization-cat-2-3)",
+                "iOS": "theme.dataVisualization.cat[2][3]"
               },
               "hiddenFromPublishing": false
             }
@@ -2208,7 +2347,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-2-4)"
+                "WEB": "var(--eds-data-visualization-cat-2-4)",
+                "iOS": "theme.dataVisualization.cat[2][4]"
               },
               "hiddenFromPublishing": false
             }
@@ -2220,7 +2360,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-2-5)"
+                "WEB": "var(--eds-data-visualization-cat-2-5)",
+                "iOS": "theme.dataVisualization.cat[2][5]"
               },
               "hiddenFromPublishing": false
             }
@@ -2234,7 +2375,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-3-1)"
+                "WEB": "var(--eds-data-visualization-cat-3-1)",
+                "iOS": "theme.dataVisualization.cat[3][1]"
               },
               "hiddenFromPublishing": false
             }
@@ -2246,7 +2388,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-3-2)"
+                "WEB": "var(--eds-data-visualization-cat-3-2)",
+                "iOS": "theme.dataVisualization.cat[3][2]"
               },
               "hiddenFromPublishing": false
             }
@@ -2258,7 +2401,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-3-3)"
+                "WEB": "var(--eds-data-visualization-cat-3-3)",
+                "iOS": "theme.dataVisualization.cat[3][3]"
               },
               "hiddenFromPublishing": false
             }
@@ -2270,7 +2414,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-3-4)"
+                "WEB": "var(--eds-data-visualization-cat-3-4)",
+                "iOS": "theme.dataVisualization.cat[3][4]"
               },
               "hiddenFromPublishing": false
             }
@@ -2282,7 +2427,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-3-5)"
+                "WEB": "var(--eds-data-visualization-cat-3-5)",
+                "iOS": "theme.dataVisualization.cat[3][5]"
               },
               "hiddenFromPublishing": false
             }
@@ -2296,7 +2442,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-4-1)"
+                "WEB": "var(--eds-data-visualization-cat-4-1)",
+                "iOS": "theme.dataVisualization.cat[4][1]"
               },
               "hiddenFromPublishing": false
             }
@@ -2308,7 +2455,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-4-2)"
+                "WEB": "var(--eds-data-visualization-cat-4-2)",
+                "iOS": "theme.dataVisualization.cat[4][2]"
               },
               "hiddenFromPublishing": false
             }
@@ -2320,7 +2468,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-4-3)"
+                "WEB": "var(--eds-data-visualization-cat-4-3)",
+                "iOS": "theme.dataVisualization.cat[4][3]"
               },
               "hiddenFromPublishing": false
             }
@@ -2332,7 +2481,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-4-4)"
+                "WEB": "var(--eds-data-visualization-cat-4-4)",
+                "iOS": "theme.dataVisualization.cat[4][4]"
               },
               "hiddenFromPublishing": false
             }
@@ -2344,7 +2494,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-4-5)"
+                "WEB": "var(--eds-data-visualization-cat-4-5)",
+                "iOS": "theme.dataVisualization.cat[4][5]"
               },
               "hiddenFromPublishing": false
             }
@@ -2358,7 +2509,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-5-1)"
+                "WEB": "var(--eds-data-visualization-cat-5-1)",
+                "iOS": "theme.dataVisualization.cat[5][1]"
               },
               "hiddenFromPublishing": false
             }
@@ -2370,7 +2522,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-5-2)"
+                "WEB": "var(--eds-data-visualization-cat-5-2)",
+                "iOS": "theme.dataVisualization.cat[5][2]"
               },
               "hiddenFromPublishing": false
             }
@@ -2382,7 +2535,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-5-3)"
+                "WEB": "var(--eds-data-visualization-cat-5-3)",
+                "iOS": "theme.dataVisualization.cat[5][3]"
               },
               "hiddenFromPublishing": false
             }
@@ -2394,7 +2548,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-5-4)"
+                "WEB": "var(--eds-data-visualization-cat-5-4)",
+                "iOS": "theme.dataVisualization.cat[5][4]"
               },
               "hiddenFromPublishing": false
             }
@@ -2406,7 +2561,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-5-5)"
+                "WEB": "var(--eds-data-visualization-cat-5-5)",
+                "iOS": "theme.dataVisualization.cat[5][5]"
               },
               "hiddenFromPublishing": false
             }
@@ -2420,7 +2576,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-6-1)"
+                "WEB": "var(--eds-data-visualization-cat-6-1)",
+                "iOS": "theme.dataVisualization.cat[6][1]"
               },
               "hiddenFromPublishing": false
             }
@@ -2432,7 +2589,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-6-2)"
+                "WEB": "var(--eds-data-visualization-cat-6-2)",
+                "iOS": "theme.dataVisualization.cat[6][2]"
               },
               "hiddenFromPublishing": false
             }
@@ -2444,7 +2602,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-6-3)"
+                "WEB": "var(--eds-data-visualization-cat-6-3)",
+                "iOS": "theme.dataVisualization.cat[6][3]"
               },
               "hiddenFromPublishing": false
             }
@@ -2456,7 +2615,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-6-4)"
+                "WEB": "var(--eds-data-visualization-cat-6-4)",
+                "iOS": "theme.dataVisualization.cat[6][4]"
               },
               "hiddenFromPublishing": false
             }
@@ -2468,7 +2628,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-6-5)"
+                "WEB": "var(--eds-data-visualization-cat-6-5)",
+                "iOS": "theme.dataVisualization.cat[6][5]"
               },
               "hiddenFromPublishing": false
             }
@@ -2482,7 +2643,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-7-1)"
+                "WEB": "var(--eds-data-visualization-cat-7-1)",
+                "iOS": "theme.dataVisualization.cat[7][1]"
               },
               "hiddenFromPublishing": false
             }
@@ -2494,7 +2656,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-7-2)"
+                "WEB": "var(--eds-data-visualization-cat-7-2)",
+                "iOS": "theme.dataVisualization.cat[7][2]"
               },
               "hiddenFromPublishing": false
             }
@@ -2506,7 +2669,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-7-3)"
+                "WEB": "var(--eds-data-visualization-cat-7-3)",
+                "iOS": "theme.dataVisualization.cat[7][3]"
               },
               "hiddenFromPublishing": false
             }
@@ -2518,7 +2682,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-7-4)"
+                "WEB": "var(--eds-data-visualization-cat-7-4)",
+                "iOS": "theme.dataVisualization.cat[7][4]"
               },
               "hiddenFromPublishing": false
             }
@@ -2530,7 +2695,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-7-5)"
+                "WEB": "var(--eds-data-visualization-cat-7-5)",
+                "iOS": "theme.dataVisualization.cat[7][5]"
               },
               "hiddenFromPublishing": false
             }
@@ -2544,7 +2710,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-8-1)"
+                "WEB": "var(--eds-data-visualization-cat-8-1)",
+                "iOS": "theme.dataVisualization.cat[8][1]"
               },
               "hiddenFromPublishing": false
             }
@@ -2556,7 +2723,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-8-2)"
+                "WEB": "var(--eds-data-visualization-cat-8-2)",
+                "iOS": "theme.dataVisualization.cat[8][2]"
               },
               "hiddenFromPublishing": false
             }
@@ -2568,7 +2736,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-8-3)"
+                "WEB": "var(--eds-data-visualization-cat-8-3)",
+                "iOS": "theme.dataVisualization.cat[8][3]"
               },
               "hiddenFromPublishing": false
             }
@@ -2580,7 +2749,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-8-4)"
+                "WEB": "var(--eds-data-visualization-cat-8-4)",
+                "iOS": "theme.dataVisualization.cat[8][4]"
               },
               "hiddenFromPublishing": false
             }
@@ -2592,7 +2762,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-8-5)"
+                "WEB": "var(--eds-data-visualization-cat-8-5)",
+                "iOS": "theme.dataVisualization.cat[8][5]"
               },
               "hiddenFromPublishing": false
             }
@@ -2606,7 +2777,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-9-1)"
+                "WEB": "var(--eds-data-visualization-cat-9-1)",
+                "iOS": "theme.dataVisualization.cat[9][1]"
               },
               "hiddenFromPublishing": false
             }
@@ -2618,7 +2790,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-9-2)"
+                "WEB": "var(--eds-data-visualization-cat-9-2)",
+                "iOS": "theme.dataVisualization.cat[9][2]"
               },
               "hiddenFromPublishing": false
             }
@@ -2630,7 +2803,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-9-3)"
+                "WEB": "var(--eds-data-visualization-cat-9-3)",
+                "iOS": "theme.dataVisualization.cat[9][3]"
               },
               "hiddenFromPublishing": false
             }
@@ -2642,7 +2816,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-9-4)"
+                "WEB": "var(--eds-data-visualization-cat-9-4)",
+                "iOS": "theme.dataVisualization.cat[9][4]"
               },
               "hiddenFromPublishing": false
             }
@@ -2654,7 +2829,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-9-5)"
+                "WEB": "var(--eds-data-visualization-cat-9-5)",
+                "iOS": "theme.dataVisualization.cat[9][5]"
               },
               "hiddenFromPublishing": false
             }
@@ -2668,7 +2844,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-10-1)"
+                "WEB": "var(--eds-data-visualization-cat-10-1)",
+                "iOS": "theme.dataVisualization.cat[10][1]"
               },
               "hiddenFromPublishing": false
             }
@@ -2680,7 +2857,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-10-2)"
+                "WEB": "var(--eds-data-visualization-cat-10-2)",
+                "iOS": "theme.dataVisualization.cat[10][2]"
               },
               "hiddenFromPublishing": false
             }
@@ -2692,7 +2870,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-10-3)"
+                "WEB": "var(--eds-data-visualization-cat-10-3)",
+                "iOS": "theme.dataVisualization.cat[10][3]"
               },
               "hiddenFromPublishing": false
             }
@@ -2704,7 +2883,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-10-4)"
+                "WEB": "var(--eds-data-visualization-cat-10-4)",
+                "iOS": "theme.dataVisualization.cat[10][4]"
               },
               "hiddenFromPublishing": false
             }
@@ -2716,7 +2896,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-data-visualization-cat-10-5)"
+                "WEB": "var(--eds-data-visualization-cat-10-5)",
+                "iOS": "theme.dataVisualization.cat[10][5]"
               },
               "hiddenFromPublishing": false
             }
@@ -2731,7 +2912,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-div-1)"
+              "WEB": "var(--eds-data-visualization-div-1)",
+              "iOS": "theme.dataVisualization.div[1]"
             },
             "hiddenFromPublishing": false
           }
@@ -2743,7 +2925,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-div-2)"
+              "WEB": "var(--eds-data-visualization-div-2)",
+              "iOS": "theme.dataVisualization.div[2]"
             },
             "hiddenFromPublishing": false
           }
@@ -2755,7 +2938,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-div-3)"
+              "WEB": "var(--eds-data-visualization-div-3)",
+              "iOS": "theme.dataVisualization.div[3]"
             },
             "hiddenFromPublishing": false
           }
@@ -2767,7 +2951,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-div-4)"
+              "WEB": "var(--eds-data-visualization-div-4)",
+              "iOS": "theme.dataVisualization.div[4]"
             },
             "hiddenFromPublishing": false
           }
@@ -2779,7 +2964,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-div-5)"
+              "WEB": "var(--eds-data-visualization-div-5)",
+              "iOS": "theme.dataVisualization.div[5]"
             },
             "hiddenFromPublishing": false
           }
@@ -2791,7 +2977,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-div-6)"
+              "WEB": "var(--eds-data-visualization-div-6)",
+              "iOS": "theme.dataVisualization.div[6]"
             },
             "hiddenFromPublishing": false
           }
@@ -2803,7 +2990,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-div-7)"
+              "WEB": "var(--eds-data-visualization-div-7)",
+              "iOS": "theme.dataVisualization.div[7]"
             },
             "hiddenFromPublishing": false
           }
@@ -2815,7 +3003,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-div-8)"
+              "WEB": "var(--eds-data-visualization-div-8)",
+              "iOS": "theme.dataVisualization.div[8]"
             },
             "hiddenFromPublishing": false
           }
@@ -2827,7 +3016,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-div-9)"
+              "WEB": "var(--eds-data-visualization-div-9)",
+              "iOS": "theme.dataVisualization.div[9]"
             },
             "hiddenFromPublishing": false
           }
@@ -2841,7 +3031,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-seq-1)"
+              "WEB": "var(--eds-data-visualization-seq-1)",
+              "iOS": "theme.dataVisualization.seq[1]"
             },
             "hiddenFromPublishing": false
           }
@@ -2853,7 +3044,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-seq-2)"
+              "WEB": "var(--eds-data-visualization-seq-2)",
+              "iOS": "theme.dataVisualization.seq[2]"
             },
             "hiddenFromPublishing": false
           }
@@ -2865,7 +3057,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-seq-3)"
+              "WEB": "var(--eds-data-visualization-seq-3)",
+              "iOS": "theme.dataVisualization.seq[3]"
             },
             "hiddenFromPublishing": false
           }
@@ -2877,7 +3070,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-seq-4)"
+              "WEB": "var(--eds-data-visualization-seq-4)",
+              "iOS": "theme.dataVisualization.seq[4]"
             },
             "hiddenFromPublishing": false
           }
@@ -2889,7 +3083,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-seq-5)"
+              "WEB": "var(--eds-data-visualization-seq-5)",
+              "iOS": "theme.dataVisualization.seq[5]"
             },
             "hiddenFromPublishing": false
           }
@@ -2901,7 +3096,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-seq-6)"
+              "WEB": "var(--eds-data-visualization-seq-6)",
+              "iOS": "theme.dataVisualization.seq[6]"
             },
             "hiddenFromPublishing": false
           }
@@ -2913,7 +3109,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-data-visualization-seq-7)"
+              "WEB": "var(--eds-data-visualization-seq-7)",
+              "iOS": "theme.dataVisualization.seq[7]"
             },
             "hiddenFromPublishing": false
           }
@@ -2921,6 +3118,36 @@
         "$type": "color",
         "$value": "{dataviz.seq.7}"
       }
+    }
+  },
+  "duration": {
+    "medium": {
+      "$description": "Components that expand, collapse or turn an indicator, such as Accordion and Select.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "WEB": "var(--eds-duration-medium)",
+            "iOS": "theme.duration.medium"
+          },
+          "hiddenFromPublishing": false
+        }
+      },
+      "$type": "duration",
+      "$value": "{primitives.duration.200}"
+    },
+    "short": {
+      "$description": "State changes on controls, such as colour on hover and focus.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {
+            "WEB": "var(--eds-duration-short)",
+            "iOS": "theme.duration.short"
+          },
+          "hiddenFromPublishing": false
+        }
+      },
+      "$type": "duration",
+      "$value": "{primitives.duration.150}"
     }
   },
   "elevation": {
@@ -2970,7 +3197,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-font-family-header)"
+            "WEB": "var(--eds-font-family-header)",
+            "iOS": "theme.fontFamily.header"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -2985,7 +3213,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-font-family-mono)"
+            "WEB": "var(--eds-font-family-mono)",
+            "iOS": "theme.fontFamily.mono"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3000,7 +3229,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-font-family-ui)"
+            "WEB": "var(--eds-font-family-ui)",
+            "iOS": "theme.fontFamily.ui"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3017,7 +3247,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-font-weight-bold)"
+            "WEB": "var(--eds-font-weight-bold)",
+            "iOS": "theme.fontWeight.bold"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3032,7 +3263,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-font-weight-medium)"
+            "WEB": "var(--eds-font-weight-medium)",
+            "iOS": "theme.fontWeight.medium"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3047,7 +3279,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-font-weight-normal)"
+            "WEB": "var(--eds-font-weight-normal)",
+            "iOS": "theme.fontWeight.normal"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3066,7 +3299,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-accent-default)"
+                "WEB": "var(--eds-icon-interactive-accent-default)",
+                "iOS": "theme.icon.interactive.accent.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3081,7 +3315,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-accent-hover)"
+                "WEB": "var(--eds-icon-interactive-accent-hover)",
+                "iOS": "theme.icon.interactive.accent.hover"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3096,7 +3331,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-accent-pressed)"
+                "WEB": "var(--eds-icon-interactive-accent-pressed)",
+                "iOS": "theme.icon.interactive.accent.pressed"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3113,7 +3349,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-danger-default)"
+                "WEB": "var(--eds-icon-interactive-danger-default)",
+                "iOS": "theme.icon.interactive.danger.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3128,7 +3365,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-danger-hover)"
+                "WEB": "var(--eds-icon-interactive-danger-hover)",
+                "iOS": "theme.icon.interactive.danger.hover"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3143,7 +3381,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-danger-pressed)"
+                "WEB": "var(--eds-icon-interactive-danger-pressed)",
+                "iOS": "theme.icon.interactive.danger.pressed"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3159,7 +3398,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-interactive-disabled)"
+              "WEB": "var(--eds-icon-interactive-disabled)",
+              "iOS": "theme.icon.interactive.disabled"
             },
             "hiddenFromPublishing": false,
             "scopes": [
@@ -3175,7 +3415,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-info-default)"
+                "WEB": "var(--eds-icon-interactive-info-default)",
+                "iOS": "theme.icon.interactive.info.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3190,7 +3431,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-info-hover)"
+                "WEB": "var(--eds-icon-interactive-info-hover)",
+                "iOS": "theme.icon.interactive.info.hover"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3205,7 +3447,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-info-pressed)"
+                "WEB": "var(--eds-icon-interactive-info-pressed)",
+                "iOS": "theme.icon.interactive.info.pressed"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3222,7 +3465,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-link-default)"
+                "WEB": "var(--eds-icon-interactive-link-default)",
+                "iOS": "theme.icon.interactive.link.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3237,7 +3481,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-link-hover)"
+                "WEB": "var(--eds-icon-interactive-link-hover)",
+                "iOS": "theme.icon.interactive.link.hover"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3252,7 +3497,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-link-pressed)"
+                "WEB": "var(--eds-icon-interactive-link-pressed)",
+                "iOS": "theme.icon.interactive.link.pressed"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3269,7 +3515,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-success-default)"
+                "WEB": "var(--eds-icon-interactive-success-default)",
+                "iOS": "theme.icon.interactive.success.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3284,7 +3531,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-success-hover)"
+                "WEB": "var(--eds-icon-interactive-success-hover)",
+                "iOS": "theme.icon.interactive.success.hover"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3299,7 +3547,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-success-pressed)"
+                "WEB": "var(--eds-icon-interactive-success-pressed)",
+                "iOS": "theme.icon.interactive.success.pressed"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3316,7 +3565,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-warning-default)"
+                "WEB": "var(--eds-icon-interactive-warning-default)",
+                "iOS": "theme.icon.interactive.warning.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3331,7 +3581,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-warning-hover)"
+                "WEB": "var(--eds-icon-interactive-warning-hover)",
+                "iOS": "theme.icon.interactive.warning.hover"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3346,7 +3597,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-icon-interactive-warning-pressed)"
+                "WEB": "var(--eds-icon-interactive-warning-pressed)",
+                "iOS": "theme.icon.interactive.warning.pressed"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3363,7 +3615,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-icon-inverted)"
+            "WEB": "var(--eds-icon-inverted)",
+            "iOS": "theme.icon.inverted"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3379,7 +3632,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-default-accent)"
+              "WEB": "var(--eds-icon-on-default-accent)",
+              "iOS": "theme.icon.onDefault.accent"
             }
           }
         },
@@ -3390,7 +3644,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-default-danger)"
+              "WEB": "var(--eds-icon-on-default-danger)",
+              "iOS": "theme.icon.onDefault.danger"
             }
           }
         },
@@ -3401,7 +3656,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-default-info)"
+              "WEB": "var(--eds-icon-on-default-info)",
+              "iOS": "theme.icon.onDefault.info"
             }
           }
         },
@@ -3412,7 +3668,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-default-neutral)"
+              "WEB": "var(--eds-icon-on-default-neutral)",
+              "iOS": "theme.icon.onDefault.neutral"
             }
           }
         },
@@ -3423,7 +3680,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-default-success)"
+              "WEB": "var(--eds-icon-on-default-success)",
+              "iOS": "theme.icon.onDefault.success"
             }
           }
         },
@@ -3434,7 +3692,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-default-warning)"
+              "WEB": "var(--eds-icon-on-default-warning)",
+              "iOS": "theme.icon.onDefault.warning"
             }
           }
         },
@@ -3447,7 +3706,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-emphasis-accent)"
+              "WEB": "var(--eds-icon-on-emphasis-accent)",
+              "iOS": "theme.icon.onEmphasis.accent"
             }
           }
         },
@@ -3458,7 +3718,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-emphasis-danger)"
+              "WEB": "var(--eds-icon-on-emphasis-danger)",
+              "iOS": "theme.icon.onEmphasis.danger"
             }
           }
         },
@@ -3469,7 +3730,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-emphasis-info)"
+              "WEB": "var(--eds-icon-on-emphasis-info)",
+              "iOS": "theme.icon.onEmphasis.info"
             }
           }
         },
@@ -3480,7 +3742,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-emphasis-neutral)"
+              "WEB": "var(--eds-icon-on-emphasis-neutral)",
+              "iOS": "theme.icon.onEmphasis.neutral"
             }
           }
         },
@@ -3491,7 +3754,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-emphasis-success)"
+              "WEB": "var(--eds-icon-on-emphasis-success)",
+              "iOS": "theme.icon.onEmphasis.success"
             }
           }
         },
@@ -3502,7 +3766,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-emphasis-warning)"
+              "WEB": "var(--eds-icon-on-emphasis-warning)",
+              "iOS": "theme.icon.onEmphasis.warning"
             }
           }
         },
@@ -3515,7 +3780,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-muted-accent)"
+              "WEB": "var(--eds-icon-on-muted-accent)",
+              "iOS": "theme.icon.onMuted.accent"
             }
           }
         },
@@ -3526,7 +3792,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-muted-danger)"
+              "WEB": "var(--eds-icon-on-muted-danger)",
+              "iOS": "theme.icon.onMuted.danger"
             }
           }
         },
@@ -3537,7 +3804,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-muted-info)"
+              "WEB": "var(--eds-icon-on-muted-info)",
+              "iOS": "theme.icon.onMuted.info"
             }
           }
         },
@@ -3548,7 +3816,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-muted-neutral)"
+              "WEB": "var(--eds-icon-on-muted-neutral)",
+              "iOS": "theme.icon.onMuted.neutral"
             }
           }
         },
@@ -3559,7 +3828,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-muted-success)"
+              "WEB": "var(--eds-icon-on-muted-success)",
+              "iOS": "theme.icon.onMuted.success"
             }
           }
         },
@@ -3570,7 +3840,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-icon-on-muted-warning)"
+              "WEB": "var(--eds-icon-on-muted-warning)",
+              "iOS": "theme.icon.onMuted.warning"
             }
           }
         },
@@ -3582,7 +3853,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-icon-primary)"
+            "WEB": "var(--eds-icon-primary)",
+            "iOS": "theme.icon.primary"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3597,7 +3869,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-icon-secondary)"
+            "WEB": "var(--eds-icon-secondary)",
+            "iOS": "theme.icon.secondary"
           },
           "scopes": [
             "SHAPE_FILL"
@@ -3611,7 +3884,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-icon-tertiary)"
+            "WEB": "var(--eds-icon-tertiary)",
+            "iOS": "theme.icon.tertiary"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3628,7 +3902,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-overlay-scrim)"
+            "WEB": "var(--eds-overlay-scrim)",
+            "iOS": "theme.overlay.scrim"
           },
           "scopes": [
             "FRAME_FILL",
@@ -3653,7 +3928,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-2xl)"
+            "WEB": "var(--eds-spacing-2xl)",
+            "iOS": "theme.spacing.twoXl"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3669,7 +3945,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-2xs)"
+            "WEB": "var(--eds-spacing-2xs)",
+            "iOS": "theme.spacing.twoXs"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3685,7 +3962,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-3xl)"
+            "WEB": "var(--eds-spacing-3xl)",
+            "iOS": "theme.spacing.threeXl"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3701,7 +3979,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-3xs)"
+            "WEB": "var(--eds-spacing-3xs)",
+            "iOS": "theme.spacing.threeXs"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3717,7 +3996,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-4xl)"
+            "WEB": "var(--eds-spacing-4xl)",
+            "iOS": "theme.spacing.fourXl"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3733,7 +4013,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-4xs)"
+            "WEB": "var(--eds-spacing-4xs)",
+            "iOS": "theme.spacing.fourXs"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3749,7 +4030,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-5xl)"
+            "WEB": "var(--eds-spacing-5xl)",
+            "iOS": "theme.spacing.fiveXl"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3765,7 +4047,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-6xl)"
+            "WEB": "var(--eds-spacing-6xl)",
+            "iOS": "theme.spacing.sixXl"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3781,7 +4064,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-7xl)"
+            "WEB": "var(--eds-spacing-7xl)",
+            "iOS": "theme.spacing.sevenXl"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3797,7 +4081,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-8xl)"
+            "WEB": "var(--eds-spacing-8xl)",
+            "iOS": "theme.spacing.eightXl"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3813,7 +4098,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-9xl)"
+            "WEB": "var(--eds-spacing-9xl)",
+            "iOS": "theme.spacing.nineXl"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3829,7 +4115,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-lg)"
+            "WEB": "var(--eds-spacing-lg)",
+            "iOS": "theme.spacing.lg"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3845,7 +4132,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-md)"
+            "WEB": "var(--eds-spacing-md)",
+            "iOS": "theme.spacing.md"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3861,7 +4149,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-none)"
+            "WEB": "var(--eds-spacing-none)",
+            "iOS": "theme.spacing.none"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3877,7 +4166,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-sm)"
+            "WEB": "var(--eds-spacing-sm)",
+            "iOS": "theme.spacing.sm"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3893,7 +4183,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-xl)"
+            "WEB": "var(--eds-spacing-xl)",
+            "iOS": "theme.spacing.xl"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3909,7 +4200,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-spacing-xs)"
+            "WEB": "var(--eds-spacing-xs)",
+            "iOS": "theme.spacing.xs"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -3928,7 +4220,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-interactive-disabled)"
+              "WEB": "var(--eds-text-interactive-disabled)",
+              "iOS": "theme.text.interactive.disabled"
             },
             "hiddenFromPublishing": false,
             "scopes": [
@@ -3944,7 +4237,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-text-interactive-link-default)"
+                "WEB": "var(--eds-text-interactive-link-default)",
+                "iOS": "theme.text.interactive.link.default"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3959,7 +4253,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-text-interactive-link-hover)"
+                "WEB": "var(--eds-text-interactive-link-hover)",
+                "iOS": "theme.text.interactive.link.hover"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3974,7 +4269,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-text-interactive-link-pressed)"
+                "WEB": "var(--eds-text-interactive-link-pressed)",
+                "iOS": "theme.text.interactive.link.pressed"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -3991,7 +4287,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-text-inverted)"
+            "WEB": "var(--eds-text-inverted)",
+            "iOS": "theme.text.inverted"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -4007,7 +4304,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-default-accent)"
+              "WEB": "var(--eds-text-on-default-accent)",
+              "iOS": "theme.text.onDefault.accent"
             }
           }
         },
@@ -4018,7 +4316,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-default-danger)"
+              "WEB": "var(--eds-text-on-default-danger)",
+              "iOS": "theme.text.onDefault.danger"
             }
           }
         },
@@ -4029,7 +4328,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-default-info)"
+              "WEB": "var(--eds-text-on-default-info)",
+              "iOS": "theme.text.onDefault.info"
             }
           }
         },
@@ -4040,7 +4340,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-default-neutral)"
+              "WEB": "var(--eds-text-on-default-neutral)",
+              "iOS": "theme.text.onDefault.neutral"
             }
           }
         },
@@ -4051,7 +4352,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-default-success)"
+              "WEB": "var(--eds-text-on-default-success)",
+              "iOS": "theme.text.onDefault.success"
             }
           }
         },
@@ -4062,7 +4364,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-default-warning)"
+              "WEB": "var(--eds-text-on-default-warning)",
+              "iOS": "theme.text.onDefault.warning"
             }
           }
         },
@@ -4075,7 +4378,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-emphasis-accent)"
+              "WEB": "var(--eds-text-on-emphasis-accent)",
+              "iOS": "theme.text.onEmphasis.accent"
             }
           }
         },
@@ -4086,7 +4390,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-emphasis-danger)"
+              "WEB": "var(--eds-text-on-emphasis-danger)",
+              "iOS": "theme.text.onEmphasis.danger"
             }
           }
         },
@@ -4097,7 +4402,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-emphasis-info)"
+              "WEB": "var(--eds-text-on-emphasis-info)",
+              "iOS": "theme.text.onEmphasis.info"
             }
           }
         },
@@ -4108,7 +4414,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-emphasis-neutral)"
+              "WEB": "var(--eds-text-on-emphasis-neutral)",
+              "iOS": "theme.text.onEmphasis.neutral"
             }
           }
         },
@@ -4119,7 +4426,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-emphasis-success)"
+              "WEB": "var(--eds-text-on-emphasis-success)",
+              "iOS": "theme.text.onEmphasis.success"
             }
           }
         },
@@ -4130,7 +4438,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-emphasis-warning)"
+              "WEB": "var(--eds-text-on-emphasis-warning)",
+              "iOS": "theme.text.onEmphasis.warning"
             }
           }
         },
@@ -4144,7 +4453,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-muted-accent)"
+              "WEB": "var(--eds-text-on-muted-accent)",
+              "iOS": "theme.text.onMuted.accent"
             }
           }
         },
@@ -4156,7 +4466,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-muted-danger)"
+              "WEB": "var(--eds-text-on-muted-danger)",
+              "iOS": "theme.text.onMuted.danger"
             }
           }
         },
@@ -4168,7 +4479,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-muted-info)"
+              "WEB": "var(--eds-text-on-muted-info)",
+              "iOS": "theme.text.onMuted.info"
             }
           }
         },
@@ -4180,7 +4492,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-muted-neutral)"
+              "WEB": "var(--eds-text-on-muted-neutral)",
+              "iOS": "theme.text.onMuted.neutral"
             }
           }
         },
@@ -4192,7 +4505,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-muted-success)"
+              "WEB": "var(--eds-text-on-muted-success)",
+              "iOS": "theme.text.onMuted.success"
             }
           }
         },
@@ -4204,7 +4518,8 @@
         "$extensions": {
           "com.figma": {
             "codeSyntax": {
-              "WEB": "var(--eds-text-on-muted-warning)"
+              "WEB": "var(--eds-text-on-muted-warning)",
+              "iOS": "theme.text.onMuted.warning"
             }
           }
         },
@@ -4216,7 +4531,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-text-primary)"
+            "WEB": "var(--eds-text-primary)",
+            "iOS": "theme.text.primary"
           },
           "scopes": [
             "TEXT_FILL"
@@ -4230,7 +4546,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-text-secondary)"
+            "WEB": "var(--eds-text-secondary)",
+            "iOS": "theme.text.secondary"
           },
           "scopes": [
             "TEXT_FILL"
@@ -4244,7 +4561,8 @@
       "$extensions": {
         "com.figma": {
           "codeSyntax": {
-            "WEB": "var(--eds-text-tertiary)"
+            "WEB": "var(--eds-text-tertiary)",
+            "iOS": "theme.text.tertiary"
           },
           "hiddenFromPublishing": false,
           "scopes": [
@@ -4263,7 +4581,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-2xl-font-size)"
+                "WEB": "var(--eds-typography-body-2xl-font-size)",
+                "iOS": "theme.typography.body.twoXl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4278,7 +4597,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-2xl-line-height)"
+                "WEB": "var(--eds-typography-body-2xl-line-height)",
+                "iOS": "theme.typography.body.twoXl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4295,7 +4615,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-3xl-font-size)"
+                "WEB": "var(--eds-typography-body-3xl-font-size)",
+                "iOS": "theme.typography.body.threeXl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4310,7 +4631,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-3xl-line-height)"
+                "WEB": "var(--eds-typography-body-3xl-line-height)",
+                "iOS": "theme.typography.body.threeXl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4327,7 +4649,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-lg-font-size)"
+                "WEB": "var(--eds-typography-body-lg-font-size)",
+                "iOS": "theme.typography.body.lg.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4342,7 +4665,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-lg-line-height)"
+                "WEB": "var(--eds-typography-body-lg-line-height)",
+                "iOS": "theme.typography.body.lg.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4359,7 +4683,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-md-font-size)"
+                "WEB": "var(--eds-typography-body-md-font-size)",
+                "iOS": "theme.typography.body.md.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4374,7 +4699,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-md-line-height)"
+                "WEB": "var(--eds-typography-body-md-line-height)",
+                "iOS": "theme.typography.body.md.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4391,7 +4717,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-sm-font-size)"
+                "WEB": "var(--eds-typography-body-sm-font-size)",
+                "iOS": "theme.typography.body.sm.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4406,7 +4733,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-sm-line-height)"
+                "WEB": "var(--eds-typography-body-sm-line-height)",
+                "iOS": "theme.typography.body.sm.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4423,7 +4751,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-xl-font-size)"
+                "WEB": "var(--eds-typography-body-xl-font-size)",
+                "iOS": "theme.typography.body.xl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4438,7 +4767,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-body-xl-line-height)"
+                "WEB": "var(--eds-typography-body-xl-line-height)",
+                "iOS": "theme.typography.body.xl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4457,7 +4787,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-2xl-font-size)"
+                "WEB": "var(--eds-typography-header-2xl-font-size)",
+                "iOS": "theme.typography.header.twoXl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4472,7 +4803,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-2xl-line-height)"
+                "WEB": "var(--eds-typography-header-2xl-line-height)",
+                "iOS": "theme.typography.header.twoXl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4489,7 +4821,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-3xl-font-size)"
+                "WEB": "var(--eds-typography-header-3xl-font-size)",
+                "iOS": "theme.typography.header.threeXl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4504,7 +4837,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-3xl-line-height)"
+                "WEB": "var(--eds-typography-header-3xl-line-height)",
+                "iOS": "theme.typography.header.threeXl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4521,7 +4855,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-4xl-font-size)"
+                "WEB": "var(--eds-typography-header-4xl-font-size)",
+                "iOS": "theme.typography.header.fourXl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4536,7 +4871,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-4xl-line-height)"
+                "WEB": "var(--eds-typography-header-4xl-line-height)",
+                "iOS": "theme.typography.header.fourXl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4553,7 +4889,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-lg-font-size)"
+                "WEB": "var(--eds-typography-header-lg-font-size)",
+                "iOS": "theme.typography.header.lg.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4568,7 +4905,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-lg-line-height)"
+                "WEB": "var(--eds-typography-header-lg-line-height)",
+                "iOS": "theme.typography.header.lg.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4585,7 +4923,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-md-font-size)"
+                "WEB": "var(--eds-typography-header-md-font-size)",
+                "iOS": "theme.typography.header.md.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4600,7 +4939,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-md-line-height)"
+                "WEB": "var(--eds-typography-header-md-line-height)",
+                "iOS": "theme.typography.header.md.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4617,7 +4957,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-sm-font-size)"
+                "WEB": "var(--eds-typography-header-sm-font-size)",
+                "iOS": "theme.typography.header.sm.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4632,7 +4973,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-sm-line-height)"
+                "WEB": "var(--eds-typography-header-sm-line-height)",
+                "iOS": "theme.typography.header.sm.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4649,7 +4991,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-xl-font-size)"
+                "WEB": "var(--eds-typography-header-xl-font-size)",
+                "iOS": "theme.typography.header.xl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4664,7 +5007,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-xl-line-height)"
+                "WEB": "var(--eds-typography-header-xl-line-height)",
+                "iOS": "theme.typography.header.xl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4681,7 +5025,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-xs-font-size)"
+                "WEB": "var(--eds-typography-header-xs-font-size)",
+                "iOS": "theme.typography.header.xs.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4696,7 +5041,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-header-xs-line-height)"
+                "WEB": "var(--eds-typography-header-xs-line-height)",
+                "iOS": "theme.typography.header.xs.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4715,7 +5061,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-2xl-font-size)"
+                "WEB": "var(--eds-typography-label-2xl-font-size)",
+                "iOS": "theme.typography.label.twoXl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4730,7 +5077,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-2xl-line-height)"
+                "WEB": "var(--eds-typography-label-2xl-line-height)",
+                "iOS": "theme.typography.label.twoXl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4747,7 +5095,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-3xl-font-size)"
+                "WEB": "var(--eds-typography-label-3xl-font-size)",
+                "iOS": "theme.typography.label.threeXl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4762,7 +5111,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-3xl-line-height)"
+                "WEB": "var(--eds-typography-label-3xl-line-height)",
+                "iOS": "theme.typography.label.threeXl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4779,7 +5129,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-4xl-font-size)"
+                "WEB": "var(--eds-typography-label-4xl-font-size)",
+                "iOS": "theme.typography.label.fourXl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4794,7 +5145,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-4xl-line-height)"
+                "WEB": "var(--eds-typography-label-4xl-line-height)",
+                "iOS": "theme.typography.label.fourXl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4811,7 +5163,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-5xl-font-size)"
+                "WEB": "var(--eds-typography-label-5xl-font-size)",
+                "iOS": "theme.typography.label.fiveXl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4826,7 +5179,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-5xl-line-height)"
+                "WEB": "var(--eds-typography-label-5xl-line-height)",
+                "iOS": "theme.typography.label.fiveXl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4843,7 +5197,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-lg-font-size)"
+                "WEB": "var(--eds-typography-label-lg-font-size)",
+                "iOS": "theme.typography.label.lg.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4858,7 +5213,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-lg-line-height)"
+                "WEB": "var(--eds-typography-label-lg-line-height)",
+                "iOS": "theme.typography.label.lg.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4875,7 +5231,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-md-font-size)"
+                "WEB": "var(--eds-typography-label-md-font-size)",
+                "iOS": "theme.typography.label.md.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4890,7 +5247,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-md-line-height)"
+                "WEB": "var(--eds-typography-label-md-line-height)",
+                "iOS": "theme.typography.label.md.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4907,7 +5265,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-sm-font-size)"
+                "WEB": "var(--eds-typography-label-sm-font-size)",
+                "iOS": "theme.typography.label.sm.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4922,7 +5281,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-sm-line-height)"
+                "WEB": "var(--eds-typography-label-sm-line-height)",
+                "iOS": "theme.typography.label.sm.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4939,7 +5299,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-xl-font-size)"
+                "WEB": "var(--eds-typography-label-xl-font-size)",
+                "iOS": "theme.typography.label.xl.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4954,7 +5315,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-xl-line-height)"
+                "WEB": "var(--eds-typography-label-xl-line-height)",
+                "iOS": "theme.typography.label.xl.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4971,7 +5333,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-xs-font-size)"
+                "WEB": "var(--eds-typography-label-xs-font-size)",
+                "iOS": "theme.typography.label.xs.fontSize"
               },
               "hiddenFromPublishing": false,
               "scopes": [
@@ -4986,7 +5349,8 @@
           "$extensions": {
             "com.figma": {
               "codeSyntax": {
-                "WEB": "var(--eds-typography-label-xs-line-height)"
+                "WEB": "var(--eds-typography-label-xs-line-height)",
+                "iOS": "theme.typography.label.xs.lineHeight"
               },
               "hiddenFromPublishing": false,
               "scopes": [

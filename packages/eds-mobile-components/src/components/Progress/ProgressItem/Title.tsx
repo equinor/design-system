@@ -13,7 +13,6 @@ export const Title = ({ title }: TitleProps) => {
         <Typography.Header
             size="xl"
             numberOfLines={1}
-            weight={status !== "success" ? "bolder" : "normal"}
             style={{
                 color:
                     status === "notStarted"

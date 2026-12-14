@@ -5,6 +5,8 @@ description: Migrate a /next component from the legacy 2.x tokens to the beta to
 
 # Migrate a /next Component to the Beta Tokens
 
+This is for web `/next` components only. To migrate an `eds-mobile-components` component, follow [`documentation/agent-instructions/MIGRATING_MOBILE_TO_BETA_TOKENS.md`](../../documentation/agent-instructions/MIGRATING_MOBILE_TO_BETA_TOKENS.md) instead.
+
 > **Canonical reference:** [`documentation/agent-instructions/MIGRATING_TO_BETA_TOKENS.md`](../../documentation/agent-instructions/MIGRATING_TO_BETA_TOKENS.md): preconditions, inventory, Figma per state, the mapping per domain, tone slots, local data attribute renames, missing tokens, verification and the PR.
 
 Migrate the following `/next` component to the beta tokens, following the canonical doc above: ${input:component}

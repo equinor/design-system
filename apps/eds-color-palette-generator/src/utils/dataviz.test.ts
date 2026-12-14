@@ -17,6 +17,7 @@ import {
   TS_DATAVIZ_FORMULA_TEXT,
 } from '@/config/tokensStudio'
 import {
+  CVD_MIN_DELTA_E,
   minPairContrast,
   minPairDeltaE,
   auditCategorical,
@@ -150,6 +151,24 @@ describe('auditCategorical', () => {
     const audit = auditCategorical(colors, cfg)
     expect(audit.passesDeltaE).toBe(false)
     expect(audit.failures.length).toBeGreaterThan(0)
+  })
+
+  test('fails a palette that only tritanopia collapses', () => {
+    // A green and a blue that are apart with normal vision and under
+    // protanopia and deuteranopia, and close under tritanopia
+    const colors = [
+      { name: 'Green', hex: '#2b9667' },
+      { name: 'Blue', hex: '#4284c5' },
+    ]
+    const audit = auditCategorical(colors, DEFAULT_CATEGORICAL)
+    expect(audit.passesDeltaE).toBe(true)
+    expect(
+      audit.cvd.filter((s) => s.minDeltaE < CVD_MIN_DELTA_E).map((s) => s.type),
+    ).toEqual(['tritanopia'])
+    expect(audit.cvdSafe).toBe(false)
+    expect(audit.failures).toEqual([
+      expect.stringMatching(/^tritanopia: colours 1 and 2 collapse/),
+    ])
   })
 })
 
