@@ -112,7 +112,8 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
                 icon
                 round
                 size="small"
-                tone={invalid ? 'neutral' : 'accent'}
+                tone="neutral"
+                className="clear-button"
                 onClick={handleClear}
                 aria-label={clearLabel}
               >
