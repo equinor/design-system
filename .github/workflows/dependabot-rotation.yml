@@ -16,10 +16,15 @@ jobs:
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL_EDS_CORE }}
         run: |
-          NAMES=("Camilla" "Chibuzor" "Frida")
-          SLACK_IDS=("UFE7WAYKF" "U01FJ05SE67" "U063A589TEH")
+          NAMES=("Camilla" "Chibuzor" "Frida" "Silje")
+          SLACK_IDS=("UFE7WAYKF" "U01FJ05SE67" "U063A589TEH" "U0CNEGXJLRX")
           WEEK=$(date +%V)
-          INDEX=$((10#$WEEK % ${#NAMES[@]}))
+          # Count whole weeks from a fixed Monday, not the week of the year,
+          # which jumps from 52 or 53 back to 1 in January and breaks the
+          # order. Week 0 (2026-12-14) is the first name in the list.
+          START=$(date -u -d 2026-12-14 +%s)
+          WEEKS_SINCE_START=$(( ($(date -u +%s) - START) / 604800 ))
+          INDEX=$((WEEKS_SINCE_START % ${#NAMES[@]}))
           NAME=${NAMES[$INDEX]}
           MENTION=${SLACK_IDS[$INDEX]}
 
@@ -27,6 +32,6 @@ jobs:
             -H 'Content-type: application/json' \
             -d @- <<EOF
           {
-            "text": ":robot_face: *<@$MENTION>, you're on Dependabot duty this week!* (week $WEEK)\n\n:broom: Time to sweep through those dependency PRs — most take under 5 min!\n:warning: Any critical or high severity <https://github.com/equinor/design-system/security/dependabot?q=is%3Aopen+sort%3Aseverity|Dependabot alerts>? Tackle those too.\n:mag: Check <https://github.com/equinor/design-system/security/code-scanning?query=is%3Aopen|code scanning> as well — it's usually empty, so it's a quick look.\n\n:point_right: <https://github.com/equinor/design-system/pulls/app%2Fdependabot|Open Dependabot PRs> · <https://github.com/equinor/design-system/blob/main/documentation/how-to/DEPENDABOT_GUIDE.md|Dependabot guide>"
+            "text": ":robot_face: *<@$MENTION>, you're on Dependabot duty this week!* (week $WEEK)\n\n:broom: Time to sweep through those dependency PRs — most take under 5 min!\n:warning: Any critical or high severity <https://github.com/equinor/design-system/security/dependabot?q=is%3Aopen+sort%3Aseverity|Dependabot alerts>? Tackle those too.\n:mag: Check <https://github.com/equinor/design-system/security/code-scanning?query=is%3Aopen|code scanning> as well — it's usually empty, so it's a quick look.\n:shield: Read the <https://console.radix.equinor.com/applications/eds/envs|Radix scan> of prod too, for findings in the container images that Dependabot cannot see.\n\n:point_right: <https://github.com/equinor/design-system/pulls/app%2Fdependabot|Open Dependabot PRs> · <https://github.com/equinor/design-system/blob/main/documentation/how-to/DEPENDABOT_GUIDE.md|Dependabot guide>"
           }
           EOF
