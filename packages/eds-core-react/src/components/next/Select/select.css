@@ -27,9 +27,10 @@
     /* No width token: the design uses 1px for every stroke (#5692) */
     --_stroke-width: 1px;
 
-    /* TODO: replace 150ms with a motion token once one exists. Same duration
-     * as Button and Input for now. */
-    --_transition-duration: 150ms;
+    /* Short for the colour changes between states, medium for the chevron
+     * that turns when the picker opens */
+    --_transition-duration: var(--eds-duration-short);
+    --_indicator-duration: var(--eds-duration-medium);
 
     position: relative;
 
@@ -195,7 +196,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .eds-select {
-      --_transition-duration: 0ms;
+      --_transition-duration: 0s;
+      --_indicator-duration: 0s;
     }
   }
 }
@@ -241,9 +243,9 @@
           mask-position: center;
           mask-size: var(--_icon-size);
 
-          /* Inherits --_transition-duration from .eds-select */
+          /* Inherits the duration slots from .eds-select */
           transition:
-            rotate var(--_transition-duration) ease,
+            rotate var(--_indicator-duration) ease,
             background-color var(--_transition-duration) ease-in-out;
         }
 
