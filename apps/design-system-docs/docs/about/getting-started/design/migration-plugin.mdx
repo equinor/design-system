@@ -178,6 +178,13 @@ back later, open the frame and press **Revert frame**. The plugin puts the legac
 typography and modes back from the note it left on each layer it changed, and leaves a value someone
 has changed since as it is.
 
+A variable you re-alias to the EDS Beta, to fix an
+[Indirect](./migration-plugin-statuses.mdx#the-statuses) value, changes for every layer in the file
+that uses it. The plugin notes that change on one layer only, so **Revert frame** in that layer's
+frame, or **Revert main component** in its main component, puts the variable back, and a Revert
+anywhere else leaves it as it is. The Apply confirmation and the result of the run name that frame
+or main component.
+
 **Export report**, beside the scope, gives a Markdown report and a CSV with the health, what needs a
 check and the gaps in the tokens. The plugin also keeps the latest scan and your choices in the file,
 so the next person who opens it sees where you left off.
