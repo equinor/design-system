@@ -34,6 +34,7 @@ export const componentRegistry: ComponentEntry[] = [
     { name: "Button", route: "button", group: "Actions" },
     { name: "Badge", route: "badge", group: "Data Display" },
     { name: "Divider", route: "divider", group: "Data Display" },
+    { name: "Icon", route: "icon", group: "Data Display" },
     { name: "Typography", route: "typography", group: "Data Display" },
     { name: "Input", route: "input", group: "Data Entry" },
     { name: "Search", route: "search", group: "Data Entry" },
