@@ -46,11 +46,19 @@
  * the only place to diagnose a bad export, so stopping at the first hit
  * would cost a release cycle per collision.
  *
+ * The files and declarations are read with scan-css-export.mjs, which
+ * summarise-token-changes.mjs uses for the name summary in the release
+ * PR body, so the two scripts see the same names.
+ *
  * Usage: node scripts/assert-no-duplicate-names.mjs [--css <dir>] [--legacy <file|none>]
  */
-import { readFile, readdir } from 'node:fs/promises'
-import { join, relative, resolve, sep } from 'node:path'
+import { readFile } from 'node:fs/promises'
 import process from 'node:process'
+import {
+  layerOf,
+  listExportFiles,
+  parseDeclarations,
+} from './scan-css-export.mjs'
 
 const args = parseArgs(process.argv.slice(2))
 const CSS_DIR = args.css ?? 'src/tokens/css'
@@ -59,9 +67,6 @@ const CSS_DIR = args.css ?? 'src/tokens/css'
 // `--eds-*` (verified: zero declarations in either), so a name can
 // collide with the new export through this bundle alone.
 const LEGACY_FILE = args.legacy ?? 'build/css/variables.min.css'
-// The bundle is a concatenation of the other files (ADR-0010), so
-// scanning it too would report every name as its own duplicate
-const BUNDLE_FILE = join(CSS_DIR, 'variables.css')
 
 /**
  * Names declared by both the legacy 2.x bundle and the new export, as
@@ -95,17 +100,14 @@ const KNOWN_LEGACY_OVERLAP = [
   '--eds-typography-header-xs-font-size',
 ]
 
-const files = (
-  await readdir(CSS_DIR, { recursive: true }).catch(() =>
-    fail(
-      `cannot read ${CSS_DIR} — run the export (or pass --css <dir>) before checking`,
-    ),
-  )
+// The scanner leaves out the bundle, variables.css: it is a
+// concatenation of the other files (ADR-0010), so scanning it too would
+// report every name as its own duplicate
+const files = await listExportFiles(CSS_DIR).catch(() =>
+  fail(
+    `cannot read ${CSS_DIR} — run the export (or pass --css <dir>) before checking`,
+  ),
 )
-  .filter((file) => file.endsWith('.css'))
-  .map((file) => join(CSS_DIR, file))
-  .filter((file) => resolve(file) !== resolve(BUNDLE_FILE))
-  .sort()
 
 if (files.length === 0) fail(`no CSS files found under ${CSS_DIR}`)
 
@@ -132,7 +134,7 @@ const byLayer = new Map()
 const seenInScope = new Map()
 
 for (const file of files) {
-  const layer = relative(CSS_DIR, file).split(sep)[0]
+  const layer = layerOf(CSS_DIR, file)
   const declarations = parseDeclarations(await readFile(file, 'utf8'))
 
   for (const { name, value, block, line } of declarations) {
@@ -204,69 +206,6 @@ if (violations.length > 0)
 console.log(
   `assert-no-duplicate-names: checked ${byLayer.size} names across ${files.length} files under ${CSS_DIR} — no collisions`,
 )
-
-/**
- * Lightweight declaration scanner. Tracks the selector stack so nesting
- * (`@layer eds-tokens { :root { … } }`) keeps declarations attributed to
- * the block they are in, and
- * flushes on `}` as well as `;` so the last declaration of a minified
- * block is not dropped — the legacy bundle is minified.
- *
- * Nothing it reads today is layered: the bundle that ships inside
- * `@layer eds-tokens` (#5423) is excluded above, and the legacy file is
- * unlayered. The nesting support is there for the day the export itself
- * emits a layer, so a wrapped file does not silently parse as one block
- * whose selector is `@layer eds-tokens`.
- *
- * Tuned to the generated export: no strings containing braces or
- * semicolons, which a full CSS parser would be needed for.
- */
-function parseDeclarations(css) {
-  const source = stripComments(css)
-  const declarations = []
-  const stack = []
-  let buffer = ''
-  let line = 1
-
-  const flush = () => {
-    const text = buffer.trim()
-    buffer = ''
-    const colon = text.indexOf(':')
-    if (colon < 1) return
-    const name = text.slice(0, colon).trim()
-    if (!name.startsWith('--eds-')) return
-    declarations.push({
-      name,
-      value: text.slice(colon + 1).trim(),
-      block: stack.join(' > '),
-      line,
-    })
-  }
-
-  for (const character of source) {
-    if (character === '\n') line += 1
-    if (character === '{') {
-      stack.push(buffer.trim().replace(/\s+/g, ' '))
-      buffer = ''
-    } else if (character === '}') {
-      flush()
-      stack.pop()
-    } else if (character === ';') {
-      flush()
-    } else {
-      buffer += character
-    }
-  }
-
-  return declarations
-}
-
-/** Blank out comments while keeping newlines, so line numbers hold. */
-function stripComments(css) {
-  return css.replace(/\/\*[\s\S]*?\*\//g, (comment) =>
-    comment.replace(/[^\n]/g, ''),
-  )
-}
 
 function selfReferences(name, value) {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
