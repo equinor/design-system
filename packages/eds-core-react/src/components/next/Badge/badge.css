@@ -52,6 +52,12 @@
     color: var(--_color);
     white-space: nowrap;
 
+    /* In a line of text, an inline-flex box takes its baseline from its
+     * first child, which for a leading icon is the icon's bottom edge.
+     * Centring on the text keeps badges with and without icons level, as
+     * Icon does. */
+    vertical-align: middle;
+
     background-color: var(--_bg-color);
 
     /* The border is an inset outline, so it adds no height, as the inside

@@ -82,6 +82,19 @@ describe('Badge (next)', () => {
         screen.getByTestId('eds-icon'),
       )
     })
+
+    it('hides an icon without a title from screen readers', () => {
+      render(
+        <Badge>
+          <Icon data={check} />
+          Approved
+        </Badge>,
+      )
+      expect(screen.getByTestId('eds-icon')).toHaveAttribute(
+        'aria-hidden',
+        'true',
+      )
+    })
   })
 
   describe('Accessibility', () => {

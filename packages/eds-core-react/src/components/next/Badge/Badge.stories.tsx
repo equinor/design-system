@@ -484,7 +484,7 @@ WithIcons.parameters = {
   docs: {
     description: {
       story:
-        'An icon can go before or after the text. Badge sets the size and colour of the icon, so the `size` prop on `Icon` has no effect inside a badge. The text carries the meaning, so the icon stays decorative.',
+        'An icon can go before or after the text. Badge sets the size and colour of the icon, so the `size` prop on `Icon` has no effect inside a badge. A `color` on `Icon` replaces the badge colour. The text carries the meaning, so the icon stays decorative.',
     },
   },
 }

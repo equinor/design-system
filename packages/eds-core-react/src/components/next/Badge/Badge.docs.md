@@ -21,7 +21,7 @@ Badge labels content with a status, a category or a piece of metadata, so reader
 <Badge tone="success">Approved</Badge>
 ```
 
-Put an `Icon` before or after the text to add an icon. Badge sizes it to fit the text, so leave out the `size` prop.
+Put an `Icon` before or after the text to add an icon. Badge sizes it to fit the text, so leave out the `size` prop. It also takes the badge's colour, unless you give the `Icon` a `color` of its own.
 
 ```tsx
 <Badge tone="success" emphasis="high">
