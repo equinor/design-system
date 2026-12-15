@@ -104,6 +104,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import {
   DENSITY_BASE_WIDE_RE,
+  ELEVATION_WIDE_RE,
   LIGHT_SCHEME_WIDE_RE,
   WIDE_RE,
 } from './semantic-scope.mjs'
@@ -226,6 +227,22 @@ if (!densityBase)
 if (!DENSITY_BASE_WIDE_RE.test(densityBase[1]))
   fail(
     `${densityBase[0]} is not widened to ':root, [data-density="comfortable"]'. Run scripts/widen-semantic-scope.mjs before bundling (or use the generate:css-bundle package script, which chains it)`,
+  )
+
+// And the elevation layer, so the shadow colour parts resolve again on
+// every element with data-color-scheme and a subtree with another
+// scheme gets that scheme's shadow colours (#5567).
+const ELEVATION_FILE = join('elevation', 'default.css')
+const elevation = contents.find(
+  ([file]) => relative(CSS_DIR, file) === ELEVATION_FILE,
+)
+if (!elevation)
+  fail(
+    `no ${ELEVATION_FILE} under ${CSS_DIR}, so the export layout changed. Review #5567 before proceeding`,
+  )
+if (!ELEVATION_WIDE_RE.test(elevation[1]))
+  fail(
+    `${elevation[0]} is not widened to ':root, [data-color-scheme]'. Run scripts/widen-semantic-scope.mjs before bundling (or use the generate:css-bundle package script, which chains it)`,
   )
 
 // And the light colour scheme, so a page with no data-color-scheme

@@ -553,7 +553,8 @@
   --eds-density-typography-label-xs-font-size: var(--eds-primitives-type-scale-inter-300-font-size);
   --eds-density-typography-label-xs-line-height: var(--eds-primitives-lineheight-scale-200-default);
 }
-:root {
+:root,
+[data-color-scheme] {
   --eds-shadow-high-ambient-blur: 16px;
   --eds-shadow-high-ambient-color: var(--eds-elevation-ambient);
   --eds-shadow-high-ambient-spread: 6px;

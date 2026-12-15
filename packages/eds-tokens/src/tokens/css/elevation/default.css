@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-color-scheme] {
   --eds-shadow-high-ambient-blur: 16px;
   --eds-shadow-high-ambient-color: var(--eds-elevation-ambient);
   --eds-shadow-high-ambient-spread: 6px;

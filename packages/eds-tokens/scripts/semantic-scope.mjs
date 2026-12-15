@@ -8,7 +8,8 @@
  * (#5226) and `[data-density]` for the density layer (#5247). The
  * density base (`density/comfortable.css`) is widened to
  * `[data-density="comfortable"]`, so asking for Comfortable inside a
- * Compact or Relaxed subtree gets Comfortable back.
+ * Compact or Relaxed subtree gets Comfortable back. The elevation layer
+ * is widened to `[data-color-scheme]` for its shadow colours (#5567).
  *
  * The *_WIDE constants are the Prettier-canonical form (one selector
  * per line) so the generated files are stable under `prettier --write`
@@ -43,3 +44,12 @@ export const LIGHT_SCHEME_WIDE_RE =
   /^:root,\s*\[data-color-scheme=(["'])light\1\]\s*\{/
 export const LIGHT_SCHEME_NARROW_RE =
   /^\[data-color-scheme=(["'])light\1\]\s*\{/
+
+// The elevation layer (`elevation/default.css`) builds the shadow colour
+// parts from `--eds-elevation-key` and `--eds-elevation-ambient`, which
+// are set per colour scheme, so it is declared again on every
+// `[data-color-scheme]` element (#5567). It refers to no density token,
+// so it does not need `[data-density]`. The export writes it at `:root`,
+// the only selector accepted as input.
+export const ELEVATION_WIDE = ':root,\n[data-color-scheme] {'
+export const ELEVATION_WIDE_RE = /^:root,\s*\[data-color-scheme\]\s*\{/
