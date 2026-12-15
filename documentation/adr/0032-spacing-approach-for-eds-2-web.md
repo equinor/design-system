@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-15
-- **Decision makers:** Edvard Bjørgen (Design Lead), EDS Core Team
+- **Decision makers:** EDS Core Team
 - **Scope:** Web
 
 ## Context
