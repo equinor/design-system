@@ -24,6 +24,8 @@ const DESCRIPTION = [
   'The defaults stop at components. A component styles what it renders, including text you pass into it, such as the content of a dialog, so its type and spacing are the same inside the wrapper as outside it. To use the defaults inside a component, put `eds-elements` on a container inside it. A component placed in the wrapper still gets the space above it, which positions it on the page. Components from the stable library that render plain lists, such as List, are restyled inside the wrapper, so keep them outside it.',
   '',
   "The rules sit in the `eds-elements` layer, below the components, and have no specificity. A component's own styles therefore win over them. A class of your own wins over them when it is in this layer, a later layer or outside any layer, and loses to them whatever its specificity when it is in a layer that comes before `eds-elements`.",
+  '',
+  'The stylesheet also has a class for every step of the three roles, named after the tokens: `eds-typography-header-4xl`, `eds-typography-label-md`, `eds-typography-body-xl` and so on. A class sets the font family, size, line height and weight of the text style of its step, and wins over the element default. Use the element default when the step that goes with the element is the one the design uses, and a class when the design sets the element in another step, such as an `h2` at the size of a page title. The classes set no margin, so an element with a class keeps its flow spacing. A class on a list sets its items as well. Header classes are `medium`, and label and body classes are `normal`: set the weight of the `medium` and `bold` text styles in your own CSS. [Text style classes in code](https://eds.equinor.com/docs/Next/foundation/design-tokens/typography-usage#text-style-classes-in-code) on the documentation site has the guidance.',
 ].join('\n')
 
 const meta: Meta = {
@@ -123,6 +125,36 @@ export const Comfortable: Story = densityStory('comfortable')
 export const Compact: Story = densityStory('compact')
 
 export const Relaxed: Story = densityStory('relaxed')
+
+export const TextStyleClasses: Story = {
+  render: () => (
+    <div className="eds-elements elements-demo">
+      <h1>Field development plan</h1>
+      <p className="eds-typography-body-xl">
+        The plan describes how the field will be developed over the next three
+        years, from the first well to steady production.
+      </p>
+      <h2>Drilling programme</h2>
+      <p>
+        Drilling starts in the second quarter with two production wells from the
+        existing template.
+      </p>
+      <h3>Sources</h3>
+      <ul className="eds-typography-body-sm">
+        <li>Reservoir model, revision 4, from the subsurface team</li>
+        <li>Rig schedule for the north template, agreed with the contractor</li>
+      </ul>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The ingress under the title has the class `eds-typography-body-xl`, one step above the running text, and the list of sources has `eds-typography-body-sm`, which its items take as well. Both keep the space of their element: the ingress sits below the `h1` as a paragraph would, and the items keep the space between list items.',
+      },
+    },
+  },
+}
 
 export const Overrides: Story = {
   render: () => (

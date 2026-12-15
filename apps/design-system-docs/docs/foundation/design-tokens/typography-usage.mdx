@@ -2,7 +2,7 @@
 title: Using typography
 hide_title: true
 sidebar_label: Using typography
-description: Which role and step to use for each case, how to set figures and codes in Commit Mono, how to build hierarchy, which header step each heading level takes, the space between headings and paragraphs, and common mistakes.
+description: Which role and step to use for each case, how to set figures and codes in Commit Mono, how to build hierarchy, which header step each heading level takes, the space between headings and paragraphs, the class for each text style, and common mistakes.
 ---
 
 import { DensitySwitch } from '@site/src/components/tokens/DensitySwitch'
@@ -198,6 +198,10 @@ Both headings below are `h2` elements. The first is at `header.3xl`, the step th
 
 <StoryCanvas of="Typography/HeadingLevelVersusSize" showLink />
 
+With the beta component stylesheet, you can put the class for the step on the element instead,
+`<h2 class="eds-typography-header-4xl">`, as [text style classes in code](#text-style-classes-in-code)
+describes.
+
 ## Flow spacing
 
 Flow spacing is the space between the headings, paragraphs and lists of a page. The space goes
@@ -239,7 +243,8 @@ The defaults stop at components: a component styles what it renders, including t
 it, such as the content of a dialog. Put `eds-elements` on a container inside a component to use the
 defaults there. The flow spacing is set on the direct children of the wrapper only, so a component
 placed in the wrapper gets the space above it and keeps its own layout inside. Your own CSS, such as
-the `.overview-page h2` rule above, overrides the defaults.
+the `.overview-page h2` rule above, overrides the defaults, and so does a
+[text style class](#text-style-classes-in-code).
 
 Some layouts need care inside the wrapper:
 
@@ -257,6 +262,48 @@ Some layouts need care inside the wrapper:
   margins, apart from the space above them, which comes from the flow spacing.
 - **Components**: Divider sets its own margin, so it gets no space above it. Checkboxes, radios or
   switches stacked in the wrapper each get the space between paragraphs above them.
+
+### Text style classes in code
+
+The beta component stylesheet also has a class for every step of `header`, `label` and `body`. A
+class sets the font family, size, line height and weight of the text style from the tokens, and its
+name follows the token names: `eds-typography-{role}-{step}`. The Figma text style a designer picks
+gives the class, so `header/4xl` is `eds-typography-header-4xl`, and `label/md/default` is
+`eds-typography-label-md`.
+
+Rely on the element default when the step that goes with the element is the one the design uses,
+such as an `h2` in `header.3xl` or running text in `body.lg`. Reach for a class when the design sets
+an element in another step, and keep the element that the structure of the page needs. The class
+also sets text that has no element default, such as the app name in `label.xl` or a key figure in
+`label.3xl`. Here the ingress under the page title is set one step above the running text:
+
+```html
+<main class="eds-elements">
+  <h1>Field development plan</h1>
+  <p class="eds-typography-body-xl">
+    The plan describes how the field will be developed.
+  </p>
+  <h2>Drilling programme</h2>
+  <p>Drilling starts in the second quarter.</p>
+</main>
+```
+
+The classes work on any element, inside the `eds-elements` wrapper or outside it:
+
+- **Flow spacing**: a class sets no margin, so inside the wrapper the element keeps the space of its
+  element. An `h2` with `eds-typography-header-4xl` gets the space above an `h2`.
+- **Where to put it**: put the class on the element the text is in, such as the `p` or the `h2`. On
+  a list, put it on the `ul` or `ol`, and the items follow. Inside the wrapper, a class on a `div` or
+  `section` does not reach the headings, paragraphs and lists in it, because they keep their own
+  defaults.
+- **Weight**: a header class sets `medium`, and a label or body class sets `normal`, the weight of
+  the `default` text styles. The `medium` and `bold` text styles have no class of their own, so set
+  the weight in your own CSS together with the class, for example
+  `font-weight: var(--eds-font-weight-medium)` for `label/md/medium`.
+- **Monospace**: the `mono` text styles have no class. Set them as in
+  [figures and codes](#figures-and-codes).
+- **Components**: a component's own styles win over a class, so a class on a component does not
+  change its text. Your own CSS outside any layer wins over the classes.
 
 ## Density
 
