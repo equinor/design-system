@@ -117,7 +117,9 @@ line height of the label step the text sits among:
 ```
 
 A table cell in `label.md` sets its figures in `label.md` as well, so the row keeps one line height.
-The Figma text styles are `mono/md` and `mono/lg`, in `default` and `bold`.
+The Figma text styles are `mono/md` and `mono/lg`, in `default` and `bold`. With the beta component
+stylesheet, the class `eds-typography-mono-md` sets the same four values as the CSS above, as
+[text style classes in code](#text-style-classes-in-code) describes.
 
 ## Building hierarchy
 
@@ -265,15 +267,28 @@ Some layouts need care inside the wrapper:
 
 ### Text style classes in code
 
-The beta component stylesheet also has a class for every step of `header`, `label` and `body`. A
-class sets the font family, size, line height and weight of the text style from the tokens, and its
-name follows the token names: `eds-typography-{role}-{step}`. The Figma text style a designer picks
-gives the class, so `header/4xl` is `eds-typography-header-4xl`, and `label/md/default` is
-`eds-typography-label-md`.
+The beta component stylesheet also has one class for each Figma text style. A class sets the font
+family, size, line height and weight of the text style from the tokens, so the text style a designer
+picks in Figma gives the class a developer writes. The names follow the token names, and the
+`default` text styles have no suffix:
+
+| Figma text style   | Class                            |
+| ------------------ | -------------------------------- |
+| `header/4xl`       | `eds-typography-header-4xl`      |
+| `label/md/default` | `eds-typography-label-md`        |
+| `label/md/medium`  | `eds-typography-label-md-medium` |
+| `label/md/bold`    | `eds-typography-label-md-bold`   |
+| `body/lg/default`  | `eds-typography-body-lg`         |
+| `body/lg/bold`     | `eds-typography-body-lg-bold`    |
+| `mono/md/default`  | `eds-typography-mono-md`         |
+| `mono/md/bold`     | `eds-typography-mono-md-bold`    |
+
+The other steps follow the same pattern: `header` from `xs` to `4xl`, `label` from `xs` to `5xl` in
+three weights, `body` from `sm` to `3xl` in two, and `mono` on `md` and `lg` in two.
 
 Rely on the element default when the step that goes with the element is the one the design uses,
 such as an `h2` in `header.3xl` or running text in `body.lg`. Reach for a class when the design sets
-an element in another step, and keep the element that the structure of the page needs. The class
+an element in another text style, and keep the element that the structure of the page needs. The class
 also sets text that has no element default, such as the app name in `label.xl` or a key figure in
 `label.3xl`. Here the ingress under the page title is set one step above the running text:
 
@@ -296,12 +311,6 @@ The classes work on any element, inside the `eds-elements` wrapper or outside it
   a list, put it on the `ul` or `ol`, and the items follow. Inside the wrapper, a class on a `div` or
   `section` does not reach the headings, paragraphs and lists in it, because they keep their own
   defaults.
-- **Weight**: a header class sets `medium`, and a label or body class sets `normal`, the weight of
-  the `default` text styles. The `medium` and `bold` text styles have no class of their own, so set
-  the weight in your own CSS together with the class, for example
-  `font-weight: var(--eds-font-weight-medium)` for `label/md/medium`.
-- **Monospace**: the `mono` text styles have no class. Set them as in
-  [figures and codes](#figures-and-codes).
 - **Components**: a component's own styles win over a class, so a class on a component does not
   change its text. Your own CSS outside any layer wins over the classes.
 
