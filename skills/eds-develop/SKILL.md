@@ -55,7 +55,7 @@ The full entry has the import line, the props with their types and defaults, sub
 - Follow the examples for composition, such as how a field gets its label.
 - If a component lacks something you need, run `npx --no-install eds show <Component> --section related` before writing your own solution. For example, Checkbox, Radio and Switch have no helper text or error message of their own: wrap them in `Field`, which has `Field.HelperMessage`, and `position` for toggles.
 - **Form errors:** fields show the error state only when you set `invalid`, with the message in `helperMessage`. Read the example with the error state (`npx --no-install eds show <Component> --section examples`) for how to validate the form.
-- **Icons** come from `@equinor/eds-icons`: `import { info_circle } from '@equinor/eds-icons'`, used as `<Icon data={info_circle} />`. Find the names in the icon preview at https://storybook.eds.equinor.com/?path=/docs/icons-preview--docs, where spaces in a name become underscores. If the project's `package.json` doesn't list `@equinor/eds-icons`, ask the user before adding it.
+- **Icons** come from `@equinor/eds-icons`: `import { info_circle } from '@equinor/eds-icons'`, used as `<Icon data={info_circle} />`. Find the names in the icon preview at https://storybook.eds.equinor.com/?path=/docs/icons-preview--docs, where spaces in a name become underscores. If the project's `package.json` doesn't list `@equinor/eds-icons`, add it. It is already installed as part of `@equinor/eds-core-react`, but the app needs it listed to import icons. Mention it in the handover.
 
 ## 4. Style with design tokens
 
