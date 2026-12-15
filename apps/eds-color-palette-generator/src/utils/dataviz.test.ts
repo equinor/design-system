@@ -140,6 +140,21 @@ describe('auditCategorical', () => {
     expect(audit.cvd).toHaveLength(3)
   })
 
+  test.each(
+    (['light', 'dark'] as const).flatMap((mode) =>
+      [5, 6, 7, 8].map((count) => ({ mode, count })),
+    ),
+  )(
+    'the default proposal of $count colours passes in $mode',
+    ({ mode, count }) => {
+      const cfg: CategoricalConfig = { ...DEFAULT_CATEGORICAL, count }
+      const audit = auditCategorical(generateCategoricalPalette(cfg, mode), cfg)
+      expect(audit.failures).toEqual([])
+      expect(audit.passesDeltaE).toBe(true)
+      expect(audit.cvdSafe).toBe(true)
+    },
+  )
+
   test('collects failures when the distinctness floor is unreachable', () => {
     // An impossible ΔE floor forces a failure to be reported (not thrown).
     const cfg: CategoricalConfig = {
