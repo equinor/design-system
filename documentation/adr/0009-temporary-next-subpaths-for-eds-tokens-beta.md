@@ -80,7 +80,7 @@ Let test apps install the stable package and the beta side by side (`npm install
 
 ## Related
 
-- [ADR-0008](./0008-generate-ts-tokens-from-studio-exports.md) — how the TS output under `next/ts/*` is generated
+- [ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md): how the TS output under `next/ts/*` is produced. It supersedes [ADR-0008](./0008-generate-ts-tokens-from-studio-exports.md), which this record linked to at first
 - [`documentation/agent-instructions/TOKENS_STUDIO.md`](../agent-instructions/TOKENS_STUDIO.md) — pipeline documentation
 - `.github/workflows/publish_tokens.yaml` — the beta-only publish-time injection
 - `packages/eds-tokens/src/tokens/README.md` — the generated output this applies to

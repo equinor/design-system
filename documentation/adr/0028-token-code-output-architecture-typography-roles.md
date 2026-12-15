@@ -1,6 +1,6 @@
 # Token code / output architecture for the redefined token system, with header, label and body roles
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0033](0033-token-code-output-architecture-tokens-studio-typescript-export.md)
 - **Date:** 2026-10-08
 - **Decision makers:** Frida Erdal (Tech Lead, carried over from ADR-0014), Edvard Bjørgen (Design Lead) and Alex (Designer) (points 5 and 8, from #5530), EDS Core Team
 - **Scope:** Tokens
