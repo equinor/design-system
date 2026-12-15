@@ -35,7 +35,7 @@
  *    to `--eds-elevation-key` and `--eds-elevation-ambient`, which are
  *    set per colour scheme. Declared only at `:root`, they resolved once
  *    at the root, and a dark subtree inside a light page kept the light
- *    shadow colours (#5567). The layer declares no name that another
+ *    shadow colours. The layer declares no name that another
  *    layer declares, so the wider selector overrides nothing else.
  *
  * Nothing else is widened. The CSS export's `rootSelector` is global
@@ -157,7 +157,7 @@ async function widen(path, { wide, wideRe, from }) {
   const selector = from.find((re) => re.test(css))
   if (!selector)
     fail(
-      `${path} does not start with a selector this script knows, so the export layout changed. Review #5226, #5247, #5795 and #5567 before proceeding`,
+      `${path} does not start with a selector this script knows, so the export layout changed. Review #5226, #5247 and #5795, and the elevation widening in this script, before proceeding`,
     )
   await writeFile(path, css.replace(selector, wide))
   console.log(`widen-semantic-scope: widened ${path}`)

@@ -231,14 +231,14 @@ if (!DENSITY_BASE_WIDE_RE.test(densityBase[1]))
 
 // And the elevation layer, so the shadow colour parts resolve again on
 // every element with data-color-scheme and a subtree with another
-// scheme gets that scheme's shadow colours (#5567).
+// scheme gets that scheme's shadow colours.
 const ELEVATION_FILE = join('elevation', 'default.css')
 const elevation = contents.find(
   ([file]) => relative(CSS_DIR, file) === ELEVATION_FILE,
 )
 if (!elevation)
   fail(
-    `no ${ELEVATION_FILE} under ${CSS_DIR}, so the export layout changed. Review #5567 before proceeding`,
+    `no ${ELEVATION_FILE} under ${CSS_DIR}, so the export layout changed. Review the elevation widening in widen-semantic-scope.mjs before proceeding`,
   )
 if (!ELEVATION_WIDE_RE.test(elevation[1]))
   fail(

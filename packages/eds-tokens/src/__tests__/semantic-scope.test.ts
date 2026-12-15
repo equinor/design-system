@@ -16,7 +16,7 @@ import { describe, it, expect } from 'vitest'
  * - a block that refers to a colour-scheme alias must also match
  *   `[data-color-scheme]` (#5226), and that includes the elevation layer,
  *   whose shadow colour parts refer to `--eds-elevation-key` and
- *   `--eds-elevation-ambient` (#5567)
+ *   `--eds-elevation-ambient`
  * - a block that refers to a density token must also match `[data-density]`,
  *   and the density base must also match `[data-density="comfortable"]`, so
  *   Comfortable can be asked for inside a Compact subtree (#5247)
@@ -191,7 +191,7 @@ describe('subtree scoping in the Tokens Studio CSS bundle', () => {
     })
   })
 
-  describe('shadows in a colour-scheme subtree (#5567)', () => {
+  describe('shadows in a colour-scheme subtree', () => {
     type Probe = { root?: boolean; attributes: Record<string, string> }
 
     const matches = (selector: string, element: Probe) => {
