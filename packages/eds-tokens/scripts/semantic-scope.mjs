@@ -52,4 +52,10 @@ export const LIGHT_SCHEME_NARROW_RE =
 // so it does not need `[data-density]`. The export writes it at `:root`,
 // the only selector accepted as input.
 export const ELEVATION_WIDE = ':root,\n[data-color-scheme] {'
+// The same pattern as PREVIOUS_WIDE_RE on purpose, kept as its own
+// constant because the two mean different things: this is the target
+// selector of the elevation file, and PREVIOUS_WIDE_RE is an old input
+// form of the semantic files. A change to one must not reach the other.
+// The semantic loop reads only `--dir` (`semantic/` by default), so the
+// elevation file is never matched against PREVIOUS_WIDE_RE.
 export const ELEVATION_WIDE_RE = /^:root,\s*\[data-color-scheme\]\s*\{/
