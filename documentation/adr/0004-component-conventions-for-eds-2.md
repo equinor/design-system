@@ -210,7 +210,7 @@ The distribution and migration strategy is documented in the [EDS 2.0 Storybook 
 
 ## Amendments
 
-- 2026-12-15: The examples in decision 2 use the current density and size attributes. Density is `data-density` with `compact`, `comfortable` and `relaxed`, which replaced `data-space-density` with spacious and comfortable ([ADR-0027](./0027-token-variable-architecture-typography-roles.md) point 4). A component size is `data-size`, which replaced `data-selectable-space` ([`MIGRATING_TO_BETA_TOKENS.md`](../agent-instructions/MIGRATING_TO_BETA_TOKENS.md) § 7). The decision to map props to data attributes, and to set the global attributes once on an ancestor, is unchanged.
+- 2026-12-15: The examples in decision 2 use the current density and size attributes. Density is `data-density` with `compact`, `comfortable` and `relaxed`, which replaced `data-space-density` with spacious and comfortable ([ADR-0027](./0027-token-variable-architecture-typography-roles.md) point 4). A component size is `data-size`, which replaced `data-selectable-space` ([`MIGRATING_TO_BETA_TOKENS.md`](../agent-instructions/MIGRATING_TO_BETA_TOKENS.md) § 7). The decision to map props to data attributes, and to set the global attributes once on an ancestor, is unchanged ([#6070](https://github.com/equinor/design-system/pull/6070)).
 
 ## Related
 
