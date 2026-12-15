@@ -8,6 +8,7 @@ TextArea is a complete form field for text over several lines, with a label, a d
 - Can show a live character count, as "n / max" when `maxLength` is set.
 - Combines the label, description, input and helper message in one component, and links them so a screen reader reads them with the field.
 - Shows an indicator such as "(Required)" next to the label, and an info tooltip when you set `labelInfo`.
+- Shows the error state when you set `invalid`, with the message in `helperMessage`. It doesn't react to the browser's own validation, such as `required` or `type="email"`, so check the value in the app, and add `noValidate` to the form so the browser doesn't show its own message instead.
 
 ## Usage
 
