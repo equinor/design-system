@@ -5,7 +5,7 @@ Use this when `eds --version` shows that the EDS packages are missing, or when t
 ## Install the packages
 
 ```sh
-npm install @equinor/eds-core-react@beta @equinor/eds-tokens@beta
+npm install @equinor/eds-core-react@beta @equinor/eds-tokens@beta @equinor/eds-icons
 npm install --save-dev @equinor/eds-cli
 ```
 

@@ -41,24 +41,31 @@ If the project so far uses only Latest components, ask the user before adding Be
 
 ## 3. Look up each component before you use it
 
-Look up all the Beta components you need in one call:
+Start with the props of all the Beta components you need, in one call, then look up each one in full when you use it:
 
 ```sh
-npx --no-install eds show Button TextField Dialog
+npx --no-install eds show Button TextField Dialog --section props
+npx --no-install eds show TextField
 ```
 
-It prints the import line, the props with their types and defaults, sub-components, examples, and guidance on usage and accessibility. Use `--section <name>` to print one part: `props`, `examples`, `features`, `usage`, `accessibility`, `related` or `links`.
+The full entry has the import line, the props with their types and defaults, sub-components, examples, and guidance on usage and accessibility. `--section <name>` prints one part: `props`, `examples`, `features`, `usage`, `accessibility`, `related` or `links`.
 
 - Use only the props `eds show` lists, with the values it lists.
 - Beta and Latest components share names but not props. Latest `Button` takes `variant="contained"`, Beta `Button` takes `variant="primary"`. Check every prop against `eds show`, even when it looks familiar.
 - Follow the examples for composition, such as how a field gets its label.
+- If a component lacks something you need, run `npx --no-install eds show <Component> --section related` before writing your own solution. For example, Checkbox, Radio and Switch have no helper text or error message of their own: wrap them in `Field`, which has `Field.HelperMessage`, and `position` for toggles.
+- **Icons** come from `@equinor/eds-icons`: `import { info_circle } from '@equinor/eds-icons'`, used as `<Icon data={info_circle} />`. Find the names in the icon preview at https://storybook.eds.equinor.com/?path=/docs/icons-preview--docs, where spaces in a name become underscores. If the project's `package.json` doesn't list `@equinor/eds-icons`, ask the user before adding it.
 
 ## 4. Style with design tokens
+
+Add to the project's existing pages and structure, and don't remove or replace existing content without asking.
 
 Style through the component props first. Write your own CSS only for layout and for parts of the page that are not EDS components, and use EDS tokens in it:
 
 - **Find tokens with the CLI.** `npx --no-install eds tokens <words>` lists the semantic tokens whose names contain every word, for example `eds tokens spacing` or `eds tokens text secondary`. Use only names it lists. `--all` also shows internal tokens; never use those, and never use primitive or palette names.
+- **Choose by the docs.** Which spacing goes where (for example between form fields, between fieldsets and between sections), which header size each heading level gets, and which colour goes on which surface are in the EDS docs: https://eds.equinor.com/docs/Next/foundation/design-tokens/spacing-usage, https://eds.equinor.com/docs/Next/foundation/design-tokens/typography-usage and https://eds.equinor.com/docs/Next/foundation/colour/usage.
 - **No hard-coded values.** No hex, `rgb()` or named colours, and no fixed sizes where a spacing, corner radius or typography token exists.
+- **Borders:** static borders, such as around a panel, use `--eds-border-non-interactive-*`. `--eds-border-interactive-*` is for controls.
 - **Text:** `--eds-font-family-ui`, `--eds-font-family-header` or `--eds-font-family-mono`, `--eds-font-weight-normal`, `-medium` or `-bold`, and the size and line height of one role: `--eds-typography-{header,label,body}-{size}-font-size` and `-line-height`. Use `label` for short UI text, `body` for text that wraps and `header` for titles.
 - **Colour scheme and density** are set once on a parent element, usually `<html>`: `data-color-scheme="light"` or `"dark"`, and `data-density="compact"`, `"comfortable"` or `"relaxed"`. Tokens switch value under them, and use light and comfortable when the attributes are not set. Never write CSS per colour scheme or density, and do not use `light-dark()`.
 - **Do not restyle the inside of EDS components** by targeting their class names. If a prop cannot do what is needed, tell the user.
