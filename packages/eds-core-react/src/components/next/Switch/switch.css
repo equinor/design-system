@@ -33,9 +33,8 @@
       (var(--_track-height) - var(--_handle-size)) / 2 - var(--_stroke-width)
     );
 
-    /* TODO: replace 150ms with a motion token once one exists. Same duration
-     * as Button for now. */
-    --_transition-duration: 150ms;
+    /* Colour changes between states */
+    --_transition-duration: var(--eds-duration-short);
 
     cursor: pointer;
 
@@ -235,7 +234,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .eds-switch {
-      --_transition-duration: 0ms;
+      --_transition-duration: 0s;
     }
   }
 }
