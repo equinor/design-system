@@ -16,7 +16,7 @@ dated entry under `## Amendments` when a detail changes but the decision
 holds. A changed decision gets a new record that supersedes the old one in
 full. See [ADR-0001](./0001-use-adr-for-architecture-decisions.md#changing-an-accepted-adr).
 
-Records: 32
+Records: 33
 
 | ADR | Title | Scope | Status | Date | Note |
 | --- | ----- | ----- | ------ | ---- | ---- |
@@ -36,7 +36,7 @@ Records: 32
 | [0014](./0014-token-code-output-architecture.md) | Token code / output architecture for the redefined token system | Tokens | Superseded | 2026-07-15 | superseded by ADR-0028 |
 | [0015](./0015-figma-component-property-naming.md) | Name Figma component properties by one internally consistent convention | Web, Mobile | Accepted | 2026-08-19 |  |
 | [0016](./0016-colour-approach-for-eds-2.md) | Colour approach for EDS 2.0 | Tokens | Approved | 2026-08-27 |  |
-| [0017](./0017-spacing-approach-for-eds-2.md) | Spacing approach for EDS 2.0 | Web | Accepted | 2026-04-23 |  |
+| [0017](./0017-spacing-approach-for-eds-2.md) | Spacing approach for EDS 2.0 | Web | Superseded | 2026-04-23 | superseded by ADR-0032 |
 | [0018](./0018-typography-approach-for-eds-2.md) | Typography approach for EDS 2.0 | Web | Superseded | 2026-04-23 | superseded by ADR-0029 |
 | [0019](./0019-adopt-only-the-component-library-from-mad.md) | Adopt only the component library from the MAD monorepo | Mobile | Accepted | 2025-06 | recorded retrospectively 2026-09-11 |
 | [0020](./0020-mobile-component-scope-exclusions-and-renames.md) | Mobile component scope: exclusions and renames relative to EDS web | Mobile | Accepted | 2026-04 | recorded retrospectively 2026-09-23 |
@@ -51,6 +51,7 @@ Records: 32
 | [0029](./0029-typography-approach-for-eds-2-web.md) | Typography approach for EDS 2.0 web, with weights that do not vary by size | Web | Accepted | 2026-10-08 |  |
 | [0030](./0030-cli-first-for-ai-agents.md) | Expose EDS to AI agents through a CLI first | Web, Mobile | Accepted | 2026-10-21 |  |
 | [0031](./0031-rem-for-spacing-and-font-sizes-in-token-css.md) | Use rem for spacing and font sizes in the token CSS bundle | Tokens | Accepted | 2026-11-12 |  |
+| [0032](./0032-spacing-approach-for-eds-2-web.md) | Spacing approach for EDS 2.0 web with padding measured from the line box | Web | Accepted | 2026-12-15 |  |
 | [0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md) | Token code output architecture with the TypeScript tokens from the Tokens Studio export | Tokens | Accepted | 2026-12-15 |  |
 
 ## Statuses outside the template

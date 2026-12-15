@@ -523,10 +523,10 @@ Non-obvious patterns in the `/next` components are documented in `documentation/
 - `0002-use-vanilla-css-with-design-tokens-for-eds-2.md` — why vanilla CSS over CSS-in-JS
 - `0004-component-conventions-for-eds-2.md` — data attributes vs props, color scheme, density
 - `0005-use-aschild-slot-for-polymorphism.md` — `asChild` + `Slot` for polymorphic components
-- `0017-spacing-approach-for-eds-2.md` — spacing tokens, density modes, 4px baseline
 - `0027-token-variable-architecture-typography-roles.md`: the redefined token structure, the `header`, `label` and `body` roles, the spacing scale
-- `0033-token-code-output-architecture-tokens-studio-typescript-export.md`: token output, the `@layer eds-tokens` wrap, the publish boundary that keeps primitives and density names out of component CSS, and the TypeScript files from the Tokens Studio export
 - `0029-typography-approach-for-eds-2-web.md` — typography roles and weights on the web, `<strong>` and `<b>` resolve to bold, no `text-box` trim
+- `0032-spacing-approach-for-eds-2-web.md`: spacing on the web, one semantic scale, density on an ancestor, padding measured from the line box, flow spacing above elements in `elements.css`
+- `0033-token-code-output-architecture-tokens-studio-typescript-export.md`: token output, the `@layer eds-tokens` wrap, the publish boundary that keeps primitives and density names out of component CSS, and the TypeScript files from the Tokens Studio export
 
 Those are the ones that come up most while building `/next` components. For the full set, see [`documentation/adr/README.md`](./documentation/adr/README.md), a generated index of every ADR with its scope, status and date. It is regenerated on `pnpm run build` (or run `pnpm run generate:adr-index` ad-hoc), and it fails on duplicate ADR numbers, so take the next free number when adding one. Don't edit the index by hand.
 
