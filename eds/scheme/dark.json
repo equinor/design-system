@@ -1185,14 +1185,14 @@
   },
   "elevation": {
     "ambient": {
-      "$value": "rgba(0, 0, 0, 0.12)",
+      "$value": "rgba(1, 16, 18, 0.36)",
       "$type": "color",
-      "$description": "Ambient (diffuse) shadow colour for the dark scheme. Carried over identical to light from the old Figma file — likely needs revisiting, black at 12% is near-invisible on a dark canvas."
+      "$description": "Ambient (diffuse) shadow colour for the dark scheme. Starting point to be tuned by design: the same moss green as the key shadow, rgb(1, 16, 18), at 36% opacity, which keeps the light scheme's ratio between ambient and key (0.12 to 0.2)."
     },
     "key": {
-      "$value": "rgba(0, 0, 0, 0.2)",
+      "$value": "rgba(1, 16, 18, 0.6)",
       "$type": "color",
-      "$description": "Key (direct) shadow colour for the dark scheme. Carried over identical to light from the old Figma file — likely needs revisiting, black at 20% is near-invisible on a dark canvas."
+      "$description": "Key (direct) shadow colour for the dark scheme. Starting point to be tuned by design: the moss green hue (204.55) at OKLCH lightness 0.16 with the most chroma sRGB allows, rgb(1, 16, 18), at 60% opacity. Black at 20%, the light value, is near-invisible on the dark canvas."
     }
   },
   "info": {
