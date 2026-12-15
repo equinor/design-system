@@ -40,6 +40,12 @@
    eds-elements layer below the components. It reads the token names from
    @equinor/eds-tokens/next/css/variables.css, so it needs that bundle. */
 @import './Foundation/elements.css';
+
+/* One class for each typography step, such as .eds-typography-header-xl,
+   in the same layer. A class wins over the element defaults by its
+   specificity, so it can go on any element, inside the wrapper or
+   outside it. */
+@import './Foundation/text-styles.css';
 @import './Icon/icon.css';
 @import './Button/button.css';
 @import './Field/field.css';

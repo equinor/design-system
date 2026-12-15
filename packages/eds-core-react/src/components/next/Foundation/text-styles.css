@@ -1,0 +1,211 @@
+/*
+ * One class for each step of the header, label and body roles, which sets
+ * the text style of that step on any element.
+ *
+ * The element defaults in elements.css give each heading level and the
+ * running text a step. Use a class when the design needs another step on
+ * an element, such as an h2 set at header.4xl on an overview page, or a
+ * paragraph in body.xl under the page title.
+ *
+ * The class names follow the token names: `.eds-typography-header-xl` sets
+ * the four values of the Figma text style `header/xl` from
+ * --eds-font-family-header, --eds-typography-header-xl-font-size,
+ * --eds-typography-header-xl-line-height and --eds-font-weight-medium.
+ * There is one class for each step of `header` (xs to 4xl), `label`
+ * (xs to 5xl) and `body` (sm to 3xl).
+ *
+ * Weight: a header is medium at every step. A label or body class sets
+ * normal, the weight of the `default` text styles in Figma, such as
+ * `label/md/default`. The `medium` and `bold` text styles of label and body
+ * have no class of their own: set --eds-font-weight-medium or
+ * --eds-font-weight-bold in your own CSS together with the class.
+ *
+ * The classes work on any element, inside an .eds-elements wrapper or
+ * outside it. They set no margin: inside the wrapper, the element keeps the
+ * flow spacing from elements.css, because the scope there does not stop at
+ * a class that starts with `eds-typography-`. Put the class on the element
+ * the text is in, such as the p or the h2, or on a list, whose items take
+ * the type from it. Inside the wrapper, a heading, paragraph or list in a
+ * div or section with a class keeps its own element default.
+ *
+ * Layer and specificity: the classes sit in `@layer eds-elements` with the
+ * specificity of one class (0,1,0), and the element defaults in the same
+ * layer have none, so a class wins over them whichever file loads first. A
+ * component's own CSS sits in the later `eds-components` layer and wins
+ * over a class put on the component, and CSS outside any layer wins over
+ * both.
+ *
+ * The values come from the token bundle,
+ * @equinor/eds-tokens/next/css/variables.css, which has to be loaded with
+ * this stylesheet. Density follows `data-density` on an ancestor, as for
+ * every token.
+ */
+
+@layer eds-elements {
+  /* ===== header: Equinor, medium at every step ===== */
+
+  .eds-typography-header-xs {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-xs-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-xs-line-height);
+  }
+
+  .eds-typography-header-sm {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-sm-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-sm-line-height);
+  }
+
+  .eds-typography-header-md {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-md-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-md-line-height);
+  }
+
+  .eds-typography-header-lg {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-lg-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-lg-line-height);
+  }
+
+  .eds-typography-header-xl {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-xl-line-height);
+  }
+
+  .eds-typography-header-2xl {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-2xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-2xl-line-height);
+  }
+
+  .eds-typography-header-3xl {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-3xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-3xl-line-height);
+  }
+
+  .eds-typography-header-4xl {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-4xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-4xl-line-height);
+  }
+
+  /* ===== label: Inter, normal weight ===== */
+
+  .eds-typography-label-xs {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-xs-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-xs-line-height);
+  }
+
+  .eds-typography-label-sm {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-sm-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-sm-line-height);
+  }
+
+  .eds-typography-label-md {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-md-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-md-line-height);
+  }
+
+  .eds-typography-label-lg {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-lg-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-lg-line-height);
+  }
+
+  .eds-typography-label-xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-xl-line-height);
+  }
+
+  .eds-typography-label-2xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-2xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-2xl-line-height);
+  }
+
+  .eds-typography-label-3xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-3xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-3xl-line-height);
+  }
+
+  .eds-typography-label-4xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-4xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-4xl-line-height);
+  }
+
+  .eds-typography-label-5xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-5xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-5xl-line-height);
+  }
+
+  /* ===== body: Inter, normal weight ===== */
+
+  .eds-typography-body-sm {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-sm-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-sm-line-height);
+  }
+
+  .eds-typography-body-md {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-md-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-md-line-height);
+  }
+
+  .eds-typography-body-lg {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-lg-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-lg-line-height);
+  }
+
+  .eds-typography-body-xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-xl-line-height);
+  }
+
+  .eds-typography-body-2xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-2xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-2xl-line-height);
+  }
+
+  .eds-typography-body-3xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-3xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-3xl-line-height);
+  }
+}
