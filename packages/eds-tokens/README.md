@@ -198,22 +198,6 @@ The new token system uses CSS custom properties that automatically adapt to ligh
 
 ### Dark mode
 
-Dual-mode color tokens are emitted as explicit scope rules in the published `variables.min.css`:
-
-```css
-:root              { --eds-color-bg-floating: #fff; }
-[data-color-scheme="light"] { --eds-color-bg-floating: #fff; }
-[data-color-scheme="dark"]  { --eds-color-bg-floating: #202223; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-color-scheme="light"]) {
-    --eds-color-bg-floating: #202223;
-  }
-}
-```
-
-The published CSS does **not** use the `light-dark()` CSS function, although the source CSS does. Some build tools (Vite 8 with Rolldown and lightningcss, esbuild with legacy targets, postcss with certain presets) convert `light-dark()` into older syntax for browsers that lack it, and the converted CSS does not always behave like the original. The published file therefore writes the light and the dark value as separate rules, as shown above, so your build tool has nothing to convert.
-
 Set `data-color-scheme` once, on the `<html>` element:
 
 ```html
@@ -223,6 +207,8 @@ Set `data-color-scheme` once, on the `<html>` element:
 `dark` gives the dark values and `light` gives the light values, whatever the OS preference is. Without the attribute, the bundle follows the OS preference.
 
 The attribute has to be on `<html>` itself. A wrapper element, or a root `<div>` around the application, is not supported. Many names, such as `--eds-color-text-neutral-strong` and `--eds-color-bg-neutral-surface`, are aliases declared only on `:root` and `[data-color-scheme="light"]`, so inside a `<div data-color-scheme="dark">` they keep the light values from `:root` while the colours around them turn dark. The result can be dark text on a dark background.
+
+[ADR-0013](../../documentation/adr/0013-attribute-scoped-custom-properties-not-light-dark.md) explains why the published CSS writes the light and the dark values as separate rules and does not use the `light-dark()` function.
 
 ### Using CSS Variables in CSS
 
