@@ -67,7 +67,7 @@ jobs:
       - name: Install dependencies (cache-miss fallback)
         if: steps.setup-cache.outputs.cache-hit != 'true'
         run: pnpm install --force
-      # The name summary in the PR body (#5656) compares the pulled CSS
+      # The name summary in the PR body compares the pulled CSS
       # export with the one on main, so keep a copy of main's before the
       # next step clears the folder and the pull overwrites it. It is read
       # from git, at the commit this run checked out (GITHUB_SHA, the head
@@ -208,8 +208,8 @@ jobs:
       # too. A folded scalar (`>`) does not solve it either, since it
       # collapses the blank line between two paragraphs to the single
       # newline that GitHub shows as a break rather than a paragraph.
-      # After them comes the part that changes with every release
-      # (#5656): the --eds-* names added and removed per layer directory,
+      # After them comes the part that changes with every release:
+      # the --eds-* names added and removed per layer directory,
       # and the number of names with a new value, compared with the copy
       # of main kept before the pull. Removed names come first, in a
       # caution alert, because a removed name breaks every consumer that

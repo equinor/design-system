@@ -8,11 +8,11 @@ import { describe, it, expect, afterAll } from 'vitest'
 /**
  * Covers `scripts/summarise-token-changes.mjs`, which writes the list of
  * added and removed `--eds-*` names, and the number of names with a new
- * value, into the body of the Tokens Studio release PR (#5656).
+ * value, into the body of the Tokens Studio release PR.
  *
  * The release PR gets no CI runs, so the summary is what a reviewer has
  * to go on: a removed name breaks every consumer that reads it, as the
- * `typography.ui.*` renames in #5555 did on the docs site. These cases pin
+ * `typography.ui.*` renames in an earlier release did on the docs site. These cases pin
  * the three parts of the summary, and the one-line body for a release
  * that changes no name.
  */
@@ -163,7 +163,7 @@ describe('summarise-token-changes', () => {
   })
 
   describe('a rename', () => {
-    // The #5555 shape: rename detection is out of scope, so a rename is
+    // The shape of the typography.ui.* renames: rename detection is out of scope, so a rename is
     // one removal and one addition
     const head = baseFixture()
     head['font/default.css'] = `:root {

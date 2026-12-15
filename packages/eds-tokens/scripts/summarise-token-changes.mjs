@@ -1,13 +1,13 @@
 /**
  * Summarise which `--eds-*` names a Tokens Studio release adds, removes
- * or gives a new value, for the body of the release PR (#5656).
+ * or gives a new value, for the body of the release PR.
  *
  * The release PR is about a thousand lines of generated CSS, DTCG and
  * TypeScript, and it gets no CI runs of its own. A reviewer cannot read
  * from that diff which names changed, and a removed name breaks every
- * consumer that reads it: #5555 renamed `typography.ui.*` to
- * `typography.label.*` and removed `font-weight.lighter`, and the docs
- * site was left reading names that no longer resolve (#5633).
+ * consumer that reads it. A release that renamed `typography.ui.*` to
+ * `typography.label.*` and removed `font-weight.lighter` left the docs
+ * site reading names that no longer resolved.
  *
  * The script compares two copies of the CSS export: `--base`, the token
  * CSS on main, which the workflow takes from git before the pull

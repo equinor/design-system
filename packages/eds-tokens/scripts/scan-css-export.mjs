@@ -2,8 +2,8 @@
  * The scanner that reads the `--eds-*` declarations out of the Tokens
  * Studio CSS export under `src/tokens/css/`, shared by
  * assert-no-duplicate-names.mjs (the collision check, #5407) and
- * summarise-token-changes.mjs (the name summary in the release PR body,
- * #5656). Both scripts have to agree on which files belong to the
+ * summarise-token-changes.mjs (the name summary in the release PR
+ * body). Both scripts have to agree on which files belong to the
  * export, which layer directory a declaration is in and what counts as
  * a declaration, so they read the export through this one module
  * instead of a parser each.
