@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 /**
  * Guards `scripts/build-ts-modules.mjs`, which publishes the platform's
  * TypeScript export as one complete tree per colour scheme and density
- * (ADR-0028 point 4), after checking every variant against the DTCG
+ * (ADR-0033 point 4), after checking every variant against the DTCG
  * export, which lists every token with its `$type`.
  *
  * The fixture is a small stand-in for the real exports.
