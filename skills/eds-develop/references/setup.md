@@ -46,13 +46,15 @@ Add the EDS font stylesheet to the HTML `<head>`. It loads both Equinor and Inte
 
 ## Colour scheme and density
 
-The tokens default to the light colour scheme and comfortable density. To change them, set attributes on `<html>` or on a parent of the part you want to change:
+Set the colour scheme on `<html>`, also when the app is light. Density is comfortable unless you set `data-density`:
 
 ```html
-<html data-color-scheme="dark" data-density="compact"></html>
+<html data-color-scheme="light" data-density="comfortable"></html>
 ```
 
-The tokens do not follow the operating system's dark mode on their own. If the app should, set `data-color-scheme` from `window.matchMedia('(prefers-color-scheme: dark)')`, or from a user setting.
+Without `data-color-scheme`, the new tokens are light, but the older tokens that some Beta components still use follow the operating system's dark mode. On a machine in dark mode, fields then turn dark while the page stays light.
+
+To change the scheme or density for part of the page, set the same attributes on a parent of that part. The new tokens do not follow the operating system's dark mode on their own. If the app should, set `data-color-scheme` from `window.matchMedia('(prefers-color-scheme: dark)')`, or from a user setting.
 
 ## Tell other agents about EDS
 
