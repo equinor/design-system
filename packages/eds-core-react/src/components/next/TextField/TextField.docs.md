@@ -7,7 +7,7 @@ TextField is a complete form field for one line of text, with a label, a descrip
 - Combines the label, description, input and helper message in one component, and links them so a screen reader reads them with the field.
 - Shows an indicator such as "(Required)" next to the label, and an info tooltip when you set `labelInfo`.
 - Takes text or adornments such as icons at the start and end of the input.
-- Shows the error state when you set `invalid`, with the message in `helperMessage`. It doesn't react to the browser's own validation, such as `required` or `type="email"`, so check the value in the app, and add `noValidate` to the form so the browser doesn't show its own message instead. You can still use `required`, `type` and `pattern` as the rules, and read the result through the browser's validity API, such as `input.validity` or `form.checkValidity()`.
+- Shows the error state only when you set `invalid`, not from the browser's own validation. The example with the error state shows how to validate a form.
 - Announces the helper message as an alert while the field is invalid.
 
 ## Usage
