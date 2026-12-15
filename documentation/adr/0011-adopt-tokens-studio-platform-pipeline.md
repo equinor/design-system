@@ -100,7 +100,7 @@ Every Tokens Studio release must produce a green `tokens_studio_release.yaml` ru
 
 ## Amendments
 
-- 2026-12-15: Decision point 3 names `studio pull`, which replaced `studio tokens pull` and the two `studio exports run` steps when `.studio.json` moved to the v2 layout ([#5929](https://github.com/equinor/design-system/pull/5929)), and the platform's TypeScript export, which replaced the local converter from ADR-0008 ([#5930](https://github.com/equinor/design-system/pull/5930)). The saved exports are still referenced by ID, now in `.studio.json`. Related points to ADR-0033, which supersedes ADR-0008.
+- 2026-12-15: Decision point 3 names `studio pull`, which replaced `studio tokens pull` and the two `studio exports run` steps when `.studio.json` moved to the v2 layout ([#5929](https://github.com/equinor/design-system/pull/5929)), and the platform's TypeScript export, which replaced the local converter from ADR-0008 ([#5930](https://github.com/equinor/design-system/pull/5930)). The saved exports are still referenced by ID, now in `.studio.json`. Related points to ADR-0033, which supersedes ADR-0008. ([#6067](https://github.com/equinor/design-system/pull/6067))
 
 ## Related
 
