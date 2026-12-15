@@ -194,8 +194,6 @@ for the lifecycle.
 > just keep direct variable references organised so the rename in the next
 > major is easy to absorb.
 
-The new token system uses CSS custom properties that automatically adapt to light and dark color schemes via explicit `[data-color-scheme]` scope rules with a `prefers-color-scheme` media-query fallback. These tokens are directly synced from Figma variables.
-
 ### Dark mode
 
 Set `data-color-scheme` once, on the `<html>` element:
