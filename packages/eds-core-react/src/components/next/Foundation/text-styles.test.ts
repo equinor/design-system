@@ -17,22 +17,78 @@ const tokenBundle = read(
 )
 const indexCss = read('../index.css')
 
-const ROLES = {
-  header: { family: 'header', weight: 'medium' },
-  label: { family: 'ui', weight: 'normal' },
-  body: { family: 'ui', weight: 'normal' },
-} as const
+type Role = 'header' | 'label' | 'body'
 
-type Role = keyof typeof ROLES
+/** Every step that has a font size token in the beta bundle, by role */
+const stepsInBundle = (role: Role) =>
+  [
+    ...tokenBundle.matchAll(
+      new RegExp(`--eds-typography-${role}-([a-z0-9]+)-font-size:`, 'g'),
+    ),
+  ]
+    .map(([, step]) => step)
+    .filter((step, index, all) => all.indexOf(step) === index)
 
-/** Every role and step that has a font size token in the beta bundle */
-const stepsInBundle = [
-  ...tokenBundle.matchAll(
-    /--eds-typography-(header|label|body)-([a-z0-9]+)-font-size:/g,
+type TextStyle = {
+  /** The class, without the dot */
+  name: string
+  family: 'header' | 'ui' | 'mono'
+  /** The role whose size and line height tokens the text style binds */
+  sizeRole: Role
+  step: string
+  weight: 'normal' | 'medium' | 'bold'
+}
+
+const textStyle = (
+  name: string,
+  family: TextStyle['family'],
+  sizeRole: Role,
+  step: string,
+  weight: TextStyle['weight'],
+): TextStyle => ({ name, family, sizeRole, step, weight })
+
+/**
+ * The Figma text styles (ADR-0027 point 8): header in medium, label in
+ * normal, medium and bold, body in normal and bold, and mono on the
+ * label.md and label.lg sizes in normal and bold. The `default` styles,
+ * in normal, have no suffix.
+ */
+const TEXT_STYLES: TextStyle[] = [
+  ...stepsInBundle('header').map((step) =>
+    textStyle(
+      `eds-typography-header-${step}`,
+      'header',
+      'header',
+      step,
+      'medium',
+    ),
   ),
+  ...stepsInBundle('label').flatMap((step) => [
+    textStyle(`eds-typography-label-${step}`, 'ui', 'label', step, 'normal'),
+    textStyle(
+      `eds-typography-label-${step}-medium`,
+      'ui',
+      'label',
+      step,
+      'medium',
+    ),
+    textStyle(`eds-typography-label-${step}-bold`, 'ui', 'label', step, 'bold'),
+  ]),
+  ...stepsInBundle('body').flatMap((step) => [
+    textStyle(`eds-typography-body-${step}`, 'ui', 'body', step, 'normal'),
+    textStyle(`eds-typography-body-${step}-bold`, 'ui', 'body', step, 'bold'),
+  ]),
+  ...['md', 'lg'].flatMap((step) => [
+    textStyle(`eds-typography-mono-${step}`, 'mono', 'label', step, 'normal'),
+    textStyle(
+      `eds-typography-mono-${step}-bold`,
+      'mono',
+      'label',
+      step,
+      'bold',
+    ),
+  ]),
 ]
-  .map(([, role, step]) => `${role}-${step}`)
-  .filter((name, index, all) => all.indexOf(name) === index)
 
 /** The file is one layer block that contains plain rules and nothing else */
 const layer = /^@layer ([a-z-]+) \{([\s\S]*)\}$/.exec(textStyles)
@@ -60,32 +116,30 @@ const rules = [...layerBody.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(
 describe('Text style classes', () => {
   describe('Coverage', () => {
     it('reads the steps of all three roles from the token bundle', () => {
-      const roles = new Set(stepsInBundle.map((name) => name.split('-')[0]))
-      expect([...roles].sort()).toEqual(['body', 'header', 'label'])
+      expect(stepsInBundle('header')).toHaveLength(8)
+      expect(stepsInBundle('label')).toHaveLength(9)
+      expect(stepsInBundle('body')).toHaveLength(6)
     })
 
-    it('has one class for each step of each role in the token bundle', () => {
+    it('has one class for each of the 51 Figma text styles', () => {
       const classes = rules.map((rule) => rule.selector)
-      const expected = stepsInBundle.map((name) => `.eds-typography-${name}`)
+      const expected = TEXT_STYLES.map(({ name }) => `.${name}`)
+      expect(expected).toHaveLength(51)
       expect([...classes].sort()).toEqual([...expected].sort())
     })
   })
 
   describe('Declarations', () => {
-    it.each(rules.map((rule) => [rule.selector, rule.declarations]))(
-      '%s sets the family, size, line height and weight of its text style',
-      (selector, declarations) => {
-        const [, role, step] =
-          /^\.eds-typography-(header|label|body)-([a-z0-9]+)$/.exec(
-            selector as string,
-          ) ?? []
-        expect(role).toBeDefined()
-        const { family, weight } = ROLES[role as Role]
-        expect(declarations).toEqual({
+    it.each(TEXT_STYLES.map((style) => [style.name, style]))(
+      '.%s sets the family, size, line height and weight of its text style',
+      (name, style) => {
+        const { family, sizeRole, step, weight } = style as TextStyle
+        const rule = rules.find(({ selector }) => selector === `.${name}`)
+        expect(rule?.declarations).toEqual({
           'font-family': `var(--eds-font-family-${family})`,
-          'font-size': `var(--eds-typography-${role}-${step}-font-size)`,
+          'font-size': `var(--eds-typography-${sizeRole}-${step}-font-size)`,
           'font-weight': `var(--eds-font-weight-${weight})`,
-          'line-height': `var(--eds-typography-${role}-${step}-line-height)`,
+          'line-height': `var(--eds-typography-${sizeRole}-${step}-line-height)`,
         })
       },
     )

@@ -39,24 +39,66 @@ const STEPS: Record<Role, string[]> = {
   body: ['sm', 'md', 'lg', 'xl', '2xl', '3xl'],
 }
 
-const ROLES: Record<Role, { family: string; weight: string }> = {
-  header: { family: 'header', weight: 'medium' },
-  label: { family: 'ui', weight: 'normal' },
-  body: { family: 'ui', weight: 'normal' },
+type TextStyle = {
+  /** The class, without the `eds-typography-` prefix */
+  name: string
+  family: 'header' | 'ui' | 'mono'
+  /** The role whose size and line height tokens the text style binds */
+  sizeRole: Role
+  step: string
+  weight: 'normal' | 'medium' | 'bold'
 }
 
-const TEXT_STYLES = (Object.keys(STEPS) as Role[]).flatMap((role) =>
-  STEPS[role].map((step) => ({ role, step })),
-)
+/** The 51 Figma text styles. The `default` styles have no suffix. */
+const TEXT_STYLES: TextStyle[] = [
+  ...STEPS.header.map((step): TextStyle => ({
+    name: `header-${step}`,
+    family: 'header',
+    sizeRole: 'header',
+    step,
+    weight: 'medium',
+  })),
+  ...STEPS.label.flatMap((step) =>
+    (['normal', 'medium', 'bold'] as const).map((weight): TextStyle => ({
+      name: weight === 'normal' ? `label-${step}` : `label-${step}-${weight}`,
+      family: 'ui',
+      sizeRole: 'label',
+      step,
+      weight,
+    })),
+  ),
+  ...STEPS.body.flatMap((step) =>
+    (['normal', 'bold'] as const).map((weight): TextStyle => ({
+      name: weight === 'normal' ? `body-${step}` : `body-${step}-${weight}`,
+      family: 'ui',
+      sizeRole: 'body',
+      step,
+      weight,
+    })),
+  ),
+  ...['md', 'lg'].flatMap((step) =>
+    (['normal', 'bold'] as const).map((weight): TextStyle => ({
+      name: weight === 'normal' ? `mono-${step}` : `mono-${step}-${weight}`,
+      family: 'mono',
+      sizeRole: 'label',
+      step,
+      weight,
+    })),
+  ),
+]
 
 /** Inline styles that set a text style straight from its tokens */
-const tokenStyle = (role: Role, step: string) =>
-  [
-    `font-family: var(--eds-font-family-${ROLES[role].family})`,
-    `font-size: var(--eds-typography-${role}-${step}-font-size)`,
-    `font-weight: var(--eds-font-weight-${ROLES[role].weight})`,
-    `line-height: var(--eds-typography-${role}-${step}-line-height)`,
+const tokenStyle = (name: string) => {
+  const style = TEXT_STYLES.find((textStyle) => textStyle.name === name)
+  if (!style) throw new Error(`No text style ${name}`)
+  const { family, sizeRole, step, weight } = style
+  return [
+    `font-family: var(--eds-font-family-${family})`,
+    `font-size: var(--eds-typography-${sizeRole}-${step}-font-size)`,
+    `font-weight: var(--eds-font-weight-${weight})`,
+    `line-height: var(--eds-typography-${sizeRole}-${step}-line-height)`,
   ].join('; ')
+}
 
 async function render(page: Page, body: string) {
   const styles = stylesheets.map((css) => `<style>${css}</style>`).join('')
@@ -95,6 +137,7 @@ test.describe('Text style classes (next)', () => {
   test('each class sets the font of its text style from the tokens, in every density', async ({
     page,
   }) => {
+    expect(TEXT_STYLES).toHaveLength(51)
     const densities = ['compact', 'comfortable', 'relaxed']
     await render(
       page,
@@ -102,17 +145,17 @@ test.describe('Text style classes (next)', () => {
         .map(
           (density) =>
             `<div data-density="${density}">${TEXT_STYLES.map(
-              ({ role, step }) =>
-                `<span id="${density}-${role}-${step}" class="eds-typography-${role}-${step}">Text</span>` +
-                `<span id="${density}-${role}-${step}-tokens" style="${tokenStyle(role, step)}">Text</span>`,
+              ({ name }) =>
+                `<span id="${density}-${name}" class="eds-typography-${name}">Text</span>` +
+                `<span id="${density}-${name}-tokens" style="${tokenStyle(name)}">Text</span>`,
             ).join('')}</div>`,
         )
         .join(''),
     )
 
     for (const density of densities) {
-      for (const { role, step } of TEXT_STYLES) {
-        const id = `${density}-${role}-${step}`
+      for (const { name } of TEXT_STYLES) {
+        const id = `${density}-${name}`
         expect(await fontOf(page, id), id).toEqual(
           await fontOf(page, `${id}-tokens`),
         )
@@ -136,19 +179,29 @@ test.describe('Text style classes (next)', () => {
           </li>
         </ul>
         <ol><li id="default-item">Item</li></ol>
+        <h3 id="h3" class="eds-typography-label-lg-medium">Label as a heading</h3>
+        <p id="code" class="eds-typography-mono-md-bold">34/10-A-12</p>
       </main>
-      <span id="body-md" style="${tokenStyle('body', 'md')}">Text</span>
-      <span id="body-sm" style="${tokenStyle('body', 'sm')}">Text</span>
-      <span id="body-lg" style="${tokenStyle('body', 'lg')}">Text</span>
-      <span id="header-4xl" style="${tokenStyle('header', '4xl')}">Text</span>
-      <span id="header-md" style="${tokenStyle('header', 'md')}">Text</span>
-      <span id="label-sm" style="${tokenStyle('label', 'sm')}">Text</span>`,
+      <span id="label-lg-medium" style="${tokenStyle('label-lg-medium')}">Text</span>
+      <span id="mono-md-bold" style="${tokenStyle('mono-md-bold')}">Text</span>
+      <span id="body-md" style="${tokenStyle('body-md')}">Text</span>
+      <span id="body-sm" style="${tokenStyle('body-sm')}">Text</span>
+      <span id="body-lg" style="${tokenStyle('body-lg')}">Text</span>
+      <span id="header-4xl" style="${tokenStyle('header-4xl')}">Text</span>
+      <span id="header-md" style="${tokenStyle('header-md')}">Text</span>
+      <span id="label-sm" style="${tokenStyle('label-sm')}">Text</span>`,
     )
 
     expect(await fontOf(page, 'h1')).toEqual(await fontOf(page, 'body-md'))
     expect(await fontOf(page, 'h2')).toEqual(await fontOf(page, 'header-4xl'))
     expect(await fontOf(page, 'p')).toEqual(await fontOf(page, 'header-md'))
     expect(await fontOf(page, 'li')).toEqual(await fontOf(page, 'label-sm'))
+    expect(await fontOf(page, 'h3')).toEqual(
+      await fontOf(page, 'label-lg-medium'),
+    )
+    expect(await fontOf(page, 'code')).toEqual(
+      await fontOf(page, 'mono-md-bold'),
+    )
     // A class on a list sets its items and the lists nested in them
     expect(await fontOf(page, 'item')).toEqual(await fontOf(page, 'body-sm'))
     expect(await fontOf(page, 'nested-item')).toEqual(
