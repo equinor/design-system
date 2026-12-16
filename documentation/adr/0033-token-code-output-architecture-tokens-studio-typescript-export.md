@@ -78,7 +78,7 @@ One `studio pull` writes the raw token sets and the saved CSS, DTCG and TypeScri
 **Pros:**
 
 - Consumer overrides win by design: unlayered author CSS always beats layered styles, so products override tokens with a plain unlayered rule such as `:root { --eds-*: … }`, with no specificity fights. Overrides that should reach colour-scheme and density subtrees need the same selector list as the semantic layer (see Consequences).
-- Consistent with EDS 2.0 components, which ship in the `eds-components` layer behind an explicit `@layer eds-elements, eds-components;` order statement.
+- Consistent with EDS 2.0 components, which ship in the `eds-components` layer behind the explicit `@layer eds-tokens-legacy, eds-tokens, eds-elements, eds-components;` order statement from point 6.
 
 **Cons:**
 
