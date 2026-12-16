@@ -131,7 +131,7 @@ A page without the attribute is light whatever the operating system prefers, so 
 
 The bundle then picks light or dark with `@media (prefers-color-scheme: dark)`. The page needs no script, is rendered in the right scheme from the first paint, and switches when the operating system setting changes while the page is open. A Light, Dark and System setting in your application maps to `light`, `dark` and `auto`. If the application sets the attribute from a stored user setting, set it before the page is first painted, on the server or in an inline script in `<head>`. If application code sets it later, the page is first rendered in the scheme of the HTML it was served with.
 
-The bundle also sets the CSS `color-scheme` property to `light` or `dark` on the same elements. The browser uses it for what it draws itself, so scrollbars, native form controls such as checkboxes and date pickers, and autofilled fields follow the scheme the tokens are in. A `color-scheme` declaration in your own CSS overrides it.
+The bundle also sets the CSS `color-scheme` property to `light` or `dark` on the same elements. The browser uses it for what it draws itself, so scrollbars, native form controls such as checkboxes and date pickers, and autofilled fields follow the scheme the tokens are in. A `color-scheme` declaration in your own unlayered CSS overrides it.
 
 ### How the attributes reach an element
 
