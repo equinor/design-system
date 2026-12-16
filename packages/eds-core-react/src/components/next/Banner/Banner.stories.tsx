@@ -38,17 +38,23 @@ const meta: Meta<typeof Banner> = {
 
 export default meta
 
-const exampleMessage =
-  'Please make sure this banner is used correctly when used in a manner to inform, warn or advice users.'
-
 export const Introduction: StoryFn<typeof Banner> = (args) => (
   <Banner {...args}>
-    <Banner.Message>{exampleMessage}</Banner.Message>
+    <Banner.Message>
+      Please make sure this banner is used correctly when used in a manner to
+      inform, warn or advice users.
+    </Banner.Message>
   </Banner>
 )
 
 export const Overview: StoryFn<typeof Banner> = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--eds-spacing-md)',
+    }}
+  >
     <Banner>
       <Banner.Message>Your changes have been saved.</Banner.Message>
     </Banner>
@@ -63,7 +69,10 @@ export const Overview: StoryFn<typeof Banner> = () => (
 
 export const WithActions: StoryFn<typeof Banner> = () => (
   <Banner>
-    <Banner.Message>{exampleMessage}</Banner.Message>
+    <Banner.Message>
+      Please make sure this banner is used correctly when used in a manner to
+      inform, warn or advice users.
+    </Banner.Message>
     <Banner.Actions>
       <Button>Action</Button>
     </Banner.Actions>
@@ -80,7 +89,10 @@ WithActions.parameters = {
 
 export const ActionsStacked: StoryFn<typeof Banner> = () => (
   <Banner>
-    <Banner.Message>{exampleMessage}</Banner.Message>
+    <Banner.Message>
+      Please make sure this banner is used correctly when used in a manner to
+      inform, warn or advice users.
+    </Banner.Message>
     <Banner.Actions layout="stacked">
       <Button>Ok</Button>
       <Button variant="secondary">Cancel</Button>
@@ -97,9 +109,18 @@ ActionsStacked.parameters = {
 }
 
 export const WithLink: StoryFn<typeof Banner> = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--eds-spacing-md)',
+    }}
+  >
     <Banner>
-      <Banner.Message>{exampleMessage}</Banner.Message>
+      <Banner.Message>
+        Please make sure this banner is used correctly when used in a manner to
+        inform, warn or advice users.
+      </Banner.Message>
       <Banner.Actions>
         <Link href="https://eds.equinor.com" variant="standalone">
           Link
@@ -107,7 +128,10 @@ export const WithLink: StoryFn<typeof Banner> = () => (
       </Banner.Actions>
     </Banner>
     <Banner>
-      <Banner.Message>{exampleMessage}</Banner.Message>
+      <Banner.Message>
+        Please make sure this banner is used correctly when used in a manner to
+        inform, warn or advice users.
+      </Banner.Message>
       <Banner.Actions layout="stacked">
         <Link href="https://eds.equinor.com" variant="standalone">
           Link
@@ -134,7 +158,10 @@ export const Dismissible: StoryFn<typeof Banner> = () => {
 
   return (
     <Banner onDismiss={() => setVisible(false)}>
-      <Banner.Message>{exampleMessage}</Banner.Message>
+      <Banner.Message>
+        Please make sure this banner is used correctly when used in a manner to
+        inform, warn or advice users.
+      </Banner.Message>
     </Banner>
   )
 }
@@ -148,9 +175,18 @@ Dismissible.parameters = {
 }
 
 export const DismissibleWithActions: StoryFn<typeof Banner> = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--eds-spacing-md)',
+    }}
+  >
     <Banner tone="warning" onDismiss={() => {}}>
-      <Banner.Message>{exampleMessage}</Banner.Message>
+      <Banner.Message>
+        Please make sure this banner is used correctly when used in a manner to
+        inform, warn or advice users.
+      </Banner.Message>
       <Banner.Actions>
         <Link href="https://eds.equinor.com" variant="standalone">
           Link
@@ -158,7 +194,10 @@ export const DismissibleWithActions: StoryFn<typeof Banner> = () => (
       </Banner.Actions>
     </Banner>
     <Banner tone="warning" onDismiss={() => {}}>
-      <Banner.Message>{exampleMessage}</Banner.Message>
+      <Banner.Message>
+        Please make sure this banner is used correctly when used in a manner to
+        inform, warn or advice users.
+      </Banner.Message>
       <Banner.Actions layout="stacked">
         <Button>Ok</Button>
         <Button variant="secondary">Cancel</Button>
@@ -176,14 +215,23 @@ DismissibleWithActions.parameters = {
 }
 
 export const Density: StoryFn<typeof Banner> = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--eds-spacing-xl)',
+    }}
+  >
     {(['compact', 'comfortable', 'relaxed'] as const).map((density) => (
       <div key={density} data-density={density}>
         <ExampleLabel>
           {density.charAt(0).toUpperCase() + density.slice(1)}
         </ExampleLabel>
         <Banner onDismiss={() => {}}>
-          <Banner.Message>{exampleMessage}</Banner.Message>
+          <Banner.Message>
+            Please make sure this banner is used correctly when used in a manner
+            to inform, warn or advice users.
+          </Banner.Message>
           <Banner.Actions>
             <Button>Ok</Button>
             <Button variant="secondary">Cancel</Button>
@@ -202,72 +250,87 @@ Density.parameters = {
   },
 }
 
-const actionVariants = [
-  { label: 'No actions' },
-  {
-    label: 'Buttons',
-    layout: 'inline',
-    actions: (
-      <>
-        <Button>Ok</Button>
-        <Button variant="secondary">Cancel</Button>
-      </>
-    ),
-  },
-  {
-    label: 'Buttons, stacked',
-    layout: 'stacked',
-    actions: (
-      <>
-        <Button>Ok</Button>
-        <Button variant="secondary">Cancel</Button>
-      </>
-    ),
-  },
-  {
-    label: 'Link',
-    layout: 'inline',
-    actions: (
-      <Link href="https://eds.equinor.com" variant="standalone">
-        Link
-      </Link>
-    ),
-  },
-  {
-    label: 'Link, stacked',
-    layout: 'stacked',
-    actions: (
-      <Link href="https://eds.equinor.com" variant="standalone">
-        Link
-      </Link>
-    ),
-  },
-] as const
+export const AllVariants: StoryFn<typeof Banner> = () => {
+  const actionVariants = [
+    { label: 'No actions' },
+    {
+      label: 'Buttons',
+      layout: 'inline',
+      actions: (
+        <>
+          <Button>Ok</Button>
+          <Button variant="secondary">Cancel</Button>
+        </>
+      ),
+    },
+    {
+      label: 'Buttons, stacked',
+      layout: 'stacked',
+      actions: (
+        <>
+          <Button>Ok</Button>
+          <Button variant="secondary">Cancel</Button>
+        </>
+      ),
+    },
+    {
+      label: 'Link',
+      layout: 'inline',
+      actions: (
+        <Link href="https://eds.equinor.com" variant="standalone">
+          Link
+        </Link>
+      ),
+    },
+    {
+      label: 'Link, stacked',
+      layout: 'stacked',
+      actions: (
+        <Link href="https://eds.equinor.com" variant="standalone">
+          Link
+        </Link>
+      ),
+    },
+  ] as const
 
-export const AllVariants: StoryFn<typeof Banner> = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-    {(['info', 'success', 'warning', 'danger'] as const).map((tone) => (
-      <div
-        key={tone}
-        style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}
-      >
-        <ExampleLabel style={{ textTransform: 'capitalize' }}>
-          {tone}
-        </ExampleLabel>
-        {actionVariants.map((variant) => (
-          <Banner key={variant.label} tone={tone}>
-            <Banner.Message>{exampleMessage}</Banner.Message>
-            {'actions' in variant && (
-              <Banner.Actions layout={variant.layout}>
-                {variant.actions}
-              </Banner.Actions>
-            )}
-          </Banner>
-        ))}
-      </div>
-    ))}
-  </div>
-)
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 'var(--eds-spacing-3xl)',
+      }}
+    >
+      {(['info', 'success', 'warning', 'danger'] as const).map((tone) => (
+        <div
+          key={tone}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'var(--eds-spacing-md)',
+          }}
+        >
+          <ExampleLabel style={{ textTransform: 'capitalize' }}>
+            {tone}
+          </ExampleLabel>
+          {actionVariants.map((variant) => (
+            <Banner key={variant.label} tone={tone}>
+              <Banner.Message>
+                Please make sure this banner is used correctly when used in a
+                manner to inform, warn or advice users.
+              </Banner.Message>
+              {'actions' in variant && (
+                <Banner.Actions layout={variant.layout}>
+                  {variant.actions}
+                </Banner.Actions>
+              )}
+            </Banner>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
 AllVariants.parameters = {
   docs: {
     description: {
