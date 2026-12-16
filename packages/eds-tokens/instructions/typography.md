@@ -69,7 +69,7 @@ The beta component stylesheet, `@equinor/eds-core-react/next/index.css`, has one
 
 Each class sets `font-family`, `font-size`, `font-weight` and `line-height` from the tokens above, the same four values its Figma text style binds. A `header` class is `medium`, and the `mono` classes set `--eds-font-family-mono` with the `label.md` or `label.lg` size and line height.
 
-The classes are for the markup of a page, on top of the element defaults that the same stylesheet gives `h1` to `h6`, `p` and lists inside an `.eds-elements` wrapper. Use a class when an element needs another text style than its default, such as `<h2 class="eds-typography-header-4xl">` for a section heading set at the size of a page title. A class wins over the element default and sets no margin, so the element keeps its flow spacing, and a component's own CSS wins over a class.
+The classes are for the markup of a page and work on any element, inside an `.eds-elements` wrapper or outside it. Inside the wrapper they replace the element defaults that the same stylesheet gives `h1` to `h6`, `p` and lists. Use a class when an element needs another text style than its default, such as `<h2 class="eds-typography-header-4xl">` for a section heading set at the size of a page title. A class wins over the element default and sets no margin, so the element keeps its flow spacing, and a component's own CSS wins over a class.
 
 Do not use the classes in the markup of a `/next` component. Component CSS sets the tokens directly, as shown above.
 
