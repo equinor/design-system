@@ -74,10 +74,16 @@ jobs:
       # of main when Studio sent the event), so the working tree is left
       # as it is. That commit is all git archive needs, which is why the
       # shallow checkout is enough: fetch-depth 1 in _setup.yml, and the
-      # default depth of 1 in the fallback checkout above.
+      # default depth of 1 in the fallback checkout above. git archive
+      # only says "pathspec did not match" when the folder is missing on
+      # main, so the step checks for it first and says what went wrong.
       - name: Keep the token CSS from main for the name summary
         run: |
           set -o pipefail
+          if ! git cat-file -e "$GITHUB_SHA:packages/eds-tokens/src/tokens/css" 2>/dev/null; then
+            echo "::error::packages/eds-tokens/src/tokens/css does not exist on main at $GITHUB_SHA, so the name summary has no token CSS to compare the pull with. If the folder was moved, update the path in this step and in the summary step."
+            exit 1
+          fi
           mkdir -p "$RUNNER_TEMP/base"
           git archive --format=tar "$GITHUB_SHA" packages/eds-tokens/src/tokens/css | tar -x -C "$RUNNER_TEMP/base"
       # `studio pull` only removes files that studio.lock lists from an

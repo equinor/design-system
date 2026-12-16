@@ -29,8 +29,11 @@
  *    shows each one.
  * 3. Added names, per layer directory of the head, collapsed in a
  *    `<details>` block. It comes last because it can be the longest
- *    part, and the action that opens the PR cuts the body at 65,536
- *    characters; the full summary is in the Actions log either way.
+ *    part. The action that opens the PR cuts the body at 65,536
+ *    characters, which would cut the block and lose its closing tag, so
+ *    when the summary does not fit after the text already in the body,
+ *    the body gets the count per layer directory without the list. The
+ *    full summary is in the Actions log either way.
  *
  * When no name is added or removed, the summary says so in one line
  * instead of printing empty headings. A removal and an addition that
@@ -54,9 +57,13 @@ if (!args.base)
 const BASE_DIR = args.base
 const HEAD_DIR = args.head ?? 'src/tokens/css'
 
+// The action that opens the PR cuts a longer body at this length
+const BODY_LIMIT = 65_536
+
 const base = indexByName(await scan(BASE_DIR))
 const head = indexByName(await scan(HEAD_DIR))
-const summary = render(compare(base, head))
+const changes = compare(base, head)
+const summary = render(changes)
 
 process.stdout.write(summary)
 
@@ -66,7 +73,11 @@ if (args['append-to']) {
   const existing = await readFile(args['append-to'], 'utf8').catch(() => '')
   const separator =
     existing === '' ? '' : existing.endsWith('\n') ? '\n' : '\n\n'
-  await appendFile(args['append-to'], separator + summary)
+  const fits = existing.length + separator.length + summary.length <= BODY_LIMIT
+  await appendFile(
+    args['append-to'],
+    separator + (fits ? summary : render(changes, { listAdded: false })),
+  )
 }
 
 async function scan(cssDir) {
@@ -115,7 +126,13 @@ function sameValues(before, after) {
   return true
 }
 
-/** [name, entry][] -> Map<layer directory, sorted names>, layers sorted. */
+/**
+ * [name, entry][] -> Map<layer directory, sorted names>, layers sorted.
+ * A name declared in two layer directories is listed under both, so the
+ * counts per layer would then add up to more than the total, which counts
+ * each name once. The collision check that runs before this step fails
+ * the run on such a name, so on a run that gets here the counts add up.
+ */
 function groupByLayer(entries) {
   const byLayer = new Map()
   for (const [name, { layers }] of entries)
@@ -130,7 +147,11 @@ function groupByLayer(entries) {
   )
 }
 
-function render({ removed, added, changed }) {
+/**
+ * With `listAdded: false`, the added names are given as a count per layer
+ * directory without the list, for a PR body that has no room for it.
+ */
+function render({ removed, added, changed }, { listAdded = true } = {}) {
   const removedCount = countNames(removed)
   const addedCount = countNames(added)
   const lines = ['### `--eds-*` names compared with `main`', '']
@@ -164,6 +185,12 @@ function render({ removed, added, changed }) {
     const perLayer = [...added]
       .map(([layer, layerNames]) => `${layerPlain(layer)} ${layerNames.length}`)
       .join(', ')
+    if (!listAdded) {
+      lines.push(
+        `${names(addedCount)} added (${perLayer}). The list does not fit in the PR body, so it is only in the Actions log of the run that opened this PR.`,
+      )
+      return lines.join('\n') + '\n'
+    }
     lines.push(
       '<details>',
       `<summary>${names(addedCount)} added (${perLayer})</summary>`,

@@ -288,6 +288,44 @@ describe('summarise-token-changes', () => {
     })
   })
 
+  describe('--append-to with more added names than the PR body has room for', () => {
+    const root = tempRoot()
+    const body = path.join(root, 'pr-body.md')
+    fs.writeFileSync(body, 'Static paragraph.\n')
+    // About 90,000 characters of list, above the 65,536 the action keeps
+    const addedNames = Array.from(
+      { length: 3000 },
+      (_, i) => `  --eds-added-name-${String(i).padStart(4, '0')}: 1px;`,
+    )
+    const head = baseFixture()
+    head['font/default.css'] = `:root {
+  --eds-weight-normal: 400;
+  --eds-weight-lighter: 300;
+${addedNames.join('\n')}
+}`
+    const result = run(baseFixture(), head, ['--append-to', body])
+    const written = fs.readFileSync(body, 'utf-8')
+
+    it('gives the count per layer directory in the body, without the list', () => {
+      expect(written.length).toBeLessThanOrEqual(65_536)
+      expect(written).toContain(
+        '3000 names added (font/ 3000). The list does not fit in the PR body',
+      )
+      expect(written).not.toContain('<details>')
+      expect(written).not.toContain('--eds-added-name-0000')
+    })
+
+    it('keeps the rest of the summary in the body', () => {
+      expect(written).toContain('Static paragraph.\n\n### `--eds-*` names')
+      expect(written).toContain('No `--eds-*` name was removed.')
+    })
+
+    it('still prints the full list for the Actions log', () => {
+      expect(result.stdout).toContain('<summary>3000 names added')
+      expect(result.stdout).toContain('--eds-added-name-2999')
+    })
+  })
+
   describe('missing inputs', () => {
     it('fails without --base', () => {
       const result = spawn([])
