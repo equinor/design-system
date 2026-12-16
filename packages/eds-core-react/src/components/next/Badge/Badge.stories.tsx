@@ -61,32 +61,46 @@ Introduction.argTypes = {
   },
 }
 
-const overviewRows = [
-  { variant: 'solid', emphasis: 'low' },
-  { variant: 'solid', emphasis: 'medium' },
-  { variant: 'solid', emphasis: 'high' },
-  { variant: 'outlined', emphasis: 'low' },
-] as const
+export const Overview: StoryFn<BadgeProps> = () => {
+  const overviewRows = [
+    { variant: 'solid', emphasis: 'low' },
+    { variant: 'solid', emphasis: 'medium' },
+    { variant: 'solid', emphasis: 'high' },
+    { variant: 'outlined', emphasis: 'low' },
+  ] as const
 
-export const Overview: StoryFn<BadgeProps> = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-    {overviewRows.map(({ variant, emphasis }) => (
-      <div
-        key={`${variant}-${emphasis}`}
-        style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}
-      >
-        {(['neutral', 'accent', 'success', 'danger'] as const).map((tone) => (
-          <Badge key={tone} tone={tone} variant={variant} emphasis={emphasis}>
-            {tone.charAt(0).toUpperCase() + tone.slice(1)}
-          </Badge>
-        ))}
-      </div>
-    ))}
-  </div>
-)
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 'var(--eds-spacing-xs)',
+      }}
+    >
+      {overviewRows.map(({ variant, emphasis }) => (
+        <div
+          key={`${variant}-${emphasis}`}
+          style={{
+            display: 'flex',
+            gap: 'var(--eds-spacing-xs)',
+            flexWrap: 'wrap',
+          }}
+        >
+          {(['neutral', 'accent', 'success', 'danger'] as const).map((tone) => (
+            <Badge key={tone} tone={tone} variant={variant} emphasis={emphasis}>
+              {tone.charAt(0).toUpperCase() + tone.slice(1)}
+            </Badge>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export const Tones: StoryFn<BadgeProps> = () => (
-  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+  <div
+    style={{ display: 'flex', gap: 'var(--eds-spacing-xs)', flexWrap: 'wrap' }}
+  >
     <Badge tone="neutral">Neutral</Badge>
     <Badge tone="accent">Accent</Badge>
     <Badge tone="success">Success</Badge>
@@ -106,7 +120,9 @@ Tones.parameters = {
 }
 
 export const Emphasis: StoryFn<BadgeProps> = () => (
-  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+  <div
+    style={{ display: 'flex', gap: 'var(--eds-spacing-xs)', flexWrap: 'wrap' }}
+  >
     <Badge tone="accent" emphasis="low">
       Low
     </Badge>
@@ -129,7 +145,9 @@ Emphasis.parameters = {
 }
 
 export const Variants: StoryFn<BadgeProps> = () => (
-  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+  <div
+    style={{ display: 'flex', gap: 'var(--eds-spacing-xs)', flexWrap: 'wrap' }}
+  >
     <Badge tone="accent" variant="solid">
       Solid
     </Badge>
@@ -149,16 +167,23 @@ Variants.parameters = {
 }
 
 export const InlineWithText: StoryFn<BadgeProps> = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--eds-spacing-md)',
+    }}
+  >
     <h3
       style={{
         margin: 0,
         display: 'flex',
         alignItems: 'center',
-        gap: '8px',
-        fontSize: '16px',
+        gap: 'var(--eds-spacing-xs)',
         fontFamily: 'var(--eds-font-family-header)',
-        fontWeight: 700,
+        fontSize: 'var(--eds-typography-header-md-font-size)',
+        fontWeight: 'var(--eds-font-weight-bold)',
+        lineHeight: 'var(--eds-typography-header-md-line-height)',
       }}
     >
       Well integrity report{' '}
@@ -171,9 +196,10 @@ export const InlineWithText: StoryFn<BadgeProps> = () => (
         margin: 0,
         display: 'flex',
         alignItems: 'center',
-        gap: '8px',
-        fontSize: '14px',
+        gap: 'var(--eds-spacing-xs)',
         fontFamily: 'var(--eds-font-family-ui)',
+        fontSize: 'var(--eds-typography-body-md-font-size)',
+        lineHeight: 'var(--eds-typography-body-md-line-height)',
       }}
     >
       Pressure test <Badge tone="success">Passed</Badge>
@@ -183,9 +209,10 @@ export const InlineWithText: StoryFn<BadgeProps> = () => (
         margin: 0,
         display: 'flex',
         alignItems: 'center',
-        gap: '8px',
-        fontSize: '14px',
+        gap: 'var(--eds-spacing-xs)',
         fontFamily: 'var(--eds-font-family-ui)',
+        fontSize: 'var(--eds-typography-body-md-font-size)',
+        lineHeight: 'var(--eds-typography-body-md-line-height)',
       }}
     >
       API documentation <Badge tone="info">Beta</Badge>
@@ -206,9 +233,10 @@ export const InTable: StoryFn<BadgeProps> = () => (
   <table
     style={{
       borderCollapse: 'collapse',
-      fontSize: '14px',
       width: '100%',
       fontFamily: 'var(--eds-font-family-ui)',
+      fontSize: 'var(--eds-typography-label-md-font-size)',
+      lineHeight: 'var(--eds-typography-label-md-line-height)',
     }}
   >
     <thead>
@@ -218,10 +246,10 @@ export const InTable: StoryFn<BadgeProps> = () => (
             key={h}
             style={{
               textAlign: 'left',
-              padding: '8px 12px',
+              padding: 'var(--eds-spacing-xs) var(--eds-spacing-sm)',
               borderBottom:
                 '1px solid var(--eds-border-non-interactive-neutral-muted)',
-              fontWeight: 600,
+              fontWeight: 'var(--eds-font-weight-bold)',
             }}
           >
             {h}
@@ -267,7 +295,7 @@ export const InTable: StoryFn<BadgeProps> = () => (
         <tr key={row.id}>
           <td
             style={{
-              padding: '8px 12px',
+              padding: 'var(--eds-spacing-xs) var(--eds-spacing-sm)',
               borderBottom:
                 '1px solid var(--eds-border-non-interactive-neutral-muted)',
             }}
@@ -276,7 +304,7 @@ export const InTable: StoryFn<BadgeProps> = () => (
           </td>
           <td
             style={{
-              padding: '8px 12px',
+              padding: 'var(--eds-spacing-xs) var(--eds-spacing-sm)',
               borderBottom:
                 '1px solid var(--eds-border-non-interactive-neutral-muted)',
             }}
@@ -285,7 +313,7 @@ export const InTable: StoryFn<BadgeProps> = () => (
           </td>
           <td
             style={{
-              padding: '8px 12px',
+              padding: 'var(--eds-spacing-xs) var(--eds-spacing-sm)',
               borderBottom:
                 '1px solid var(--eds-border-non-interactive-neutral-muted)',
             }}
@@ -294,7 +322,7 @@ export const InTable: StoryFn<BadgeProps> = () => (
           </td>
           <td
             style={{
-              padding: '8px 12px',
+              padding: 'var(--eds-spacing-xs) var(--eds-spacing-sm)',
               borderBottom:
                 '1px solid var(--eds-border-non-interactive-neutral-muted)',
             }}
@@ -321,92 +349,100 @@ InTable.parameters = {
   },
 }
 
-type Asset = {
-  name: string
-  description: string
-  tags: { label: string; tone: BadgeProps['tone'] }[]
+export const MultipleLabels: StoryFn<BadgeProps> = () => {
+  const assets: {
+    name: string
+    description: string
+    tags: { label: string; tone: BadgeProps['tone'] }[]
+  }[] = [
+    {
+      name: 'Oseberg A',
+      description: 'Fixed steel jacket platform, North Sea',
+      tags: [
+        { label: 'Offshore', tone: 'accent' },
+        { label: 'Operational', tone: 'success' },
+        { label: 'HPHT', tone: 'info' },
+      ],
+    },
+    {
+      name: 'Troll B',
+      description: 'Semi-submersible floating production platform',
+      tags: [
+        { label: 'Offshore', tone: 'accent' },
+        { label: 'Maintenance', tone: 'warning' },
+      ],
+    },
+    {
+      name: 'Mongstad',
+      description: 'Refinery and oil terminal, western Norway',
+      tags: [
+        { label: 'Onshore', tone: 'neutral' },
+        { label: 'Operational', tone: 'success' },
+      ],
+    },
+  ]
+
+  return (
+    <ul
+      style={{
+        listStyle: 'none',
+        margin: 0,
+        padding: 0,
+        fontFamily: 'var(--eds-font-family-ui)',
+        width: '360px',
+      }}
+    >
+      {assets.map((asset, i) => (
+        <li
+          key={asset.name}
+          style={{
+            paddingBlock: 'var(--eds-spacing-sm)',
+            borderBottom:
+              i < assets.length - 1
+                ? '1px solid var(--eds-border-non-interactive-neutral-muted)'
+                : undefined,
+          }}
+        >
+          <span
+            style={{
+              display: 'block',
+              fontSize: 'var(--eds-typography-label-md-font-size)',
+              fontWeight: 'var(--eds-font-weight-bold)',
+              lineHeight: 'var(--eds-typography-label-md-line-height)',
+              marginBottom: 'var(--eds-spacing-3xs)',
+            }}
+          >
+            {asset.name}
+          </span>
+          <span
+            style={{
+              display: 'block',
+              fontSize: 'var(--eds-typography-body-sm-font-size)',
+              lineHeight: 'var(--eds-typography-body-sm-line-height)',
+              color: 'var(--eds-text-secondary)',
+              marginBottom: 'var(--eds-spacing-xs)',
+            }}
+          >
+            {asset.description}
+          </span>
+          <div
+            style={{
+              display: 'flex',
+              gap: 'var(--eds-spacing-2xs)',
+              flexWrap: 'wrap',
+            }}
+          >
+            {asset.tags.map((tag) => (
+              <Badge key={tag.label} tone={tag.tone}>
+                {tag.label}
+              </Badge>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
 }
-
-const assets: Asset[] = [
-  {
-    name: 'Oseberg A',
-    description: 'Fixed steel jacket platform, North Sea',
-    tags: [
-      { label: 'Offshore', tone: 'accent' },
-      { label: 'Operational', tone: 'success' },
-      { label: 'HPHT', tone: 'info' },
-    ],
-  },
-  {
-    name: 'Troll B',
-    description: 'Semi-submersible floating production platform',
-    tags: [
-      { label: 'Offshore', tone: 'accent' },
-      { label: 'Maintenance', tone: 'warning' },
-    ],
-  },
-  {
-    name: 'Mongstad',
-    description: 'Refinery and oil terminal, western Norway',
-    tags: [
-      { label: 'Onshore', tone: 'neutral' },
-      { label: 'Operational', tone: 'success' },
-    ],
-  },
-]
-
-export const MultipleLabels: StoryFn<BadgeProps> = () => (
-  <ul
-    style={{
-      listStyle: 'none',
-      margin: 0,
-      padding: 0,
-      fontFamily: 'var(--eds-font-family-ui)',
-      width: '360px',
-    }}
-  >
-    {assets.map((asset, i) => (
-      <li
-        key={asset.name}
-        style={{
-          padding: '12px 0',
-          borderBottom:
-            i < assets.length - 1
-              ? '1px solid var(--eds-border-non-interactive-neutral-muted)'
-              : undefined,
-        }}
-      >
-        <span
-          style={{
-            display: 'block',
-            fontSize: '14px',
-            fontWeight: 600,
-            marginBottom: '4px',
-          }}
-        >
-          {asset.name}
-        </span>
-        <span
-          style={{
-            display: 'block',
-            fontSize: '12px',
-            color: 'var(--eds-text-secondary)',
-            marginBottom: '8px',
-          }}
-        >
-          {asset.description}
-        </span>
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-          {asset.tags.map((tag) => (
-            <Badge key={tag.label} tone={tag.tone}>
-              {tag.label}
-            </Badge>
-          ))}
-        </div>
-      </li>
-    ))}
-  </ul>
-)
 
 MultipleLabels.parameters = {
   docs: {
@@ -417,42 +453,57 @@ MultipleLabels.parameters = {
   },
 }
 
-const densities = [
-  { density: 'compact', title: 'Compact' },
-  { density: 'comfortable', title: 'Comfortable (default)' },
-  { density: 'relaxed', title: 'Relaxed' },
-] as const
+export const Density: StoryFn<BadgeProps> = () => {
+  const densities = [
+    { density: 'compact', title: 'Compact' },
+    { density: 'comfortable', title: 'Comfortable (default)' },
+    { density: 'relaxed', title: 'Relaxed' },
+  ] as const
 
-export const Density: StoryFn<BadgeProps> = () => (
-  <div
-    style={{
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '24px',
-      fontFamily: 'var(--eds-font-family-ui)',
-    }}
-  >
-    {densities.map(({ density, title }) => (
-      <div key={density} data-density={density}>
-        <p style={{ margin: '0 0 8px', fontWeight: 600, fontSize: '14px' }}>
-          {title}
-        </p>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <Badge tone="neutral">Draft</Badge>
-          <Badge tone="success">
-            <Icon data={check} />
-            Active
-          </Badge>
-          <Badge tone="warning">Pending</Badge>
-          <Badge tone="danger" emphasis="high">
-            Critical
-          </Badge>
-          <Badge tone="info">Beta</Badge>
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 'var(--eds-spacing-xl)',
+        fontFamily: 'var(--eds-font-family-ui)',
+      }}
+    >
+      {densities.map(({ density, title }) => (
+        <div key={density} data-density={density}>
+          <p
+            style={{
+              margin: '0 0 var(--eds-spacing-xs)',
+              fontSize: 'var(--eds-typography-label-md-font-size)',
+              fontWeight: 'var(--eds-font-weight-bold)',
+              lineHeight: 'var(--eds-typography-label-md-line-height)',
+            }}
+          >
+            {title}
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              gap: 'var(--eds-spacing-xs)',
+              flexWrap: 'wrap',
+            }}
+          >
+            <Badge tone="neutral">Draft</Badge>
+            <Badge tone="success">
+              <Icon data={check} />
+              Active
+            </Badge>
+            <Badge tone="warning">Pending</Badge>
+            <Badge tone="danger" emphasis="high">
+              Critical
+            </Badge>
+            <Badge tone="info">Beta</Badge>
+          </div>
         </div>
-      </div>
-    ))}
-  </div>
-)
+      ))}
+    </div>
+  )
+}
 
 Density.parameters = {
   docs: {
@@ -464,7 +515,9 @@ Density.parameters = {
 }
 
 export const WithIcons: StoryFn<BadgeProps> = () => (
-  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+  <div
+    style={{ display: 'flex', gap: 'var(--eds-spacing-xs)', flexWrap: 'wrap' }}
+  >
     <Badge tone="success">
       <Icon data={check} />
       Approved
@@ -506,7 +559,7 @@ export const AllCombinations: StoryFn<BadgeProps> = () => {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '16px',
+        gap: 'var(--eds-spacing-md)',
         fontFamily: 'var(--eds-font-family-ui)',
       }}
     >
@@ -514,9 +567,20 @@ export const AllCombinations: StoryFn<BadgeProps> = () => {
         variants.map((variant) => (
           <div
             key={`${emphasis}-${variant}`}
-            style={{ display: 'flex', gap: '8px', alignItems: 'center' }}
+            style={{
+              display: 'flex',
+              gap: 'var(--eds-spacing-xs)',
+              alignItems: 'center',
+            }}
           >
-            <span style={{ fontSize: '12px', width: '120px', flexShrink: 0 }}>
+            <span
+              style={{
+                fontSize: 'var(--eds-typography-label-sm-font-size)',
+                lineHeight: 'var(--eds-typography-label-sm-line-height)',
+                width: '120px',
+                flexShrink: 0,
+              }}
+            >
               {emphasis} / {variant}
             </span>
             {tones.map((tone) => (
