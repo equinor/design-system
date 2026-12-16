@@ -291,6 +291,9 @@
            * outline in a system colour, which boxes every option. */
           --_outline-width: 0px;
 
+          /* Fill on hover and keyboard focus; the selected state changes it */
+          --_bg-hover: var(--eds-background-interactive-neutral-muted-hover);
+
           cursor: pointer;
 
           display: flex;
@@ -316,28 +319,29 @@
 
           -webkit-font-smoothing: antialiased;
 
-          /* ::checkmark only renders on :checked options — no space reserved
-             on others. Trailing position (right side) per Figma spec. */
+          /* The selected option is marked by its fill and border, as in
+           * Figma's menu item Active=On, not by the browser's checkmark */
           &::checkmark {
-            order: 1;
-            width: var(--_icon-size);
-            height: var(--_icon-size);
-            margin-inline-start: auto;
+            display: none;
           }
 
           &[hidden] {
             display: none;
           }
 
-          /* Figma has no selected state for a default menu item, so the
-             chosen option keeps the hover fill it had before */
+          /* Selected, Figma's menu item Type=Default, Active=On */
           &:checked {
-            --_bg: var(--eds-background-interactive-neutral-muted-hover);
+            --_bg: var(--eds-background-interactive-neutral-selected-default);
+            --_bg-hover: var(
+              --eds-background-interactive-neutral-selected-hover
+            );
+            --_outline-color: var(--eds-border-non-interactive-accent-default);
+            --_outline-width: var(--_stroke-width);
           }
 
           /* Keyboard focus, Figma's menu item State=Focus, as in Menu */
           &:focus-visible {
-            --_bg: var(--eds-background-interactive-neutral-muted-hover);
+            --_bg: var(--_bg-hover);
             --_outline-color: var(--eds-border-interactive-focus);
             --_outline-width: var(--_stroke-width);
 
@@ -347,15 +351,23 @@
             }
           }
 
+          /* Figma's disabled item, selected or not: surface fill, no border */
           &:disabled {
+            --_bg: var(--eds-background-surface);
             --_option-color: var(--eds-text-interactive-disabled);
+            --_outline-width: 0px;
 
             cursor: not-allowed;
           }
 
           @media (hover: hover) and (pointer: fine) {
             &:hover {
-              --_bg: var(--eds-background-interactive-neutral-muted-hover);
+              --_bg: var(--_bg-hover);
+            }
+
+            /* Figma's selected hover has no border */
+            &:checked:hover:not(:focus-visible) {
+              --_outline-width: 0px;
             }
           }
         }
