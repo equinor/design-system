@@ -365,9 +365,12 @@
               --_bg: var(--_bg-hover);
             }
 
-            /* Figma's selected hover has no border */
-            &:checked:hover:not(:focus-visible) {
-              --_outline-width: 0px;
+            /* Figma's selected hover has no border. Forced colours remove
+             * the fill, so there the border is the only marker and stays. */
+            @media (forced-colors: none) {
+              &:checked:hover:not(:focus-visible) {
+                --_outline-width: 0px;
+              }
             }
           }
         }
