@@ -117,9 +117,13 @@ Removing the Latest components is a breaking change, so Beta becomes `eds-core-r
 
 <DocsSection title="Design tokens" tone="muted">
 
-For custom styling, use EDS design tokens to stay consistent with the system.
+For custom styling, use EDS design tokens to stay consistent with the system. The Latest and the Beta components read different token sets, so use the set that matches the components in your application.
 
-### CSS variables (recommended)
+### Latest components
+
+```bash
+npm install @equinor/eds-tokens
+```
 
 ```css
 @import '@equinor/eds-tokens/css/variables';
@@ -131,12 +135,28 @@ For custom styling, use EDS design tokens to stay consistent with the system.
 }
 ```
 
+:::note
+These variable names change in `@equinor/eds-tokens` 3.0.0, the Beta set below, so keep direct variable references few and centralised. The older `tokens` JavaScript object is deprecated and should not be used in new code. See the [package README](https://www.npmjs.com/package/@equinor/eds-tokens) for details.
+:::
+
+### Beta components
+
 ```bash
-npm install @equinor/eds-tokens
+npm install @equinor/eds-tokens@beta
+```
+
+```css
+@import '@equinor/eds-tokens/next/css/variables.css';
+
+.my-card {
+  color: var(--eds-text-primary);
+  padding: var(--eds-spacing-md);
+  border-radius: var(--eds-corner-radius-rounded);
+}
 ```
 
 :::note
-The token structure is being replaced. The CSS variables are the supported option today, but the variable names will change in the next major release of `@equinor/eds-tokens`, so keep direct variable references few and centralised. The older `tokens` JavaScript object is deprecated and should not be used in new code. See the [package README](https://www.npmjs.com/package/@equinor/eds-tokens) for details.
+The `next` path is temporary. It is removed before the 3.0.0 release, and the token names stay the same. [Colour: getting started](../../../foundation/colour/getting_started.mdx) explains how the names are built.
 :::
 
 </DocsSection>
