@@ -38,9 +38,9 @@ the duplication of dark declarations is not "modernized" back into
 - Published CSS is re-processed by arbitrary downstream bundlers we do not
   configure; robustness against every pipeline matters more than source
   elegance
-- [ADR-0034](./0034-component-conventions-for-eds-2-static-colour.md): theming is
-  attribute-driven (`data-color-scheme`, `data-density`) set once at root
-  by the consumer
+- [ADR-0034](./0034-component-conventions-for-eds-2-static-colour.md):
+  theming is attribute-driven (`data-color-scheme`, `data-density`) set
+  once at root by the consumer
 - One switching mechanism should serve every token axis, not just colour
 
 ## Options Considered
@@ -102,8 +102,8 @@ assertion as a cheap regression guard.
 
 ## Related
 
-- [ADR-0034](./0034-component-conventions-for-eds-2-static-colour.md) — the
-  attribute-driven theming convention this implements
+- [ADR-0034](./0034-component-conventions-for-eds-2-static-colour.md)
+  — the attribute-driven theming convention this implements
 - ADR-0010 (proposed) — the 3.0 bundled CSS entry that inherits this
   behaviour unchanged
 - Issue [#4863](https://github.com/equinor/design-system/issues/4863) /
