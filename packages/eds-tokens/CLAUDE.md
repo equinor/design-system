@@ -25,7 +25,9 @@ The **legacy pipeline** below (Figma REST sync + Style Dictionary) still owns ev
       lightningcss polyfilling — see Pitfalls)
    e. lightningcss minifies variables.css → variables.min.css
    f. assertion check: variables.min.css must NOT contain light-dark(
-      or --lightningcss-* polyfill markers
+      or --lightningcss-* polyfill markers, and must have at least 3
+      [data-color-scheme="light"] and 3 [data-color-scheme="dark"]
+      selectors
 ```
 
 **Or all at once:** `pnpm run build:variables` (clean + typography + spacing + color + elevation + bundle)
@@ -73,7 +75,7 @@ Note: The minify step reads from the already-bundled `variables.css` (not from `
 
 ### Why `light-dark()` is removed from published CSS
 
-The transform in `eds-tokens-build` emits `light-dark(L, D)` in source CSS. Step 3d, `build-dark-scope`, rewrites `build/css/variables.css` in place into explicit `[data-color-scheme="light"|"dark"]` rules with a `prefers-color-scheme` media fallback, so it must run after the bundle step and before the minify step, which reads that file. Step 3f, `scripts/assert-no-light-dark.mjs`, fails the build if `variables.min.css` contains `light-dark(` or a `--lightningcss-*` polyfill marker. Do not remove either step or let `light-dark()` into published CSS: [ADR-0013](../../documentation/adr/0013-attribute-scoped-custom-properties-not-light-dark.md) records how downstream bundlers polyfill it and break dark mode (#4863).
+The transform in `eds-tokens-build` emits `light-dark(L, D)` in source CSS. Step 3d, `build-dark-scope`, rewrites `build/css/variables.css` in place into explicit `[data-color-scheme="light"|"dark"]` rules with a `prefers-color-scheme` media fallback, so it must run after the elevation injection in step 3c and before the minify step, which reads that file. Step 3f, `scripts/assert-no-light-dark.mjs`, fails the build if `variables.min.css` contains `light-dark(` or a `--lightningcss-*` polyfill marker, or has fewer than three `[data-color-scheme="light"]` or `[data-color-scheme="dark"]` selectors. Do not remove either step or let `light-dark()` into published CSS: [ADR-0013](../../documentation/adr/0013-attribute-scoped-custom-properties-not-light-dark.md) records how downstream bundlers polyfill it and break dark mode (#4863).
 
 ### Missing step 3
 
