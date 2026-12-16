@@ -213,6 +213,27 @@ test.describe('Text style classes (next)', () => {
     )
   })
 
+  test('inside a wrapper with a class, a list placed directly in it keeps body.lg', async ({
+    page,
+  }) => {
+    // The class gives the wrapper another text style, so the item can only
+    // get body.lg from the list selector, not by inheriting it from the
+    // wrapper
+    await render(
+      page,
+      `<main id="wrapper" class="eds-elements eds-typography-body-sm">
+        <ol><li id="direct-item">Item</li></ol>
+      </main>
+      <span id="body-sm" style="${tokenStyle('body-sm')}">Text</span>
+      <span id="body-lg" style="${tokenStyle('body-lg')}">Text</span>`,
+    )
+
+    expect(await fontOf(page, 'wrapper')).toEqual(await fontOf(page, 'body-sm'))
+    expect(await fontOf(page, 'direct-item')).toEqual(
+      await fontOf(page, 'body-lg'),
+    )
+  })
+
   test('inside the wrapper, an element with a class keeps the margin reset and the flow spacing', async ({
     page,
   }) => {
