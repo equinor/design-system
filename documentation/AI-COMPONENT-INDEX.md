@@ -20,7 +20,7 @@ This file is the canonical "what already exists" reference for AI coding assista
 | Avatar | — | alt, emphasis, initial, name, notification, notificationLabel, size, src | — | — | active |
 | AvatarNameLabel | AvatarNameLabel shows an avatar next to a person's name, with room for secondary text, such as a job title, and an open trailing slot that… | alt, emphasis, initial, layout, meta, name, notification, notificationLabel, size, src | — | — | active |
 | Badge | — | emphasis, tone, variant | — | — | active |
-| Banner | — | onDismiss, role, tone | Banner.Icon, Banner.Message, Banner.Actions | — | active |
+| Banner | — | onDismiss, role, tone | Banner.Message, Banner.Actions | — | active |
 | Button | — | asChild, icon, multiline, round, size, tone, variant | — | ✓ | active |
 | Checkbox | — | disabled, indeterminate, indicator, label | — | — | active |
 | Chip | — | dropdown, onDelete, selected, tone, variant | — | — | active |
@@ -45,7 +45,7 @@ This file is the canonical "what already exists" reference for AI coding assista
 
 - **Description** — first paragraph of the JSDoc above the component's `forwardRef` declaration (also tries `<Name>Component` / `<Name>Root` for compound components), with the `<Name>Props` type alias as fallback. `—` means no JSDoc is present yet; consider adding one.
 - **Props** — EDS-defined props only, from the `<Name>Props` type literal. Intersected HTML attributes (`HTMLAttributes<...>`, `InputHTMLAttributes<...>`, etc.) and React-conventional props (`children`, `className`, `style`, `ref`, `key`) are NOT listed — assume the standard DOM props for the underlying element are available. Known limitation: only inline type literals and intersections are walked — props coming from a referenced local type alias (`type FooProps = SharedBase & {...}`) or a union type are not expanded.
-- **Sub-components** — compound sub-components attached via the `Compound<Name>` type pattern (e.g. `Field.Label`, `Banner.Icon`). Standalone components exported from the same directory (e.g. `MenuItem` from `./Menu`) appear as their own rows.
+- **Sub-components** — compound sub-components attached via the `Compound<Name>` type pattern (e.g. `Field.Label`, `Banner.Message`). Standalone components exported from the same directory (e.g. `MenuItem` from `./Menu`) appear as their own rows.
 - **asChild** — `✓` if the component supports the `asChild` polymorphism pattern (see `Slot/README.md`).
 - **Status** — `active` unless the props type carries an `@deprecated` JSDoc tag.
 

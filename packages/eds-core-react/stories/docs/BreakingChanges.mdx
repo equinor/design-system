@@ -1,6 +1,5 @@
 import { AnchorMdx, Meta, Unstyled } from '@storybook/addon-docs/blocks'
-import { Badge, Banner, Button, Icon } from '../../src/components/next'
-import { info_circle } from '@equinor/eds-icons'
+import { Badge, Banner, Button } from '../../src/components/next'
 import './breaking-changes.css'
 
 <Meta title="Beta/Breaking changes" />
@@ -36,9 +35,6 @@ Verified against `@equinor/eds-core-react@3.0.0-beta.7` (November 2026). If a co
 <Unstyled>
   <div data-color-scheme="light">
     <Banner tone="info">
-      <Banner.Icon>
-        <Icon data={info_circle} />
-      </Banner.Icon>
       <Banner.Message>{'Found a change that is not listed here? It may be unintentional. Open an issue so we can either fix it or add it to this page.'}</Banner.Message>
       <Banner.Actions>
         <Button asChild variant="secondary">
@@ -69,7 +65,7 @@ Verified against `@equinor/eds-core-react@3.0.0-beta.7` (November 2026). If a co
 | `Autocomplete`           | [Autocomplete](#autocomplete) |                                                                            | Single-select only; `selectedOptions`/`onOptionsChange` → `value`/`onValueChange`                       |
 | `Avatar`                 | [Avatar](#avatar)             |                                                                            | `size` 16–48 → `sm`/`md`/`lg`; `disabled` removed; initials from `name`; new `AvatarNameLabel`          |
 | none                     | [Badge](#badge)               | <Tag tone="info">New</Tag>                                                 | New component for non-interactive labels                                                                |
-| `Banner`                 | [Banner](#banner)             |                                                                            | `tone` moves to the root; default role `alert` → `status`; `elevation` removed                          |
+| `Banner`                 | [Banner](#banner)             |                                                                            | `tone` moves to the root and sets the icon; `Banner.Icon` and `elevation` removed; role `alert` → `status` |
 | `Button`                 | [Button](#button)             | <Tag tone="warning">Under review</Tag>                                     | `contained`/`outlined` → `primary`/`secondary`; `color` → `tone`; `href` → `asChild`                    |
 | `Checkbox`               | [Checkbox](#checkbox)         |                                                                            | Labelled root `<label>` → `<div>`; standalone gains a `<span>` wrapper                                   |
 | `Chip`                   | [Chip](#chip)                 | <Tag tone="danger">Known issues</Tag>                                      | Real `<button>`; `variant="active"` → `selected`; delete fires on whole-chip click                      |
@@ -171,7 +167,9 @@ Props: `tone` (`neutral` | `accent` | `success` | `info` | `warning` | `danger`,
 **Props**
 
 - Removed on `Banner`: `elevation`.
-- Moved: `variant` (`info` | `warning`) on `Banner.Icon` → `tone` on `Banner`, now `info` | `warning` | `danger` | `success`. `Banner.Icon` has no EDS props.
+- Moved: `variant` (`info` | `warning`) on `Banner.Icon` → `tone` on `Banner`, now `info` | `warning` | `danger` | `success`.
+- Removed: `Banner.Icon`. Banner shows the icon for its `tone` itself, so leave the icon out. It cannot be changed or hidden.
+- Renamed on `Banner.Actions`: `placement` (`left` | `bottom`) → `layout` (`inline` | `stacked`).
 - `Banner.Message` no longer accepts Typography props (`variant`, `color`, `bold`, `italic`, `link`, `group`, `token`, `lines`, `as`). It renders `<p class="message">`. The element is unchanged for default usage, but the Typography props can no longer change it.
 - New: `onDismiss`, which renders a close button with `aria-label="Dismiss"`, and `role`.
 
@@ -446,7 +444,7 @@ New component, no 2.x counterpart. Use it where you used `Typography` with `link
 - `bold` and `italic` → `<strong>` and `<em>`. EDS sets no weight or style on them: browsers make `<strong>` bold and `<em>` italic. Headers have one weight, so there is no `.eds-heading-bold` or `.eds-heading-light`.
 - `link` → the [Link](#link) component.
 - `color`, `token` and `lines` have no equivalent. Colour comes from the text tokens on the surrounding surface; clamp lines with your own CSS.
-- Inside `.eds-elements`, text elements have `margin: 0`, and the space between them comes from the flow spacing in `elements.css`. Outside the wrapper, lay text out with `gap` and the `--eds-spacing-*` tokens. Do not combine the two on the wrapper: margins do not collapse in a flex or grid container, so a `gap` adds to the flow spacing. `elements.css` does not trim text with `text-box`. Some components that have not moved to the beta tokens, such as Banner and Badge, still trim their text until they do, which will shift component padding but not the spacing model.
+- Inside `.eds-elements`, text elements have `margin: 0`, and the space between them comes from the flow spacing in `elements.css`. Outside the wrapper, lay text out with `gap` and the `--eds-spacing-*` tokens. Do not combine the two on the wrapper: margins do not collapse in a flex or grid container, so a `gap` adds to the flow spacing. `elements.css` does not trim text with `text-box`. Some components that have not moved to the beta tokens, such as Badge, still trim their text until they do, which will shift component padding but not the spacing model.
 
 **In the beta today**
 

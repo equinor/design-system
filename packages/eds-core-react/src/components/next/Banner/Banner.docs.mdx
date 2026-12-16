@@ -13,7 +13,7 @@ Banner shows a short, important message to the user, with optional actions to re
 **Beta:** safe to adopt alongside the Latest components (eds-core-react 2.x). The API may still change in small ways before 3.0.0 is released. See [About the beta](?path=/docs/beta-about--docs) for what beta means.
 
 <Links
-  figmaUrl="https://www.figma.com/design/0bGXR2sCwMVSDNyyzu5BXrO5/EDS-Core-Components?node-id=3368:9717"
+  figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/EDS-Core-Components?node-id=4514-71001"
   documentationUrl="https://eds.equinor.com/docs/Next/components/feedback/banner"
   ariaUrl="https://www.w3.org/WAI/ARIA/apg/patterns/alert/"
   sourceUrl="https://github.com/equinor/design-system/blob/main/packages/eds-core-react/src/components/next/Banner/Banner.tsx"
@@ -22,10 +22,10 @@ Banner shows a short, important message to the user, with optional actions to re
 
 ## Features
 
-- Sets its colours from `tone`, so the message reads as information, a warning, an error or a success.
-- Comes in parts, `Banner.Icon`, `Banner.Message` and `Banner.Actions`, so you include only the ones you need.
-- Puts the actions beside the message, or below it across the full width with `placement="bottom"`.
-- Shows a Dismiss button when you pass `onDismiss`.
+- Sets its colours and icon from `tone`, so the message reads as information, a warning, an error or a success.
+- Comes in parts, `Banner.Message` and `Banner.Actions`, so you include only the ones you need.
+- Puts the actions beside the message, or under it with `layout="stacked"`.
+- Shows a close button when you pass `onDismiss`, with any actions and layout.
 - Announces its message to screen readers as a status by default, or as an alert when you set the `role`.
 
 <Canvas of={Stories.Overview} />
@@ -49,12 +49,6 @@ import { Banner } from '@equinor/eds-core-react/next'
 <Primary />
 <Controls />
 
-### Banner.Icon
-
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | None | The icon. Banner does not add one for the tone. Required. |
-
 ### Banner.Message
 
 | Prop | Type | Default | Description |
@@ -65,16 +59,10 @@ import { Banner } from '@equinor/eds-core-react/next'
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `placement` | `'left' \| 'bottom'` | `'left'` | Where to place the actions relative to the message. `left` puts them beside the message and `bottom` puts them below it, across the full width. |
+| `layout` | `'inline' \| 'stacked'` | `'inline'` | How the actions sit relative to the message. `inline` puts them beside the message and `stacked` puts them under it. |
 | `children` | `ReactNode` | None | The buttons or links the user can respond to the message with. Required. |
 
 ## Examples
-
-### With icon
-
-Add `Banner.Icon` to show an icon before the message. The icon is yours to choose, because Banner does not add one for the tone.
-
-<Canvas of={Stories.WithIcon} />
 
 ### With actions
 
@@ -82,15 +70,15 @@ Put buttons in `Banner.Actions`. By default they sit beside the message.
 
 <Canvas of={Stories.WithActions} />
 
-### Actions bottom
+### Actions stacked
 
-Set `placement="bottom"` on `Banner.Actions` to put the actions below the message, across the full width.
+Set `layout="stacked"` on `Banner.Actions` to put the actions under the message.
 
-<Canvas of={Stories.ActionsBottom} />
+<Canvas of={Stories.ActionsStacked} />
 
 ### With link
 
-A link in `Banner.Actions` works like a button. It sits beside the message by default, or below it with `placement="bottom"`.
+A link in `Banner.Actions` works like a button. It sits beside the message by default, or under it with `layout="stacked"`.
 
 <Canvas of={Stories.WithLink} />
 
@@ -100,15 +88,27 @@ Pass `onDismiss` to show a close button. Banner only calls it, so your code remo
 
 <Canvas of={Stories.Dismissible} />
 
+### Dismissible with actions
+
+The close button works with any actions and layout. It stays in the top right corner, and the message and actions keep clear of it.
+
+<Canvas of={Stories.DismissibleWithActions} />
+
+### Density
+
+Set `data-density` on a parent element to change the padding, the gaps, the text, the icon and the close button. The default is comfortable.
+
+<Canvas of={Stories.Density} />
+
 ### All variants
 
-Every tone, with the same message. Info is the default. Use warning for something that may need attention, danger for an error and success to confirm that something went well. Info and warning have two buttons, danger has a link and success has a Dismiss button.
+Every tone with no actions, with buttons and with a link, beside the message and under it. Info is the default. Use warning for something that may need attention, danger for an error and success to confirm that something went well. Each tone has its own icon.
 
 <Canvas of={Stories.AllVariants} />
 
 ## Accessibility
 
 - A banner has the `status` role by default, so a screen reader announces the message politely without interrupting. Set `role="alert"` for an urgent message that needs attention at once.
-- The tone is shown by colour, so the message itself should say what it means. Banner does not add an icon by itself, so add a `Banner.Icon`.
+- The tone is shown by colour and an icon. The icon is hidden from screen readers, so the message itself should say what it means.
 - The close button is named "Dismiss". Banner only calls `onDismiss`, so your code has to remove the banner and decide where focus goes next.
 - A banner is not focusable. The buttons and links in its actions keep their own keyboard behaviour.

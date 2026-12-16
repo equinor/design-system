@@ -1,12 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import type { Meta, StoryFn } from '@storybook/react-vite'
-import { check_circle_outlined } from '@equinor/eds-icons'
 import { Autocomplete, type AutocompleteProps } from '.'
 import { Stack } from '../../../../.storybook/components'
 import { Banner } from '../Banner'
 import { Button } from '../Button'
-import { Icon } from '../Icon'
 import page from './Autocomplete.docs.mdx'
 
 const elements = [
@@ -648,9 +646,6 @@ export const WithReactHookForm: StoryFn = () => {
   return submitted ? (
     <div style={{ maxWidth: '480px' }}>
       <Banner tone="success">
-        <Banner.Icon>
-          <Icon data={check_circle_outlined} />
-        </Banner.Icon>
         <Banner.Message>
           🎉 All done! You picked {submitted.element}
           {submitted.well ? ` at ${submitted.well.name}` : ''}.

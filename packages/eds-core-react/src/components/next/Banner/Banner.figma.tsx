@@ -1,38 +1,47 @@
 import figma from '@figma/code-connect'
+import { Button } from '../Button'
+import { Link } from '../Link'
 import { Banner } from '.'
 
+/**
+ * Code Connect mapping for Banner, from Banner [EDS Beta] (4514:71001).
+ * The icon is fixed per tone in Figma and in code, so it needs no mapping.
+ * The close button is not mapped: developers choose it with onDismiss.
+ */
 figma.connect(
   Banner,
-  'https://www.figma.com/design/0bGXR2sCwMVSDNyyzu5BXrO5/EDS-Core-Components?node-id=3368:9717',
+  'https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/EDS-Core-Components?node-id=4514-71001',
   {
     props: {
-      tone: figma.enum('Color appearance', {
-        info: 'info',
-        warning: 'warning',
-        danger: 'danger',
-        success: 'success',
+      tone: figma.enum('Tone', {
+        Info: 'info',
+        Success: 'success',
+        Warning: 'warning',
+        Danger: 'danger',
       }),
-      hasIcon: figma.boolean('Icon'),
-      hasActions: figma.boolean('Actions'),
-      actionsPlacement: figma.enum('Actions placement', {
-        left: 'left',
-        bottom: 'bottom',
+      actions: figma.enum('Actions', {
+        None: undefined,
+        Buttons: (
+          <>
+            <Button>Ok</Button>
+            <Button variant="secondary">Cancel</Button>
+          </>
+        ),
+        Link: (
+          <Link href="#" variant="standalone">
+            Link
+          </Link>
+        ),
       }),
-      hasDismiss: figma.boolean('Dismiss'),
+      layout: figma.enum('Layout', {
+        Inline: 'inline',
+        Stacked: 'stacked',
+      }),
     },
-    example: ({ tone, hasIcon, hasActions, actionsPlacement, hasDismiss }) => (
-      <Banner tone={tone} onDismiss={hasDismiss ? () => {} : undefined}>
-        {hasIcon && (
-          <Banner.Icon>
-            <svg />
-          </Banner.Icon>
-        )}
+    example: ({ tone, actions, layout }) => (
+      <Banner tone={tone}>
         <Banner.Message>Banner message</Banner.Message>
-        {hasActions && (
-          <Banner.Actions placement={actionsPlacement}>
-            <button>Action</button>
-          </Banner.Actions>
-        )}
+        {actions && <Banner.Actions layout={layout}>{actions}</Banner.Actions>}
       </Banner>
     ),
   },

@@ -29,7 +29,6 @@ const WEB_SUB_COMPONENTS = {
   ],
   Avatar: [{ name: 'AvatarNameLabel', component: 'AvatarNameLabel' }],
   Banner: [
-    { name: 'Banner.Icon', component: 'BannerIcon' },
     { name: 'Banner.Message', component: 'BannerMessage' },
     { name: 'Banner.Actions', component: 'BannerActions' },
   ],

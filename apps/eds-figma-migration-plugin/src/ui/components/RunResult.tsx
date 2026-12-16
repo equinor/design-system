@@ -52,7 +52,7 @@ export function RunResult({
         </Banner.Actions>
       )}
       {run.kind === 'convert' && run.result.skipped.length > 0 && (
-        <Banner.Actions placement="bottom">
+        <Banner.Actions layout="stacked">
           <ul className="run-failures">
             {run.result.skipped.slice(0, 8).map((skip) => (
               <li key={skip.nodeId}>
@@ -76,7 +76,7 @@ export function RunResult({
         </Banner.Actions>
       )}
       {failed.length > 0 && (
-        <Banner.Actions placement="bottom">
+        <Banner.Actions layout="stacked">
           <ul className="run-failures">
             {failed.slice(0, 8).map((failure) => (
               <li key={`${failure.nodeId}|${failure.property}`}>
