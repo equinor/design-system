@@ -308,7 +308,7 @@ States.parameters = {
   docs: {
     description: {
       story:
-        "An invalid field shows the error styling. A disabled field cannot be focused or edited. A read only field keeps its value visible and selectable, but it cannot be edited. The field does not react to the browser's own validation, such as `required`, `minLength` or `maxLength`. Check the value in the app, or read the result of those attributes through the browser's validity API (`input.validity`, `form.checkValidity()`), and add `noValidate` to the form so the browser does not show its own message instead.",
+        "An invalid field shows the error styling. A disabled field cannot be focused or edited. A read only field keeps its value visible and selectable, but it cannot be edited. The field does not react to the browser's own validation, such as `required`, `minLength` or `maxLength`. Check the value in the app, or read the result of those attributes through the browser's validity API (`textarea.validity`, `form.checkValidity()`), and add `noValidate` to the form so the browser does not show its own message instead.",
     },
   },
 }
