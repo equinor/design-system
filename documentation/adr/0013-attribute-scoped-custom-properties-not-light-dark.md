@@ -38,7 +38,7 @@ the duplication of dark declarations is not "modernized" back into
 - Published CSS is re-processed by arbitrary downstream bundlers we do not
   configure; robustness against every pipeline matters more than source
   elegance
-- [ADR-0004](./0004-component-conventions-for-eds-2.md): theming is
+- [ADR-0034](./0034-component-conventions-for-eds-2-static-colour.md): theming is
   attribute-driven (`data-color-scheme`, `data-density`) set once at root
   by the consumer
 - One switching mechanism should serve every token axis, not just colour
@@ -60,7 +60,7 @@ attribute.
 ### Option 2: `@media (prefers-color-scheme)` only
 
 **Cons (rejected):** hands the scheme choice to the OS instead of the
-app; no subtree overrides; contradicts ADR-0004's explicit-attribute
+app; no subtree overrides; contradicts ADR-0034's explicit-attribute
 convention.
 
 ### Option 3: Attribute-scoped custom properties (chosen)
@@ -90,7 +90,7 @@ assertion as a cheap regression guard.
 - Good, because the published CSS is robust against any downstream CSS
   pipeline, however configured — the #4863 bug class cannot recur
 - Good, because colour scheme, density, and future mode axes all switch
-  through one mechanism (ADR-0004)
+  through one mechanism (ADR-0034)
 - Bad, because dark declarations are duplicated per scope in the output —
   accepted as a generated-output cost, invisible after gzip
 - Consumers switch schemes by setting the attribute; apps that set it
@@ -102,7 +102,7 @@ assertion as a cheap regression guard.
 
 ## Related
 
-- [ADR-0004](./0004-component-conventions-for-eds-2.md) — the
+- [ADR-0034](./0034-component-conventions-for-eds-2-static-colour.md) — the
   attribute-driven theming convention this implements
 - ADR-0010 (proposed) — the 3.0 bundled CSS entry that inherits this
   behaviour unchanged

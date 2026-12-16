@@ -21,14 +21,14 @@ Dialog, Menu and Popover all need a way for a consumer to open and close them. E
 
 One property shapes everything below: a native `<dialog>` owns an open state of its own. The browser closes it on Escape without telling React. There are always two sources of truth, and the only question is who reconciles them.
 
-[ADR-0004](./0004-component-conventions-for-eds-2.md) allows the compound pattern when a component is a container for consumer-defined content. Dialog meets that test, but `Trigger` and `Close` do not: they exist for behaviour and ARIA wiring rather than for content. This ADR therefore widens the criterion for overlay components, and that widening is part of what it asks the team to accept.
+[ADR-0034](./0034-component-conventions-for-eds-2-static-colour.md) allows the compound pattern when a component is a container for consumer-defined content. Dialog meets that test, but `Trigger` and `Close` do not: they exist for behaviour and ARIA wiring rather than for content. This ADR therefore widens the criterion for overlay components, and that widening is part of what it asks the team to accept.
 
 ## Decision Drivers
 
 - A consumer should be able to open an overlay without holding state, and should still be able to hold it when routing or a confirm-before-close flow needs it.
 - The pattern has to fit both a native element that owns its state (`<dialog>`) and a popup positioned from JS (Menu, Popover).
 - Whatever renders the trigger should own the trigger's ARIA, and for Menu and Popover the anchor wiring that [#5102] asks for.
-- It has to sit inside [ADR-0004](./0004-component-conventions-for-eds-2.md), which allows the compound pattern for containers and asks for it to be justified per component, and leave [ADR-0005](./0005-use-aschild-slot-for-polymorphism.md), which defines `asChild`, as it is.
+- It has to sit inside [ADR-0034](./0034-component-conventions-for-eds-2-static-colour.md), which allows the compound pattern for containers and asks for it to be justified per component, and leave [ADR-0005](./0005-use-aschild-slot-for-polymorphism.md), which defines `asChild`, as it is.
 - Breaking changes are free on the beta line until the release candidate ([ADR-0025](./0025-batch-graduation-with-release-candidate.md)), and expensive after it.
 
 ## Options Considered
@@ -166,7 +166,7 @@ Tooltip is partly in scope. Its trigger follows the rule above, replacing the `c
 
 ## Related
 
-- [ADR-0004](./0004-component-conventions-for-eds-2.md): compound components for containers with consumer-defined content
+- [ADR-0034](./0034-component-conventions-for-eds-2-static-colour.md): compound components for containers with consumer-defined content
 - [ADR-0005](./0005-use-aschild-slot-for-polymorphism.md): `asChild` and `Slot`
 - [ADR-0025](./0025-batch-graduation-with-release-candidate.md): the release candidate that closes the window for breaking changes
 - [#5600]: the issue this ADR answers
