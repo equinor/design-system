@@ -67,6 +67,9 @@
      * in a system colour, which boxes every row. */
     --_outline-width: 0px;
 
+    /* Fill on hover and keyboard focus; the selected state changes it */
+    --_bg-hover: var(--eds-background-interactive-neutral-muted-hover);
+
     cursor: pointer;
 
     /* 8px + 20px line height + 8px gives 36px at comfortable */
@@ -86,9 +89,18 @@
 
     -webkit-font-smoothing: antialiased;
 
+    /* Selected, Figma's Type=Default, Active=On. Autocomplete sets
+     * aria-selected on the chosen option. */
+    &[aria-selected='true'] {
+      --_bg: var(--eds-background-interactive-neutral-selected-default);
+      --_bg-hover: var(--eds-background-interactive-neutral-selected-hover);
+      --_outline-color: var(--eds-border-non-interactive-accent-default);
+      --_outline-width: var(--_stroke-width);
+    }
+
     /* Keyboard focus, Figma's State=Focus */
     &[data-active] {
-      --_bg: var(--eds-background-interactive-neutral-muted-hover);
+      --_bg: var(--_bg-hover);
       --_outline-color: var(--eds-border-interactive-focus);
       --_outline-width: var(--_stroke-width);
     }
@@ -109,9 +121,19 @@
       cursor: default;
     }
 
+    /* Figma's selected disabled item has no border either */
+    &[aria-selected='true'][aria-disabled='true']:not([data-active]) {
+      --_outline-width: 0px;
+    }
+
     @media (hover: hover) and (pointer: fine) {
       &:where(:not([aria-disabled='true'], [data-status])):hover {
-        --_bg: var(--eds-background-interactive-neutral-muted-hover);
+        --_bg: var(--_bg-hover);
+      }
+
+      /* Figma's selected hover has no border */
+      &[aria-selected='true']:not([data-active]):hover {
+        --_outline-width: 0px;
       }
     }
   }
