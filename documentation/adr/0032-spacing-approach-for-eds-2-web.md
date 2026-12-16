@@ -21,7 +21,7 @@ The values of the spacing scale and the way density shifts them are decided in A
 
 ## Decision Drivers
 
-- Spacing comes from the published semantic tokens, never from literal numbers or from the internal primitive and density names ([ADR-0028](./0028-token-code-output-architecture-typography-roles.md) point 7)
+- Spacing comes from the published semantic tokens, never from literal numbers or from the internal primitive and density names ([ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md) point 7)
 - A spacing value from Figma gives the same height on the web as in Figma and in React Native
 - Spacing follows the density set on an ancestor, and nothing in the element or component CSS is written per density
 - The first element in a container does not push away from the container's edge (carried over from ADR-0017)
@@ -91,7 +91,7 @@ _Rejected: [ADR-0027 § Text trim](./0027-token-variable-architecture-typography
 
 Use **Option 2**, with untrimmed text.
 
-1. **One semantic spacing scale.** Element and component CSS take every margin, padding and gap from the semantic scale, `--eds-spacing-{none, 4xs…9xl}`, and every corner radius from `--eds-corner-radius-{none, rounded, rounded-outer, pill}`. ADR-0027 defines both in its published semantic layer (§ Decision: variable structure, points 2 and 3), and its Context point 4 gives the reason for the steps `4xl` to `9xl`. A component uses the token that its Figma component binds. The token set has no size tokens, so an icon size also takes the spacing token Figma binds. The CSS never reads `--eds-primitives-*` or `--eds-density-*`, which are internal and can change without notice (ADR-0028 point 7), and it does not use the 2.x names, such as `--eds-spacing-inset-*`, `--eds-spacing-vertical-*`, `--eds-selectable-space-*` and `--eds-container-space-*`. [`MIGRATING_TO_BETA_TOKENS.md`](../agent-instructions/MIGRATING_TO_BETA_TOKENS.md) § 5 maps the 2.x names to the scale and gives its values at the default density.
+1. **One semantic spacing scale.** Element and component CSS take every margin, padding and gap from the semantic scale, `--eds-spacing-{none, 4xs…9xl}`, and every corner radius from `--eds-corner-radius-{none, rounded, rounded-outer, pill}`. ADR-0027 defines both in its published semantic layer (§ Decision: variable structure, points 2 and 3), and its Context point 4 gives the reason for the steps `4xl` to `9xl`. A component uses the token that its Figma component binds. The token set has no size tokens, so an icon size also takes the spacing token Figma binds. The CSS never reads `--eds-primitives-*` or `--eds-density-*`, which are internal and can change without notice (ADR-0033 point 7), and it does not use the 2.x names, such as `--eds-spacing-inset-*`, `--eds-spacing-vertical-*`, `--eds-selectable-space-*` and `--eds-container-space-*`. [`MIGRATING_TO_BETA_TOKENS.md`](../agent-instructions/MIGRATING_TO_BETA_TOKENS.md) § 5 maps the 2.x names to the scale and gives its values at the default density.
 
    ADR-0017 asked for every spacing value to sit on a 4px grid. The scale in ADR-0027 has steps that do not, such as `4xs` (2px) and `2xs` (6px) at `comfortable`, so this record does not carry that driver over. Text keeps to the 4px grid through its line heights, which are all multiples of 4px (ADR-0029).
 
@@ -130,7 +130,7 @@ Use **Option 2**, with untrimmed text.
 
 - Supersedes [ADR-0017](./0017-spacing-approach-for-eds-2.md)
 - [ADR-0027](./0027-token-variable-architecture-typography-roles.md): the spacing scale, the density modes and their step shift, and [§ Text trim](./0027-token-variable-architecture-typography-roles.md#text-trim)
-- [ADR-0028](./0028-token-code-output-architecture-typography-roles.md) point 7: the publish boundary that keeps primitive and density names out of component CSS
+- [ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md) point 7: the publish boundary that keeps primitive and density names out of component CSS
 - [ADR-0029](./0029-typography-approach-for-eds-2-web.md): typography on the web, with no `text-box` trim
 - [ADR-0031](./0031-rem-for-spacing-and-font-sizes-in-token-css.md): rem for spacing and font sizes in the token CSS bundle
 - [ADR-0004](./0004-component-conventions-for-eds-2.md): density as a global attribute on an ancestor
