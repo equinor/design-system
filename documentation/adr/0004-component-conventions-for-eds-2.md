@@ -1,6 +1,6 @@
 # Component conventions for EDS 2.0
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0034](0034-component-conventions-for-eds-2-static-colour.md)
 - **Date:** 2026-03-20
 - **Decision makers:** EDS Core Team
 - **Scope:** Web

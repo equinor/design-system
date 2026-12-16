@@ -16,14 +16,14 @@ dated entry under `## Amendments` when a detail changes but the decision
 holds. A changed decision gets a new record that supersedes the old one in
 full. See [ADR-0001](./0001-use-adr-for-architecture-decisions.md#changing-an-accepted-adr).
 
-Records: 33
+Records: 34
 
 | ADR | Title | Scope | Status | Date | Note |
 | --- | ----- | ----- | ------ | ---- | ---- |
 | [0001](./0001-use-adr-for-architecture-decisions.md) | Use ADR for Architecture Decisions | All | Accepted | 2026-02-02 |  |
 | [0002](./0002-use-vanilla-css-with-design-tokens-for-eds-2.md) | Use vanilla CSS with design tokens for EDS 2.0 styling | Web | Accepted | 2026-02-02 | CSS naming convention superseded by ADR-0006 |
 | [0003](./0003-use-js-not-mjs-for-esm-builds.md) | Use .js (not .mjs) for ESM builds in packages using styled-components | Web | Accepted | 2026-02-11 |  |
-| [0004](./0004-component-conventions-for-eds-2.md) | Component conventions for EDS 2.0 | Web | Accepted | 2026-03-20 |  |
+| [0004](./0004-component-conventions-for-eds-2.md) | Component conventions for EDS 2.0 | Web | Superseded | 2026-03-20 | superseded by ADR-0034 |
 | [0005](./0005-use-aschild-slot-for-polymorphism.md) | Use `asChild` + `Slot` for polymorphic rendering in EDS 2.0 | Web | Approved | 2026-04-01 |  |
 | [0006](./0006-flat-class-names-for-eds-2-components.md) | Flat CSS class names for EDS 2.0 components | Web | Accepted | 2026-06-29 |  |
 | [0007](./0007-token-variable-architecture-spacing-typography.md) | Token variable architecture (typography & spacing) for the redefined token system | Tokens | Superseded | 2026-06-26 | superseded by ADR-0027 |
@@ -53,6 +53,7 @@ Records: 33
 | [0031](./0031-rem-for-spacing-and-font-sizes-in-token-css.md) | Use rem for spacing and font sizes in the token CSS bundle | Tokens | Accepted | 2026-11-12 |  |
 | [0032](./0032-spacing-approach-for-eds-2-web.md) | Spacing approach for EDS 2.0 web with padding measured from the line box | Web | Accepted | 2026-12-15 |  |
 | [0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md) | Token code output architecture with the TypeScript tokens from the Tokens Studio export | Tokens | Accepted | 2026-12-15 |  |
+| [0034](./0034-component-conventions-for-eds-2-static-colour.md) | Component conventions for EDS 2.0 with static colour | Web | Accepted | 2026-12-16 |  |
 
 ## Statuses outside the template
 
