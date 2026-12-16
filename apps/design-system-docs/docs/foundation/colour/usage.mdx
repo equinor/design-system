@@ -203,7 +203,8 @@ as the helper message it replaces. The field shows the error: its border changes
 it. It does not take `text.on-default.danger`, which is for a foreground that has to carry the tone
 by itself, such as the label of a ghost button. Text Field, Text Area, Search, Select and
 Autocomplete all work this way, and [Accessibility](../accessibility.md#colour) describes what
-identifies a field and its error.
+identifies a field and its error. Select still reads the earlier border tokens in code until it is
+migrated to the new ones.
 
 `text.secondary` measures at least 5.1:1 and Lc 69 on `background.surface` and `background.canvas`
 in both colour schemes, above the WCAG 2.1 AA minimum of 4.5:1 and the APCA target of Lc 60 for
