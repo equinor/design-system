@@ -12,6 +12,9 @@ const renderListbox = () =>
       <MenuItem role="option" aria-selected={false} aria-disabled>
         Banana
       </MenuItem>
+      <MenuItem role="option" aria-selected>
+        Cherry
+      </MenuItem>
       <MenuItem role="presentation" data-status>
         No more options
       </MenuItem>
@@ -47,6 +50,16 @@ describe('Menu (next)', () => {
       expect(
         screen.getByRole('option', { name: 'Banana' }),
       ).not.toHaveAttribute('data-active')
+    })
+
+    it('passes aria-selected through, which the selected style keys on', () => {
+      renderListbox()
+      expect(
+        screen.getByRole('option', { name: 'Cherry', selected: true }),
+      ).toHaveAttribute('aria-selected', 'true')
+      expect(
+        screen.getByRole('option', { name: 'Apple', selected: false }),
+      ).toBeInTheDocument()
     })
 
     it('merges className on items', () => {
