@@ -264,6 +264,11 @@ Some layouts need care inside the wrapper:
   margins, apart from the space above them, which comes from the flow spacing.
 - **Components**: Divider sets its own margin, so it gets no space above it. Checkboxes, radios or
   switches stacked in the wrapper each get the space between paragraphs above them.
+- **A text style class on a component**: the defaults recognise a component by a class that starts
+  with `eds-`. On an element whose first class is one of your own and that has both a component
+  class and a text style class, as in `class="app-card eds-typography-body-sm eds-card"`, the
+  defaults do not stop and reach the text inside the component. Put the component class first, as
+  the beta components do.
 
 ### Text style classes in code
 
