@@ -83,50 +83,25 @@ describe('Link (next)', () => {
       )
     })
 
-    it('sets data-font-size for standalone variant', () => {
-      render(
-        <Link href="#" variant="standalone">
-          Link
-        </Link>,
-      )
-      expect(screen.getByRole('link')).toHaveAttribute('data-font-size', 'md')
-    })
-
-    it('does not set data-font-size for inline variant', () => {
-      render(<Link href="#">Link</Link>)
-      expect(screen.getByRole('link')).not.toHaveAttribute('data-font-size')
-    })
-
-    it('sets data-font-family for standalone variant', () => {
-      render(
-        <Link href="#" variant="standalone">
-          Link
-        </Link>,
-      )
-      expect(screen.getByRole('link')).toHaveAttribute('data-font-family', 'ui')
-    })
-
-    it('does not set data-font-family for inline variant', () => {
-      render(<Link href="#">Link</Link>)
-      expect(screen.getByRole('link')).not.toHaveAttribute('data-font-family')
-    })
-
-    it('sets data-line-height for standalone variant', () => {
-      render(
-        <Link href="#" variant="standalone">
-          Link
-        </Link>,
-      )
-      expect(screen.getByRole('link')).toHaveAttribute(
-        'data-line-height',
-        'squished',
-      )
-    })
-
-    it('does not set data-line-height for inline variant', () => {
-      render(<Link href="#">Link</Link>)
-      expect(screen.getByRole('link')).not.toHaveAttribute('data-line-height')
-    })
+    it.each(['inline', 'standalone'] as const)(
+      'sets no foundation data attributes on the %s variant',
+      (variant) => {
+        render(
+          <Link href="#" variant={variant}>
+            Link
+          </Link>,
+        )
+        const link = screen.getByRole('link')
+        for (const name of [
+          'data-color-appearance',
+          'data-font-family',
+          'data-font-size',
+          'data-line-height',
+        ]) {
+          expect(link).not.toHaveAttribute(name)
+        }
+      },
+    )
   })
 
   describe('asChild', () => {

@@ -221,7 +221,7 @@ ValidationStates.parameters = {
   docs: {
     description: {
       story:
-        'Set `invalid` to show error styling. Pair it with an accessible description of what needs fixing, such as a message linked through `aria-describedby`.',
+        'Set `invalid` to show error styling. Pair it with an accessible description of what needs fixing, such as a message linked through `aria-describedby`. The field does not react to the browser\'s own validation, such as `required` or `type="email"`. Check the value in the app, or read the result of those attributes through the browser\'s validity API (`input.validity`, `form.checkValidity()`), and add `noValidate` to the form so the browser does not show its own message instead.',
     },
   },
 }

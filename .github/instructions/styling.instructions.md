@@ -10,3 +10,4 @@ applyTo: 'packages/eds-core-react/src/components/next/**/*.css'
 
 - Use `--eds-*` CSS custom properties from `@equinor/eds-tokens`; never hardcode colors or sizes
 - Avoid inline `style={{}}` on production components (Story files may use it for layout demos)
+- **Components inside `.eds-elements`**: the `eds-` root class stops the element defaults, so style everything the component renders, including consumer content. A margin on the root, even `margin: 0`, replaces the flow space above it, so decide it per component. Never read `--_elements-*` or use `!important`. See [`BUILDING_EDS_2_COMPONENTS.md`](../../documentation/agent-instructions/BUILDING_EDS_2_COMPONENTS.md#components-inside-eds-elements)
