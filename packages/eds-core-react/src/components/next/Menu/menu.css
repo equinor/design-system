@@ -142,10 +142,16 @@
   }
 
   /* Forced colours remove the background, so mark the keyboard-focused item
-   * with a system-coloured outline */
+   * with a system-coloured outline. They also replace the disabled text
+   * colour, so disabled, loading and empty rows take GrayText, as in
+   * Checkbox, Radio and Switch. */
   @media (forced-colors: active) {
     .eds-menu-item[data-active] {
       --_outline-color: Highlight;
+    }
+
+    .eds-menu-item:is([aria-disabled='true'], [data-status]) {
+      --_color: GrayText;
     }
   }
 }
