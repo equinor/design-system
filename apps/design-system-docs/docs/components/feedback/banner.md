@@ -54,7 +54,7 @@ Actions allow users to respond directly to the banner message. They can contain 
 
 Use `placement="bottom"` on `Banner.Actions` when the message is long and action buttons need more room.
 
-<StoryCanvas of="Banner/ActionsBottom" showLink />
+<StoryCanvas of="Banner/ActionsStacked" showLink />
 
 **Links as actions**
 
