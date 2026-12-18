@@ -66,13 +66,27 @@ Style through the component props first. Write your own CSS only for layout and 
 
 - **Find tokens with the CLI.** `npx --no-install eds tokens <words>` lists the semantic tokens whose names contain every word, for example `eds tokens spacing` or `eds tokens text secondary`. Use only names it lists. `--all` also shows internal tokens; never use those, and never use primitive or palette names.
 - **Colour:** read `node_modules/@equinor/eds-tokens/instructions/colors.md`, which comes with the installed tokens. It explains how a token name is built, how to choose one, and which text and icon colours go on which background.
-- **Spacing:** follow [references/layout.md](references/layout.md) for the gaps and padding in your own CSS.
+- **Spacing:** in your own CSS, use the step for how related two things are, from the table below. Pick the nearest step instead of a literal `px`, and let the parent set the `gap` instead of putting `margin` on a component. Use logical properties, such as `padding-block`, `padding-inline` and `gap`.
 - **No hard-coded values.** No hex, `rgb()` or named colours, and no fixed sizes where a spacing, corner radius or typography token exists.
 - **Borders:** static borders, such as around a panel, use `--eds-border-non-interactive-*`. `--eds-border-interactive-*` is for controls.
 - **Text:** wrap the page's content in an element with the class `eds-elements`, and write plain `h1` to `h6`, `p` and lists. They get the EDS text styles and the spacing between them. For other text, or a heading that should look bigger or smaller than its level, add a text style class: `eds-typography-{header,label,body,mono}-{step}`, with `-medium` or `-bold` for label, body and mono, such as `eds-typography-body-xl` or `eds-typography-label-md-bold`. Use `label` for short UI text, `body` for text that wraps and `header` for titles. Don't write your own font CSS.
 - **Colour scheme and density** are set once on a parent element, usually `<html>`: `data-color-scheme="light"` or `"dark"`, and `data-density="compact"`, `"comfortable"` or `"relaxed"`. Tokens switch value under them. Always set `data-color-scheme`, also for light: without it, components that still use the older tokens follow the operating system's dark mode while the rest of the page stays light. Density is comfortable when `data-density` is not set. Never write CSS per colour scheme or density, and do not use `light-dark()`.
 - **Do not restyle the inside of EDS components** by targeting their class names. If a prop cannot do what is needed, tell the user.
 - **Overrides:** EDS CSS sits in cascade layers, so ordinary CSS outside a layer takes precedence without `!important`.
+
+| You are spacing                               | Token                         |
+| --------------------------------------------- | ----------------------------- |
+| an icon from its label                        | `--eds-spacing-xs`            |
+| one field from the next                       | `--eds-spacing-sm`            |
+| one fieldset from the next                    | `--eds-spacing-lg`            |
+| a panel or card's interior                    | `--eds-spacing-md`            |
+| a panel or card's children from each other    | `--eds-spacing-sm`            |
+| one section of a card or dialog from the next | `--eds-spacing-xl`            |
+| one section of a page from the next           | `--eds-spacing-7xl`           |
+| a page gutter                                 | `--eds-spacing-2xl` or `-3xl` |
+| one major region of a page from another       | `--eds-spacing-5xl`           |
+
+The values follow the [EDS spacing docs](https://eds.equinor.com/docs/Next/foundation/design-tokens/spacing-usage).
 
 ## 5. Accessibility
 
