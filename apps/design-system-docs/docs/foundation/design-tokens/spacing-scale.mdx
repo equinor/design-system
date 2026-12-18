@@ -24,6 +24,13 @@ px = round(index × 0.16)
 The highlighted `100` / 16px row is the base for the whole scale. The rounding in the formula is why
 the low end has awkward indices: 1px is `6`, not `1`.
 
+The CSS gives the primitives in rem with the same 16px base, so for most steps the index reads as
+the rem value: `100` is `1rem` and `125` is `1.25rem`. A rem value follows the default font size a
+user sets in the browser, so with a 20px default every spacing step is a quarter larger. The px
+values on these pages are the values at the default 16px. Do not change the root font size in an
+app, for example with `html { font-size: 62.5% }`, because every EDS spacing and font size scales
+with it. Figma and the TypeScript tokens keep px.
+
 :::note Convert an index to pixels, not pixels to an index
 The formula tells you the pixel value of a known index. It cannot tell you which index the scale
 uses for a known pixel value, because more than one index can round to the same number. For example,
@@ -152,9 +159,10 @@ Same collection, same one-position-per-density behaviour:
 
 {/* GEN:density-radius END */}
 
-`rounded-outer` is not an independent value. It is defined as `rounded` plus 1px, so it follows
-`rounded` at every density without being maintained separately. The plus-1px mirrors the 1px
-`outline-offset` a focus ring uses in CSS, which is the only thing the token is for. See
+`rounded-outer` is not an independent value. It is defined as `rounded` plus index `6` (1px), so it
+follows `rounded` at every density without being maintained separately. The plus-1px mirrors the
+1px `outline-offset` a focus ring uses in CSS, which is the only thing the token is for. In the CSS
+index `6` is `0.0625rem`, so the two match exactly at the default 16px root font size. See
 [why not to use it](./spacing.mdx#corner-radius-travels-with-spacing).
 
 ## Where to go next
