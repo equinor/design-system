@@ -13,7 +13,7 @@ Select lets the user pick a single option from a list. It does not support selec
 **Beta:** safe to adopt alongside the Latest components (eds-core-react 2.x). The API may still change in small ways before 3.0.0 is released. See [About the beta](?path=/docs/beta-about--docs) for what beta means.
 
 <Links
-  figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/%F0%9F%94%B9-EDS-Core-Components?node-id=2010-3074"
+  figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/EDS-Core-Components?node-id=2010-3074"
   sourceUrl="https://github.com/equinor/design-system/blob/main/packages/eds-core-react/src/components/next/Select/Select.tsx"
   npmUrl="https://www.npmjs.com/package/@equinor/eds-core-react"
 />
@@ -90,7 +90,7 @@ Use `optionDisabled` to make specific options non-selectable. Disabled options a
 
 ### Density modes
 
-Select adapts to density modes via the `data-density` attribute on a parent element. Spacious is the default; comfortable provides a more compact layout for dense UIs.
+Set `data-density` on a parent element to change the size. The default is comfortable.
 
 <Canvas of={Stories.DensityModes} />
 

@@ -1,50 +1,217 @@
 @layer eds-components {
   .eds-badge {
-    /* Pseudo-private vars — override these in variants, never the property directly */
-    --_bg: transparent;
-    --_outline-color: transparent;
+    /* label.sm, not trimmed (ADR-0029), so the padding needs no
+     * compensation: 2px + 16px line height + 2px gives 20px at the default
+     * density. Every value follows the density the badge sits in. */
+    --_padding-block: var(--eds-spacing-4xs);
+    --_padding-inline: var(--eds-spacing-2xs);
+    --_gap: var(--eds-spacing-3xs);
 
-    display: inline-block;
+    /* Figma binds the icon size to spacing.sm; there are no size tokens */
+    --_icon-size: var(--eds-spacing-sm);
 
-    padding-block: var(--eds-spacing-vertical-2xs);
-    padding-inline: var(--eds-spacing-horizontal-2xs);
-    border-radius: var(--eds-spacing-border-radius-rounded);
+    /* No width token: the design uses 1px for every stroke (#5692) */
+    --_stroke-width: 1px;
 
-    font-family: var(--eds-typography-ui-body-font-family);
-    font-size: var(--eds-typography-ui-body-sm-font-size);
+    /* Tone slots, neutral by default. Badge is not interactive, so it uses
+     * the non-interactive fills and borders. Text and icon take the on-*
+     * level that matches the fill behind them, as Figma binds them. */
+    --_bg-muted: var(--eds-background-non-interactive-neutral-muted);
+    --_bg-default: var(--eds-background-non-interactive-neutral-default);
+    --_bg-emphasis: var(--eds-background-non-interactive-neutral-emphasis);
+    --_border-muted: var(--eds-border-non-interactive-neutral-muted);
+    --_border-default: var(--eds-border-non-interactive-neutral-default);
+    --_border-emphasis: var(--eds-border-non-interactive-neutral-emphasis);
+    --_text-on-muted: var(--eds-text-on-muted-neutral);
+    --_text-on-default: var(--eds-text-on-default-neutral);
+    --_text-on-emphasis: var(--eds-text-on-emphasis-neutral);
+    --_icon-on-muted: var(--eds-icon-on-muted-neutral);
+    --_icon-on-default: var(--eds-icon-on-default-neutral);
+    --_icon-on-emphasis: var(--eds-icon-on-emphasis-neutral);
+
+    /* Set by the variants and emphases below */
+    --_bg-color: transparent;
+    --_border-color: transparent;
+    --_color: var(--_text-on-default);
+    --_icon: var(--_icon-on-default);
+
+    display: inline-flex;
+    gap: var(--_gap);
+    align-items: center;
+    justify-content: center;
+
+    padding-block: var(--_padding-block);
+    padding-inline: var(--_padding-inline);
+    border-radius: var(--eds-corner-radius-rounded);
+
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-sm-font-size);
     font-feature-settings: 'lnum', 'tnum';
-    font-weight: var(--eds-typography-ui-body-sm-font-weight-bolder);
-    line-height: var(--eds-typography-ui-body-sm-line-height-default);
-    color: var(--eds-color-text-subtle);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-label-sm-line-height);
+    color: var(--_color);
     white-space: nowrap;
 
-    background-color: var(--_bg);
-    outline: var(--eds-sizing-stroke-thin) solid var(--_outline-color);
-    outline-offset: calc(-1 * var(--eds-sizing-stroke-thin));
+    /* In a line of text, an inline-flex box takes its baseline from its
+     * first child, which for a leading icon is the icon's bottom edge.
+     * Centring on the text keeps badges with and without icons level, as
+     * Icon does. */
+    vertical-align: middle;
 
-    @supports (text-box: trim-both cap alphabetic) {
-      text-box: trim-both cap alphabetic;
+    background-color: var(--_bg-color);
+
+    /* The border is an inset outline, so it adds no height, as the inside
+     * stroke in Figma */
+    outline: var(--_stroke-width) solid var(--_border-color);
+    outline-offset: calc(-1 * var(--_stroke-width));
+
+    /* ===== TONES ===== */
+
+    &[data-tone='accent'] {
+      --_bg-muted: var(--eds-background-non-interactive-accent-muted);
+      --_bg-default: var(--eds-background-non-interactive-accent-default);
+      --_bg-emphasis: var(--eds-background-non-interactive-accent-emphasis);
+      --_border-muted: var(--eds-border-non-interactive-accent-muted);
+      --_border-default: var(--eds-border-non-interactive-accent-default);
+      --_border-emphasis: var(--eds-border-non-interactive-accent-emphasis);
+      --_text-on-muted: var(--eds-text-on-muted-accent);
+      --_text-on-default: var(--eds-text-on-default-accent);
+      --_text-on-emphasis: var(--eds-text-on-emphasis-accent);
+      --_icon-on-muted: var(--eds-icon-on-muted-accent);
+      --_icon-on-default: var(--eds-icon-on-default-accent);
+      --_icon-on-emphasis: var(--eds-icon-on-emphasis-accent);
     }
 
-    /* ===== LOW EMPHASIS ===== */
-
-    &[data-emphasis='low'][data-variant='solid'] {
-      --_bg: var(--eds-color-bg-canvas);
+    &[data-tone='success'] {
+      --_bg-muted: var(--eds-background-non-interactive-success-muted);
+      --_bg-default: var(--eds-background-non-interactive-success-default);
+      --_bg-emphasis: var(--eds-background-non-interactive-success-emphasis);
+      --_border-muted: var(--eds-border-non-interactive-success-muted);
+      --_border-default: var(--eds-border-non-interactive-success-default);
+      --_border-emphasis: var(--eds-border-non-interactive-success-emphasis);
+      --_text-on-muted: var(--eds-text-on-muted-success);
+      --_text-on-default: var(--eds-text-on-default-success);
+      --_text-on-emphasis: var(--eds-text-on-emphasis-success);
+      --_icon-on-muted: var(--eds-icon-on-muted-success);
+      --_icon-on-default: var(--eds-icon-on-default-success);
+      --_icon-on-emphasis: var(--eds-icon-on-emphasis-success);
     }
 
-    &[data-emphasis='low'][data-variant='outlined'] {
-      --_outline-color: var(--eds-color-border-subtle);
+    &[data-tone='info'] {
+      --_bg-muted: var(--eds-background-non-interactive-info-muted);
+      --_bg-default: var(--eds-background-non-interactive-info-default);
+      --_bg-emphasis: var(--eds-background-non-interactive-info-emphasis);
+      --_border-muted: var(--eds-border-non-interactive-info-muted);
+      --_border-default: var(--eds-border-non-interactive-info-default);
+      --_border-emphasis: var(--eds-border-non-interactive-info-emphasis);
+      --_text-on-muted: var(--eds-text-on-muted-info);
+      --_text-on-default: var(--eds-text-on-default-info);
+      --_text-on-emphasis: var(--eds-text-on-emphasis-info);
+      --_icon-on-muted: var(--eds-icon-on-muted-info);
+      --_icon-on-default: var(--eds-icon-on-default-info);
+      --_icon-on-emphasis: var(--eds-icon-on-emphasis-info);
     }
 
-    /* ===== MEDIUM EMPHASIS ===== */
-
-    &[data-emphasis='medium'][data-variant='solid'] {
-      --_bg: var(--eds-color-bg-fill-muted-default);
+    &[data-tone='warning'] {
+      --_bg-muted: var(--eds-background-non-interactive-warning-muted);
+      --_bg-default: var(--eds-background-non-interactive-warning-default);
+      --_bg-emphasis: var(--eds-background-non-interactive-warning-emphasis);
+      --_border-muted: var(--eds-border-non-interactive-warning-muted);
+      --_border-default: var(--eds-border-non-interactive-warning-default);
+      --_border-emphasis: var(--eds-border-non-interactive-warning-emphasis);
+      --_text-on-muted: var(--eds-text-on-muted-warning);
+      --_text-on-default: var(--eds-text-on-default-warning);
+      --_text-on-emphasis: var(--eds-text-on-emphasis-warning);
+      --_icon-on-muted: var(--eds-icon-on-muted-warning);
+      --_icon-on-default: var(--eds-icon-on-default-warning);
+      --_icon-on-emphasis: var(--eds-icon-on-emphasis-warning);
     }
 
-    &[data-emphasis='medium'][data-variant='outlined'] {
-      --_bg: var(--eds-color-bg-canvas);
-      --_outline-color: var(--eds-color-border-medium);
+    &[data-tone='danger'] {
+      --_bg-muted: var(--eds-background-non-interactive-danger-muted);
+      --_bg-default: var(--eds-background-non-interactive-danger-default);
+      --_bg-emphasis: var(--eds-background-non-interactive-danger-emphasis);
+      --_border-muted: var(--eds-border-non-interactive-danger-muted);
+      --_border-default: var(--eds-border-non-interactive-danger-default);
+      --_border-emphasis: var(--eds-border-non-interactive-danger-emphasis);
+      --_text-on-muted: var(--eds-text-on-muted-danger);
+      --_text-on-default: var(--eds-text-on-default-danger);
+      --_text-on-emphasis: var(--eds-text-on-emphasis-danger);
+      --_icon-on-muted: var(--eds-icon-on-muted-danger);
+      --_icon-on-default: var(--eds-icon-on-default-danger);
+      --_icon-on-emphasis: var(--eds-icon-on-emphasis-danger);
+    }
+
+    /* ===== SOLID ===== */
+
+    &[data-variant='solid'][data-emphasis='low'] {
+      --_bg-color: var(--_bg-muted);
+      --_border-color: var(--_border-muted);
+      --_color: var(--_text-on-muted);
+      --_icon: var(--_icon-on-muted);
+    }
+
+    &[data-variant='solid'][data-emphasis='medium'] {
+      --_bg-color: var(--_bg-default);
+      --_color: var(--_text-on-default);
+      --_icon: var(--_icon-on-default);
+    }
+
+    &[data-variant='solid'][data-emphasis='high'] {
+      --_bg-color: var(--_bg-emphasis);
+      --_color: var(--_text-on-emphasis);
+      --_icon: var(--_icon-on-emphasis);
+    }
+
+    /* ===== OUTLINED ===== */
+
+    &[data-variant='outlined'][data-emphasis='low'] {
+      --_border-color: var(--_border-muted);
+      --_color: var(--_text-on-default);
+      --_icon: var(--_icon-on-default);
+    }
+
+    &[data-variant='outlined'][data-emphasis='medium'] {
+      --_bg-color: var(--_bg-muted);
+      --_border-color: var(--_border-default);
+      --_color: var(--_text-on-muted);
+      --_icon: var(--_icon-on-muted);
+    }
+
+    &[data-variant='outlined'][data-emphasis='high'] {
+      --_bg-color: var(--_bg-default);
+      --_border-color: var(--_border-emphasis);
+      --_color: var(--_text-on-default);
+      --_icon: var(--_icon-on-default);
+    }
+
+    /* ===== ICONS ===== */
+
+    /* The icon is smaller than the line box, so flex centring places it and
+     * it needs no optical margins: the gap is the only space between icon
+     * and label, as in Figma. The second selector outranks Icon's own
+     * [data-size] rule, so Icon's size prop has no effect inside a badge. */
+    & > svg,
+    & > .eds-icon[data-size] {
+      flex-shrink: 0;
+
+      width: var(--_icon-size);
+      height: var(--_icon-size);
+      margin: 0;
+
+      color: var(--_icon);
+    }
+
+    /* Forced colours remove the fills, so every badge gets a visible
+     * outline there to keep its shape. Browsers keep an SVG's own colour in
+     * forced colours, so the icon takes the system text colour too, or a
+     * light on-emphasis icon disappears. [data-variant][data-emphasis]
+     * matches the specificity of the variant rules, and source order wins. */
+    @media (forced-colors: active) {
+      &[data-variant][data-emphasis] {
+        --_border-color: CanvasText;
+        --_icon: CanvasText;
+      }
     }
   }
 }

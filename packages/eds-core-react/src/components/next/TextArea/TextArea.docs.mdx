@@ -36,6 +36,8 @@ TextArea is a complete form field for text over several lines, with a label, a d
 - Can show a live character count, as "n / max" when `maxLength` is set.
 - Combines the label, description, input and helper message in one component, and links them so a screen reader reads them with the field.
 - Shows an indicator such as "(Required)" next to the label, and an info tooltip when you set `labelInfo`.
+- Shows the error state only when you set `invalid`, not from the browser's own validation. The example with the error state shows how to validate a form.
+- Announces the helper message as an alert while the field is invalid.
 
 <Canvas of={Stories.Overview} />
 
@@ -84,7 +86,7 @@ The `indicator` is plain text next to the label, so it can say anything, such as
 
 ### States
 
-An invalid field shows the error styling. A disabled field cannot be focused or edited. A read only field keeps its value visible and selectable, but it cannot be edited.
+An invalid field shows the error styling. A disabled field cannot be focused or edited. A read only field keeps its value visible and selectable, but it cannot be edited. The field does not react to the browser's own validation, such as `required`, `minLength` or `maxLength`. Check the value in the app, or read the result of those attributes through the browser's validity API (`textarea.validity`, `form.checkValidity()`), and add `noValidate` to the form so the browser does not show its own message instead.
 
 <Canvas of={Stories.States} />
 

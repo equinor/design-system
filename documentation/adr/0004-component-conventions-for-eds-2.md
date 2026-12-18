@@ -99,22 +99,22 @@ Components use **data attributes internally** for CSS styling but expose **typed
 
 ```tsx
 // Consumer uses props
-<Button color="accent" size="sm">Save</Button>
+<Button color="accent" size="small">Save</Button>
 
 // Component maps to data attributes internally
-<button className="eds-button" data-color-appearance="accent" data-selectable-space="sm">
+<button className="eds-button" data-color-appearance="accent" data-size="small">
   Save
 </button>
 ```
 
 **Exception: global attributes.** Some data attributes are set once at the application root and inherited by all components. These are not exposed as props:
 
-- `data-color-scheme` — Light/dark mode
-- `data-space-density` — Spacious/comfortable
+- `data-color-scheme`: light or dark mode
+- `data-density`: compact, comfortable (the default) or relaxed
 
 ```tsx
 // Set once at root level by the consumer
-<div data-color-scheme="dark" data-space-density="comfortable">
+<div data-color-scheme="dark" data-density="comfortable">
   <App />
 </div>
 ```
@@ -207,6 +207,10 @@ The distribution and migration strategy is documented in the [EDS 2.0 Storybook 
 - Code reviews verify that new components follow these conventions
 - Flat props are the default; compound pattern requires justification in the PR
 - Design token usage follows the dynamic color system
+
+## Amendments
+
+- 2026-12-15: The examples in decision 2 use the current density and size attributes. Density is `data-density` with `compact`, `comfortable` and `relaxed`, which replaced `data-space-density` with spacious and comfortable ([ADR-0027](./0027-token-variable-architecture-typography-roles.md) point 4, [ADR-0028](./0028-token-code-output-architecture-typography-roles.md) point 6). A component size is `data-size`, which replaced `data-selectable-space` ([`MIGRATING_TO_BETA_TOKENS.md`](../agent-instructions/MIGRATING_TO_BETA_TOKENS.md) § 7). The `color` prop and `data-color-appearance` in the Button example are left as they were, because they show the dynamic colour system of decision 1. Button itself now has a `tone` prop. The decision to map props to data attributes, and to set the global attributes once on an ancestor, is unchanged ([#6070](https://github.com/equinor/design-system/pull/6070)).
 
 ## Related
 

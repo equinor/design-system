@@ -119,7 +119,7 @@ theme.fontWeight.medium // 500
 The `next/` paths are temporary for the beta line. Three differences from the CSS form, all easy
 to miss:
 
-- **The values are unitless numbers, not lengths.** `14`, not `14px`. Add the unit yourself.
+- **The values are unitless numbers in px.** `14` where the CSS has `0.875rem`, so add the unit yourself.
 - **A family is the typeface alone.** `theme.fontFamily.mono` is `'CommitMono'`, where
   the CSS custom property is `CommitMono, monospace`. Add the generic family yourself.
 - **The density is part of the file name.** There is no attribute for an object to read, so each

@@ -69,7 +69,16 @@ Import the bundle once in your application:
 The bundle is wrapped in `@layer eds-tokens` and opens with the layer order
 statement `@layer eds-tokens-legacy, eds-tokens, eds-elements, eds-components;`
 (ADR-0033 point 6). Unlayered CSS beats any layer, so your own
-`:root { --eds-spacing-md: 20px }` retunes a token with no specificity fight.
+`:root { --eds-spacing-md: 1.25rem }` retunes a token with no specificity fight.
+
+Spacing, line heights, corner radii and font sizes are in rem, with 16px as the
+base, so they follow the default font size a user sets in the browser
+(ADR-0031). They also follow a root font size your application sets: with
+`html { font-size: 62.5% }`, every EDS spacing and font size shrinks to 62.5%
+of its designed size. The shadow lengths and the pill radius (`9999px`) are in
+px. The TypeScript modules keep unitless px numbers. The conversion to rem
+happens when the bundle is built, so the granular files under `next/css/*` keep
+px. Import the bundle to get the rem values.
 
 The colour names default to light: the light scheme is declared on `:root` as
 well as on `[data-color-scheme="light"]`. Set `data-color-scheme="dark"` once, on
@@ -87,15 +96,27 @@ What each group of names needs:
 
 | Names                                                                                                                     | Needs                                                                  |
 | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `--eds-background-*`, `--eds-text-*`, `--eds-border-*`, `--eds-icon-*`, `--eds-elevation-*`, `--eds-data-visualization-*` | `data-color-scheme="dark"` to pick dark, light otherwise               |
+| `--eds-background-*`, `--eds-text-*`, `--eds-border-*`, `--eds-icon-*`, `--eds-elevation-*`, `--eds-data-visualization-*` | `data-color-scheme="dark"` to pick dark, `"auto"` to follow the operating system, light otherwise |
 | `--eds-spacing-*`, `--eds-corner-radius-*`, `--eds-typography-*`                                                          | `data-density` to pick `compact` or `relaxed`, `comfortable` otherwise |
 | `--eds-font-family-*`, `--eds-font-weight-*`, `--eds-overlay-*`, `--eds-duration-*`                                       | nothing                                                                |
 
-There is deliberately no `prefers-color-scheme` fallback
+A page without the attribute stays light whatever the operating system prefers
 ([ADR-0010](../../documentation/adr/0010-single-bundled-css-entry-for-eds-tokens-3.md)).
-The bundle provides the switch and your app decides the policy, whether that is
-a user setting, a `matchMedia` listener on the OS preference, or a fixed value.
-The 2.x bundle follows the OS on its own; that behaviour does not carry over.
+To follow the operating system, set `data-color-scheme="auto"`. The bundle then
+picks light or dark with `@media (prefers-color-scheme: dark)`, so the page is
+right on first paint, needs no script, and switches when the setting changes
+while the page is open. A Light, Dark and System setting in your app maps to
+`light`, `dark` and `auto`. The 2.x bundle follows the operating system on a
+page without the attribute; that behaviour does not carry over, so an app that
+relied on it sets `auto`.
+
+The bundle also sets the CSS `color-scheme` property to `light` or `dark` on the
+same elements, so scrollbars, native form controls and autofilled fields follow
+the scheme the tokens are in. A `color-scheme` declaration in your own unlayered
+CSS overrides it. An app that uses `auto` can add
+`<meta name="color-scheme" content="light dark">` to its HTML, so the browser
+draws the page background and scrollbars in the right scheme before the
+stylesheet loads.
 
 #### Loading the legacy bundle alongside
 
@@ -194,25 +215,7 @@ for the lifecycle.
 > just keep direct variable references organised so the rename in the next
 > major is easy to absorb.
 
-The new token system uses CSS custom properties that automatically adapt to light and dark color schemes via explicit `[data-color-scheme]` scope rules with a `prefers-color-scheme` media-query fallback. These tokens are directly synced from Figma variables.
-
 ### Dark mode
-
-Dual-mode color tokens are emitted as explicit scope rules in the published `variables.min.css`:
-
-```css
-:root              { --eds-color-bg-floating: #fff; }
-[data-color-scheme="light"] { --eds-color-bg-floating: #fff; }
-[data-color-scheme="dark"]  { --eds-color-bg-floating: #202223; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-color-scheme="light"]) {
-    --eds-color-bg-floating: #202223;
-  }
-}
-```
-
-The published CSS does **not** use the `light-dark()` CSS function, although the source CSS does. Some build tools (Vite 8 with Rolldown and lightningcss, esbuild with legacy targets, postcss with certain presets) convert `light-dark()` into older syntax for browsers that lack it, and the converted CSS does not always behave like the original. The published file therefore writes the light and the dark value as separate rules, as shown above, so your build tool has nothing to convert.
 
 Set `data-color-scheme` once, on the `<html>` element:
 
@@ -223,6 +226,8 @@ Set `data-color-scheme` once, on the `<html>` element:
 `dark` gives the dark values and `light` gives the light values, whatever the OS preference is. Without the attribute, the bundle follows the OS preference.
 
 The attribute has to be on `<html>` itself. A wrapper element, or a root `<div>` around the application, is not supported. Many names, such as `--eds-color-text-neutral-strong` and `--eds-color-bg-neutral-surface`, are aliases declared only on `:root` and `[data-color-scheme="light"]`, so inside a `<div data-color-scheme="dark">` they keep the light values from `:root` while the colours around them turn dark. The result can be dark text on a dark background.
+
+[ADR-0013](../../documentation/adr/0013-attribute-scoped-custom-properties-not-light-dark.md) explains why the published CSS writes the light and the dark values as separate rules and does not use the `light-dark()` function.
 
 ### Using CSS Variables in CSS
 

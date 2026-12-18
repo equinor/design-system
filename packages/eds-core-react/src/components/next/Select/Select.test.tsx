@@ -11,6 +11,53 @@ describe('Select (next)', () => {
       expect(screen.getByRole('combobox')).toBeInTheDocument()
     })
 
+    it.each([
+      ['default', {}],
+      ['invalid', { invalid: true }],
+      ['disabled', { disabled: true }],
+      ['read-only', { readOnly: true }],
+    ])('does not set the legacy foundation attributes (%s)', (_, props) => {
+      const { container } = render(
+        <Select
+          label="Element"
+          description="Description"
+          helperMessage="Helper message"
+          placeholder="Choose"
+          options={elements}
+          {...props}
+        />,
+      )
+      const legacy = [
+        'data-color-appearance',
+        'data-selectable-space',
+        'data-space-proportions',
+        'data-font-family',
+        'data-font-size',
+        'data-line-height',
+        'data-baseline',
+      ]
+      /* eslint-disable-next-line testing-library/no-container, testing-library/no-node-access */
+      const all = Array.from(container.querySelectorAll('*'))
+      for (const element of all) {
+        for (const attribute of legacy) {
+          expect(element).not.toHaveAttribute(attribute)
+        }
+      }
+    })
+
+    it('sets data-tone to danger only when invalid and editable', () => {
+      const { container, rerender } = render(
+        <Select label="Element" options={elements} invalid />,
+      )
+      /* eslint-disable-next-line testing-library/no-container, testing-library/no-node-access */
+      const field = () => container.querySelector('.eds-select')
+      expect(field()).toHaveAttribute('data-tone', 'danger')
+      rerender(<Select label="Element" options={elements} invalid disabled />)
+      expect(field()).toHaveAttribute('data-tone', 'neutral')
+      rerender(<Select label="Element" options={elements} invalid readOnly />)
+      expect(field()).toHaveAttribute('data-tone', 'neutral')
+    })
+
     it('renders all options', () => {
       render(<Select label="Element" options={elements} />)
       expect(screen.getAllByRole('option')).toHaveLength(elements.length)
