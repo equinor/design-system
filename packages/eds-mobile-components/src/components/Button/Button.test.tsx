@@ -1,8 +1,12 @@
 import React from "react";
+import { theme } from "@equinor/eds-tokens/next/ts/light-compact";
 import { StyleProp, StyleSheet, TextStyle, ViewStyle } from "react-native";
 import type { TestInstance } from "test-renderer";
 import { fireEvent, render, screen } from "test-utils";
 import { Button } from "./index";
+
+// test-utils renders with the `light` scheme and the `compact` density.
+const { cornerRadius, icon, spacing, text, typography } = theme;
 
 const flattenStyle = (element: TestInstance) =>
     StyleSheet.flatten(element.props.style as StyleProp<ViewStyle & TextStyle>);
@@ -53,54 +57,114 @@ describe("Button", () => {
                 trailingIcon="chevron-right"
             />
         );
-        expect(
-            screen.getByTestId("icon-content-save")
-        ).toBeTruthy();
-        expect(
-            screen.getByTestId("icon-chevron-right")
-        ).toBeTruthy();
+        expect(screen.getByTestId("icon-content-save")).toBeTruthy();
+        expect(screen.getByTestId("icon-chevron-right")).toBeTruthy();
     });
 
-    it("renders without error and applies a different border color for a different tone", async () => {
+    it("sets the label in the label.md tokens in the default size and label.sm in the small size", async () => {
+        await render(<Button label="Save" />);
+        expect(flattenStyle(screen.getByText("Save"))).toMatchObject({
+            fontSize: typography.label.md.fontSize,
+            lineHeight: typography.label.md.lineHeight,
+        });
+
+        await render(<Button label="Cancel" size="small" />);
+        expect(flattenStyle(screen.getByText("Cancel"))).toMatchObject({
+            fontSize: typography.label.sm.fontSize,
+            lineHeight: typography.label.sm.lineHeight,
+        });
+    });
+
+    it("does not compensate for trimmed text around the label", async () => {
+        await render(<Button label="Save" />);
+        const label = flattenStyle(screen.getByText("Save"));
+        expect(label?.margin).toBeUndefined();
+        expect(label?.marginVertical).toBeUndefined();
+        expect(label?.paddingVertical).toBeUndefined();
+    });
+
+    it("uses the on-emphasis text colour of its tone on the primary variant", async () => {
         await render(<Button label="Save" tone="accent" />);
-        const accentBorder = flattenStyle(
-            screen.getByRole("button")
-        )?.borderColor;
+        expect(flattenStyle(screen.getByText("Save"))?.color).toBe(
+            text.onEmphasis.accent
+        );
 
-        await render(<Button label="Save" tone="danger" />);
-        const dangerBorder = flattenStyle(
-            screen.getByRole("button")
-        )?.borderColor;
-
-        expect(dangerBorder).not.toEqual(accentBorder);
+        await render(<Button label="Delete" tone="danger" />);
+        expect(flattenStyle(screen.getByText("Delete"))?.color).toBe(
+            text.onEmphasis.danger
+        );
     });
 
-    it("renders without error and applies a different icon size for a different size", async () => {
-        await render(
-            <Button label="Save" size="small" leadingIcon="content-save" />
+    it("uses the on-default text colour of its tone on the secondary and ghost variants", async () => {
+        await render(<Button label="Save" variant="secondary" />);
+        expect(flattenStyle(screen.getByText("Save"))?.color).toBe(
+            text.onDefault.accent
         );
-        const smallIconSize = flattenStyle(
-            screen.getByTestId("icon-content-save")
-        )?.fontSize;
 
+        await render(<Button label="Cancel" variant="ghost" tone="neutral" />);
+        expect(flattenStyle(screen.getByText("Cancel"))?.color).toBe(
+            text.onDefault.neutral
+        );
+    });
+
+    it("uses the disabled text and icon colours when disabled", async () => {
+        await render(
+            <Button label="Save" leadingIcon="content-save" disabled />
+        );
+        expect(flattenStyle(screen.getByText("Save"))?.color).toBe(
+            text.interactive.disabled
+        );
+        expect(screen.getByTestId("icon-content-save")).toHaveProp(
+            "color",
+            icon.interactive.disabled
+        );
+    });
+
+    it("sizes the icon with spacing.lg, or spacing.md when small", async () => {
         await render(
             <Button label="Save" size="default" leadingIcon="content-save" />
         );
-        const defaultIconSize = flattenStyle(
-            screen.getByTestId("icon-content-save")
-        )?.fontSize;
+        expect(screen.getByTestId("icon-content-save")).toHaveProp(
+            "size",
+            spacing.lg
+        );
 
-        expect(defaultIconSize).not.toEqual(smallIconSize);
+        await render(
+            <Button label="Save" size="small" leadingIcon="content-save" />
+        );
+        expect(screen.getByTestId("icon-content-save")).toHaveProp(
+            "size",
+            spacing.md
+        );
     });
 
-    it("renders without error and gives the secondary variant a visible border, unlike the default primary variant", async () => {
+    it("colours the icon like the label", async () => {
+        await render(
+            <Button label="Save" variant="ghost" leadingIcon="content-save" />
+        );
+        expect(screen.getByTestId("icon-content-save")).toHaveProp(
+            "color",
+            icon.onDefault.accent
+        );
+    });
+
+    it("rounds the corners with cornerRadius.rounded", async () => {
         await render(<Button label="Save" />);
-        expect(flattenStyle(screen.getByRole("button"))?.borderWidth).toBe(0);
+        expect(flattenStyle(screen.getByRole("button"))?.borderRadius).toBe(
+            cornerRadius.rounded
+        );
+    });
+
+    it("gives the secondary variant a one point border, unlike the other variants", async () => {
+        await render(<Button label="Save" />);
+        expect(
+            flattenStyle(screen.getByTestId("button-background"))?.borderWidth
+        ).toBe(0);
 
         await render(<Button label="Save" variant="secondary" />);
         expect(
-            flattenStyle(screen.getByRole("button"))?.borderWidth
-        ).toBeGreaterThan(0);
+            flattenStyle(screen.getByTestId("button-background"))?.borderWidth
+        ).toBe(1);
     });
 
     it("merges a caller-supplied style with the container style rather than replacing it", async () => {
@@ -108,13 +172,16 @@ describe("Button", () => {
         // spread over the explicit style={styles.container}, so the secondary
         // variant's border disappeared the moment any style was passed.
         await render(
-            <Button label="Save" variant="secondary" style={{ minWidth: 200 }} />
+            <Button
+                label="Save"
+                variant="secondary"
+                style={{ minWidth: 200 }}
+            />
         );
 
         const style = flattenStyle(screen.getByRole("button"));
         expect(style?.minWidth).toBe(200);
-        expect(style?.borderWidth).toBeGreaterThan(0);
-        expect(style?.borderColor).toBeTruthy();
+        expect(style?.borderRadius).toBe(cornerRadius.rounded);
         expect(style?.overflow).toBe("hidden");
     });
 
@@ -134,7 +201,7 @@ describe("Button", () => {
 
         const style = flattenStyle(screen.getByRole("button"));
         expect(style?.opacity).toBe(1);
-        expect(style?.borderWidth).toBeGreaterThan(0);
+        expect(style?.overflow).toBe("hidden");
     });
 });
 
@@ -202,7 +269,6 @@ describe("Button.Icon", () => {
 
         const style = flattenStyle(screen.getByRole("button"));
         expect(style?.minWidth).toBe(200);
-        expect(style?.borderWidth).toBeGreaterThan(0);
         expect(style?.overflow).toBe("hidden");
     });
 
@@ -218,6 +284,68 @@ describe("Button.Icon", () => {
 
         const style = flattenStyle(screen.getByRole("button"));
         expect(style?.opacity).toBe(1);
-        expect(style?.borderWidth).toBeGreaterThan(0);
+        expect(style?.overflow).toBe("hidden");
+    });
+});
+
+describe("Button.Icon tokens", () => {
+    it("is round with cornerRadius.pill when round", async () => {
+        await render(
+            <Button.Icon name="close" accessibilityLabel="Close" round />
+        );
+        expect(flattenStyle(screen.getByRole("button"))?.borderRadius).toBe(
+            cornerRadius.pill
+        );
+    });
+
+    it("sizes the icon with spacing.lg, or spacing.md when small", async () => {
+        await render(<Button.Icon name="close" accessibilityLabel="Close" />);
+        expect(screen.getByTestId("icon-close")).toHaveProp("size", spacing.lg);
+
+        await render(
+            <Button.Icon name="close" accessibilityLabel="Close" size="small" />
+        );
+        expect(screen.getByTestId("icon-close")).toHaveProp("size", spacing.md);
+    });
+});
+
+describe("Button touch target", () => {
+    const layout = (width: number, height: number) => ({
+        nativeEvent: { layout: { x: 0, y: 0, width, height } },
+    });
+
+    it("adds hit slop up to 44 by 44 once a smaller button has been measured", async () => {
+        await render(<Button label="Save" />);
+        await fireEvent(screen.getByRole("button"), "layout", layout(60, 36));
+        expect(screen.getByRole("button")).toHaveProp("hitSlop", {
+            top: 4,
+            bottom: 4,
+            left: 0,
+            right: 0,
+        });
+    });
+
+    it("adds none to a button that is already large enough", async () => {
+        await render(<Button label="Save" />);
+        await fireEvent(screen.getByRole("button"), "layout", layout(120, 48));
+        expect(screen.getByRole("button")).toHaveProp("hitSlop", {
+            top: 0,
+            bottom: 0,
+            left: 0,
+            right: 0,
+        });
+    });
+
+    it("lets a caller-supplied hitSlop win", async () => {
+        await render(<Button label="Save" hitSlop={2} />);
+        await fireEvent(screen.getByRole("button"), "layout", layout(60, 24));
+        expect(screen.getByRole("button")).toHaveProp("hitSlop", 2);
+    });
+
+    it("still calls a caller-supplied onLayout", async () => {
+        const onLayout = jest.fn();
+        await render(<Button label="Save" onLayout={onLayout} />);
+        await fireEvent(screen.getByRole("button"), "layout", layout(60, 36));
+        expect(onLayout).toHaveBeenCalledTimes(1);
     });
 });

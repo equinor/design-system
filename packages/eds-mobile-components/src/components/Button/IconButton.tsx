@@ -5,10 +5,11 @@ import { EDSStyleSheet, mergePressableStyle } from "../../styling";
 import { IconName } from "../Icon";
 import { ButtonBackground } from "./ButtonBackground";
 import { ButtonIcon } from "./ButtonIcon";
+import { useMinimumHitSlop } from "./useMinimumHitSlop";
+import { STROKE_WIDTH } from "./utility";
 import {
     BaseButtonProps,
     ButtonSize,
-    ButtonTone,
     ButtonVariant,
 } from "./types";
 
@@ -34,15 +35,20 @@ export const IconButton: FC<IconButtonProps> = ({
     disabled,
     ref,
     style,
+    hitSlop,
+    onLayout,
     ...pressableProps
 }) => {
-    const styles = useStyles(tokenStyles, { variant, tone, size, round });
+    const styles = useStyles(tokenStyles, { variant, size, round });
+    const minimum = useMinimumHitSlop(onLayout);
 
     return (
         <Pressable
             ref={ref}
             accessibilityRole={"button"}
             disabled={disabled}
+            hitSlop={hitSlop ?? minimum.hitSlop}
+            onLayout={minimum.handleLayout}
             {...pressableProps}
             style={mergePressableStyle(styles.container, style)}
             accessibilityState={{
@@ -56,6 +62,7 @@ export const IconButton: FC<IconButtonProps> = ({
                     tone={tone}
                     variant={variant}
                     disabled={disabled ?? false}
+                    round={round}
                 >
                     <View style={styles.iconContainer}>
                         <ButtonIcon
@@ -76,37 +83,31 @@ IconButton.displayName = "Button.Icon";
 
 type IconButtonStyleProps = {
     variant: ButtonVariant;
-    tone: ButtonTone;
     size: ButtonSize;
     round: boolean;
 };
 
 const tokenStyles = EDSStyleSheet.create(
-    (token, { variant, tone, size, round }: IconButtonStyleProps) => {
-        const inset = (
-            {
-                small: token.spacing.spacing.inset.xs,
-                default: token.spacing.spacing.inset.sm,
-            } satisfies Record<ButtonSize, unknown>
-        )[size];
+    (token, { variant, size, round }: IconButtonStyleProps) => {
+        const { theme } = token;
 
-        const borderRadius = round
-            ? token.spacing.spacing.borderRadius.pill
-            : token.spacing.spacing.borderRadius.rounded;
+        // The same padding on every side makes the button square, and as tall
+        // as a button with a label. The secondary variant's border sits inside
+        // the button, so the padding gives up its width.
+        const border = variant === "secondary" ? STROKE_WIDTH : 0;
+        const padding =
+            (size === "small" ? theme.spacing.threeXs : theme.spacing.xs) -
+            border;
 
         return {
             container: {
-                borderRadius,
+                borderRadius: round
+                    ? theme.cornerRadius.pill
+                    : theme.cornerRadius.rounded,
                 overflow: "hidden",
-                borderColor: token.colors.border[tone].strong,
-                borderWidth:
-                    variant === "secondary"
-                        ? token.spacing.sizing.stroke.thin
-                        : 0,
             },
             iconContainer: {
-                paddingVertical: inset.verticalSquared,
-                paddingHorizontal: inset.horizontal,
+                padding,
                 justifyContent: "center",
                 alignItems: "center",
             },

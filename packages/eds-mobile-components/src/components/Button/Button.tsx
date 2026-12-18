@@ -12,13 +12,8 @@ import {
     ButtonTone,
     ButtonVariant,
 } from "./types";
-import {
-    BUTTON_TEXT_NEGATIVE_MARGIN,
-    BUTTON_TEXT_PADDING,
-    ICON_NEGATIVE_MARGIN,
-    SIZE_MAP,
-    TEXT_VARIANT_MAP,
-} from "./utility";
+import { useMinimumHitSlop } from "./useMinimumHitSlop";
+import { getForegroundColor, STROKE_WIDTH } from "./utility";
 
 export type ButtonProps = BaseButtonProps & {
     /**
@@ -45,6 +40,8 @@ export const Button: FC<ButtonProps> = ({
     ref,
     disabled = false,
     style,
+    hitSlop,
+    onLayout,
     ...pressableProps
 }) => {
     const styles = useStyles(tokenStyles, {
@@ -53,12 +50,15 @@ export const Button: FC<ButtonProps> = ({
         size,
         disabled: disabled ?? false,
     });
+    const minimum = useMinimumHitSlop(onLayout);
 
     return (
         <Pressable
             ref={ref}
             accessibilityRole={"button"}
             disabled={disabled}
+            hitSlop={hitSlop ?? minimum.hitSlop}
+            onLayout={minimum.handleLayout}
             {...pressableProps}
             style={mergePressableStyle(styles.container, style)}
             accessibilityState={{
@@ -73,7 +73,7 @@ export const Button: FC<ButtonProps> = ({
                     variant={variant}
                     disabled={disabled ?? false}
                 >
-                    <View style={styles.squareButtonContainer}>
+                    <View style={styles.content}>
                         {leadingIcon && (
                             <ButtonIcon
                                 name={leadingIcon}
@@ -85,7 +85,7 @@ export const Button: FC<ButtonProps> = ({
                         )}
                         <Typography
                             weight="medium"
-                            size="md"
+                            size={size === "small" ? "sm" : "md"}
                             style={styles.text}
                         >
                             {label}
@@ -115,43 +115,37 @@ type ButtonStylesProps = {
 
 const tokenStyles = EDSStyleSheet.create(
     (token, { variant, tone, size, disabled }: ButtonStylesProps) => {
-        const borderColor = token.colors.border[tone].strong;
-        const sizeKey = SIZE_MAP[size];
+        const { theme } = token;
+        const isSmall = size === "small";
 
-        const textColor = disabled
-            ? token.colors.text.disabled
-            : token.colors.text[tone][TEXT_VARIANT_MAP[variant]];
-
-        const borderThickness = token.spacing.sizing.stroke.thin;
-
-        const hasBorder = variant === "secondary";
-        const verticalPaddingBorderOffset = hasBorder ? borderThickness : 0;
+        // The secondary variant's border sits inside the button, so the
+        // padding gives up the width of the border and the height stays the
+        // same as the other variants.
+        const border = variant === "secondary" ? STROKE_WIDTH : 0;
+        const paddingBlock = isSmall
+            ? theme.spacing.threeXs
+            : theme.spacing.xs;
+        const paddingInline = isSmall ? theme.spacing.xs : theme.spacing.sm;
 
         return {
             container: {
-                borderRadius: token.spacing.spacing.borderRadius.rounded,
+                borderRadius: theme.cornerRadius.rounded,
                 overflow: "hidden",
-                borderColor,
-                borderWidth: hasBorder ? borderThickness : 0,
             },
-            squareButtonContainer: {
-                borderRadius: token.spacing.spacing.borderRadius.rounded,
-                paddingVertical:
-                    token.spacing.spacing.inset[sizeKey].verticalSquished -
-                    verticalPaddingBorderOffset,
-                paddingHorizontal:
-                    token.spacing.spacing.inset[sizeKey].horizontal,
+            content: {
+                paddingVertical: paddingBlock - border,
+                paddingHorizontal: paddingInline - border,
                 flexDirection: "row",
                 alignItems: "center",
                 justifyContent: "center",
-                gap:
-                    token.spacing.spacing.icon[sizeKey].gapHorizontal -
-                    ICON_NEGATIVE_MARGIN,
+                gap: theme.spacing.xs,
             },
             text: {
-                color: textColor,
-                marginVertical: BUTTON_TEXT_NEGATIVE_MARGIN,
-                paddingVertical: BUTTON_TEXT_PADDING,
+                color: getForegroundColor(
+                    theme,
+                    { tone, variant, disabled },
+                    "text"
+                ),
             },
         };
     }

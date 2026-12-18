@@ -14,17 +14,17 @@ export default function ButtonsScreen() {
     return (
         <ScrollView contentInsetAdjustmentBehavior="automatic">
             <Section>
-                <Typography>
+                <Typography.Body>
                     Buttons let users take action with a single tap — submitting
                     forms, triggering events, or navigating through your app.
-                </Typography>
+                </Typography.Body>
             </Section>
 
             <Section title="Tones">
-                <Typography>
+                <Typography.Body>
                     Buttons come in three tones. These can be used to indicate
                     importance.
-                </Typography>
+                </Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.buttonRow}>
@@ -35,9 +35,9 @@ export default function ButtonsScreen() {
             </Surface>
 
             <Section title="Variants">
-                <Typography>
+                <Typography.Body>
                     Buttons come in three different variants:
-                </Typography>
+                </Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.buttonRow}>
@@ -48,7 +48,7 @@ export default function ButtonsScreen() {
             </Surface>
 
             <Section title="Sizes">
-                <Typography>Buttons are available in two sizes.</Typography>
+                <Typography.Body>Buttons are available in two sizes.</Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.buttonRow}>
@@ -58,10 +58,10 @@ export default function ButtonsScreen() {
             </Surface>
 
             <Section title="Variations">
-                <Typography>
+                <Typography.Body>
                     Combining tones and variants creates a range of button
                     styles to choose from.
-                </Typography>
+                </Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.buttonRow}>
@@ -84,10 +84,10 @@ export default function ButtonsScreen() {
             </Surface>
 
             <Section title="With icons">
-                <Typography>
+                <Typography.Body>
                     You can add icons to buttons to provide additional context
                     and visual interest.
-                </Typography>
+                </Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.buttonRow}>
@@ -102,12 +102,12 @@ export default function ButtonsScreen() {
             </Surface>
 
             <Section title="Icon buttons">
-                <Typography>
+                <Typography.Body>
                     Icon buttons are a compact variant of the button component,
                     containing only an icon. They are used for actions where
                     space is limited, or where the action can be easily
                     represented by an icon.
-                </Typography>
+                </Typography.Body>
             </Section>
             <Section title="Rounded corners" />
             <Surface>
@@ -128,7 +128,7 @@ export default function ButtonsScreen() {
             </Surface>
 
             <Section title="States">
-                <Typography>Buttons can be disabled</Typography>
+                <Typography.Body>Buttons can be disabled</Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.buttonRow}>
@@ -148,6 +148,6 @@ const themeStyles = EDSStyleSheet.create((token) => ({
         flexWrap: "wrap",
         justifyContent: "space-evenly",
         alignItems: "center",
-        rowGap: token.spacing.spacing.vertical.md,
+        rowGap: token.theme.spacing.md,
     },
 }));
