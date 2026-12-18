@@ -158,7 +158,7 @@ Shared changes across the form components:
 
 New component, no 2.x counterpart. Use it for non-interactive labels where you previously used a static `Chip`. Compared to a `Chip` used as a label: `variant="error"` → `tone="danger"`, and there is no `onDelete` or `disabled`. Badge is not interactive; if you need a click target, use `Chip` or `Button`.
 
-Props: `tone` (`neutral` | `accent` | `success` | `info` | `warning` | `danger`, default `neutral`), `emphasis` (`low` | `medium`, default `low`), `variant` (`solid` | `outlined`, default `solid`). Note that `variant` is a different set from Chip's.
+Props: `tone` (`neutral` | `accent` | `success` | `info` | `warning` | `danger`, default `neutral`), `emphasis` (`low` | `medium` | `high`, default `low`), `variant` (`solid` | `outlined`, default `solid`). Note that `variant` is a different set from Chip's. An `Icon` can go before or after the text; Badge sizes it, so the `Icon`'s own `size` prop has no effect there.
 
 ## Banner
 
@@ -440,11 +440,11 @@ New component, no 2.x counterpart. Use it where you used `Typography` with `link
 
 **There is no typography component in the beta.** Typography is CSS-first ([#4655](https://github.com/equinor/design-system/issues/4655), [ADR-0029](https://github.com/equinor/design-system/blob/main/documentation/adr/0029-typography-approach-for-eds-2-web.md)): every component sets its own font family, size, line height and weight from the typography tokens, and free text uses semantic HTML (`h1` to `h6`, `p`, lists) inside a `.eds-elements` wrapper, styled by `elements.css`. The two typefaces are set by role: Equinor for headings, Inter for UI and body text.
 
-- `variant` and `group` → the element you write (`<h2>`, `<p>`), sized by `elements.css`. For a heading level that differs from the visual size, set the header tokens in your own CSS. The `.eds-heading-1` to `.eds-heading-6` classes of the earlier `elements.css` are removed.
+- `variant` and `group` → the element you write (`<h2>`, `<p>`), sized by `elements.css`. For a heading level that differs from the visual size, or other text in another step, put the class for the text style on the element, such as `<h2 class="eds-typography-header-4xl">`, or set the tokens in your own CSS. The `.eds-heading-1` to `.eds-heading-6` classes of the earlier `elements.css` are removed, and `.eds-typography-header-4xl` to `.eds-typography-header-md` replace them.
 - `bold` and `italic` → `<strong>` and `<em>`. EDS sets no weight or style on them: browsers make `<strong>` bold and `<em>` italic. Headers have one weight, so there is no `.eds-heading-bold` or `.eds-heading-light`.
 - `link` → the [Link](#link) component.
 - `color`, `token` and `lines` have no equivalent. Colour comes from the text tokens on the surrounding surface; clamp lines with your own CSS.
-- Inside `.eds-elements`, text elements have `margin: 0`, and the space between them comes from the flow spacing in `elements.css`. Outside the wrapper, lay text out with `gap` and the `--eds-spacing-*` tokens. Do not combine the two on the wrapper: margins do not collapse in a flex or grid container, so a `gap` adds to the flow spacing. `elements.css` does not trim text with `text-box`. Some components that have not moved to the beta tokens, such as Badge, still trim their text until they do, which will shift component padding but not the spacing model.
+- Inside `.eds-elements`, text elements have `margin: 0`, and the space between them comes from the flow spacing in `elements.css`. Outside the wrapper, lay text out with `gap` and the `--eds-spacing-*` tokens. Do not combine the two on the wrapper: margins do not collapse in a flex or grid container, so a `gap` adds to the flow spacing. `elements.css` does not trim text with `text-box`.
 
 **In the beta today**
 

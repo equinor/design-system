@@ -15,9 +15,8 @@
     /* No width token: the design uses 1px for every stroke (#5692) */
     --_stroke-width: 1px;
 
-    /* TODO: replace 150ms with a motion token once one exists. Same duration
-     * as Button for now. */
-    --_transition-duration: 150ms;
+    /* Colour changes between states */
+    --_transition-duration: var(--eds-duration-short);
 
     /* Tone slots, neutral by default. Neutral uses text and icon primary, as
      * Figma binds them; the other tones use on-muted for both. */

@@ -337,7 +337,7 @@ InvalidState.parameters = {
   docs: {
     description: {
       story:
-        'Set `invalid` to show the error border and icon. The helper message is announced as an alert, so use it to say what is wrong. `hideErrorIcon` removes the icon and keeps the border, for when the surrounding component shows its own error indication.',
+        'Set `invalid` to show the error border and icon. The helper message is announced as an alert, so use it to say what is wrong. `hideErrorIcon` removes the icon and keeps the border, for when the surrounding component shows its own error indication. The field does not react to the browser\'s own validation, such as `required` or `type="email"`. Check the value in the app, or read the result of those attributes through the browser\'s validity API (`input.validity`, `form.checkValidity()`), and add `noValidate` to the form so the browser does not show its own message instead.',
     },
   },
 }

@@ -32,6 +32,7 @@ Input is a low-level text field for collecting a single line of text in custom c
 
 - Accepts any native HTML input type, such as text, number or password, through the `type` prop.
 - Adds prefix or suffix text, and adornments such as icons or buttons, at the start or end.
+- Shows the error state only when you set `invalid`, not from the browser's own validation. The example with the error state shows how to validate a form.
 - Powers TextField and Search, which add the label or clear button it doesn't have itself.
 - Distinguishes disabled, which is left out of focus and form submission, from read only, which stays focusable and submits its value but cannot be edited.
 
@@ -64,7 +65,7 @@ Input accepts any native HTML input type, such as text, number or password, thro
 
 ### Validation states
 
-Set `invalid` to show error styling. Pair it with an accessible description of what needs fixing, such as a message linked through `aria-describedby`.
+Set `invalid` to show error styling. Pair it with an accessible description of what needs fixing, such as a message linked through `aria-describedby`. The field does not react to the browser's own validation, such as `required` or `type="email"`. Check the value in the app, or read the result of those attributes through the browser's validity API (`input.validity`, `form.checkValidity()`), and add `noValidate` to the form so the browser does not show its own message instead.
 
 <Canvas of={Stories.ValidationStates} />
 
@@ -109,7 +110,7 @@ Wrap the input in a container that sets `--eds-background-input` to customise it
 - Input renders a native `<input>` element, so it has the textbox role and the browser provides focus and keyboard behaviour for free.
 - Needs an accessible name, either from a visible label paired through `Field.Label` or `Field`, or from `aria-label` when no visible label is shown.
 - Pairs `invalid` with a visible or screen-reader-only description of what needs fixing, since the red border and error icon alone do not explain the problem.
-- Hides the error icon with `hideErrorIcon` only when composing Input into another component that provides its own error indication, such as Search.
+- Hides the error icon with `hideErrorIcon` only when composing Input into another component that provides its own error indication.
 
 ## Related components
 
