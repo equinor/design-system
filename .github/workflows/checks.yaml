@@ -354,6 +354,22 @@ jobs:
       # catches a renamed or deleted story.
       - name: Check docs story references
         run: pnpm run check:docs-stories
+      # The colour, typography and spacing pages hold tables generated from
+      # the token source, and the colour pages name tokens in their prose.
+      # A stale table or a removed token renders without error, so the site
+      # build does not catch either (#5934). One step each, so a change that
+      # leaves several pages behind reports all of them.
+      - name: Check colour reference against the tokens
+        run: pnpm --filter ./apps/design-system-docs run generate:colour-reference --check
+      - name: Check typography tables against the tokens
+        if: ${{ !cancelled() }}
+        run: pnpm --filter ./apps/design-system-docs run generate:typography-reference --check
+      - name: Check spacing tables against the tokens
+        if: ${{ !cancelled() }}
+        run: pnpm --filter ./apps/design-system-docs run generate:spacing-reference --check
+      - name: Check colour docs against the tokens
+        if: ${{ !cancelled() }}
+        run: pnpm --filter ./apps/design-system-docs run check:colour-docs
       - name: Build docs site
         run: pnpm run build:docs
 
