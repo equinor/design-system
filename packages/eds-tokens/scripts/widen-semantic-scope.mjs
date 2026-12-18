@@ -1,5 +1,5 @@
 /**
- * Widen two selectors in the Tokens Studio CSS export, so tokens
+ * Widen four selectors in the Tokens Studio CSS export, so tokens
  * re-resolve inside subtrees that change what they depend on.
  *
  * 1. The semantic layer, from `:root` to
@@ -28,6 +28,15 @@
  *    `data-color-scheme` (#5795). `:root` and `[data-color-scheme="dark"]`
  *    have equal specificity, so `<html data-color-scheme="dark">` only
  *    stays dark because generate-css-bundle.mjs puts dark after light.
+ *
+ * 4. The elevation layer, `elevation/default.css`, from `:root` to
+ *    `:root, [data-color-scheme]`. Its shadow colour parts
+ *    (`--eds-shadow-*-key-color`, `--eds-shadow-*-ambient-color`) refer
+ *    to `--eds-elevation-key` and `--eds-elevation-ambient`, which are
+ *    set per colour scheme. Declared only at `:root`, they resolved once
+ *    at the root, and a dark subtree inside a light page kept the light
+ *    shadow colours. The layer declares no name that another
+ *    layer declares, so the wider selector overrides nothing else.
  *
  * Nothing else is widened. The CSS export's `rootSelector` is global
  * across all non-dimensional layers, and widening everything regresses
@@ -65,7 +74,7 @@
  * with the narrow selector. Idempotent; fails loudly if a file starts
  * with none of the narrow, the previous or the widened selector.
  *
- * Usage: node scripts/widen-semantic-scope.mjs [--dir <path>] [--density-base <file>] [--light-scheme <file>]
+ * Usage: node scripts/widen-semantic-scope.mjs [--dir <path>] [--density-base <file>] [--light-scheme <file>] [--elevation <file>]
  */
 import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -73,6 +82,8 @@ import process from 'node:process'
 import {
   DENSITY_BASE_WIDE,
   DENSITY_BASE_WIDE_RE,
+  ELEVATION_WIDE,
+  ELEVATION_WIDE_RE,
   LIGHT_SCHEME_NARROW_RE,
   LIGHT_SCHEME_WIDE,
   LIGHT_SCHEME_WIDE_RE,
@@ -88,6 +99,7 @@ const DENSITY_BASE =
   args['density-base'] ?? 'src/tokens/css/density/comfortable.css'
 const LIGHT_SCHEME =
   args['light-scheme'] ?? 'src/tokens/css/color-scheme/light.css'
+const ELEVATION = args.elevation ?? 'src/tokens/css/elevation/default.css'
 
 // Recursive to mirror the bundler's directory glob — a nested file the
 // export adds later must be widened too, not just top-level ones
@@ -121,6 +133,12 @@ await widen(LIGHT_SCHEME, {
   from: [LIGHT_SCHEME_NARROW_RE, NARROW_RE],
 })
 
+await widen(ELEVATION, {
+  wide: ELEVATION_WIDE,
+  wideRe: ELEVATION_WIDE_RE,
+  from: [NARROW_RE],
+})
+
 async function widen(path, { wide, wideRe, from }) {
   const css = await readFile(path, 'utf8').catch(() =>
     fail(`cannot read ${path}`),
@@ -139,7 +157,7 @@ async function widen(path, { wide, wideRe, from }) {
   const selector = from.find((re) => re.test(css))
   if (!selector)
     fail(
-      `${path} does not start with a selector this script knows, so the export layout changed. Review #5226, #5247 and #5795 before proceeding`,
+      `${path} does not start with a selector this script knows, so the export layout changed. Review #5226, #5247 and #5795, and the elevation widening in this script, before proceeding`,
     )
   await writeFile(path, css.replace(selector, wide))
   console.log(`widen-semantic-scope: widened ${path}`)

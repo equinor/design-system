@@ -14,7 +14,9 @@ import { describe, it, expect } from 'vitest'
  * exactly this reason. For the committed bundle that means:
  *
  * - a block that refers to a colour-scheme alias must also match
- *   `[data-color-scheme]` (#5226)
+ *   `[data-color-scheme]` (#5226), and that includes the elevation layer,
+ *   whose shadow colour parts refer to `--eds-elevation-key` and
+ *   `--eds-elevation-ambient`
  * - a block that refers to a density token must also match `[data-density]`,
  *   and the density base must also match `[data-density="comfortable"]`, so
  *   Comfortable can be asked for inside a Compact subtree (#5247)
@@ -61,14 +63,6 @@ type Block = {
   properties: Map<string, string>
   referenced: Set<string>
 }
-
-// Known exception: the elevation layer (`--eds-shadow-*`) is declared on
-// `:root` only, but its colours refer to these two aliases, which are set per
-// colour scheme. It resolves once at the root, so a subtree with another scheme
-// keeps the root's shadow colour. That is invisible while both schemes give the
-// same values, so the exception is only allowed while they do (see the test
-// below). Tracked in #5567; remove this once the elevation layer is widened.
-const ELEVATION_ALIASES = ['--eds-elevation-key', '--eds-elevation-ambient']
 
 /**
  * The bundle ships wrapped in `@layer eds-tokens`, opened by the layer order
@@ -154,10 +148,6 @@ const referencesTo = (block: Block, names: Set<string>) =>
   [...block.referenced].filter((name) => names.has(name))
 const refersTo = (block: Block, names: Set<string>) =>
   referencesTo(block, names).length > 0
-const refersOnlyToElevationAliases = (block: Block) =>
-  referencesTo(block, schemeNames).every((name) =>
-    ELEVATION_ALIASES.includes(name),
-  )
 
 describe('subtree scoping in the Tokens Studio CSS bundle', () => {
   it('opens with the layer order statement and wraps the rest in @layer eds-tokens', () => {
@@ -201,7 +191,6 @@ describe('subtree scoping in the Tokens Studio CSS bundle', () => {
 
     it('declares every such block on [data-color-scheme] too', () => {
       for (const block of dependents) {
-        if (refersOnlyToElevationAliases(block)) continue
         expect(block.selectors).toContain('[data-color-scheme]')
       }
     })
@@ -218,17 +207,6 @@ describe('subtree scoping in the Tokens Studio CSS bundle', () => {
       expect([...dark.declared.keys()].sort()).toEqual(
         [...light.declared.keys()].sort(),
       )
-    })
-
-    it('only exempts the elevation layer while both schemes agree on it', () => {
-      const [light, dark] = ['light', 'dark'].map((scheme) =>
-        schemeBlocks.find((block) =>
-          block.selectors.includes(`[data-color-scheme="${scheme}"]`),
-        ),
-      )
-      for (const name of ELEVATION_ALIASES) {
-        expect(dark?.declared.get(name), name).toBe(light?.declared.get(name))
-      }
     })
   })
 
@@ -299,6 +277,130 @@ describe('subtree scoping in the Tokens Studio CSS bundle', () => {
       for (const block of densityBlocks) {
         expect(block.selectors).not.toContain('[data-color-scheme]')
         expect(block.selectors).not.toContain('[data-density]')
+      }
+    })
+  })
+
+  describe('shadows in a colour-scheme subtree', () => {
+    type Probe = { root?: boolean; attributes: Record<string, string> }
+
+    const matches = (selector: string, element: Probe) => {
+      if (selector === ':root') return element.root === true
+      const attribute = selector.match(/^\[([\w-]+)(?:="([^"]*)")?\]$/)
+      if (!attribute) throw new Error(`no matcher for the selector ${selector}`)
+      const [, name, value] = attribute
+      return value === undefined
+        ? name in element.attributes
+        : element.attributes[name] === value
+    }
+
+    /**
+     * The custom properties of each element in a chain from the root down,
+     * worked out as the browser does it for this bundle. Every block whose
+     * selector matches the element applies in source order, because `:root`
+     * and the attribute selectors have the same specificity. The var()
+     * references in a declared value are replaced by the element's own
+     * values, and a name the element does not declare is inherited from its
+     * parent.
+     */
+    const resolve = (chain: Probe[], source: Block[]) => {
+      let inherited = new Map<string, string>()
+      return chain.map((element) => {
+        const declared = new Map<string, string>()
+        for (const block of source) {
+          if (!block.selectors.some((selector) => matches(selector, element)))
+            continue
+          for (const [name, value] of block.declared) declared.set(name, value)
+        }
+        const computed = new Map<string, string>()
+        const valueOf = (name: string, visiting: string[]): string => {
+          const known = computed.get(name)
+          if (known !== undefined) return known
+          const value = declared.get(name)
+          if (value === undefined) return inherited.get(name) ?? `unset ${name}`
+          if (visiting.includes(name))
+            throw new Error(`var() cycle: ${[...visiting, name].join(' > ')}`)
+          const substituted = value.replace(
+            /var\(\s*(--[\w-]+)\s*\)/g,
+            (_, reference: string) => valueOf(reference, [...visiting, name]),
+          )
+          computed.set(name, substituted)
+          return substituted
+        }
+        for (const name of declared.keys()) valueOf(name, [])
+        inherited = new Map([...inherited, ...computed])
+        return inherited
+      })
+    }
+
+    // Light and dark give the shadow colours the same values today, which
+    // hides the bug, so the test gives each scheme its own. This is the
+    // bundle a release produces once dark has a shadow colour of its own.
+    const SHADOW_COLOURS = {
+      light: {
+        '--eds-elevation-key': 'light-key',
+        '--eds-elevation-ambient': 'light-ambient',
+      },
+      dark: {
+        '--eds-elevation-key': 'dark-key',
+        '--eds-elevation-ambient': 'dark-ambient',
+      },
+    }
+    const schemeOf = (block: Block) =>
+      (['light', 'dark'] as const).find((scheme) =>
+        block.selectors.includes(`[data-color-scheme="${scheme}"]`),
+      )
+    const source = blocks.map((block) => {
+      const scheme = isSchemeBlock(block) ? schemeOf(block) : undefined
+      if (!scheme) return block
+      return {
+        ...block,
+        declared: new Map([
+          ...block.declared,
+          ...Object.entries(SHADOW_COLOURS[scheme]),
+        ]),
+      }
+    })
+
+    const SHADOWS = ['--eds-elevation-low', '--eds-elevation-high']
+
+    it('sets the shadow colours in both colour schemes', () => {
+      for (const block of schemeBlocks) {
+        for (const name of Object.keys(SHADOW_COLOURS.light)) {
+          expect(block.declared.has(name), name).toBe(true)
+        }
+      }
+    })
+
+    it('gives a dark subtree of a light page the dark shadow colours', () => {
+      const [page, panel, compact] = resolve(
+        [
+          { root: true, attributes: {} },
+          { attributes: { 'data-color-scheme': 'dark' } },
+          { attributes: { 'data-density': 'compact' } },
+        ],
+        source,
+      )
+      for (const name of SHADOWS) {
+        const light = page.get(name) ?? ''
+        expect(light, name).toMatch(/light-key.*light-ambient/)
+        expect(panel.get(name), name).toBe(light.replaceAll('light-', 'dark-'))
+        expect(compact.get(name), name).toBe(panel.get(name))
+      }
+    })
+
+    it('gives a light subtree of a dark page the light shadow colours', () => {
+      const [page, panel] = resolve(
+        [
+          { root: true, attributes: { 'data-color-scheme': 'dark' } },
+          { attributes: { 'data-color-scheme': 'light' } },
+        ],
+        source,
+      )
+      for (const name of SHADOWS) {
+        const dark = page.get(name) ?? ''
+        expect(dark, name).toMatch(/dark-key.*dark-ambient/)
+        expect(panel.get(name), name).toBe(dark.replaceAll('dark-', 'light-'))
       }
     })
   })
