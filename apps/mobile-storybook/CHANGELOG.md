@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.5.0](https://github.com/equinor/design-system/compare/mobile-storybook@v0.4.0...mobile-storybook@v0.5.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* Icon's default size now follows the density (20 in compact, 24 in comfortable, 28 in relaxed) where it was a fixed 22. An Icon rendered without a `size` changes size; the exported components that render Icon set their own size and are not affected. The default colour moves from the old strong neutral text colour to `icon.primary`, which is slightly lighter in light mode.
+* the `density` prop of `EDSProvider` takes `compact`, `comfortable` or `relaxed`. The same word now means a different density: the old `comfortable` is `compact`, and the old `spacious` is `comfortable`. `density="comfortable"` still type-checks but now gives the looser layout, so change each value. `relaxed` is unchanged. Components on the old tokens keep their layout, because `EDSProvider` maps `compact` to the old comfortable spacing, and `comfortable` and `relaxed` to the old spacious spacing, until the old tokens are deleted. Their text follows the density wherever it uses `Typography`.
+* the `weight` values of `Typography` and `Typography.Body` are `normal`, `medium` and `bold` (`bolder` is now `medium`, `lighter` is removed). `Typography.Header` has no `weight` prop and is always Medium. The `lineHeight` and `tracking` props are removed. Header sizes above `fourXl` and label sizes above `fiveXl` no longer exist, so `LinkSize` is narrower. The per-file font names such as `Inter-Regular` are no longer registered. Use `Inter` or `Equinor` with a weight. Inter Light is no longer shipped, so Inter at weight 300 renders as Regular.
+
+### ✨ Added
+
+* accept a relaxed density in EDSProvider and the theme token ([#5995](https://github.com/equinor/design-system/issues/5995)) ([f39d6b8](https://github.com/equinor/design-system/commit/f39d6b875f978c4c2ed0bdca296c52a151af789f))
+* migrate Icon (mobile) to beta tokens ([#6050](https://github.com/equinor/design-system/issues/6050)) ([d91e888](https://github.com/equinor/design-system/commit/d91e888febba31fba208a48e71148c06bf0e0104))
+* move Typography to the beta tokens and add Typography.Body ([#6020](https://github.com/equinor/design-system/issues/6020)) ([5c9dc56](https://github.com/equinor/design-system/commit/5c9dc56834f3398e9871f2387151eed3cc3e93a7))
+* rename the mobile densities to compact, comfortable and relaxed ([#6034](https://github.com/equinor/design-system/issues/6034)) ([f22b3b4](https://github.com/equinor/design-system/commit/f22b3b4f3e11e090122ec449105a14d7d6fa3789))
+
+
+### 🐛 Fixed
+
+* devtools action di… ([c198da4](https://github.com/equinor/design-system/commit/c198da4dbcdb868d19b110130d5d623329308592))
+
 ## [0.4.0](https://github.com/equinor/design-system/compare/mobile-storybook@v0.3.0...mobile-storybook@v0.4.0) (2026-11-04)
 
 
