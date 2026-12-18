@@ -18,7 +18,7 @@ Four things made the typography in ADR-0007 out of date:
 
 The typography decisions were made on 7 and 8 October 2026 in [#5530](https://github.com/equinor/design-system/issues/5530), from Alex's spec for the new line-heights, with Edvard's corrections recorded in the issue's decision comments. The spacing steps come from #5487.
 
-Out of scope, as in ADR-0007: colour ([ADR-0016](./0016-colour-approach-for-eds-2.md)), the code and output layer ([ADR-0028](./0028-token-code-output-architecture-typography-roles.md)) and elevation.
+Out of scope, as in ADR-0007: colour ([ADR-0016](./0016-colour-approach-for-eds-2.md)), the code and output layer ([ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md)) and elevation.
 
 ### Decisions carried over from sibling tracks
 
@@ -239,7 +239,7 @@ The decision was made in two steps:
 - Code review checks that new references obey the one-way rule and never cross siblings; a pipeline lint should take this over as the colour set grows.
 - After each Tokens Studio → Figma sync, the Figma typography variables are compared with Tokens Studio, and every text style is checked to bind only semantic variables and to resolve to the expected values in all three density modes.
 - Tests or code review check that the web element CSS (ADR-0029) and the React Native Typography component use the weight point 7 prescribes for each role, so the implementations stay in step with the Figma text styles.
-- The duplicate-name check on the built CSS ([ADR-0028](./0028-token-code-output-architecture-typography-roles.md), Confirmation) runs on each release and fails it if a new `label` or `body` name collides with an existing one.
+- The duplicate-name check on the built CSS ([ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md), Confirmation) runs on each release and fails it if a new `label` or `body` name collides with an existing one.
 
 ## Amendments
 

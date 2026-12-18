@@ -78,8 +78,8 @@ The release pipeline (`.github/workflows/tokens_studio_release.yaml`):
 
 1. **Trigger:** the outbound CI Trigger in Studio sends a `repository_dispatch` event (type `tokens-release`) on `release.created`.
 2. **Auth:** the workflow authenticates back to Studio with **GitHub OIDC** against the inbound CI Integration (subject pattern `repo:equinor/design-system:ref:refs/heads/main`, read-only). No service tokens are stored; the outbound trigger and the inbound integration are deliberately separate configs.
-3. **Steps:** `studio tokens pull` (raw token sets), `studio exports run` for the saved CSS and DTCG configurations — **referenced by ID, not name**, so UI renames cannot break the run — and the local TS codegen (ADR-0008).
-4. **Output:** generated `src/tokens/{raw,css,dtcg,ts}` committed to an automated PR. Generated output is never edited by hand and is not yet wired into the package `exports` map — the legacy Style Dictionary build keeps owning the published artifacts until graduation.
+3. **Steps:** `studio pull`, which writes every output listed in `.studio.json`: the raw token sets and the saved CSS, DTCG and TypeScript exports. `.studio.json` references each saved export **by ID, not name**, so UI renames cannot break the run. The repository then checks the TypeScript export and publishes it ([ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md)).
+4. **Output:** generated `src/tokens/{raw,css,dtcg,ts}` committed to an automated PR. Generated output is never edited by hand. Each beta publish adds it to the package `exports` map as `./next/css/*`, `./next/dtcg/*` and `./next/ts/*` ([ADR-0009](./0009-temporary-next-subpaths-for-eds-tokens-beta.md)), and the legacy Style Dictionary build keeps owning the other published artifacts until graduation.
 
 **Backup (`tokens_studio_backup.yaml`):** because the platform has no undo and plugin edits push in real time, an hourly cron pulls all configured sources and commits changes to the **orphan branch `tokens-studio-backup`** — one directory per source alias, no commit when nothing changed, Slack alert on failure. The branch is never merged; it exists purely as an hourly-granularity recovery history. Recovery is manual (the CLI has no push command): locate the last good state on the branch, extract the token-set JSON, and re-import it in Tokens Studio in coordination with the designers. The backup installs the CLI standalone with `npm --prefix` outside the pnpm workspace instead of installing the whole monorepo — the one sanctioned exception to "never install the CLI with npm" — cutting warm runs from ~2 min to ~20–30 s.
 
@@ -98,9 +98,13 @@ The release pipeline (`.github/workflows/tokens_studio_release.yaml`):
 
 Every Tokens Studio release must produce a green `tokens_studio_release.yaml` run and an updated `tokens-studio-release` PR; the hourly backup alerts to Slack on failure. Both workflows read their sources from `.studio.json`, which is committed and reviewed.
 
+## Amendments
+
+- 2026-12-15: Decision point 3 names `studio pull`, which replaced `studio tokens pull` and the two `studio exports run` steps when `.studio.json` moved to the v2 layout ([#5929](https://github.com/equinor/design-system/pull/5929)), and the platform's TypeScript export, which replaced the local converter from ADR-0008 ([#5930](https://github.com/equinor/design-system/pull/5930)). The saved exports are still referenced by ID, now in `.studio.json`. Decision point 4 says that each beta publish adds the generated output to the `exports` map under `./next/*`, as ADR-0009 decided, where it said the output was not yet wired in. Related points to ADR-0033, which supersedes ADR-0008. ([#6067](https://github.com/equinor/design-system/pull/6067))
+
 ## Related
 
-- [ADR-0008](./0008-generate-ts-tokens-from-studio-exports.md) — TS codegen on top of this pipeline's exports
+- [ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md): the output this pipeline produces, including the TypeScript from the platform's export. It supersedes [ADR-0008](./0008-generate-ts-tokens-from-studio-exports.md), the TS codegen this record pointed to at first
 - [ADR-0007](./0007-token-variable-architecture-spacing-typography.md) — the token variable architecture being authored in Tokens Studio
 - [`documentation/agent-instructions/TOKENS_STUDIO.md`](../agent-instructions/TOKENS_STUDIO.md) — operational playbook (pipeline, backup & recovery, CLI)
 - [`documentation/how-to/TOKEN_SYSTEM_GUIDE.md`](../how-to/TOKEN_SYSTEM_GUIDE.md) — the legacy pipeline this replaces

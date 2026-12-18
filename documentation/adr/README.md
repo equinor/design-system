@@ -16,7 +16,7 @@ dated entry under `## Amendments` when a detail changes but the decision
 holds. A changed decision gets a new record that supersedes the old one in
 full. See [ADR-0001](./0001-use-adr-for-architecture-decisions.md#changing-an-accepted-adr).
 
-Records: 32
+Records: 33
 
 | ADR | Title | Scope | Status | Date | Note |
 | --- | ----- | ----- | ------ | ---- | ---- |
@@ -27,7 +27,7 @@ Records: 32
 | [0005](./0005-use-aschild-slot-for-polymorphism.md) | Use `asChild` + `Slot` for polymorphic rendering in EDS 2.0 | Web | Approved | 2026-04-01 |  |
 | [0006](./0006-flat-class-names-for-eds-2-components.md) | Flat CSS class names for EDS 2.0 components | Web | Accepted | 2026-06-29 |  |
 | [0007](./0007-token-variable-architecture-spacing-typography.md) | Token variable architecture (typography & spacing) for the redefined token system | Tokens | Superseded | 2026-06-26 | superseded by ADR-0027 |
-| [0008](./0008-generate-ts-tokens-from-studio-exports.md) | Generate TypeScript tokens by combining the Tokens Studio DTCG and CSS exports | Tokens | Accepted | 2026-07-13 |  |
+| [0008](./0008-generate-ts-tokens-from-studio-exports.md) | Generate TypeScript tokens by combining the Tokens Studio DTCG and CSS exports | Tokens | Superseded | 2026-07-13 | superseded by ADR-0033 |
 | [0009](./0009-temporary-next-subpaths-for-eds-tokens-beta.md) | Publish Tokens Studio output under temporary `next/*` subpaths during the eds-tokens beta | Tokens | Accepted | 2026-07-20 |  |
 | [0010](./0010-single-bundled-css-entry-for-eds-tokens-3.md) | Mirror the 2.x CSS export surface in eds-tokens 3.0.0: one bundled `./css/variables` entry | Tokens | Accepted | 2026-07-20 | 2026-09-04; proposed 2026-07-20 — the bundle has shipped and been exercised on the beta… |
 | [0011](./0011-adopt-tokens-studio-platform-pipeline.md) | Adopt the Tokens Studio platform as the source and pipeline for design tokens | Tokens | Accepted | 2026-07-20 |  |
@@ -47,11 +47,12 @@ Records: 32
 | [0025](./0025-batch-graduation-with-release-candidate.md) | Graduate EDS 2.0 as one batch, through a release candidate, to stable 3.0.0 | Web, Tokens | Accepted | 2026-09-17 |  |
 | [0026](./0026-open-state-and-trigger-pattern-for-eds-2-overlays.md) | Open-state and trigger pattern for EDS 2.0 overlay components | Web | Accepted | 2026-10-06 |  |
 | [0027](./0027-token-variable-architecture-typography-roles.md) | Token variable architecture for typography and spacing, with header, label and body roles | Tokens | Accepted | 2026-10-08 |  |
-| [0028](./0028-token-code-output-architecture-typography-roles.md) | Token code / output architecture for the redefined token system, with header, label and body roles | Tokens | Accepted | 2026-10-08 |  |
+| [0028](./0028-token-code-output-architecture-typography-roles.md) | Token code / output architecture for the redefined token system, with header, label and body roles | Tokens | Superseded | 2026-10-08 | superseded by ADR-0033 |
 | [0029](./0029-typography-approach-for-eds-2-web.md) | Typography approach for EDS 2.0 web, with weights that do not vary by size | Web | Accepted | 2026-10-08 |  |
 | [0030](./0030-cli-first-for-ai-agents.md) | Expose EDS to AI agents through a CLI first | Web, Mobile | Accepted | 2026-10-21 |  |
 | [0031](./0031-rem-for-spacing-and-font-sizes-in-token-css.md) | Use rem for spacing and font sizes in the token CSS bundle | Tokens | Accepted | 2026-11-12 |  |
 | [0032](./0032-spacing-approach-for-eds-2-web.md) | Spacing approach for EDS 2.0 web with padding measured from the line box | Web | Accepted | 2026-12-15 |  |
+| [0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md) | Token code output architecture with the TypeScript tokens from the Tokens Studio export | Tokens | Accepted | 2026-12-15 |  |
 
 ## Statuses outside the template
 

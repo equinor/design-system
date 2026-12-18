@@ -6,7 +6,7 @@
  * `theme-object`) writes one file per colour scheme and density
  * combination when `selections` is `included`, e.g. `light-comfortable.cjs`,
  * each holding every token in one `theme` object with the values already
- * evaluated (typed numbers, hex colours). ADR-0028 point 4 decided that
+ * evaluated (typed numbers, hex colours). ADR-0033 point 4 decided that
  * the published TypeScript is one complete tree per colour scheme and
  * density, so this script publishes those six files, one
  * `<scheme>-<density>.ts` each, and an app imports the file for the mode
@@ -29,13 +29,13 @@
  *    formula like 'pow(2, 3)' means the platform did not evaluate the
  *    token
  *
- * Only the tokens of the semantic set are published (ADR-0028 point 7:
+ * Only the tokens of the semantic set are published (ADR-0033 point 7:
  * the semantic layer is the contract). The hidden collections, such as
  * primitives, density, the colour ladders, the font set and the loose
  * parts of a shadow, are checked but left out, and so are the internal
  * `foundation` and `input` sets. A `$type` no check covers fails the run.
- * A shadow is published the way ADR-0028 point 7 describes, as a
- * `boxShadow` string for CSS and as a `layers` list. Keys follow ADR-0028
+ * A shadow is published the way ADR-0033 point 7 describes, as a
+ * `boxShadow` string for CSS and as a `layers` list. Keys follow ADR-0033
  * point 3: digit-leading tiers are spelled out (`2xl` becomes `twoXl`)
  * and kebab case becomes camelCase. A problem fails the run,
  * and the release workflow with it, so a PR never carries a half-updated
@@ -255,7 +255,7 @@ const tokens = new Map()
 /** @type {Set<string>} */
 const groups = new Set()
 /**
- * The tokens of the semantic set, and every prefix of their paths. ADR-0028
+ * The tokens of the semantic set, and every prefix of their paths. ADR-0033
  * point 7: the semantic layer is the published contract, and the hidden
  * collections (primitives, density, the colour ladders, the font set and
  * the loose parts of a shadow) stay out of the published files.
@@ -341,11 +341,11 @@ const shadowText = (layers) =>
 
 /**
  * The published tree: only the tokens of the semantic set, with the keys
- * ADR-0028 names (`2xl` becomes `twoXl`), in the order the export has them.
+ * ADR-0033 names (`2xl` becomes `twoXl`), in the order the export has them.
  */
 function publish(value, path = []) {
   const key = path.join('.')
-  // ADR-0028 point 7: a finished shadow is published as CSS text and as
+  // ADR-0033 point 7: a finished shadow is published as CSS text and as
   // its list of layers, so a consumer that needs the text does not have to
   // build it
   if (published.has(key))

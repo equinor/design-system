@@ -1,6 +1,6 @@
 # Generate TypeScript tokens by combining the Tokens Studio DTCG and CSS exports
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0033](0033-token-code-output-architecture-tokens-studio-typescript-export.md)
 - **Date:** 2026-07-13
 - **Decision makers:** Frida Erdal, EDS Core Team
 - **Scope:** Tokens

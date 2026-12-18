@@ -16,7 +16,7 @@ This is a token migration, not a redesign. Leave the component's structure and p
 1. Find the component's sub-issue under #5119 and check for an existing branch or draft PR (`gh pr list --search "<Component>"`). Continue it rather than starting over.
 2. Read the decisions the migration depends on:
    - ADR-0027: token structure, the `header`, `label` and `body` roles, the spacing scale.
-   - ADR-0028: output, the `@layer eds-tokens` wrap and the publish boundary (point 7).
+   - ADR-0033: output, the `@layer eds-tokens` wrap and the publish boundary (point 7).
    - ADR-0029: web typography, one weight per role, no text-box trim.
    - ADR-0032: web spacing, one semantic scale, padding measured from the line box, the removed spacing attributes.
    - #5692: borders and focus rings are a plain `1px`.
@@ -156,7 +156,7 @@ Rename or remove the foundation attributes the component sets on its own element
 
 ## 8. When a token is missing
 
-1. Do not bridge it: no raw shades, no local hex, no px values, no hand-made variables, not even temporarily. `--eds-primitives-*` and `--eds-density-*` are internal names that can change without notice (ADR-0028 point 7) and count as workarounds. The `1px` stroke is the only sanctioned literal.
+1. Do not bridge it: no raw shades, no local hex, no px values, no hand-made variables, not even temporarily. `--eds-primitives-*` and `--eds-density-*` are internal names that can change without notice (ADR-0033 point 7) and count as workarounds. The `1px` stroke is the only sanctioned literal.
 2. Search the existing issues, then open one issue per missing token in plain language: what the user sees, which token is missing and which component is blocked.
 3. The PR stays in draft and lists the blocking issues. It moves to ready for review only when every token exists in a published `eds-tokens` beta release.
 
