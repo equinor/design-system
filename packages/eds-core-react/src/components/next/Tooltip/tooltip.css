@@ -2,6 +2,9 @@
   .eds-tooltip {
     /* Gap between tooltip and anchor; also used for the arrow height */
     --_arrow: var(--eds-spacing-3xs);
+    --_font-family: var(--eds-font-family-ui);
+    --_font-size: var(--eds-typography-label-md-font-size);
+    --_line-height: var(--eds-typography-label-md-line-height);
     --_padding-block: var(--eds-spacing-2xs);
     --_padding-inline: var(--eds-spacing-md);
 
@@ -38,10 +41,10 @@
     border: none;
     border-radius: var(--eds-corner-radius-rounded);
 
-    font-family: var(--eds-font-family-ui);
-    font-size: var(--eds-typography-label-md-font-size);
+    font-family: var(--_font-family);
+    font-size: var(--_font-size);
     font-weight: var(--eds-font-weight-normal);
-    line-height: var(--eds-typography-label-md-line-height);
+    line-height: var(--_line-height);
     color: var(--_color);
 
     background-color: var(--_bg-color);
@@ -157,11 +160,7 @@
     }
 
     & .label {
-      font-family: var(--eds-font-family-ui);
-      font-size: var(--eds-typography-label-md-font-size);
       font-feature-settings: 'lnum', 'tnum';
-      font-weight: var(--eds-font-weight-normal);
-      line-height: var(--eds-typography-label-md-line-height);
     }
   }
 
