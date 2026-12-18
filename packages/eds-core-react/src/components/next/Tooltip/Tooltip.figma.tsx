@@ -7,7 +7,7 @@ figma.connect(
   {
     props: {
       title: figma.string('text'),
-      placement: figma.enum('Tip position', {
+      placement: figma.enum('Placement', {
         Top: 'top',
         Bottom: 'bottom',
         Left: 'left',

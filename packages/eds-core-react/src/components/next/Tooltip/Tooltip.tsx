@@ -84,7 +84,6 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
           popover="hint"
           className={['eds-tooltip', className].filter(Boolean).join(' ')}
           data-placement={placement}
-          data-space-proportions="squished"
           {...rest}
           onMouseEnter={(e) => {
             if (hideTimer.current) clearTimeout(hideTimer.current)
@@ -95,14 +94,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
             onMouseLeaveProp?.(e)
           }}
         >
-          <span
-            className="label"
-            data-font-family="ui"
-            data-font-size="sm"
-            data-baseline="center"
-          >
-            {title}
-          </span>
+          <span className="label">{title}</span>
         </div>
       </span>
     )
