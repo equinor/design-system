@@ -2,10 +2,10 @@ import type { HTMLAttributes, ReactNode } from 'react'
 
 export type BannerTone = 'info' | 'warning' | 'danger' | 'success'
 
-export type BannerActionsPlacement = 'left' | 'bottom'
+export type BannerActionsLayout = 'inline' | 'stacked'
 
 export type BannerProps = {
-  /** Visual tone of the banner
+  /** Tone of the message. Sets the colours and the icon, which Banner adds itself.
    * @default 'info'
    */
   tone?: BannerTone
@@ -14,16 +14,19 @@ export type BannerProps = {
    * @default 'status'
    */
   role?: HTMLAttributes<HTMLDivElement>['role']
-  /** Callback when the dismiss button is clicked. When provided, a close button is rendered. */
+  /**
+   * Shows a close button and is called when it is clicked. Banner does not
+   * hide itself, so remove it in your code.
+   */
   onDismiss?: () => void
-  /** The banner content, built from `Banner.Icon`, `Banner.Message` and `Banner.Actions`. */
+  /**
+   * Accessible name of the close button. Override for localisation.
+   * @default 'Dismiss'
+   */
+  dismissLabel?: string
+  /** The banner content, built from `Banner.Message` and `Banner.Actions`. */
   children: ReactNode
 } & HTMLAttributes<HTMLDivElement>
-
-export type BannerIconProps = {
-  /** The icon. Banner does not add one for the tone. */
-  children: ReactNode
-} & HTMLAttributes<HTMLSpanElement>
 
 export type BannerMessageProps = {
   /** The message text. */
@@ -32,11 +35,11 @@ export type BannerMessageProps = {
 
 export type BannerActionsProps = {
   /**
-   * Where to place the actions relative to the message. `left` puts them
-   * beside the message and `bottom` puts them below it, across the full width.
-   * @default 'left'
+   * How the actions sit relative to the message. `inline` puts them beside
+   * the message and `stacked` puts them under it.
+   * @default 'inline'
    */
-  placement?: BannerActionsPlacement
+  layout?: BannerActionsLayout
   /** The buttons or links the user can respond to the message with. */
   children: ReactNode
 } & HTMLAttributes<HTMLDivElement>

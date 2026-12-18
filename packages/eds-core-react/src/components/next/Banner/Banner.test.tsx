@@ -2,6 +2,12 @@ import { createRef } from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
+import {
+  check_circle_outlined,
+  error_outlined,
+  info_circle,
+  warning_outlined,
+} from '@equinor/eds-icons'
 import { Banner } from '.'
 
 describe('Banner (next)', () => {
@@ -13,19 +19,6 @@ describe('Banner (next)', () => {
         </Banner>,
       )
       expect(screen.getByText('Hello')).toBeInTheDocument()
-    })
-
-    it('renders with icon and message', () => {
-      render(
-        <Banner>
-          <Banner.Icon>
-            <svg data-testid="test-icon" />
-          </Banner.Icon>
-          <Banner.Message>With icon</Banner.Message>
-        </Banner>,
-      )
-      expect(screen.getByTestId('test-icon')).toBeInTheDocument()
-      expect(screen.getByText('With icon')).toBeInTheDocument()
     })
 
     it('renders with actions', () => {
@@ -42,19 +35,32 @@ describe('Banner (next)', () => {
 
     it('renders with all sub-components', () => {
       render(
-        <Banner>
-          <Banner.Icon>
-            <svg data-testid="test-icon" />
-          </Banner.Icon>
+        <Banner onDismiss={() => {}}>
           <Banner.Message>Full banner</Banner.Message>
           <Banner.Actions>
             <button>Action</button>
           </Banner.Actions>
         </Banner>,
       )
-      expect(screen.getByTestId('test-icon')).toBeInTheDocument()
       expect(screen.getByText('Full banner')).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Action' })).toBeInTheDocument()
+    })
+
+    it('keeps the message and the actions together, apart from the close button', () => {
+      render(
+        <Banner onDismiss={() => {}}>
+          <Banner.Message>Grouped</Banner.Message>
+          <Banner.Actions data-testid="actions">
+            <button>Ok</button>
+          </Banner.Actions>
+        </Banner>,
+      )
+      // eslint-disable-next-line testing-library/no-node-access
+      const content = screen.getByText('Grouped').parentElement
+      expect(content).toContainElement(screen.getByTestId('actions'))
+      expect(content).not.toContainElement(
+        screen.getByRole('button', { name: 'Dismiss' }),
+      )
     })
   })
 
@@ -65,10 +71,7 @@ describe('Banner (next)', () => {
           <Banner.Message>Info</Banner.Message>
         </Banner>,
       )
-      expect(screen.getByRole('status')).toHaveAttribute(
-        'data-color-appearance',
-        'info',
-      )
+      expect(screen.getByRole('status')).toHaveAttribute('data-tone', 'info')
     })
 
     it('supports warning tone', () => {
@@ -77,10 +80,7 @@ describe('Banner (next)', () => {
           <Banner.Message>Warning</Banner.Message>
         </Banner>,
       )
-      expect(screen.getByRole('status')).toHaveAttribute(
-        'data-color-appearance',
-        'warning',
-      )
+      expect(screen.getByRole('status')).toHaveAttribute('data-tone', 'warning')
     })
 
     it('supports danger tone', () => {
@@ -89,10 +89,7 @@ describe('Banner (next)', () => {
           <Banner.Message>Danger</Banner.Message>
         </Banner>,
       )
-      expect(screen.getByRole('status')).toHaveAttribute(
-        'data-color-appearance',
-        'danger',
-      )
+      expect(screen.getByRole('status')).toHaveAttribute('data-tone', 'danger')
     })
 
     it('supports success tone', () => {
@@ -101,15 +98,43 @@ describe('Banner (next)', () => {
           <Banner.Message>Success</Banner.Message>
         </Banner>,
       )
-      expect(screen.getByRole('status')).toHaveAttribute(
-        'data-color-appearance',
-        'success',
+      expect(screen.getByRole('status')).toHaveAttribute('data-tone', 'success')
+    })
+  })
+
+  describe('Icon', () => {
+    it.each([
+      ['info', info_circle],
+      ['success', check_circle_outlined],
+      ['warning', warning_outlined],
+      ['danger', error_outlined],
+    ] as const)('shows the %s icon for the tone', (tone, icon) => {
+      render(
+        <Banner tone={tone}>
+          <Banner.Message>Message</Banner.Message>
+        </Banner>,
+      )
+      // eslint-disable-next-line testing-library/no-node-access
+      const path = screen.getByTestId('eds-icon').querySelector('path')
+      expect(path).toHaveAttribute('d', icon.svgPathData)
+    })
+
+    it('hides the icon from assistive technology', () => {
+      render(
+        <Banner>
+          <Banner.Message>Message</Banner.Message>
+        </Banner>,
+      )
+      // eslint-disable-next-line testing-library/no-node-access
+      expect(screen.getByTestId('eds-icon').closest('.icon')).toHaveAttribute(
+        'aria-hidden',
+        'true',
       )
     })
   })
 
-  describe('Actions placement', () => {
-    it('defaults to left placement', () => {
+  describe('Actions layout', () => {
+    it('defaults to inline layout', () => {
       render(
         <Banner>
           <Banner.Message>Test</Banner.Message>
@@ -119,23 +144,23 @@ describe('Banner (next)', () => {
         </Banner>,
       )
       expect(screen.getByTestId('actions')).toHaveAttribute(
-        'data-placement',
-        'left',
+        'data-layout',
+        'inline',
       )
     })
 
-    it('supports bottom placement', () => {
+    it('supports stacked layout', () => {
       render(
         <Banner>
           <Banner.Message>Test</Banner.Message>
-          <Banner.Actions placement="bottom" data-testid="actions">
+          <Banner.Actions layout="stacked" data-testid="actions">
             <button>Ok</button>
           </Banner.Actions>
         </Banner>,
       )
       expect(screen.getByTestId('actions')).toHaveAttribute(
-        'data-placement',
-        'bottom',
+        'data-layout',
+        'stacked',
       )
     })
   })
@@ -171,9 +196,6 @@ describe('Banner (next)', () => {
     it('passes axe with all sub-components', async () => {
       const { container } = render(
         <Banner tone="warning">
-          <Banner.Icon>
-            <svg aria-hidden="true" />
-          </Banner.Icon>
           <Banner.Message>Full accessible banner</Banner.Message>
           <Banner.Actions>
             <button>Ok</button>
@@ -218,6 +240,15 @@ describe('Banner (next)', () => {
       expect(handleDismiss).toHaveBeenCalledTimes(1)
     })
 
+    it('names the close button with dismissLabel', () => {
+      render(
+        <Banner onDismiss={() => {}} dismissLabel="Lukk">
+          <Banner.Message>Translated</Banner.Message>
+        </Banner>,
+      )
+      expect(screen.getByRole('button', { name: 'Lukk' })).toBeInTheDocument()
+    })
+
     it('passes axe with dismiss button', async () => {
       const { container } = render(
         <Banner onDismiss={() => {}}>
@@ -237,19 +268,6 @@ describe('Banner (next)', () => {
         </Banner>,
       )
       expect(ref.current).toBeInstanceOf(HTMLDivElement)
-    })
-
-    it('forwards ref to Banner.Icon', () => {
-      const ref = createRef<HTMLSpanElement>()
-      render(
-        <Banner>
-          <Banner.Icon ref={ref}>
-            <svg />
-          </Banner.Icon>
-          <Banner.Message>Test</Banner.Message>
-        </Banner>,
-      )
-      expect(ref.current).toBeInstanceOf(HTMLSpanElement)
     })
 
     it('forwards ref to Banner.Message', () => {
@@ -283,18 +301,6 @@ describe('Banner (next)', () => {
       )
       const banner = screen.getByRole('status')
       expect(banner).toHaveClass('eds-banner', 'custom')
-    })
-
-    it('merges className on Banner.Icon', () => {
-      render(
-        <Banner>
-          <Banner.Icon className="custom-icon" data-testid="icon">
-            <svg />
-          </Banner.Icon>
-          <Banner.Message>Test</Banner.Message>
-        </Banner>,
-      )
-      expect(screen.getByTestId('icon')).toHaveClass('icon', 'custom-icon')
     })
 
     it('merges className on Banner.Message', () => {

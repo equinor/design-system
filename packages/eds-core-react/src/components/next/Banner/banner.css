@@ -1,79 +1,139 @@
 @layer eds-components {
   .eds-banner {
+    /* Spacing as Figma binds it. Every value follows the density the banner
+     * sits in. */
+    --_padding: var(--eds-spacing-md);
+    --_gap: var(--eds-spacing-xl);
+    --_actions-gap: var(--eds-spacing-xs);
+
+    /* The close button is Button's default round icon button: padding xs,
+     * icon lg, padding xs. There is no size token, so it is calculated from
+     * Button's own tokens, to reserve room for it beside the message. */
+    --_dismiss-size: calc(2 * var(--eds-spacing-xs) + var(--eds-spacing-lg));
+
+    /* No width token: the design uses 1px for every stroke (#5692) */
+    --_stroke-width: 1px;
+
+    /* Tone slots, info by default. Banner is not interactive, so it uses the
+     * non-interactive fill and border. The icon takes the on-default level of
+     * the tone, as Figma binds it. */
+    --_bg-muted: var(--eds-background-non-interactive-info-muted);
+    --_border-muted: var(--eds-border-non-interactive-info-muted);
+    --_icon-on-default: var(--eds-icon-on-default-info);
+    --_bg-color: var(--_bg-muted);
+    --_border-color: var(--_border-muted);
+    --_color: var(--eds-text-primary);
+    --_icon: var(--_icon-on-default);
+
     position: relative;
 
     display: flex;
     flex-wrap: wrap;
-    gap: var(--eds-container-space-horizontal);
+    gap: var(--_gap);
     align-items: flex-start;
 
-    padding: var(--eds-container-space-vertical)
-      var(--eds-container-space-horizontal);
-    border-radius: var(--eds-spacing-border-radius-rounded, 4px);
+    padding: var(--_padding);
+    border-radius: var(--eds-corner-radius-rounded);
 
-    background: var(--eds-color-bg-surface);
-    outline: var(--eds-sizing-stroke-thin) solid var(--eds-color-border-medium);
+    /* body.md, not trimmed (ADR-0029): the message wraps */
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-md-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-md-line-height);
+    color: var(--_color);
 
-    & .icon {
+    background-color: var(--_bg-color);
+
+    /* The border is an inset outline, so it adds no size, as the inside
+     * stroke in Figma */
+    outline: var(--_stroke-width) solid var(--_border-color);
+    outline-offset: calc(-1 * var(--_stroke-width));
+
+    /* ===== TONES ===== */
+
+    &[data-tone='success'] {
+      --_bg-muted: var(--eds-background-non-interactive-success-muted);
+      --_border-muted: var(--eds-border-non-interactive-success-muted);
+      --_icon-on-default: var(--eds-icon-on-default-success);
+    }
+
+    &[data-tone='warning'] {
+      --_bg-muted: var(--eds-background-non-interactive-warning-muted);
+      --_border-muted: var(--eds-border-non-interactive-warning-muted);
+      --_icon-on-default: var(--eds-icon-on-default-warning);
+    }
+
+    &[data-tone='danger'] {
+      --_bg-muted: var(--eds-background-non-interactive-danger-muted);
+      --_border-muted: var(--eds-border-non-interactive-danger-muted);
+      --_icon-on-default: var(--eds-icon-on-default-danger);
+    }
+
+    /* ===== PARTS ===== */
+
+    /* As tall as the first line of the message, so the icon stays centred
+     * on it */
+    & > .icon {
       display: flex;
       flex-shrink: 0;
       align-items: center;
 
-      height: var(--eds-typography-line-height, 1.5rem);
+      block-size: var(--eds-typography-body-md-line-height);
 
-      /*
-       * Negative margin compensates for Figma's icon container padding,
-       * pulling the icon closer to the component edge.
-       * Figma variable: selectable/icon-container-padding (↕︎ -6px, ↔︎ -4.8px)
-       * See #4684 for exporting this as a CSS custom property.
-       */
-      margin-block: -6px;
-      margin-inline-start: -4.8px;
-
-      color: var(--eds-color-text-subtle);
+      color: var(--_icon);
     }
 
-    & .message {
+    /* Figma's Container: the message and the actions, beside the icon. The
+     * small gap keeps the actions close to the message, inline and
+     * stacked. */
+    & > .content {
+      display: flex;
       flex: 1;
+      flex-wrap: wrap;
+      gap: var(--_actions-gap);
+      align-items: flex-start;
 
       min-width: 0;
+    }
+
+    /* The basis lets inline actions wrap under the message when it would
+     * get narrower than about 20 characters */
+    & .message {
+      flex: 1 1 20ch;
+      min-width: 0;
       margin: 0;
-
-      font-family: var(--eds-typography-ui-body-font-family);
-      font-size: var(--eds-typography-ui-body-md-font-size);
-      line-height: var(--eds-typography-ui-body-md-line-height-default);
-      color: var(--eds-color-text-strong);
-
-      @supports (text-box: trim-both cap alphabetic) {
-        text-box: trim-both cap alphabetic;
-      }
     }
 
     & .actions {
       display: flex;
-      gap: var(--eds-selectable-gap-horizontal, 8px);
+      gap: var(--_actions-gap);
       align-items: center;
 
-      &[data-placement='bottom'] {
+      /* Stacked actions take a row of their own, under the message */
+      &[data-layout='stacked'] {
         flex-basis: 100%;
+      }
+
+      /* As in Figma: inline buttons are centred on the message, while a
+       * link stays on its first line, like the text */
+      &[data-layout='inline']:has(> .eds-button) {
+        align-self: center;
       }
     }
 
-    &:has(.dismiss) {
+    /* The close button is placed at the top right, outside the flow, so it
+     * does not wrap with stacked actions. The padding keeps the content
+     * clear of it. */
+    &:has(> .dismiss) {
       padding-inline-end: calc(
-        var(--eds-container-space-horizontal) + 24px +
-          var(--eds-container-space-horizontal)
+        var(--_padding) + var(--_dismiss-size) + var(--_gap)
       );
     }
 
-    & .dismiss {
+    & > .dismiss {
       position: absolute;
-      top: var(--eds-container-space-vertical);
-      right: var(--eds-container-space-horizontal);
-
-      /* Same Figma icon container padding compensation as .icon */
-      margin-block: -6px;
-      margin-inline-end: -4.8px;
+      inset-block-start: var(--_padding);
+      inset-inline-end: var(--_padding);
     }
   }
 }
