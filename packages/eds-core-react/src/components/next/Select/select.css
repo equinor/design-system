@@ -358,6 +358,12 @@
             --_outline-width: 0px;
 
             cursor: not-allowed;
+
+            /* Forced colours replace the disabled text colour, so take
+             * GrayText, as in Menu, Checkbox, Radio and Switch */
+            @media (forced-colors: active) {
+              --_option-color: GrayText;
+            }
           }
 
           @media (hover: hover) and (pointer: fine) {

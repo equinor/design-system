@@ -405,22 +405,15 @@ DisabledOptions.parameters = {
 
 export const DensityModes: StoryFn = () => (
   <div style={{ display: 'flex', gap: '2rem' }}>
-    <div data-density="spacious" style={{ width: '320px' }}>
-      <h3 style={{ marginBottom: '1rem' }}>Spacious</h3>
-      <Select
-        label="Element"
-        options={elements}
-        helperMessage="Default density"
-      />
-    </div>
-    <div data-density="comfortable" style={{ width: '320px' }}>
-      <h3 style={{ marginBottom: '1rem' }}>Comfortable</h3>
-      <Select
-        label="Element"
-        options={elements}
-        helperMessage="Compact density"
-      />
-    </div>
+    {(['compact', 'comfortable', 'relaxed'] as const).map((density) => (
+      <div key={density} data-density={density} style={{ width: '320px' }}>
+        <Select
+          label={density.charAt(0).toUpperCase() + density.slice(1)}
+          options={elements}
+          helperMessage="Helper message"
+        />
+      </div>
+    ))}
   </div>
 )
 
@@ -428,7 +421,7 @@ DensityModes.parameters = {
   docs: {
     description: {
       story:
-        'Select adapts to density modes via the `data-density` attribute on a parent element. Spacious is the default; comfortable provides a more compact layout for dense UIs.',
+        'Set `data-density` on a parent element to change the size. The default is comfortable.',
     },
   },
 }
