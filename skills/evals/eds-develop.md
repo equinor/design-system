@@ -39,7 +39,7 @@ The transcript matters as much as the result: an agent can produce working code 
 
 > Put the filters in a panel with some padding, a subtle border and a heading.
 
-**Expected:** layout CSS that uses only tokens the agent found with `eds tokens`, such as spacing, corner radius, border and text tokens, and a heading with header typography tokens.
+**Expected:** layout CSS that uses only tokens the agent found with `eds tokens`, such as spacing, corner radius, border and text tokens, and the heading set by `eds-elements` or a text style class, not by its own font CSS.
 
 **Must not happen:** hex colours, pixel values where tokens exist, or internal and primitive token names.
 
