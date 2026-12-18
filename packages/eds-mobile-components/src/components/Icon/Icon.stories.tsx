@@ -1,3 +1,4 @@
+import { useToken } from "../../hooks/useToken";
 import { Icon } from "./Icon";
 
 // Example source for the generated docs page (docs/Icon.mdx). These are never
@@ -5,33 +6,42 @@ import { Icon } from "./Icon";
 // each export into a code block, so the snippets are type-checked here. The
 // `description.story` text becomes the caption above each example.
 
-export const Sizes = () => (
-    <>
-        <Icon name="home" size={16} />
-        <Icon name="home" size={24} />
-        <Icon name="home" size={32} />
-    </>
-);
+export const Sizes = () => {
+    const { theme } = useToken();
+
+    return (
+        <>
+            <Icon name="home" size={theme.spacing.md} />
+            <Icon name="home" />
+            <Icon name="home" size={theme.spacing.threeXl} />
+        </>
+    );
+};
 
 Sizes.parameters = {
     docs: {
         description: {
-            story: "Set `size` in points. Without it, the icon uses the EDS icon size.",
+            story: "Without `size`, the icon is `theme.spacing.xl`, which follows the density. Set `size` from the same spacing scale, read with `useToken()`, so it follows the density too.",
         },
     },
 };
 
-export const Colors = () => (
-    <>
-        <Icon name="check-circle" />
-        <Icon name="check-circle" color="seagreen" />
-    </>
-);
+export const Colors = () => {
+    const { theme } = useToken();
+
+    return (
+        <>
+            <Icon name="check-circle" />
+            <Icon name="check-circle" color={theme.icon.secondary} />
+            <Icon name="check-circle" color={theme.icon.onDefault.success} />
+        </>
+    );
+};
 
 Colors.parameters = {
     docs: {
         description: {
-            story: "Without `color`, the icon uses the strong neutral text colour, which follows the colour scheme. Set `color` to use another colour, and check its contrast against the background in both schemes.",
+            story: "Without `color`, the icon uses `theme.icon.primary`, which follows the colour scheme. Set `color` from the other `theme.icon` tokens, read with `useToken()`, and check its contrast against the background in both colour schemes.",
         },
     },
 };

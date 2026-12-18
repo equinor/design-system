@@ -3,6 +3,7 @@ import { Link } from '.'
 import { Icon } from '../Icon'
 import { external_link, arrow_forward } from '@equinor/eds-icons'
 import page from './Link.docs.mdx'
+import { ExampleLabel } from './../../../../.storybook/components'
 
 const meta: Meta<typeof Link> = {
   title: 'Beta/Navigation/Link',
@@ -108,6 +109,45 @@ export const Standalone: Story = {
       description: {
         story:
           'Use the standalone variant on its own, outside running text. It sets its own font and layout.',
+      },
+    },
+  },
+}
+
+export const Density: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: '48px', alignItems: 'flex-start' }}>
+      {(['compact', 'comfortable', 'relaxed'] as const).map((density) => (
+        <div
+          key={density}
+          data-density={density}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            gap: '16px',
+          }}
+        >
+          <ExampleLabel>
+            {density.charAt(0).toUpperCase() + density.slice(1)}
+          </ExampleLabel>
+          <Link href="https://eds.equinor.com" variant="standalone">
+            Standalone link
+          </Link>
+          <Link href="https://eds.equinor.com" variant="standalone">
+            <Icon data={arrow_forward} />
+            Link with icons
+            <Icon data={external_link} />
+          </Link>
+        </div>
+      ))}
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `data-density` on a parent element to change the size of a standalone link. The default is comfortable. An inline link takes the size of the text around it.',
       },
     },
   },

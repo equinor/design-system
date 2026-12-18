@@ -1,0 +1,415 @@
+/*
+ * One class for each Figma text style, which sets that text style on any
+ * element.
+ *
+ * The element defaults in elements.css give each heading level and the
+ * running text a step. Use a class when the design needs another text style
+ * on an element, such as an h2 set at header.4xl on an overview page, or a
+ * paragraph in body.xl under the page title.
+ *
+ * The class names follow the token names, and each class sets the four
+ * values its Figma text style binds. `.eds-typography-header-xl` is
+ * `header/xl`, set from --eds-font-family-header,
+ * --eds-typography-header-xl-font-size,
+ * --eds-typography-header-xl-line-height and --eds-font-weight-medium.
+ * The `default` text styles have no suffix, and the other weights add one:
+ *
+ * - header/{xs to 4xl}: .eds-typography-header-{step}, always medium
+ * - label/{xs to 5xl}/default, medium and bold:
+ *   .eds-typography-label-{step}, -{step}-medium and -{step}-bold
+ * - body/{sm to 3xl}/default and bold:
+ *   .eds-typography-body-{step} and -{step}-bold
+ * - mono/{md,lg}/default and bold: .eds-typography-mono-{step} and
+ *   -{step}-bold, Commit Mono on the label.md and label.lg size and line
+ *   height, as the Figma text styles bind them
+ *
+ * That makes 51 classes, one for each text style in Figma.
+ *
+ * The classes work on any element, inside an .eds-elements wrapper or
+ * outside it. They set no margin: inside the wrapper, the element keeps the
+ * flow spacing from elements.css, because the scope there does not stop at
+ * a class that starts with `eds-typography-`. Put the class on the element
+ * the text is in, such as the p or the h2, or on a list, whose items take
+ * the type from it. Inside the wrapper, a heading, paragraph or list in a
+ * div or section with a class keeps its own element default.
+ *
+ * Layer and specificity: the classes sit in `@layer eds-elements` with the
+ * specificity of one class (0,1,0), and the element defaults in the same
+ * layer have none, so a class wins over them whichever file loads first. A
+ * component's own CSS sits in the later `eds-components` layer and wins
+ * over a class put on the component, and CSS outside any layer wins over
+ * both.
+ *
+ * The values come from the token bundle,
+ * @equinor/eds-tokens/next/css/variables.css, which has to be loaded with
+ * this stylesheet. Density follows `data-density` on an ancestor, as for
+ * every token.
+ */
+
+@layer eds-elements {
+  /* ===== header: Equinor, medium at every step ===== */
+
+  .eds-typography-header-xs {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-xs-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-xs-line-height);
+  }
+
+  .eds-typography-header-sm {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-sm-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-sm-line-height);
+  }
+
+  .eds-typography-header-md {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-md-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-md-line-height);
+  }
+
+  .eds-typography-header-lg {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-lg-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-lg-line-height);
+  }
+
+  .eds-typography-header-xl {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-xl-line-height);
+  }
+
+  .eds-typography-header-2xl {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-2xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-2xl-line-height);
+  }
+
+  .eds-typography-header-3xl {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-3xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-3xl-line-height);
+  }
+
+  .eds-typography-header-4xl {
+    font-family: var(--eds-font-family-header);
+    font-size: var(--eds-typography-header-4xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-header-4xl-line-height);
+  }
+
+  /* ===== label: Inter, in normal, medium and bold ===== */
+
+  .eds-typography-label-xs {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-xs-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-xs-line-height);
+  }
+
+  .eds-typography-label-xs-medium {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-xs-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-label-xs-line-height);
+  }
+
+  .eds-typography-label-xs-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-xs-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-label-xs-line-height);
+  }
+
+  .eds-typography-label-sm {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-sm-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-sm-line-height);
+  }
+
+  .eds-typography-label-sm-medium {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-sm-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-label-sm-line-height);
+  }
+
+  .eds-typography-label-sm-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-sm-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-label-sm-line-height);
+  }
+
+  .eds-typography-label-md {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-md-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-md-line-height);
+  }
+
+  .eds-typography-label-md-medium {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-md-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-label-md-line-height);
+  }
+
+  .eds-typography-label-md-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-md-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-label-md-line-height);
+  }
+
+  .eds-typography-label-lg {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-lg-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-lg-line-height);
+  }
+
+  .eds-typography-label-lg-medium {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-lg-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-label-lg-line-height);
+  }
+
+  .eds-typography-label-lg-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-lg-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-label-lg-line-height);
+  }
+
+  .eds-typography-label-xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-xl-line-height);
+  }
+
+  .eds-typography-label-xl-medium {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-label-xl-line-height);
+  }
+
+  .eds-typography-label-xl-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-xl-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-label-xl-line-height);
+  }
+
+  .eds-typography-label-2xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-2xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-2xl-line-height);
+  }
+
+  .eds-typography-label-2xl-medium {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-2xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-label-2xl-line-height);
+  }
+
+  .eds-typography-label-2xl-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-2xl-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-label-2xl-line-height);
+  }
+
+  .eds-typography-label-3xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-3xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-3xl-line-height);
+  }
+
+  .eds-typography-label-3xl-medium {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-3xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-label-3xl-line-height);
+  }
+
+  .eds-typography-label-3xl-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-3xl-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-label-3xl-line-height);
+  }
+
+  .eds-typography-label-4xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-4xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-4xl-line-height);
+  }
+
+  .eds-typography-label-4xl-medium {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-4xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-label-4xl-line-height);
+  }
+
+  .eds-typography-label-4xl-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-4xl-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-label-4xl-line-height);
+  }
+
+  .eds-typography-label-5xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-5xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-5xl-line-height);
+  }
+
+  .eds-typography-label-5xl-medium {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-5xl-font-size);
+    font-weight: var(--eds-font-weight-medium);
+    line-height: var(--eds-typography-label-5xl-line-height);
+  }
+
+  .eds-typography-label-5xl-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-label-5xl-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-label-5xl-line-height);
+  }
+
+  /* ===== body: Inter, in normal and bold ===== */
+
+  .eds-typography-body-sm {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-sm-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-sm-line-height);
+  }
+
+  .eds-typography-body-sm-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-sm-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-body-sm-line-height);
+  }
+
+  .eds-typography-body-md {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-md-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-md-line-height);
+  }
+
+  .eds-typography-body-md-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-md-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-body-md-line-height);
+  }
+
+  .eds-typography-body-lg {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-lg-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-lg-line-height);
+  }
+
+  .eds-typography-body-lg-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-lg-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-body-lg-line-height);
+  }
+
+  .eds-typography-body-xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-xl-line-height);
+  }
+
+  .eds-typography-body-xl-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-xl-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-body-xl-line-height);
+  }
+
+  .eds-typography-body-2xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-2xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-2xl-line-height);
+  }
+
+  .eds-typography-body-2xl-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-2xl-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-body-2xl-line-height);
+  }
+
+  .eds-typography-body-3xl {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-3xl-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-body-3xl-line-height);
+  }
+
+  .eds-typography-body-3xl-bold {
+    font-family: var(--eds-font-family-ui);
+    font-size: var(--eds-typography-body-3xl-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-body-3xl-line-height);
+  }
+
+  /* ===== mono: Commit Mono on the label.md and label.lg steps, in
+     normal and bold ===== */
+
+  .eds-typography-mono-md {
+    font-family: var(--eds-font-family-mono);
+    font-size: var(--eds-typography-label-md-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-md-line-height);
+  }
+
+  .eds-typography-mono-md-bold {
+    font-family: var(--eds-font-family-mono);
+    font-size: var(--eds-typography-label-md-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-label-md-line-height);
+  }
+
+  .eds-typography-mono-lg {
+    font-family: var(--eds-font-family-mono);
+    font-size: var(--eds-typography-label-lg-font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--eds-typography-label-lg-line-height);
+  }
+
+  .eds-typography-mono-lg-bold {
+    font-family: var(--eds-font-family-mono);
+    font-size: var(--eds-typography-label-lg-font-size);
+    font-weight: var(--eds-font-weight-bold);
+    line-height: var(--eds-typography-label-lg-line-height);
+  }
+}

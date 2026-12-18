@@ -33,6 +33,11 @@ export const teamMembers: TeamMember[] = [
     role: 'Frontend Developer',
   },
   {
+    image: '/team-images/silje.jpg',
+    name: 'Silje Holmen Sunnarvik',
+    role: 'Frontend Developer',
+  },
+  {
     image: '/team-images/hjalmar.jpg',
     name: 'Hjalmar Otto Fjøsne',
     role: 'Developer / DevOps',

@@ -12,13 +12,13 @@ Typography in the beta tokens has three roles on two typefaces. You pick a role 
 - [Using typography](https://eds.equinor.com/docs/Next/foundation/design-tokens/typography-usage): the role and step for each case, heading levels and common mistakes
 - [Token reference](https://eds.equinor.com/docs/Next/foundation/design-tokens/typography-reference): every token, with its value in all three densities
 
-EDS Mobile has its own Typography component, with the same three roles. Its documentation is on the <a href="/?path=/docs/mobile-typography--docs" target="_top">Mobile Typography</a> page.
+EDS Mobile has its own Typography component, with the same three roles. Its documentation is on the <a href="/?path=/docs/mobile-components-typography--docs" target="_top">Mobile Typography</a> page.
 
 The custom properties come from the beta token bundle, `@equinor/eds-tokens/next/css/variables.css`. The decisions behind them are recorded in [ADR-0027](https://github.com/equinor/design-system/blob/main/documentation/adr/0027-token-variable-architecture-typography-roles.md) for the tokens and [ADR-0029](https://github.com/equinor/design-system/blob/main/documentation/adr/0029-typography-approach-for-eds-2-web.md) for the web.
 
 ## Status in the beta
 
-The components in this Storybook are being migrated to these tokens one component at a time ([#5119](https://github.com/equinor/design-system/issues/5119)). Until a component has been migrated, it reads the 2.x token names and may trim text with `text-box`. Defaults for `h1` to `h6` and `p` ([#5477](https://github.com/equinor/design-system/issues/5477)) and a class for each text style ([#5501](https://github.com/equinor/design-system/issues/5501)) have not shipped yet, so the examples on this page set the custom properties directly.
+The components in this Storybook are being migrated to these tokens one component at a time. Until a component has been migrated, it reads the 2.x token names and may trim text with `text-box`. Defaults for `h1` to `h6`, `p` and lists are in the component stylesheet and apply inside an `.eds-elements` wrapper, as the [Elements](?path=/docs/beta-foundation-elements--docs) page describes. Every Figma text style also has a class in the component stylesheet, such as `eds-typography-header-xl` for `header/xl` and `eds-typography-label-md-bold` for `label/md/bold`, which the Elements page describes. The examples on this page set the custom properties directly, so you can see the four values of each text style.
 
 ## Three roles
 
@@ -173,7 +173,7 @@ The same paragraph in `label.md` and in `body.md`. Both have the same font size,
 
 ### Heading level versus size
 
-Choose the heading element by the structure of the page, and the header step by how it should look. Both headings below are `h2` elements. The first is at `header.3xl`, the step that goes with an `h2`. The second is a section heading on an overview page, set at the size of a page title, and it stays an `h2`. [Heading levels](https://eds.equinor.com/docs/Next/foundation/design-tokens/typography-usage#heading-levels) lists the step for each level.
+Choose the heading element by the structure of the page, and the header step by how it should look. Both headings below are `h2` elements. The first is at `header.3xl`, the step that goes with an `h2`. The second is a section heading on an overview page, set at the size of a page title, and it stays an `h2`. The class `eds-typography-header-4xl` on the `h2` gives the same result. [Heading levels](https://eds.equinor.com/docs/Next/foundation/design-tokens/typography-usage#heading-levels) lists the step for each level.
 
 <Canvas of={TypographyStories.HeadingLevelVersusSize} />
 

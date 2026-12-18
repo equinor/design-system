@@ -6,6 +6,7 @@ Input is a low-level text field for collecting a single line of text in custom c
 
 - Accepts any native HTML input type, such as text, number or password, through the `type` prop.
 - Adds prefix or suffix text, and adornments such as icons or buttons, at the start or end.
+- Shows the error state only when you set `invalid`, not from the browser's own validation. The example with the error state shows how to validate a form.
 - Powers TextField and Search, which add the label or clear button it doesn't have itself.
 - Distinguishes disabled, which is left out of focus and form submission, from read only, which stays focusable and submits its value but cannot be edited.
 
