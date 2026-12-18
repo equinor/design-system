@@ -4,6 +4,7 @@
  * docs/foundation/colour/reference.mdx, between the GENERATED markers.
  *
  *   pnpm generate:colour-reference
+ *   pnpm generate:colour-reference --check   fail if a page is out of date, write nothing (CI)
  *
  * Everything comes from the Tokens Studio output committed in packages/eds-tokens:
  *
@@ -250,6 +251,17 @@ const next =
       generated +
       current.slice(end.index + end[0].length)
     : current.trimEnd() + '\n\n' + generated + '\n'
+
+if (process.argv.includes('--check')) {
+  if (next !== current) {
+    console.error(
+      `${target} is out of date with the tokens. Run \`pnpm run generate:colour-reference\`.`,
+    )
+    process.exit(1)
+  }
+  console.log(`ok - ${target} is up to date (${all.length} tokens)`)
+  process.exit(0)
+}
 
 writeFileSync(target, next)
 console.log(`wrote ${target}`)

@@ -3,6 +3,7 @@
  * Generates every value table on the spacing pages, from the token source.
  *
  *   pnpm generate:spacing-reference
+ *   pnpm generate:spacing-reference --check   fail if a page is out of date, write nothing (CI)
  *
  * Everything comes from the Tokens Studio output committed in packages/eds-tokens:
  *
@@ -463,6 +464,8 @@ const TARGETS = {
   'spacing-reference.mdx': ['token-reference'],
 }
 
+const check = process.argv.includes('--check')
+const stale = []
 let written = 0
 for (const [file, blocks] of Object.entries(TARGETS)) {
   const path = join(docs, file)
@@ -471,6 +474,7 @@ for (const [file, blocks] of Object.entries(TARGETS)) {
     process.exit(1)
   }
   let source = readFileSync(path, 'utf8')
+  const original = source
 
   for (const block of blocks) {
     // Matched by shape rather than by exact wording: the marker text has changed before, and an
@@ -502,13 +506,25 @@ for (const [file, blocks] of Object.entries(TARGETS)) {
       source.slice(end.index + end[0].length)
   }
 
+  if (check) {
+    if (source !== original) stale.push(file)
+    written += blocks.length
+    continue
+  }
   writeFileSync(path, source)
   written += blocks.length
   console.log(`wrote ${file} (${blocks.join(', ')})`)
 }
 
+if (stale.length) {
+  console.error(
+    `Out of date with the tokens: ${stale.join(', ')}. Run \`pnpm run generate:spacing-reference\`.`,
+  )
+  process.exit(1)
+}
+
 console.log(
-  `ok - ${written} tables across ${Object.keys(TARGETS).length} pages: ` +
+  `ok - ${written} tables across ${Object.keys(TARGETS).length} pages${check ? ' are up to date' : ''}: ` +
     `${STEPS.length + RADII.length} named tokens resolved at ${DENSITIES.length} densities, ` +
     `${primitives.length} primitive steps`,
 )
