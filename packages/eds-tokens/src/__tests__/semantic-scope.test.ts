@@ -23,6 +23,12 @@ import { describe, it, expect } from 'vitest'
  * - light is declared at `:root` as well, and dark comes after it, so a page
  *   with no `data-color-scheme` is light and `<html data-color-scheme="dark">`
  *   still wins over `:root` at equal specificity (#5795)
+ * - the `color-scheme` property is set on the same selectors as the light and
+ *   dark values, and `data-color-scheme="auto"` gets a copy of the light
+ *   values, then a copy of the dark values inside
+ *   `@media (prefers-color-scheme: dark)`, both after the scheme files, so the
+ *   copies win at equal specificity and the dark one wins when the system is
+ *   dark
  *
  * The names are read from the bundle rather than listed here, so a token added
  * upstream is covered without touching this file. These are structural checks
@@ -51,6 +57,8 @@ const componentsEntry = path.resolve(
 type Block = {
   selectors: string[]
   declared: Map<string, string>
+  /** Declarations of standard properties, such as `color-scheme` */
+  properties: Map<string, string>
   referenced: Set<string>
 }
 
@@ -81,10 +89,20 @@ const LAYER_ORDER =
 const LAYER_WRAP = /^\s*@layer [^;]+;\s*@layer eds-tokens \{([\s\S]*)\}\s*$/
 
 const raw = fs.readFileSync(bundle, 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '')
-const css = raw.match(LAYER_WRAP)?.[1] ?? raw
+const layered = raw.match(LAYER_WRAP)?.[1] ?? raw
 
-const blocks: Block[] = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].map(
-  ([, selector, body]) => ({
+/**
+ * The one at-rule inside the layer: the dark copy for
+ * `data-color-scheme="auto"`. It is cut out and parsed on its own, so the
+ * flat block parser below sees only plain rules.
+ */
+const AUTO_DARK_MEDIA =
+  /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g
+const media = [...layered.matchAll(AUTO_DARK_MEDIA)]
+const css = layered.replace(AUTO_DARK_MEDIA, '')
+
+const parseBlocks = (text: string): Block[] =>
+  [...text.matchAll(/([^{}]+)\{([^}]*)\}/g)].map(([, selector, body]) => ({
     selectors: selector.split(',').map((part) => part.trim()),
     declared: new Map(
       [...body.matchAll(/(--[\w-]+)\s*:\s*([^;]*);/g)].map((match) => [
@@ -92,16 +110,36 @@ const blocks: Block[] = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].map(
         match[2].trim(),
       ]),
     ),
+    properties: new Map(
+      body
+        .split(';')
+        .map((declaration) => declaration.trim())
+        .filter((declaration) => /^[a-z][\w-]*\s*:/.test(declaration))
+        .map((declaration) => {
+          const colon = declaration.indexOf(':')
+          return [
+            declaration.slice(0, colon).trim(),
+            declaration.slice(colon + 1).trim(),
+          ]
+        }),
+    ),
     referenced: new Set(
       [...body.matchAll(/var\(\s*(--[\w-]+)/g)].map((match) => match[1]),
     ),
-  }),
-)
+  }))
 
+const blocks = parseBlocks(css)
+const mediaBlocks = media.flatMap((match) => parseBlocks(match[1]))
+
+// Blocks that declare scheme values. The rules that only set the
+// `color-scheme` property use the same selectors and are left out.
 const isSchemeBlock = (block: Block) =>
+  block.declared.size > 0 &&
   block.selectors.some((selector) =>
     /^\[data-color-scheme="(light|dark)"\]$/.test(selector),
   )
+const isAutoBlock = (block: Block) =>
+  block.selectors.includes('[data-color-scheme="auto"]')
 const isDensityBlock = (block: Block) =>
   [...block.declared.keys()].some((name) => name.startsWith('--eds-density-'))
 
@@ -135,7 +173,8 @@ describe('subtree scoping in the Tokens Studio CSS bundle', () => {
     expect(components.match(/@layer [^{;]+;/)?.[0]).toBe(LAYER_ORDER)
   })
 
-  it('has only flat rules inside the layer, which the block parser relies on', () => {
+  it('has only flat rules inside the layer, apart from the dark copy for auto', () => {
+    expect(media).toHaveLength(1)
     expect(css).not.toMatch(/@[\w-]+/)
   })
 
@@ -150,7 +189,10 @@ describe('subtree scoping in the Tokens Studio CSS bundle', () => {
 
   describe('colour scheme (#5226)', () => {
     const dependents = blocks.filter(
-      (block) => !isSchemeBlock(block) && refersTo(block, schemeNames),
+      (block) =>
+        !isSchemeBlock(block) &&
+        !isAutoBlock(block) &&
+        refersTo(block, schemeNames),
     )
 
     it('has blocks that refer to the colour-scheme aliases', () => {
@@ -187,6 +229,54 @@ describe('subtree scoping in the Tokens Studio CSS bundle', () => {
       for (const name of ELEVATION_ALIASES) {
         expect(dark?.declared.get(name), name).toBe(light?.declared.get(name))
       }
+    })
+  })
+
+  describe('the color-scheme property and the auto colour scheme', () => {
+    const [light, dark] = schemeBlocks
+    const propertyBlocks = blocks.filter((block) =>
+      block.properties.has('color-scheme'),
+    )
+    const autoLight = blocks.find(isAutoBlock)
+    const autoDark = mediaBlocks.find(isAutoBlock)
+
+    it('sets color-scheme on the selectors of each scheme, light before dark', () => {
+      expect(
+        propertyBlocks.map((block) => [
+          block.selectors,
+          block.properties.get('color-scheme'),
+        ]),
+      ).toEqual([
+        [[':root', '[data-color-scheme="light"]'], 'light'],
+        [['[data-color-scheme="dark"]'], 'dark'],
+        [['[data-color-scheme="auto"]'], 'light'],
+      ])
+    })
+
+    it('sets color-scheme to dark on auto when the system is dark', () => {
+      expect(
+        mediaBlocks.map((block) => [
+          block.selectors,
+          block.properties.get('color-scheme'),
+        ]),
+      ).toEqual([[['[data-color-scheme="auto"]'], 'dark']])
+    })
+
+    it('gives auto the light values, and the dark values when the system is dark', () => {
+      expect(autoLight?.declared).toEqual(light.declared)
+      expect(autoDark?.declared).toEqual(dark.declared)
+    })
+
+    it('puts the rules after the scheme files and the dark copy last', () => {
+      const position = (block: Block | undefined) =>
+        blocks.indexOf(block as Block)
+      for (const block of [...propertyBlocks, autoLight]) {
+        expect(position(block)).toBeGreaterThan(position(dark))
+      }
+      expect(layered.indexOf('@media')).toBeGreaterThan(
+        layered.indexOf('[data-color-scheme="auto"] {'),
+      )
+      expect(layered.slice(media[0].index ?? 0).trim()).toBe(media[0][0].trim())
     })
   })
 
