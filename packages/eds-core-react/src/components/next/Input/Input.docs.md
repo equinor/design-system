@@ -21,7 +21,7 @@ Input is a low-level text field for collecting a single line of text in custom c
 - Input renders a native `<input>` element, so it has the textbox role and the browser provides focus and keyboard behaviour for free.
 - Needs an accessible name, either from a visible label paired through `Field.Label` or `Field`, or from `aria-label` when no visible label is shown.
 - Pairs `invalid` with a visible or screen-reader-only description of what needs fixing, since the red border and error icon alone do not explain the problem.
-- Hides the error icon with `hideErrorIcon` only when composing Input into another component that provides its own error indication, such as Search.
+- Hides the error icon with `hideErrorIcon` only when composing Input into another component that provides its own error indication.
 
 ## Related components
 

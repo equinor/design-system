@@ -213,7 +213,7 @@ export const Invalid: Story = {
     docs: {
       description: {
         story:
-          'Use `helperMessage` to explain the error. There is no error icon in the search field by design.',
+          'The error icon replaces the search icon. Use `helperMessage` to explain the error.',
       },
     },
   },

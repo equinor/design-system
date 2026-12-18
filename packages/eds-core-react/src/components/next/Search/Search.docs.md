@@ -11,7 +11,7 @@ Search is a text field where users type a query to find and retrieve data, such 
 - Wraps the field in a `<search>` element, so assistive technology can jump straight to it.
 - Shows a clear button while the field has a value, and returns focus to the input after clearing.
 - Works as a controlled field with `value`, `onChange` and `onClear`, or as an uncontrolled field with `defaultValue`.
-- Shows no error icon, so the helper message is what explains an error.
+- Shows an error icon in place of the search icon while `invalid` is set.
 - Takes `clearLabel`, so the clear button can be named in another language.
 
 ## Usage

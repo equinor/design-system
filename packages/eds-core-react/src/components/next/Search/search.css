@@ -1,15 +1,15 @@
 @layer eds-components {
   .eds-search {
-    /* Color changes based on state — accent by default, overridden when readonly/disabled */
-    & .search-icon {
-      color: var(--eds-color-text-subtle);
+    /* Figma binds --eds-icon-primary to the clear button's icon, one step
+     * darker than the neutral Button tone gives it. The neutral hover fill
+     * stays. */
+    & .clear-button > .eds-icon {
+      color: var(--eds-icon-primary);
 
-      [data-readonly] & {
-        color: var(--eds-color-border-strong);
-      }
-
-      [data-disabled] & {
-        color: var(--eds-color-text-disabled);
+      /* Forced colours set the button's text colour, so the icon inherits
+       * it there, as in other Buttons */
+      @media (forced-colors: active) {
+        color: inherit;
       }
     }
 

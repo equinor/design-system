@@ -23,6 +23,70 @@ describe('Search (next)', () => {
       render(<Search ref={ref} />)
       expect(ref.current).toBeInstanceOf(HTMLInputElement)
     })
+
+    it('shows the search icon and no error icon by default', () => {
+      const { container } = render(<Search label="Search" />)
+      /* eslint-disable testing-library/no-container, testing-library/no-node-access */
+      expect(container.querySelector('.error-icon')).not.toBeInTheDocument()
+      expect(
+        container.querySelector('.adornment .eds-icon'),
+      ).toBeInTheDocument()
+      /* eslint-enable testing-library/no-container, testing-library/no-node-access */
+    })
+
+    it('replaces the search icon with the error icon when invalid', () => {
+      const { container } = render(<Search label="Search" invalid />)
+      /* eslint-disable testing-library/no-container, testing-library/no-node-access */
+      expect(container.querySelector('.error-icon')).toBeInTheDocument()
+      expect(container.querySelector('.adornment')).not.toBeInTheDocument()
+      /* eslint-enable testing-library/no-container, testing-library/no-node-access */
+    })
+
+    it.each([
+      ['disabled', { disabled: true }],
+      ['read-only', { readOnly: true }],
+    ])('keeps the search icon when invalid and %s', (_, props) => {
+      const { container } = render(<Search label="Search" invalid {...props} />)
+      /* eslint-disable testing-library/no-container, testing-library/no-node-access */
+      expect(container.querySelector('.error-icon')).not.toBeInTheDocument()
+      expect(
+        container.querySelector('.adornment .eds-icon'),
+      ).toBeInTheDocument()
+      /* eslint-enable testing-library/no-container, testing-library/no-node-access */
+    })
+
+    it.each([
+      ['default', {}],
+      ['invalid', { invalid: true }],
+      ['disabled', { disabled: true }],
+      ['read-only', { readOnly: true }],
+    ])('does not set the legacy foundation attributes (%s)', (_, props) => {
+      const { container } = render(
+        <Search
+          label="Search"
+          description="Description text"
+          helperMessage="Helper message"
+          defaultValue="query"
+          {...props}
+        />,
+      )
+      const legacy = [
+        'data-color-appearance',
+        'data-selectable-space',
+        'data-space-proportions',
+        'data-font-family',
+        'data-font-size',
+        'data-line-height',
+        'data-baseline',
+      ]
+      /* eslint-disable-next-line testing-library/no-container, testing-library/no-node-access */
+      const elements = Array.from(container.querySelectorAll('*'))
+      for (const element of elements) {
+        for (const attribute of legacy) {
+          expect(element).not.toHaveAttribute(attribute)
+        }
+      }
+    })
   })
 
   describe('Styling', () => {
