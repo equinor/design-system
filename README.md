@@ -157,7 +157,7 @@ Before you begin, ensure you have the following installed:
 -->
 
 * **Node.js** — Version 24.22.1 or compatible
-* **pnpm** — Version 11.27.0, pinned via the `packageManager` field (install globally with `npm install -g pnpm@11.27.0`)
+* **pnpm** — Version 11.29.1, pinned via the `packageManager` field (install globally with `npm install -g pnpm@11.29.1`)
 * **Git** — For version control
 
 
@@ -182,7 +182,7 @@ git clone git@github.com:your-github-username/design-system
 We use [pnpm][] as the package manager, because it's fast, space efficient, and has some very useful commands when working with a monorepo.
 
 ```bash
-npm install -g pnpm@11.27.0
+npm install -g pnpm@11.29.1
 ```
 
 Install dependencies and build all packages using our `init` script:

@@ -1,6 +1,6 @@
 {
   "nodejs": "24.22.1",
-  "pnpm": "11.27.0",
+  "pnpm": "11.29.1",
   "react": "18",
   "typescript": "5.9.3",
   "reactDom": "18"
