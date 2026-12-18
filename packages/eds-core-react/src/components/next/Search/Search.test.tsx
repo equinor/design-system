@@ -24,6 +24,37 @@ describe('Search (next)', () => {
       expect(ref.current).toBeInstanceOf(HTMLInputElement)
     })
 
+    it('shows the search icon and no error icon by default', () => {
+      const { container } = render(<Search label="Search" />)
+      /* eslint-disable testing-library/no-container, testing-library/no-node-access */
+      expect(container.querySelector('.error-icon')).not.toBeInTheDocument()
+      expect(
+        container.querySelector('.adornment .eds-icon'),
+      ).toBeInTheDocument()
+      /* eslint-enable testing-library/no-container, testing-library/no-node-access */
+    })
+
+    it('replaces the search icon with the error icon when invalid', () => {
+      const { container } = render(<Search label="Search" invalid />)
+      /* eslint-disable testing-library/no-container, testing-library/no-node-access */
+      expect(container.querySelector('.error-icon')).toBeInTheDocument()
+      expect(container.querySelector('.adornment')).not.toBeInTheDocument()
+      /* eslint-enable testing-library/no-container, testing-library/no-node-access */
+    })
+
+    it.each([
+      ['disabled', { disabled: true }],
+      ['read-only', { readOnly: true }],
+    ])('keeps the search icon when invalid and %s', (_, props) => {
+      const { container } = render(<Search label="Search" invalid {...props} />)
+      /* eslint-disable testing-library/no-container, testing-library/no-node-access */
+      expect(container.querySelector('.error-icon')).not.toBeInTheDocument()
+      expect(
+        container.querySelector('.adornment .eds-icon'),
+      ).toBeInTheDocument()
+      /* eslint-enable testing-library/no-container, testing-library/no-node-access */
+    })
+
     it.each([
       ['default', {}],
       ['invalid', { invalid: true }],

@@ -69,6 +69,9 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
   }
 
   const showClear = hasValue && !disabled && !readOnly
+  // Input shows its error icon in this case, and in Figma it replaces the
+  // search icon
+  const showErrorIcon = invalid && !disabled && !readOnly
 
   return (
     <search
@@ -101,10 +104,11 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
             hasDescription: !!description,
             hasHelperMessage: !!helperMessage,
           })}
-          hideErrorIcon
           // Input sizes and colours adornment icons: --eds-icon-secondary,
           // and --eds-icon-interactive-disabled when disabled, as Figma binds
-          startAdornment={<Icon data={searchIcon} />}
+          startAdornment={
+            showErrorIcon ? undefined : <Icon data={searchIcon} />
+          }
           endAdornment={
             showClear ? (
               <Button
