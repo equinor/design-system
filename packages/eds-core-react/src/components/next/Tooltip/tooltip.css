@@ -1,7 +1,17 @@
 @layer eds-components {
   .eds-tooltip {
     /* Gap between tooltip and anchor; also used for the arrow height */
-    --_arrow: var(--eds-spacing-vertical-3xs);
+    --_arrow: var(--eds-spacing-3xs);
+    --_font-family: var(--eds-font-family-ui);
+    --_font-size: var(--eds-typography-label-md-font-size);
+    --_line-height: var(--eds-typography-label-md-line-height);
+    --_padding-block: var(--eds-spacing-2xs);
+    --_padding-inline: var(--eds-spacing-md);
+
+    /* As bound in Figma: the inverted background, with the on-emphasis
+       neutral text on it, dark in light mode and light in dark mode */
+    --_bg-color: var(--eds-background-inverted);
+    --_color: var(--eds-text-on-emphasis-neutral);
 
     /* Width of the arrow tip (1px = visually sharp, matches Figma) */
     --_tip: 1px;
@@ -26,20 +36,19 @@
 
     width: max-content;
     margin: 0;
-    padding-block: var(--eds-container-space-vertical);
-    padding-inline: var(--eds-container-space-horizontal);
+    padding-block: var(--_padding-block);
+    padding-inline: var(--_padding-inline);
     border: none;
-    border-radius: var(--eds-spacing-border-radius-rounded);
+    border-radius: var(--eds-corner-radius-rounded);
 
-    color: var(--eds-color-text-strong-on-emphasis);
+    font-family: var(--_font-family);
+    font-size: var(--_font-size);
+    font-weight: var(--eds-font-weight-normal);
+    line-height: var(--_line-height);
+    color: var(--_color);
 
-    background-color: var(--eds-color-text-strong);
-
-    /* Rectangle shadow — always downward regardless of arrow direction (no shadow tokens in EDS 2.0) */
-    box-shadow:
-      0 2px 4px rgb(0 0 0 / 14%),
-      0 3px 4px rgb(0 0 0 / 12%),
-      0 1px 5px rgb(0 0 0 / 20%);
+    background-color: var(--_bg-color);
+    box-shadow: var(--eds-elevation-low);
 
     /* Arrow: ::before covers the tooltip body and is extended by --_arrow on the side that faces
        the trigger. A 16-point star clip-path pre-draws all 4 arrows; the 3 arrows that are not
@@ -159,6 +168,22 @@
   .eds-tooltip-anchor {
     anchor-name: var(--tooltip-anchor-name);
     display: inline-block;
+  }
+
+  /* Forced colours (such as Windows contrast themes) replace the fill with
+   * the page colour, so the tooltip would have no edge, its text would float
+   * on the page and the arrow would disappear. Keep the bubble inverted, as
+   * in the design, with system colours only: the theme's text colour as the
+   * fill and its page colour as the text. The arrow inherits the fill.
+   * forced-color-adjust: none stops the browser from overriding them; the
+   * colours still come from the user's theme. */
+  @media (forced-colors: active) {
+    .eds-tooltip {
+      --_bg-color: CanvasText;
+      --_color: Canvas;
+
+      forced-color-adjust: none;
+    }
   }
 }
 

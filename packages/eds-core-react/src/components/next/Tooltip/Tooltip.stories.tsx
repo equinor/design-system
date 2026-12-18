@@ -50,7 +50,13 @@ Introduction.args = {
 }
 
 export const Overview: StoryFn<TooltipProps> = () => (
-  <div style={{ display: 'flex', gap: '2rem', padding: '2rem' }}>
+  <div
+    style={{
+      display: 'flex',
+      gap: 'var(--eds-spacing-3xl)',
+      padding: 'var(--eds-spacing-3xl)',
+    }}
+  >
     <Tooltip title="Save the draft">
       <Button>Save</Button>
     </Tooltip>
@@ -63,7 +69,13 @@ export const Overview: StoryFn<TooltipProps> = () => (
 )
 
 export const Placements: StoryFn<TooltipProps> = () => (
-  <div style={{ display: 'flex', gap: '3rem', padding: '4rem' }}>
+  <div
+    style={{
+      display: 'flex',
+      gap: 'var(--eds-spacing-5xl)',
+      padding: 'var(--eds-spacing-6xl)',
+    }}
+  >
     {(['top', 'bottom', 'left', 'right'] as const).map((placement) => (
       <Tooltip key={placement} title="Label" placement={placement}>
         <Button>{placement}</Button>
@@ -108,24 +120,27 @@ LongContent.parameters = {
   },
 }
 
-const corners: Array<[string, CSSProperties]> = [
-  ['Top left', { top: 4, left: 4 }],
-  ['Top right', { top: 4, right: 4 }],
-  ['Bottom left', { bottom: 4, left: 4 }],
-  ['Bottom right', { bottom: 4, right: 4 }],
-]
+export const ViewportEdges: StoryFn<TooltipProps> = () => {
+  const inset = 'var(--eds-spacing-3xs)'
+  const corners: Array<[string, CSSProperties]> = [
+    ['Top left', { top: inset, left: inset }],
+    ['Top right', { top: inset, right: inset }],
+    ['Bottom left', { bottom: inset, left: inset }],
+    ['Bottom right', { bottom: inset, right: inset }],
+  ]
 
-export const ViewportEdges: StoryFn<TooltipProps> = () => (
-  <>
-    {corners.map(([label, style]) => (
-      <div key={label} style={{ position: 'fixed', ...style }}>
-        <Tooltip title="A tooltip label that is wider than its trigger">
-          <Button>{label}</Button>
-        </Tooltip>
-      </div>
-    ))}
-  </>
-)
+  return (
+    <>
+      {corners.map(([label, style]) => (
+        <div key={label} style={{ position: 'fixed', ...style }}>
+          <Tooltip title="A tooltip label that is wider than its trigger">
+            <Button>{label}</Button>
+          </Tooltip>
+        </div>
+      ))}
+    </>
+  )
+}
 
 // `tests/visual/Tooltip.next.spec.ts` asserts the geometry of this story, so
 // changing the labels or positions affects those tests.

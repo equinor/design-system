@@ -100,6 +100,28 @@ describe('Tooltip (next)', () => {
       )
     })
 
+    it('does not set the legacy foundation attributes', () => {
+      const { container } = render(
+        <Tooltip title="Tooltip text">{trigger}</Tooltip>,
+      )
+      const legacy = [
+        'data-color-appearance',
+        'data-selectable-space',
+        'data-space-proportions',
+        'data-font-family',
+        'data-font-size',
+        'data-line-height',
+        'data-baseline',
+      ]
+      /* eslint-disable-next-line testing-library/no-container, testing-library/no-node-access */
+      const elements = Array.from(container.querySelectorAll('*'))
+      for (const element of elements) {
+        for (const attribute of legacy) {
+          expect(element).not.toHaveAttribute(attribute)
+        }
+      }
+    })
+
     it('exposes anchor names for the trigger and the tooltip body as CSS variables', () => {
       render(<Tooltip title="Tooltip text">{trigger}</Tooltip>)
       const tooltip = screen.getByRole('tooltip', { hidden: true })
