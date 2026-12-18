@@ -289,6 +289,13 @@ Latest, and `label.md` in the Beta.
 
 ### From the earlier beta
 
+:::tip In Figma
+The EDS Variable Migration plugin makes these changes in a Figma file that uses the legacy EDS
+variables, and converts the Figma Typography component to text layers with the EDS Beta text
+styles. It asks you where the right style is not clear. See
+[Migrating a Figma file](../../about/getting-started/design/migration-plugin.mdx).
+:::
+
 The earlier beta had one Inter role, `ui-body`, with two line heights per step, and weight, tracking
 and baseline trim per step as well. The Beta splits that role in two and moves weight out of the
 size tokens:
@@ -303,7 +310,7 @@ size tokens:
 | `--eds-typography-{family}-{size}-font-weight-bolder`                                 | `--eds-font-weight-medium`, the same weight                         |
 | `--eds-typography-{family}-{size}-font-weight-lighter`                                | none. The lighter weight is gone, so use `--eds-font-weight-normal` |
 | `--eds-typography-{family}-{size}-tracking-*`                                         | none. Letter spacing is the typeface's own, with no token           |
-| `.eds-heading-1` to `.eds-heading-6`                                                  | none yet. Set the header tokens in your own CSS                     |
+| `.eds-heading-1` to `.eds-heading-6`                                                  | `.eds-typography-header-4xl` to `.eds-typography-header-md`         |
 | `.eds-heading-bold`, `.eds-heading-light`                                             | none. Headers have one weight                                       |
 | `data-density="spacious"`, or no attribute                                            | no attribute, which gives Comfortable                               |
 | `data-density="comfortable"`                                                          | `data-density="compact"`                                            |

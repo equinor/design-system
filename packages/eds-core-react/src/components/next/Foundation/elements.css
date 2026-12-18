@@ -23,6 +23,12 @@
  * written in, and a component styles what it renders itself, so the type
  * and the margin reset do not reach inside an element whose class starts
  * with `eds-`, or inside the text components that set `data-font-family`.
+ * The text style classes in text-styles.css, which start with
+ * `eds-typography-`, are left out of that limit, so a paragraph or a list
+ * with one of them keeps the margin reset and the list spacing. The limit
+ * checks the first class and the classes after it separately, so an
+ * element with a component class and a text style class still stops the
+ * defaults, unless neither of the two is its first class.
  * A component placed in the wrapper still gets the space above it, since
  * that positions it on the page. Put `eds-elements` on a container inside
  * a component, such as a dialog's content, to get the defaults there.
@@ -41,10 +47,12 @@
  * every rule has no specificity (0,0,0), and `@scope` adds none. A class
  * therefore overrides these defaults in this layer or a later one, whichever
  * file loads first, and a class in a layer ordered before `eds-elements`
- * loses to them. Keep every part of a selector inside `:where()` when you
- * change this file. The rules here all have the same specificity, so a later
- * rule in the file wins over an earlier one, which is how the space after a
- * heading replaces the space above an element.
+ * loses to them. The text style classes in text-styles.css rely on this:
+ * they sit in this layer with the specificity of one class. Keep every part
+ * of a selector inside `:where()` when you change this file. The rules here
+ * all have the same specificity, so a later rule in the file wins over an
+ * earlier one, which is how the space after a heading replaces the space
+ * above an element.
  *
  * The custom properties are named `--_elements-*`, so they do not collide
  * with the `--_` names a component reads, since they inherit into anything
@@ -52,7 +60,11 @@
  */
 
 @layer eds-elements {
-  @scope (.eds-elements) to ([class^='eds-'], [class*=' eds-'], [data-font-family]) {
+  @scope (.eds-elements) to (
+    [class^='eds-']:not([class^='eds-typography-']),
+    [class*=' eds-']:not([class*=' eds-typography-']),
+    [data-font-family]
+  ) {
     /* The wrapper itself gets the body type and the primary text colour.
        The elements below set their own type, and every other element in
        the wrapper, such as blockquote, pre, table, figure or dl, inherits
@@ -119,9 +131,12 @@
 
     /* ===== Running text: the body role, in Inter, normal weight ===== */
 
-    /* The lists get the type as well as the items, so the em below is
-       measured in the same font size as the markers */
-    :where(p, ul, ol, li) {
+    /* The lists get the type, and the items inherit it from their list, so
+       the em below is measured in the same font size as the markers, and a
+       text style class or your own CSS on a list sets its items as well. A
+       list nested in an item inherits from the item, so it follows the
+       outer list. */
+    :where(p, :not(li) > ul, :not(li) > ol) {
       font-family: var(--eds-font-family-ui);
       font-size: var(--eds-typography-body-lg-font-size);
       font-weight: var(--eds-font-weight-normal);
