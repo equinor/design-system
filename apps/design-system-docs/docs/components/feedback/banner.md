@@ -22,7 +22,6 @@ Use a banner when you need to communicate a change, error, or important notifica
 Banner is a compound component made up of the following parts:
 
 - **`Banner`** - the root container that sets the tone and role
-- **`Banner.Icon`** (optional) - a supporting icon that reinforces the message tone
 - **`Banner.Message`** (required) - the text content communicating the notification
 - **`Banner.Actions`** (optional) - buttons or links that let the user respond to the banner
 
@@ -52,7 +51,7 @@ Actions allow users to respond directly to the banner message. They can contain 
 
 **Stacked actions**
 
-Use `placement="bottom"` on `Banner.Actions` when the message is long and action buttons need more room.
+Use `layout="stacked"` on `Banner.Actions` when the message is long and action buttons need more room.
 
 <StoryCanvas of="Banner/ActionsStacked" showLink />
 
