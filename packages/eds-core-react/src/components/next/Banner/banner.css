@@ -73,7 +73,7 @@
 
     /* As tall as the first line of the message, so the icon stays centred
      * on it */
-    & .icon {
+    & > .icon {
       display: flex;
       flex-shrink: 0;
       align-items: center;
@@ -86,7 +86,7 @@
     /* Figma's Container: the message and the actions, beside the icon. The
      * small gap keeps the actions close to the message, inline and
      * stacked. */
-    & .content {
+    & > .content {
       display: flex;
       flex: 1;
       flex-wrap: wrap;
