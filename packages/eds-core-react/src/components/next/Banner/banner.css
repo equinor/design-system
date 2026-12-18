@@ -96,8 +96,10 @@
       min-width: 0;
     }
 
+    /* The basis lets inline actions wrap under the message when it would
+     * get narrower than about 20 characters */
     & .message {
-      flex: 1;
+      flex: 1 1 20ch;
       min-width: 0;
       margin: 0;
     }
