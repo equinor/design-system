@@ -116,3 +116,4 @@ A disabled button ignores presses and shows less contrast.
 - The `label` is the accessible name.
 - Any `accessibilityState` you pass is merged with the built-in disabled state.
 - `Button.Icon` has no text, so always give it an `accessibilityLabel`.
+- The touch target is at least 44 by 44 points in every density. Where the button is smaller, it adds hit slop around itself. A `hitSlop` you pass takes its place.

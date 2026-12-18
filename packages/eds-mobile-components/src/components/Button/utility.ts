@@ -1,25 +1,60 @@
-import { ColorToken } from "../../styling/tokens/colorToken";
-import { ButtonSize, ButtonTone, ButtonVariant } from "./types";
+import type { Insets } from "react-native";
+import type { useToken } from "../../hooks/useToken";
+import { ButtonTone, ButtonVariant } from "./types";
 
-export const SIZE_MAP = {
-    small: "sm",
-    default: "md",
-} as const satisfies Record<ButtonSize, "sm" | "md">;
+type Theme = ReturnType<typeof useToken>["theme"];
 
-type TextEmphasis = keyof ColorToken["text"][ButtonTone];
-export const TEXT_VARIANT_MAP = {
-    primary: "strongOnEmphasis",
-    secondary: "subtle",
-    ghost: "subtle",
-} as const satisfies Record<ButtonVariant, TextEmphasis>;
+/**
+ * Width of the secondary variant's border. The new tokens have no stroke
+ * width, so the team agreed on a plain 1, as on web.
+ */
+export const STROKE_WIDTH = 1;
 
-type FillEmphasis = keyof ColorToken["bg"][ButtonTone];
-export const VARIANT_MAP = {
-    ghost: "fillMuted",
-    secondary: "fillMuted",
-    primary: "fillEmphasis",
-} as const satisfies Record<ButtonVariant, FillEmphasis>;
+/**
+ * The smallest touch target, in points. It is set in code and is not a token,
+ * so it stays the same in every density.
+ */
+export const MIN_TOUCH_TARGET = 44;
 
-export const ICON_NEGATIVE_MARGIN = -4;
-export const BUTTON_TEXT_NEGATIVE_MARGIN = -5;
-export const BUTTON_TEXT_PADDING = 1;
+/**
+ * Colour of a label (`text`) or an icon (`icon`) on the button's own fill.
+ * Primary sits on the emphasis fill, the others on the surface behind them.
+ */
+export const getForegroundColor = (
+    theme: Theme,
+    {
+        tone,
+        variant,
+        disabled,
+    }: { tone: ButtonTone; variant: ButtonVariant; disabled: boolean },
+    kind: "text" | "icon"
+): string => {
+    if (disabled) {
+        return theme[kind].interactive.disabled;
+    }
+    return variant === "primary"
+        ? theme[kind].onEmphasis[tone]
+        : theme[kind].onDefault[tone];
+};
+
+/**
+ * Extra touch area that brings a button of the given size up to
+ * `MIN_TOUCH_TARGET` on each axis. A button that is already large enough gets
+ * none.
+ */
+export const getHitSlop = ({
+    width,
+    height,
+}: {
+    width: number;
+    height: number;
+}): Insets => {
+    const horizontal = Math.max(0, (MIN_TOUCH_TARGET - width) / 2);
+    const vertical = Math.max(0, (MIN_TOUCH_TARGET - height) / 2);
+    return {
+        top: vertical,
+        bottom: vertical,
+        left: horizontal,
+        right: horizontal,
+    };
+};
