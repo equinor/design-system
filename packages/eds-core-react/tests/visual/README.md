@@ -10,6 +10,7 @@ The tests leverage existing Storybook stories to ensure visual consistency acros
 * **Heading**: Semantic heading component (h1-h6)
 * **Paragraph**: Block-level paragraph component
 * **Tooltip (next)**: CSS anchor positioning — preferred side, viewport-edge fallbacks and arrow direction (`Tooltip.next.spec.ts`). These tests assert geometry (bounding boxes) instead of screenshots, so they are platform independent and run in both the `chromium` and `firefox` projects.
+* **Text style classes (next)**: the cascade of the classes in `Foundation/text-styles.css` against the element defaults and the component styles (`TextStyles.next.spec.ts`). These tests load the source CSS with `setContent` instead of a story and assert computed styles, so they need no screenshots. They run in the `chromium` project.
 
 ## Test Coverage
 
