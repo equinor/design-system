@@ -240,6 +240,15 @@ describe('Banner (next)', () => {
       expect(handleDismiss).toHaveBeenCalledTimes(1)
     })
 
+    it('names the close button with dismissLabel', () => {
+      render(
+        <Banner onDismiss={() => {}} dismissLabel="Lukk">
+          <Banner.Message>Translated</Banner.Message>
+        </Banner>,
+      )
+      expect(screen.getByRole('button', { name: 'Lukk' })).toBeInTheDocument()
+    })
+
     it('passes axe with dismiss button', async () => {
       const { container } = render(
         <Banner onDismiss={() => {}}>

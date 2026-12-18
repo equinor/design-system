@@ -56,7 +56,15 @@ const BannerActions = forwardRef<HTMLDivElement, BannerActionsProps>(
 )
 
 const BannerComponent = forwardRef<HTMLDivElement, BannerProps>(function Banner(
-  { tone = 'info', role = 'status', onDismiss, className, children, ...rest },
+  {
+    tone = 'info',
+    role = 'status',
+    onDismiss,
+    dismissLabel = 'Dismiss',
+    className,
+    children,
+    ...rest
+  },
   ref,
 ) {
   return (
@@ -79,7 +87,7 @@ const BannerComponent = forwardRef<HTMLDivElement, BannerProps>(function Banner(
           icon
           round
           className="dismiss"
-          aria-label="Dismiss"
+          aria-label={dismissLabel}
           onClick={onDismiss}
         >
           <Icon data={close} />

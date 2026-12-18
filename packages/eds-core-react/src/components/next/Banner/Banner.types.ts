@@ -19,6 +19,11 @@ export type BannerProps = {
    * hide itself, so remove it in your code.
    */
   onDismiss?: () => void
+  /**
+   * Accessible name of the close button. Override for localisation.
+   * @default 'Dismiss'
+   */
+  dismissLabel?: string
   /** The banner content, built from `Banner.Message` and `Banner.Actions`. */
   children: ReactNode
 } & HTMLAttributes<HTMLDivElement>

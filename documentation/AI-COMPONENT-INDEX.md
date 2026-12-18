@@ -9,7 +9,7 @@ This file is the canonical "what already exists" reference for AI coding assista
 
 - Source path: `packages/eds-core-react/src/components/next/<Component>/`
 - Top-level barrel: `packages/eds-core-react/src/components/next/index.ts`
-- Components: 25 • Props documented: 112 • With JSDoc description: 2
+- Components: 25 • Props documented: 113 • With JSDoc description: 2
 
 ## Components
 
@@ -20,7 +20,7 @@ This file is the canonical "what already exists" reference for AI coding assista
 | Avatar | — | alt, emphasis, initial, name, notification, notificationLabel, size, src | — | — | active |
 | AvatarNameLabel | AvatarNameLabel shows an avatar next to a person's name, with room for secondary text, such as a job title, and an open trailing slot that… | alt, emphasis, initial, layout, meta, name, notification, notificationLabel, size, src | — | — | active |
 | Badge | — | emphasis, tone, variant | — | — | active |
-| Banner | — | onDismiss, role, tone | Banner.Message, Banner.Actions | — | active |
+| Banner | — | dismissLabel, onDismiss, role, tone | Banner.Message, Banner.Actions | — | active |
 | Button | — | asChild, icon, multiline, round, size, tone, variant | — | ✓ | active |
 | Checkbox | — | disabled, indeterminate, indicator, label | — | — | active |
 | Chip | — | dropdown, onDelete, selected, tone, variant | — | — | active |
