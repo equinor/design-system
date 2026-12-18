@@ -64,6 +64,7 @@ Add to the project's existing pages and structure, and don't remove or replace e
 Style through the component props first. Write your own CSS only for layout and for parts of the page that are not EDS components, and use EDS tokens in it:
 
 - **Find tokens with the CLI.** `npx --no-install eds tokens <words>` lists the semantic tokens whose names contain every word, for example `eds tokens spacing` or `eds tokens text secondary`. Use only names it lists. `--all` also shows internal tokens; never use those, and never use primitive or palette names.
+- **Colour:** read `node_modules/@equinor/eds-tokens/instructions/colors.md`, which comes with the installed tokens. It explains how a token name is built, how to choose one, and which text and icon colours go on which background.
 - **Choose by the docs.** Which spacing goes where (for example between form fields, between fieldsets and between sections), which header size each heading level gets, and which colour goes on which surface are in the EDS docs: https://eds.equinor.com/docs/Next/foundation/design-tokens/spacing-usage, https://eds.equinor.com/docs/Next/foundation/design-tokens/typography-usage and https://eds.equinor.com/docs/Next/foundation/colour/usage.
 - **No hard-coded values.** No hex, `rgb()` or named colours, and no fixed sizes where a spacing, corner radius or typography token exists.
 - **Borders:** static borders, such as around a panel, use `--eds-border-non-interactive-*`. `--eds-border-interactive-*` is for controls.
