@@ -158,7 +158,7 @@ npm install @equinor/eds-tokens@beta
 :::note
 The `next` path is temporary. It is removed before the 3.0.0 release, and the token names stay the same. [Colour: getting started](../../../foundation/colour/getting_started.mdx) explains how the names are built.
 
-If your application loads both sets, import the Latest set into the `eds-tokens-legacy` layer that the Beta set declares. Otherwise the Latest set wins the ten names both sets declare, the two elevation shadows and the header font sizes, as the [package README](https://www.npmjs.com/package/@equinor/eds-tokens#loading-the-legacy-bundle-alongside) describes:
+If your application loads both sets, import the Latest set into the `eds-tokens-legacy` layer that the Beta set declares. Otherwise the Latest set wins the ten names both sets declare: the two elevation shadows and the eight header font sizes. The [package README](https://www.npmjs.com/package/@equinor/eds-tokens#loading-the-legacy-bundle-alongside) describes the import:
 
 ```css
 @import '@equinor/eds-tokens/css/variables' layer(eds-tokens-legacy);
