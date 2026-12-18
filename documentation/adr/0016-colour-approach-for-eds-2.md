@@ -306,7 +306,7 @@ Recorded so that they are not mistaken for oversights:
 ## Related
 
 - [ADR-0002: Use vanilla CSS with design tokens for EDS 2.0](./0002-use-vanilla-css-with-design-tokens-for-eds-2.md)
-- [ADR-0017: Spacing approach for EDS 2.0](./0017-spacing-approach-for-eds-2.md)
+- [ADR-0032: Spacing approach for EDS 2.0 web with padding measured from the line box](./0032-spacing-approach-for-eds-2-web.md)
 - [ADR-0018: Typography approach for EDS 2.0](./0018-typography-approach-for-eds-2.md)
 - [ADR-0007: Token variable architecture (spacing & typography)](./0007-token-variable-architecture-spacing-typography.md)
 - [ADR-0011: Adopt the Tokens Studio platform token pipeline](./0011-adopt-tokens-studio-platform-pipeline.md)

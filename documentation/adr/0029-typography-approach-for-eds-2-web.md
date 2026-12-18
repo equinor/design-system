@@ -126,5 +126,5 @@ ADR-0018's `@supports` trim pattern is dropped, and the web does not trim text. 
 - [ADR-0027](./0027-token-variable-architecture-typography-roles.md): the typography roles and weights this record implements on the web
 - [ADR-0028](./0028-token-code-output-architecture-typography-roles.md): the token output, its naming and the published contract that the names above come from
 - [ADR-0002: Use vanilla CSS with design tokens for EDS 2.0](0002-use-vanilla-css-with-design-tokens-for-eds-2.md)
-- [ADR-0017: Spacing approach for EDS 2.0](0017-spacing-approach-for-eds-2.md)
+- [ADR-0032: Spacing approach for EDS 2.0 web with padding measured from the line box](0032-spacing-approach-for-eds-2-web.md)
 - [#5530](https://github.com/equinor/design-system/issues/5530): typography restructure, with the `<strong>` decision in [its decision comment](https://github.com/equinor/design-system/issues/5530#issuecomment-6036525225) and the `<b>`, trim and utility-class decisions in [the web decisions comment](https://github.com/equinor/design-system/issues/5530#issuecomment-6059203328); [#5119](https://github.com/equinor/design-system/issues/5119): component migration
