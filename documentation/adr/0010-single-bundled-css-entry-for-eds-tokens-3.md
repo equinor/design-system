@@ -146,12 +146,13 @@ granular files stay internal.
   (including the granular files) disappear at the flip as ADR-0009 already
   prescribes.
 
-### Colour-scheme behaviour: governed by ADR-0004, not by 2.x
+### Colour-scheme behaviour: governed by ADR-0034, not by 2.x
 
 Consumers set `data-color-scheme` once at root level, per the theming
 convention decided in
-[ADR-0004](./0004-component-conventions-for-eds-2.md). A page without the
-attribute is light, because the light scheme is also declared at `:root`
+[ADR-0034](./0034-component-conventions-for-eds-2-static-colour.md).
+A page without the attribute is light, because the light scheme is also
+declared at `:root`
 ([#5835](https://github.com/equinor/design-system/pull/5835)), and it
 does not follow the operating system. 2.x behaves differently (light at
 `:root`, automatic system-dark via a media fallback on every page without
@@ -256,9 +257,9 @@ when the ADR was marked Accepted.
 
 - [ADR-0009](./0009-temporary-next-subpaths-for-eds-tokens-beta.md) — the
   open consequence this ADR settles
-- [ADR-0004](./0004-component-conventions-for-eds-2.md) — the theming
-  convention (`data-color-scheme` set once at root by the consumer) that
-  governs the bundle's colour-scheme behaviour
+- [ADR-0034](./0034-component-conventions-for-eds-2-static-colour.md)
+  — the theming convention (`data-color-scheme` set once at root by the
+  consumer) that governs the bundle's colour-scheme behaviour
 - [ADR-0013](./0013-attribute-scoped-custom-properties-not-light-dark.md)
   — why the token CSS uses attribute-scoped rules and never
   `light-dark()`

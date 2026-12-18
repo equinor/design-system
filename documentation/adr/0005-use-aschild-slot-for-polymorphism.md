@@ -123,7 +123,7 @@ The `Slot` utility lives in `packages/eds-core-react/src/components/next/Slot/` 
 
 ## Related
 
-- [ADR-0004: Component conventions for EDS 2.0](./0004-component-conventions-for-eds-2.md)
+- [ADR-0034: Component conventions for EDS 2.0 with static colour](./0034-component-conventions-for-eds-2-static-colour.md)
 - [GitHub issue #4747](https://github.com/equinor/design-system/issues/4747) — ADR tracking issue
 - [GitHub issue #4746](https://github.com/equinor/design-system/issues/4746) — Button `asChild` implementation
 - [GitHub PR #4601](https://github.com/equinor/design-system/pull/4601) — Link component (first `asChild` implementation)
