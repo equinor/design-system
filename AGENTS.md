@@ -22,6 +22,10 @@ Before scaffolding a new component, check [`documentation/AI-COMPONENT-INDEX.md`
 
 Before scaffolding a new `eds-mobile-components` component, check [`documentation/MOBILE_COMPONENT_SCOPE.md`](./documentation/MOBILE_COMPONENT_SCOPE.md) — the maintained list of EDS web components mobile renames, replaces, or explicitly excludes, and why. The component you're about to build may already be decided against.
 
+### Skills for product teams
+
+`skills/` holds the agent skills EDS publishes for product teams' repositories, such as `eds-develop`. They are not instructions for working in this repository. When you change a CLI command in `packages/eds-cli`, update the skills that mention it; `pnpm run test:scripts` fails until they match. See [`skills/README.md`](./skills/README.md).
+
 ## Secrets & Credentials
 
 Never read, search, copy, or print the contents of secret files. The rule applies to **every** harness (Claude Code, Copilot, OpenCode) regardless of whether the harness enforces it.
