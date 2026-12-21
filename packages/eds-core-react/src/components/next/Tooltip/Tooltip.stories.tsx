@@ -92,6 +92,51 @@ Placements.parameters = {
   },
 }
 
+export const Density: StoryFn<TooltipProps> = () => {
+  const densities = [
+    { density: 'compact', title: 'Compact' },
+    { density: 'comfortable', title: 'Comfortable (default)' },
+    { density: 'relaxed', title: 'Relaxed' },
+  ] as const
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        gap: 'var(--eds-spacing-5xl)',
+        padding: 'var(--eds-spacing-6xl)',
+        fontFamily: 'var(--eds-font-family-ui)',
+      }}
+    >
+      {densities.map(({ density, title }) => (
+        <div key={density} data-density={density}>
+          <p
+            style={{
+              margin: '0 0 var(--eds-spacing-xs)',
+              fontSize: 'var(--eds-typography-label-md-font-size)',
+              fontWeight: 'var(--eds-font-weight-bold)',
+              lineHeight: 'var(--eds-typography-label-md-line-height)',
+            }}
+          >
+            {title}
+          </p>
+          <Tooltip title="Save the draft">
+            <Button>Hover me</Button>
+          </Tooltip>
+        </div>
+      ))}
+    </div>
+  )
+}
+Density.parameters = {
+  docs: {
+    description: {
+      story:
+        'Set `data-density` on a parent element to change the size of the tooltip. The default is comfortable.',
+    },
+  },
+}
+
 export const Disabled: StoryFn<TooltipProps> = () => (
   <Tooltip title="You won't see this" disabled>
     <Button>Tooltip disabled</Button>
