@@ -10,3 +10,13 @@
 
   background-color: var(--eds-background-surface);
 }
+
+/* Infima styles every link outside any cascade layer, which beats the
+   eds-components layer, so a Link in a canvas lost its underline and its
+   state colours. revert-layer hands links back to the component styles. */
+.docs-story-canvas a,
+.docs-story-canvas a:hover {
+  color: revert-layer;
+  text-decoration: revert-layer;
+  transition: revert-layer;
+}
