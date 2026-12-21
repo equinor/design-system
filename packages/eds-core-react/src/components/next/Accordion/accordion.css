@@ -2,7 +2,11 @@
   .eds-accordion {
     /* States override these vars; the consuming properties below stay stable. */
     --_stroke-width: 1px;
-    --_transition-duration: var(--eds-duration-medium);
+
+    /* Short for the colour changes between states, medium for the panel
+     * that opens and the chevron that turns */
+    --_transition-duration: var(--eds-duration-short);
+    --_expand-duration: var(--eds-duration-medium);
     --_padding: var(--eds-spacing-md);
     --_gap: var(--eds-spacing-xs);
     --_chevron-size: var(--eds-spacing-lg);
@@ -59,8 +63,8 @@
         overflow: clip;
         block-size: 0;
         transition:
-          block-size var(--_transition-duration) ease,
-          content-visibility var(--_transition-duration) ease allow-discrete;
+          block-size var(--_expand-duration) ease,
+          content-visibility var(--_expand-duration) ease allow-discrete;
       }
 
       & > details[open]::details-content {
@@ -129,7 +133,7 @@
 
       color: var(--eds-icon-on-default-accent);
 
-      transition: rotate var(--_transition-duration) ease;
+      transition: rotate var(--_expand-duration) ease;
     }
 
     & > details[open] > summary > .chevron {
@@ -154,6 +158,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       --_transition-duration: 0s;
+      --_expand-duration: 0s;
     }
   }
 }
