@@ -1,6 +1,6 @@
 @layer eds-components {
   .eds-accordion {
-    /* States override these vars; the consuming properties below stay stable. */
+    /* No width token: the design uses 1px for every stroke (#5692) */
     --_stroke-width: 1px;
 
     /* Short for the colour changes between states, medium for the panel
@@ -21,13 +21,7 @@
 
     display: flex;
     flex-direction: column;
-
     inline-size: 100%;
-
-    font-family: var(--eds-font-family-ui);
-    font-size: var(--eds-typography-body-md-font-size);
-    font-weight: var(--eds-font-weight-normal);
-    line-height: var(--eds-typography-body-md-line-height);
 
     &[data-chevron-position='end'] {
       --_chevron-order: 1;
