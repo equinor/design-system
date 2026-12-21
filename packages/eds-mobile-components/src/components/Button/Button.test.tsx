@@ -6,7 +6,18 @@ import { fireEvent, render, screen } from "test-utils";
 import { Button } from "./index";
 
 // test-utils renders with the `light` scheme and the `compact` density.
-const { cornerRadius, icon, spacing, text, typography } = theme;
+const { background, border, cornerRadius, icon, spacing, text, typography } =
+    theme;
+
+// The background colours are animated and arrive as rgba strings with a little
+// rounding from the LAB blend, so compare them as rounded hex plus alpha.
+const parseColor = (value: unknown) => {
+    const [r, g, b, a = 1] = String(value).match(/[\d.]+/g)!.map(Number);
+    const hex = [r, g, b]
+        .map((channel) => Math.round(channel).toString(16).padStart(2, "0"))
+        .join("");
+    return { hex: `#${hex}`, alpha: a };
+};
 
 const flattenStyle = (element: TestInstance) =>
     StyleSheet.flatten(element.props.style as StyleProp<ViewStyle & TextStyle>);
@@ -347,5 +358,53 @@ describe("Button touch target", () => {
         await render(<Button label="Save" onLayout={onLayout} />);
         await fireEvent(screen.getByRole("button"), "layout", layout(60, 36));
         expect(onLayout).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe("Button background tokens", () => {
+    const backgroundStyle = () =>
+        flattenStyle(screen.getByTestId("button-background"));
+
+    it.each([
+        ["accent", background.interactive.accent.emphasis.default],
+        ["neutral", background.interactive.neutral.emphasis.default],
+        ["danger", background.interactive.danger.emphasis.default],
+    ] as const)("fills a primary %s button with its emphasis fill", async (tone, expected) => {
+        await render(<Button label="Save" tone={tone} />);
+        expect(parseColor(backgroundStyle()?.backgroundColor)).toEqual({
+            hex: expected,
+            alpha: 1,
+        });
+    });
+
+    it("fills a disabled primary button with the disabled fill", async () => {
+        await render(<Button label="Save" disabled />);
+        expect(parseColor(backgroundStyle()?.backgroundColor).hex).toBe(
+            background.interactive.disabled
+        );
+    });
+
+    it.each(["secondary", "ghost"] as const)(
+        "leaves a %s button transparent at rest",
+        async (variant) => {
+            await render(<Button label="Save" variant={variant} />);
+            expect(parseColor(backgroundStyle()?.backgroundColor).alpha).toBe(
+                0
+            );
+        }
+    );
+
+    it("draws the secondary border in the emphasis border colour of its tone", async () => {
+        await render(<Button label="Save" variant="secondary" tone="neutral" />);
+        expect(parseColor(backgroundStyle()?.borderColor).hex).toBe(
+            border.interactive.neutral.emphasis.default
+        );
+    });
+
+    it("draws a disabled secondary border in the disabled border colour", async () => {
+        await render(<Button label="Save" variant="secondary" disabled />);
+        expect(parseColor(backgroundStyle()?.borderColor).hex).toBe(
+            border.interactive.disabled
+        );
     });
 });

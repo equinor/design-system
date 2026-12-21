@@ -30,19 +30,18 @@ export const ButtonBackground: FC<PropsWithChildren<ButtonBackgroundProps>> = ({
     round = false,
     children,
 }) => {
+    const { theme } = useToken();
     const animationValue = useSharedValue(0);
+    const fadeDuration = theme.duration.short;
     useEffect(() => {
         cancelAnimation(animationValue);
         if (isPressed) {
             animationValue.value = 1;
             return;
         }
-        // The duration tokens are not in the published tokens yet, so this is
-        // the value of `duration.short`.
-        animationValue.value = withTiming(0, { duration: 150 });
-    }, [isPressed, animationValue]);
+        animationValue.value = withTiming(0, { duration: fadeDuration });
+    }, [isPressed, animationValue, fadeDuration]);
 
-    const { theme } = useToken();
     const isFilled = variant === "primary";
     const hasBorder = variant === "secondary";
 
