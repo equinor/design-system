@@ -7,11 +7,15 @@ figma.connect(
   {
     props: {
       defaultOpen: figma.enum('Open', { On: true, Off: false }),
+      chevronPosition: figma.enum('Chevron Position', {
+        Left: 'start',
+        Right: 'end',
+      }),
       title: figma.string('Title'),
       content: figma.string('Content'),
     },
-    example: ({ defaultOpen, title, content }) => (
-      <Accordion>
+    example: ({ defaultOpen, chevronPosition, title, content }) => (
+      <Accordion chevronPosition={chevronPosition}>
         <Accordion.Item defaultOpen={defaultOpen}>
           <Accordion.Header>{title}</Accordion.Header>
           <Accordion.Panel>{content}</Accordion.Panel>

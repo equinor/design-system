@@ -54,6 +54,45 @@ describe('Accordion (next)', () => {
       )
       expect(ref.current).toBeInstanceOf(HTMLDivElement)
     })
+
+    it('puts the chevron at the start by default', () => {
+      renderBasic()
+      expect(screen.getByTestId('root')).toHaveAttribute(
+        'data-chevron-position',
+        'start',
+      )
+    })
+
+    it('puts the chevron at the end with chevronPosition="end"', () => {
+      render(
+        <Accordion data-testid="root" chevronPosition="end">
+          <Accordion.Item>
+            <Accordion.Header>Title</Accordion.Header>
+            <Accordion.Panel>Content</Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>,
+      )
+      expect(screen.getByTestId('root')).toHaveAttribute(
+        'data-chevron-position',
+        'end',
+      )
+    })
+
+    it('does not set the legacy foundation attributes', () => {
+      const { container } = renderBasic({ defaultOpen: true })
+      const legacy = [
+        'data-color-appearance',
+        'data-selectable-space',
+        'data-baseline',
+      ]
+      /* eslint-disable-next-line testing-library/no-container, testing-library/no-node-access */
+      const elements = Array.from(container.querySelectorAll('*'))
+      for (const element of elements) {
+        for (const attribute of legacy) {
+          expect(element).not.toHaveAttribute(attribute)
+        }
+      }
+    })
   })
 
   describe('Open state', () => {

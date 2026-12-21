@@ -18,7 +18,10 @@ import type {
 const GroupContext = createContext<string | undefined>(undefined)
 
 const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(
-  function Accordion({ exclusive, className, children, ...rest }, ref) {
+  function Accordion(
+    { exclusive, chevronPosition = 'start', className, children, ...rest },
+    ref,
+  ) {
     const generatedName = useId()
     const groupName = exclusive ? generatedName : undefined
 
@@ -26,6 +29,7 @@ const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(
       <div
         ref={ref}
         className={['eds-accordion', className].filter(Boolean).join(' ')}
+        data-chevron-position={chevronPosition}
         {...rest}
       >
         <GroupContext.Provider value={groupName}>
@@ -85,26 +89,11 @@ AccordionItem.displayName = 'Accordion.Item'
 const AccordionHeader = forwardRef<HTMLElement, AccordionHeaderProps>(
   function AccordionHeader({ className, children, ...rest }, ref) {
     return (
-      <summary
-        ref={ref}
-        className={className}
-        data-selectable-space="md"
-        {...rest}
-      >
-        <span
-          className="chevron"
-          aria-hidden="true"
-          data-color-appearance="accent"
-        >
+      <summary ref={ref} className={className} {...rest}>
+        <span className="chevron" aria-hidden="true">
           <Icon data={chevron_down} size="lg" />
         </span>
-        <span
-          className="title"
-          data-color-appearance="accent"
-          data-baseline="center"
-        >
-          {children}
-        </span>
+        <span className="title">{children}</span>
       </summary>
     )
   },
@@ -117,7 +106,6 @@ const AccordionPanel = forwardRef<HTMLDivElement, AccordionPanelProps>(
       <div
         ref={ref}
         className={['panel', className].filter(Boolean).join(' ')}
-        data-selectable-space="md"
         {...rest}
       >
         {children}

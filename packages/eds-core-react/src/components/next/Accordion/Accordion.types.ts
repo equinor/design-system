@@ -1,11 +1,20 @@
 import type { DetailsHTMLAttributes, HTMLAttributes, ReactNode } from 'react'
 
+export type AccordionChevronPosition = 'start' | 'end'
+
 export type AccordionProps = {
   /**
    * When true, only one item can be open at a time within this group.
    * Uses the native `name` attribute on `<details>` — no JS state machine.
    */
   exclusive?: boolean
+  /**
+   * Which side of the header the chevron sits on, for every item in the
+   * group. `end` puts it after the title. The panel text lines up with the
+   * title either way.
+   * @default 'start'
+   */
+  chevronPosition?: AccordionChevronPosition
 } & HTMLAttributes<HTMLDivElement>
 
 export type AccordionItemProps = {
