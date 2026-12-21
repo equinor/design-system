@@ -57,6 +57,6 @@ Animated.timing(value, {
 ## What to avoid
 
 - **Hard-coded values.** Do not write `150ms` or `200ms` in component CSS. Use the tokens, so a change to a step reaches every component that uses it.
-- **Primitive names.** Do not use `--eds-primitives-duration-150` or `--eds-primitives-duration-200`. They are internal and can change without notice ([ADR-0028](https://github.com/equinor/design-system/blob/main/documentation/adr/0028-token-code-output-architecture-typography-roles.md) point 7).
+- **Primitive names.** Do not use `--eds-primitives-duration-150` or `--eds-primitives-duration-200`. They are internal and can change without notice ([ADR-0033](https://github.com/equinor/design-system/blob/main/documentation/adr/0033-token-code-output-architecture-tokens-studio-typescript-export.md) point 7).
 - **A `long` step.** There is none, and there will be none until a component needs one. Do not add a third duration locally; ask the design system team for a new step.
 - **An easing token.** There is none. Write the timing function in the CSS, `ease-in-out` or `ease`, as the `/next` components do.

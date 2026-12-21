@@ -13,7 +13,7 @@ The unit decides what happens when a user sets a larger default font size in the
 
 When #5685 was opened, the CSS export had 84 px values: 43 spacing primitives, 22 font-size primitives, 16 shadow lengths and three copies of the pill radius (`9999px`). Line heights and corner radii have no px values of their own. All 12 line-height primitives and the corner radii alias spacing primitives, as in `--eds-primitives-lineheight-scale-500-default: var(--eds-primitives-spacing-150)`, so they take the unit of spacing.
 
-The TypeScript export has unitless numbers for React Native ([ADR-0008](0008-generate-ts-tokens-from-studio-exports.md)), so the question is only about the CSS.
+The TypeScript export has unitless numbers for React Native ([ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md)), so the question is only about the CSS.
 
 ## Decision Drivers
 
@@ -99,7 +99,7 @@ The comparison in #5685 put the choice between Options 2 and 3 down to whether t
 
 - [#5685](https://github.com/equinor/design-system/issues/5685): the question, the two paths and the decision
 - [ADR-0010](0010-single-bundled-css-entry-for-eds-tokens-3.md): the bundled CSS entry this conversion is applied to
-- [ADR-0008](0008-generate-ts-tokens-from-studio-exports.md): the TypeScript export, which keeps unitless numbers
+- [ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md): the TypeScript export, which keeps unitless numbers
 - [ADR-0027](0027-token-variable-architecture-typography-roles.md): the spacing primitive naming convention
 - [#5701](https://github.com/equinor/design-system/issues/5701): the font fallback, which the bundle script adds in memory in the same way
 - [#3494](https://github.com/equinor/design-system/pull/3494): the `pxToRem` transform in the legacy pipeline

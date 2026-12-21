@@ -217,7 +217,7 @@ For the underlying token system — colour categories, static vs dynamic tokens,
 
 #### Semantic tokens
 
-Use the semantic tokens from the beta bundle (e.g. `--eds-spacing-sm`, `--eds-typography-label-md-font-size`, `--eds-background-interactive-accent-emphasis-default`) instead of hard-coded values. They follow the density and colour scheme set on an ancestor, so the component needs no per-density or per-scheme overrides. Never reference `--eds-primitives-*` or `--eds-density-*` in component CSS: they are internal and can change without notice (ADR-0028 point 7). Many `/next` components still read the legacy 2.x names while they migrate; see [Migrating /next components to the beta tokens](#migrating-next-components-to-the-beta-tokens).
+Use the semantic tokens from the beta bundle (e.g. `--eds-spacing-sm`, `--eds-typography-label-md-font-size`, `--eds-background-interactive-accent-emphasis-default`) instead of hard-coded values. They follow the density and colour scheme set on an ancestor, so the component needs no per-density or per-scheme overrides. Never reference `--eds-primitives-*` or `--eds-density-*` in component CSS: they are internal and can change without notice (ADR-0033 point 7). Many `/next` components still read the legacy 2.x names while they migrate; see [Migrating /next components to the beta tokens](#migrating-next-components-to-the-beta-tokens).
 
 #### Typography in component CSS
 
@@ -262,7 +262,7 @@ Define component-scoped variables with a `--_` prefix at the component root. Use
 
 Wrap all component styles in `@layer eds-components { }`. Rules outside the layer (e.g. display overrides) must be placed after the layer block with a comment explaining why they are outside.
 
-The full order is `@layer eds-tokens-legacy, eds-tokens, eds-elements, eds-components;`, declared in both `components/next/index.css` and the published `@equinor/eds-tokens` CSS bundle, which ships wrapped in `@layer eds-tokens` (ADR-0028 point 6). `eds-tokens-legacy` holds the 2.x token bundle for as long as `/next` still needs its names. Everything EDS therefore sits below unlayered consumer CSS, which is what makes an override a plain `:root { --eds-*: … }`.
+The full order is `@layer eds-tokens-legacy, eds-tokens, eds-elements, eds-components;`, declared in both `components/next/index.css` and the published `@equinor/eds-tokens` CSS bundle, which ships wrapped in `@layer eds-tokens` (ADR-0033 point 6). `eds-tokens-legacy` holds the 2.x token bundle for as long as `/next` still needs its names. Everything EDS therefore sits below unlayered consumer CSS, which is what makes an override a plain `:root { --eds-*: … }`.
 
 #### Data attributes for variants and states
 
@@ -524,9 +524,9 @@ Non-obvious patterns in the `/next` components are documented in `documentation/
 - `0004-component-conventions-for-eds-2.md` — data attributes vs props, color scheme, density
 - `0005-use-aschild-slot-for-polymorphism.md` — `asChild` + `Slot` for polymorphic components
 - `0027-token-variable-architecture-typography-roles.md`: the redefined token structure, the `header`, `label` and `body` roles, the spacing scale
-- `0028-token-code-output-architecture-typography-roles.md`: token output, the `@layer eds-tokens` wrap, the publish boundary that keeps primitives and density names out of component CSS
 - `0029-typography-approach-for-eds-2-web.md` — typography roles and weights on the web, `<strong>` and `<b>` resolve to bold, no `text-box` trim
 - `0032-spacing-approach-for-eds-2-web.md`: spacing on the web, one semantic scale, density on an ancestor, padding measured from the line box, flow spacing above elements in `elements.css`
+- `0033-token-code-output-architecture-tokens-studio-typescript-export.md`: token output, the `@layer eds-tokens` wrap, the publish boundary that keeps primitives and density names out of component CSS, and the TypeScript files from the Tokens Studio export
 
 Those are the ones that come up most while building `/next` components. For the full set, see [`documentation/adr/README.md`](./documentation/adr/README.md), a generated index of every ADR with its scope, status and date. It is regenerated on `pnpm run build` (or run `pnpm run generate:adr-index` ad-hoc), and it fails on duplicate ADR numbers, so take the next free number when adding one. Don't edit the index by hand.
 

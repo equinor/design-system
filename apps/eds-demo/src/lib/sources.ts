@@ -21,7 +21,7 @@ export function readSources(): Sources {
 
 /** The token names that are meant for app code, for autocomplete: the
  * semantic names from the beta bundle, without the primitives, the density
- * layer and the other internal names behind them (ADR-0028 point 7). */
+ * layer and the other internal names behind them (ADR-0033 point 7). */
 const PUBLISHED =
   /^--eds-(background|text|border|icon|spacing|corner-radius|typography|font-family|font-weight|elevation|overlay)-/
 

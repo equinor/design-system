@@ -162,7 +162,7 @@ The table below is rendered directly on this page, outside the wrapper that give
 
 ## Published names
 
-The bundle contains more names than your code should use. Every name a semantic alias points at has to be present at runtime, because `var()` is resolved in the browser. Only the names in the table below are the published contract ([ADR-0028](https://github.com/equinor/design-system/blob/main/documentation/adr/0028-token-code-output-architecture-typography-roles.md), point 7). Any other `--eds-*` name you see in devtools can be renamed or removed in any release without notice.
+The bundle contains more names than your code should use. Every name a semantic alias points at has to be present at runtime, because `var()` is resolved in the browser. Only the names in the table below are the published contract ([ADR-0033](https://github.com/equinor/design-system/blob/main/documentation/adr/0033-token-code-output-architecture-tokens-studio-typescript-export.md), point 7). Any other `--eds-*` name you see in devtools can be renamed or removed in any release without notice.
 
 | Published | What they are |
 | --- | --- |
@@ -178,7 +178,7 @@ The same boundary applies to the other files in the package. Import `next/css/va
 
 ## The token layer and the component layers
 
-The bundle is wrapped in `@layer eds-tokens` and opens with the statement `@layer eds-tokens-legacy, eds-tokens, eds-elements, eds-components;`. The beta component stylesheet, `@equinor/eds-core-react/next/index.css`, opens with the same statement. The order of layers is fixed the first time the browser meets each name, so both files name all four layers, and it does not matter which of them loads first ([ADR-0028](https://github.com/equinor/design-system/blob/main/documentation/adr/0028-token-code-output-architecture-typography-roles.md), point 6). A later layer wins over an earlier one, and CSS outside any layer wins over all of them:
+The bundle is wrapped in `@layer eds-tokens` and opens with the statement `@layer eds-tokens-legacy, eds-tokens, eds-elements, eds-components;`. The beta component stylesheet, `@equinor/eds-core-react/next/index.css`, opens with the same statement. The order of layers is fixed the first time the browser meets each name, so both files name all four layers, and it does not matter which of them loads first ([ADR-0033](https://github.com/equinor/design-system/blob/main/documentation/adr/0033-token-code-output-architecture-tokens-studio-typescript-export.md), point 6). A later layer wins over an earlier one, and CSS outside any layer wins over all of them:
 
 | Layer | What it contains |
 | --- | --- |
@@ -232,4 +232,4 @@ Override published names only. An internal name, such as a step in the colour-sc
 - On the documentation site: [Getting started with colour](https://eds.equinor.com/docs/Next/foundation/colour/getting_started), [Spacing](https://eds.equinor.com/docs/Next/foundation/design-tokens/spacing), [Typography](https://eds.equinor.com/docs/Next/foundation/design-tokens/typography) and [Elevation](https://eds.equinor.com/docs/Next/foundation/design-tokens/elevation)
 - [The `@equinor/eds-tokens` README](https://github.com/equinor/design-system/blob/main/packages/eds-tokens/README.md#beta-the-redefined-token-structure), the package-level version of this setup
 - [ADR-0013](https://github.com/equinor/design-system/blob/main/documentation/adr/0013-attribute-scoped-custom-properties-not-light-dark.md): why the colour scheme is switched with an attribute
-- [ADR-0028](https://github.com/equinor/design-system/blob/main/documentation/adr/0028-token-code-output-architecture-typography-roles.md): the layer order, overrides and the publish boundary
+- [ADR-0033](https://github.com/equinor/design-system/blob/main/documentation/adr/0033-token-code-output-architecture-tokens-studio-typescript-export.md): the layer order, overrides and the publish boundary

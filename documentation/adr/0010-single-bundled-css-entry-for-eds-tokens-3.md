@@ -123,7 +123,7 @@ granular files stay internal.
   the size gap (4.8 vs 4.6 kB); consumers that bundle minify with
   their own tooling. The behaviour the bundle adds of its own is the
   `@layer eds-tokens` wrap decided in
-  [ADR-0028](./0028-token-code-output-architecture-typography-roles.md)
+  [ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md)
   decision point 6 and implemented in
   [#5423](https://github.com/equinor/design-system/issues/5423): the
   output opens with
@@ -170,7 +170,7 @@ attribute value like `light` and `dark`, so it scopes to a subtree in the
 same way
 ([ADR-0013](./0013-attribute-scoped-custom-properties-not-light-dark.md)).
 On a subtree, `auto` depends on the scope widening in
-[ADR-0028](./0028-token-code-output-architecture-typography-roles.md)
+[ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md)
 point 6: the semantic layer is declared on every `[data-color-scheme]`
 element, so the semantic tokens resolve again on an `auto` element and
 take the light or dark values declared there. A change that narrows that
@@ -262,8 +262,8 @@ when the ADR was marked Accepted.
 - [ADR-0013](./0013-attribute-scoped-custom-properties-not-light-dark.md)
   — why the token CSS uses attribute-scoped rules and never
   `light-dark()`
-- [ADR-0028](./0028-token-code-output-architecture-typography-roles.md)
-  (Accepted, superseding ADR-0014) — the output architecture; decides
+- [ADR-0033](./0033-token-code-output-architecture-tokens-studio-typescript-export.md)
+  (Accepted, superseding ADR-0008 and ADR-0028) — the output architecture; decides
   the `@layer eds-tokens` wrap this bundle step applies
 - PR [#4864](https://github.com/equinor/design-system/pull/4864) — why the
   2.x bundle has explicit dark scopes + the `prefers-color-scheme`

@@ -55,7 +55,7 @@ resolution plumbing, not API. The TypeScript files carry the semantic layer only
 is physically present in the package because `var()` resolution is late-bound,
 but it can be renamed or restructured in any beta without notice. Do not import
 it, and do not reference its variable names. See
-[ADR-0028](../../documentation/adr/0028-token-code-output-architecture-typography-roles.md)
+[ADR-0033](../../documentation/adr/0033-token-code-output-architecture-tokens-studio-typescript-export.md)
 point 7 for the full boundary.
 
 ### CSS
@@ -68,7 +68,7 @@ Import the bundle once in your application:
 
 The bundle is wrapped in `@layer eds-tokens` and opens with the layer order
 statement `@layer eds-tokens-legacy, eds-tokens, eds-elements, eds-components;`
-(ADR-0028 point 6). Unlayered CSS beats any layer, so your own
+(ADR-0033 point 6). Unlayered CSS beats any layer, so your own
 `:root { --eds-spacing-md: 1.25rem }` retunes a token with no specificity fight.
 
 Spacing, line heights, corner radii and font sizes are in rem, with 16px as the
