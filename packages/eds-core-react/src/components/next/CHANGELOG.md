@@ -15,7 +15,6 @@ These are experimental components available under the `/next` entry point. They 
 * Menu no longer sets `data-selectable-space` or `data-space-proportions`. Menu items are taller with larger text, and the menu shows eight rows before it scrolls. Menu needs the beta token bundle, and `data-color-scheme="dark"` for dark mode.
 * Link reads the beta tokens, so apps need the beta token bundle, and `data-color-scheme="dark"` on an ancestor for dark mode. Link no longer sets `data-color-appearance`, `data-font-family`, `data-font-size` or `data-line-height`. Icons that are direct children of a standalone link are sized by it, so an Icon's `size` prop has no effect there.
 * Divider reads the beta tokens, so apps need the beta token bundle, and `data-color-scheme="dark"` on an ancestor for dark mode.
-* the `weight` values of `Typography` and `Typography.Body` are `normal`, `medium` and `bold` (`bolder` is now `medium`, `lighter` is removed). `Typography.Header` has no `weight` prop and is always Medium. The `lineHeight` and `tracking` props are removed. Header sizes above `fourXl` and label sizes above `fiveXl` no longer exist, so `LinkSize` is narrower. The per-file font names such as `Inter-Regular` are no longer registered. Use `Inter` or `Equinor` with a weight. Inter Light is no longer shipped, so Inter at weight 300 renders as Regular.
 * TextArea needs the beta token bundle, and `data-color-scheme="dark"` for dark mode. The character count no longer has `data-font-family` and `data-font-size` attributes.
 * TextField needs the beta token bundle, and `data-color-scheme="dark"` for dark mode.
 * Input (next) sets `data-tone` (`neutral` or `danger`) instead of `data-color-appearance`, and no longer sets `data-selectable-space`, `data-space-proportions`, `data-font-*` or `data-baseline`. Icons in `startAdornment` and `endAdornment` are sized by Input (`--eds-spacing-md`), so Icon's `size` prop has no effect there. Input needs the beta token bundle.
@@ -24,7 +23,6 @@ These are experimental components available under the `/next` entry point. They 
 
 * add a CSS class for each typography step on top of the element defaults ([#6069](https://github.com/equinor/design-system/issues/6069)) ([44f85fd](https://github.com/equinor/design-system/commit/44f85fd6ea3a7381d12ede7194007a65401015fa))
 * add an auto colour scheme and set color-scheme in the token bundle ([#6009](https://github.com/equinor/design-system/issues/6009)) ([6f2e542](https://github.com/equinor/design-system/commit/6f2e5429bd22e026ff15cb0c0f49c32056ba7258))
-* move Typography to the beta tokens and add Typography.Body ([#6020](https://github.com/equinor/design-system/issues/6020)) ([5c9dc56](https://github.com/equinor/design-system/commit/5c9dc56834f3398e9871f2387151eed3cc3e93a7))
 * ship element defaults for headings, paragraphs and lists in the beta CSS ([#5982](https://github.com/equinor/design-system/issues/5982)) ([89f8d83](https://github.com/equinor/design-system/commit/89f8d83e837de8dc1f6dd3d464a82ee1ce9d8f60))
 
 
