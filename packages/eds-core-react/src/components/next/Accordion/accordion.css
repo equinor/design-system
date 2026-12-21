@@ -1,23 +1,51 @@
 @layer eds-components {
   .eds-accordion {
-    /* States override these vars; the consuming properties below stay stable. */
-    --_summary-bg: transparent;
-    --_transition-duration: 200ms;
+    /* No width token: the design uses 1px for every stroke (#5692) */
+    --_stroke-width: 1px;
 
-    /* Equals the summary's line-height so the chevron sits on the same
-     * baseline grid as the title. The panel's inline-start references the
-     * same var so content aligns under the title. */
-    --_chevron-column: var(--eds-typography-ui-body-md-line-height-squished);
+    /* Short for the colour changes between states, medium for the panel
+     * that opens and the chevron that turns */
+    --_transition-duration: var(--eds-duration-short);
+    --_expand-duration: var(--eds-duration-medium);
+    --_padding: var(--eds-spacing-md);
+    --_gap: var(--eds-spacing-xs);
+    --_chevron-size: var(--eds-spacing-lg);
+    --_chevron-order: 0;
+
+    /* The panel text starts where the title starts: header padding, chevron
+     * and gap, as the Density Spacer in Figma does. With the chevron at the
+     * end, the indent moves to the end. */
+    --_panel-indent: calc(var(--_padding) + var(--_chevron-size) + var(--_gap));
+    --_panel-padding-inline-start: var(--_panel-indent);
+    --_panel-padding-inline-end: var(--_padding);
 
     display: flex;
     flex-direction: column;
     inline-size: 100%;
 
+    &[data-chevron-position='end'] {
+      --_chevron-order: 1;
+      --_panel-padding-inline-start: var(--_padding);
+      --_panel-padding-inline-end: var(--_panel-indent);
+    }
+
     /* Inner selectors scoped with `>` so consumer content inside .panel can't
      * collide with our internal class names. */
     & > details {
-      border-block-start: var(--eds-sizing-stroke-thin) solid
-        var(--eds-color-border-subtle);
+      border-block-start: var(--_stroke-width) solid
+        var(--eds-border-non-interactive-neutral-muted);
+      background-color: var(--eds-background-surface);
+    }
+
+    /* The focus ring goes around the whole item, panel included, as in
+     * Figma, 1px outside it as in Button. The header itself draws none.
+     * The item is lifted above its siblings, or the next item's background
+     * would paint over the bottom of the ring. */
+    & > details:has(> summary:focus-visible) {
+      position: relative;
+      z-index: 1;
+      outline: var(--_stroke-width) solid var(--eds-border-interactive-focus);
+      outline-offset: var(--_stroke-width);
     }
 
     /* calc-size(auto, size) lets the height transition target intrinsic size.
@@ -29,8 +57,8 @@
         overflow: clip;
         block-size: 0;
         transition:
-          block-size var(--_transition-duration) ease,
-          content-visibility var(--_transition-duration) ease allow-discrete;
+          block-size var(--_expand-duration) ease,
+          content-visibility var(--_expand-duration) ease allow-discrete;
       }
 
       & > details[open]::details-content {
@@ -39,57 +67,67 @@
     }
 
     & > details > summary {
+      --_summary-bg: transparent;
+      --_title-color: var(--eds-text-primary);
+
       cursor: pointer;
 
       display: flex;
-      gap: var(--eds-selectable-space-horizontal);
+      gap: var(--_gap);
       align-items: center;
 
-      padding-block: var(--eds-selectable-space-vertical);
-      padding-inline: var(--eds-selectable-space-horizontal);
+      padding: var(--_padding);
 
-      font-size: var(--eds-typography-ui-body-md-font-size);
-
+      font-family: var(--eds-font-family-ui);
+      font-size: var(--eds-typography-label-md-font-size);
+      font-weight: var(--eds-font-weight-medium);
+      line-height: var(--eds-typography-label-md-line-height);
+      color: var(--_title-color);
       list-style: none;
 
       background-color: var(--_summary-bg);
+      outline: none;
 
-      transition: background-color var(--_transition-duration) ease;
+      transition:
+        background-color var(--_transition-duration) ease,
+        color var(--_transition-duration) ease;
     }
 
     & > details > summary::-webkit-details-marker {
       display: none;
     }
 
-    & > details > summary:hover,
-    & > details > summary:focus-visible {
-      --_summary-bg: var(--eds-color-bg-fill-muted-default);
+    & > details > summary:is(:hover, :focus-visible) {
+      --_summary-bg: var(--eds-background-interactive-neutral-muted-hover);
     }
 
-    & > details > summary:focus-visible {
-      outline: var(--eds-sizing-stroke-thin) solid var(--eds-color-border-focus);
-      outline-offset: calc(-1 * var(--eds-sizing-stroke-thin));
+    & > details[open] > summary {
+      --_title-color: var(--eds-text-on-default-accent);
     }
 
-    /* --_chevron-color is defined here (not on .eds-accordion) so the
-     * bg-fill-emphasis token resolves under the chevron span's own
-     * `data-color-appearance="accent"` — substitution happens at the
-     * property's defining cascade context, not the use site.
-     *
-     * TODO: drop in --eds-color-icon-accent-* once EDS tokens expose a
-     * foreground equivalent for accent-9. */
+    /* Open items take the selected fills: one step for hover and a darker
+     * one for focus, as drawn in Figma. */
+    & > details[open] > summary:hover {
+      --_summary-bg: var(--eds-background-interactive-neutral-selected-default);
+    }
+
+    & > details[open] > summary:focus-visible {
+      --_summary-bg: var(--eds-background-interactive-neutral-selected-hover);
+    }
+
     & > details > summary > .chevron {
-      --_chevron-color: var(--eds-color-bg-fill-emphasis-default);
-
       display: inline-flex;
+      flex-shrink: 0;
       align-items: center;
       justify-content: center;
+      order: var(--_chevron-order);
 
-      inline-size: var(--_chevron-column);
+      inline-size: var(--_chevron-size);
+      block-size: var(--_chevron-size);
 
-      color: var(--_chevron-color);
+      color: var(--eds-icon-on-default-accent);
 
-      transition: rotate var(--_transition-duration) ease;
+      transition: rotate var(--_expand-duration) ease;
     }
 
     & > details[open] > summary > .chevron {
@@ -97,40 +135,24 @@
     }
 
     & > details > summary > .title {
-      --_title-color: var(--eds-color-text-strong);
-
       flex: 1;
-
-      font-family: var(--eds-typography-ui-body-font-family);
-      font-size: var(--eds-typography-ui-body-md-font-size);
-      line-height: var(--eds-typography-ui-body-md-line-height-squished);
-      color: var(--_title-color);
-
-      transition: color var(--_transition-duration) ease;
     }
 
-    & > details[open] > summary > .title {
-      --_title-color: var(--eds-color-text-subtle);
-    }
-
-    /* inline-start matches the title's horizontal start in the header
-     * (container pad + chevron column + gap), aligning content under the title. */
     & > details > .panel {
-      padding-block: var(--eds-selectable-space-vertical)
-        var(--eds-spacing-vertical-xl);
-      padding-inline: calc(
-          var(--eds-selectable-space-horizontal) * 2 + var(--_chevron-column)
-        )
-        var(--eds-spacing-horizontal-2xl);
+      padding-block: var(--_padding) var(--eds-spacing-xl);
+      padding-inline: var(--_panel-padding-inline-start)
+        var(--_panel-padding-inline-end);
 
-      font-family: var(--eds-typography-ui-body-font-family);
-      font-size: var(--eds-typography-ui-body-md-font-size);
-      line-height: var(--eds-typography-ui-body-md-line-height-default);
-      color: var(--eds-color-text-subtle);
+      font-family: var(--eds-font-family-ui);
+      font-size: var(--eds-typography-body-md-font-size);
+      font-weight: var(--eds-font-weight-normal);
+      line-height: var(--eds-typography-body-md-line-height);
+      color: var(--eds-text-primary);
     }
 
     @media (prefers-reduced-motion: reduce) {
       --_transition-duration: 0s;
+      --_expand-duration: 0s;
     }
   }
 }

@@ -63,6 +63,7 @@ export type { DividerProps } from './Divider'
 
 export { Accordion } from './Accordion'
 export type {
+  AccordionChevronPosition,
   AccordionProps,
   AccordionItemProps,
   AccordionHeaderProps,
