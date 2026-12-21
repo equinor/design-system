@@ -45,9 +45,9 @@
   },
   "devDependencies": {
     "@equinor/eds-core-react": "^2",
-    "@rollup/plugin-babel": "^7.2.0",
+    "@rollup/plugin-babel": "^7.2.1",
     "@rollup/plugin-commonjs": "^29.1.0",
-    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-node-resolve": "^16.1.0",
     "@storybook/addon-a11y": "^11.0.0",
     "@storybook/addon-docs": "^11.0.0",
     "@storybook/addon-links": "^11.0.0",
