@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@figma/plugin-typings": "^1.142.0",
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "^1.66.0",
     "@testing-library/dom": "^10.4.2",
     "@types/node": "^25.5.2",
     "@types/react": "^19.3.0",
