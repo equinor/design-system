@@ -56,6 +56,23 @@ ADR-0029 supersedes [ADR-0018](../../../documentation/adr/0018-typography-approa
 
 Component CSS written before the beta tokens uses `--eds-typography-ui-body-*` names, which the beta bundle does not declare. The 2.x bundle, `@equinor/eds-tokens/css/variables`, declares them, and `packages/eds-core-react/src/components/next/Foundation/typography.css` redeclares 30 of them (the font size and both line heights for every size) on its own modular scale, which overrides the 2.x values inside `/next`. The names share the `--eds-typography-` prefix with the beta tokens, so the prefix does not tell you which package declares a name. Do not use the `ui-body` names in new component CSS. [Migrating /next components to the beta tokens § 6](../../../documentation/agent-instructions/MIGRATING_TO_BETA_TOKENS.md#6-typography) maps each of them to its beta replacement.
 
+## Text style classes for page markup
+
+The beta component stylesheet, `@equinor/eds-core-react/next/index.css`, has one class for each Figma text style, 51 in all. The class names follow the token names, and the `default` text styles have no suffix:
+
+| Figma text style                                        | Class                                                            |
+| ------------------------------------------------------- | ---------------------------------------------------------------- |
+| `header/{size}`, `xs` to `4xl`                          | `.eds-typography-header-{size}`                                  |
+| `label/{size}/default`, `medium`, `bold`, `xs` to `5xl` | `.eds-typography-label-{size}`, `-{size}-medium`, `-{size}-bold` |
+| `body/{size}/default`, `bold`, `sm` to `3xl`            | `.eds-typography-body-{size}`, `-{size}-bold`                    |
+| `mono/{size}/default`, `bold`, `md` and `lg`            | `.eds-typography-mono-{size}`, `-{size}-bold`                    |
+
+Each class sets `font-family`, `font-size`, `font-weight` and `line-height` from the tokens above, the same four values its Figma text style binds. A `header` class is `medium`, and the `mono` classes set `--eds-font-family-mono` with the `label.md` or `label.lg` size and line height.
+
+The classes are for the markup of a page and work on any element, inside an `.eds-elements` wrapper or outside it. Inside the wrapper they replace the element defaults that the same stylesheet gives `h1` to `h6`, `p` and lists. Use a class when an element needs another text style than its default, such as `<h2 class="eds-typography-header-4xl">` for a section heading set at the size of a page title. A class wins over the element default and sets no margin, so the element keeps its flow spacing, and a component's own CSS wins over a class.
+
+Do not use the classes in the markup of a `/next` component. Component CSS sets the tokens directly, as shown above.
+
 ## Runtime data-attribute switching (2.x, deprecated)
 
 This section and [CSS Variables](#css-variables-2x-deprecated) below describe the 2.x bundle, `@equinor/eds-tokens/css/variables`. The beta bundle has no runtime switching, and the 2.x bundle is removed from `eds-tokens` before 3.0.0 ([ADR-0009](../../../documentation/adr/0009-temporary-next-subpaths-for-eds-tokens-beta.md)), so do not use these attributes or variables in new code. Unmigrated `/next` components such as Input, Link and TextArea still set `data-font-*` on their own elements. When you migrate one of them, remove the attributes and set the typography in the component CSS, as [Migrating /next components to the beta tokens § 7](../../../documentation/agent-instructions/MIGRATING_TO_BETA_TOKENS.md#7-local-data-attributes) describes.

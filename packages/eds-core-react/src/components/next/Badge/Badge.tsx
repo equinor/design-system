@@ -18,7 +18,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     <span
       ref={ref}
       className={classes}
-      data-color-appearance={tone}
+      data-tone={tone}
       data-emphasis={emphasis}
       data-variant={variant}
       {...rest}

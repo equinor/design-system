@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/equinor/design-system/compare/eds-cli@v0.1.0...eds-cli@v0.2.0) (2026-12-21)
+
+
+### ✨ Added
+
+* add an auto colour scheme and set color-scheme in the token bundle ([#6009](https://github.com/equinor/design-system/issues/6009)) ([6f2e542](https://github.com/equinor/design-system/commit/6f2e5429bd22e026ff15cb0c0f49c32056ba7258))
+
 ## 0.1.0 (2026-11-04)
 
 
