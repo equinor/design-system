@@ -6,8 +6,8 @@ figma.connect(
   'https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/EDS-Core-Components?node-id=112-4183',
   {
     props: {
-      title: figma.string('text'),
-      placement: figma.enum('Tip position', {
+      title: figma.string('Text'),
+      placement: figma.enum('Placement', {
         Top: 'top',
         Bottom: 'bottom',
         Left: 'left',

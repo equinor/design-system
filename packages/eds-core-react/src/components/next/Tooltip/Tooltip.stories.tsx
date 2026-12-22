@@ -50,7 +50,13 @@ Introduction.args = {
 }
 
 export const Overview: StoryFn<TooltipProps> = () => (
-  <div style={{ display: 'flex', gap: '2rem', padding: '2rem' }}>
+  <div
+    style={{
+      display: 'flex',
+      gap: 'var(--eds-spacing-3xl)',
+      padding: 'var(--eds-spacing-3xl)',
+    }}
+  >
     <Tooltip title="Save the draft">
       <Button>Save</Button>
     </Tooltip>
@@ -63,7 +69,13 @@ export const Overview: StoryFn<TooltipProps> = () => (
 )
 
 export const Placements: StoryFn<TooltipProps> = () => (
-  <div style={{ display: 'flex', gap: '3rem', padding: '4rem' }}>
+  <div
+    style={{
+      display: 'flex',
+      gap: 'var(--eds-spacing-5xl)',
+      padding: 'var(--eds-spacing-6xl)',
+    }}
+  >
     {(['top', 'bottom', 'left', 'right'] as const).map((placement) => (
       <Tooltip key={placement} title="Label" placement={placement}>
         <Button>{placement}</Button>
@@ -76,6 +88,51 @@ Placements.parameters = {
     description: {
       story:
         'Use `placement` to choose the preferred side: top, bottom, left or right. The default is bottom.',
+    },
+  },
+}
+
+export const Density: StoryFn<TooltipProps> = () => {
+  const densities = [
+    { density: 'compact', title: 'Compact' },
+    { density: 'comfortable', title: 'Comfortable (default)' },
+    { density: 'relaxed', title: 'Relaxed' },
+  ] as const
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        gap: 'var(--eds-spacing-5xl)',
+        padding: 'var(--eds-spacing-6xl)',
+        fontFamily: 'var(--eds-font-family-ui)',
+      }}
+    >
+      {densities.map(({ density, title }) => (
+        <div key={density} data-density={density}>
+          <p
+            style={{
+              margin: '0 0 var(--eds-spacing-xs)',
+              fontSize: 'var(--eds-typography-label-md-font-size)',
+              fontWeight: 'var(--eds-font-weight-bold)',
+              lineHeight: 'var(--eds-typography-label-md-line-height)',
+            }}
+          >
+            {title}
+          </p>
+          <Tooltip title="Save the draft">
+            <Button>Hover me</Button>
+          </Tooltip>
+        </div>
+      ))}
+    </div>
+  )
+}
+Density.parameters = {
+  docs: {
+    description: {
+      story:
+        'Set `data-density` on a parent element to change the size of the tooltip. The default is comfortable.',
     },
   },
 }
@@ -108,24 +165,27 @@ LongContent.parameters = {
   },
 }
 
-const corners: Array<[string, CSSProperties]> = [
-  ['Top left', { top: 4, left: 4 }],
-  ['Top right', { top: 4, right: 4 }],
-  ['Bottom left', { bottom: 4, left: 4 }],
-  ['Bottom right', { bottom: 4, right: 4 }],
-]
+export const ViewportEdges: StoryFn<TooltipProps> = () => {
+  const inset = 'var(--eds-spacing-3xs)'
+  const corners: Array<[string, CSSProperties]> = [
+    ['Top left', { top: inset, left: inset }],
+    ['Top right', { top: inset, right: inset }],
+    ['Bottom left', { bottom: inset, left: inset }],
+    ['Bottom right', { bottom: inset, right: inset }],
+  ]
 
-export const ViewportEdges: StoryFn<TooltipProps> = () => (
-  <>
-    {corners.map(([label, style]) => (
-      <div key={label} style={{ position: 'fixed', ...style }}>
-        <Tooltip title="A tooltip label that is wider than its trigger">
-          <Button>{label}</Button>
-        </Tooltip>
-      </div>
-    ))}
-  </>
-)
+  return (
+    <>
+      {corners.map(([label, style]) => (
+        <div key={label} style={{ position: 'fixed', ...style }}>
+          <Tooltip title="A tooltip label that is wider than its trigger">
+            <Button>{label}</Button>
+          </Tooltip>
+        </div>
+      ))}
+    </>
+  )
+}
 
 // `tests/visual/Tooltip.next.spec.ts` asserts the geometry of this story, so
 // changing the labels or positions affects those tests.
