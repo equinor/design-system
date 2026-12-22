@@ -102,7 +102,8 @@ export type AutocompleteProps<T = string> = {
    */
   onOptionsChange?: (changes: AutocompleteChanges<T>) => void
   /** Callback for input changes.
-   * Returns input value
+   * Returns input value. Not called when an option is picked; use
+   * `onOptionsChange` for that.
    */
   onInputChange?: (text: string) => void
   /** Callback for clicking the add new option button */
