@@ -1,9 +1,9 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 /**
- * Color tone for theming — maps to `data-color-appearance`.
- * - `neutral`: Neutral gray tones (default)
- * - `accent`: Brand/action color
+ * Colour tone, set as `data-tone`.
+ * - `neutral`: Neutral grey tones (default)
+ * - `accent`: Brand colour, for categories
  * - `success`: Positive/confirmation
  * - `info`: Informational
  * - `warning`: Caution/alerts
@@ -14,21 +14,22 @@ export type BadgeTone =
 
 /**
  * Visual emphasis level.
- * - `low`: Subtle background (canvas) or light border
- * - `medium`: More prominent fill or medium border
+ * - `low`: Light tinted fill or border (default)
+ * - `medium`: Stronger fill or border
+ * - `high`: Strongest fill or border, for a badge that has to stand out
  */
-export type BadgeEmphasis = 'low' | 'medium'
+export type BadgeEmphasis = 'low' | 'medium' | 'high'
 
 /**
  * Visual style variant.
- * - `solid`: Filled background, no border
- * - `outlined`: Border, transparent or canvas background
+ * - `solid`: Filled background
+ * - `outlined`: Border, with a lighter fill than solid at the same emphasis
  */
 export type BadgeVariant = 'solid' | 'outlined'
 
 export type BadgeProps = {
   /**
-   * Color tone for theming.
+   * Colour tone.
    * @default 'neutral'
    */
   tone?: BadgeTone
@@ -42,6 +43,9 @@ export type BadgeProps = {
    * @default 'solid'
    */
   variant?: BadgeVariant
-  /** Badge label text */
+  /**
+   * Badge label text. Icons can go before or after the text; Badge sets
+   * their size and colour.
+   */
   children?: ReactNode
 } & HTMLAttributes<HTMLSpanElement>

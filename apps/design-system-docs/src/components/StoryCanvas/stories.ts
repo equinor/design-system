@@ -2,6 +2,7 @@ import { composeStories } from '@storybook/react'
 
 import * as AccordionStories from '@eds-core-react-src/components/next/Accordion/Accordion.stories'
 import * as AutocompleteStories from '@eds-core-react-src/components/next/Autocomplete/Autocomplete.stories'
+import * as BadgeStories from '@eds-core-react-src/components/next/Badge/Badge.stories'
 import * as BannerStories from '@eds-core-react-src/components/next/Banner/Banner.stories'
 import * as ButtonStories from '@eds-core-react-src/components/next/Button/Button.stories'
 import * as CheckboxStories from '@eds-core-react-src/components/next/Checkbox/Checkbox.stories'
@@ -31,6 +32,7 @@ import * as TypographyStories from '@eds-core-react-src/components/next/Foundati
 export const storyRegistry = {
   Accordion: composeStories(AccordionStories),
   Autocomplete: composeStories(AutocompleteStories),
+  Badge: composeStories(BadgeStories),
   Banner: composeStories(BannerStories),
   Button: composeStories(ButtonStories),
   Checkbox: composeStories(CheckboxStories),
