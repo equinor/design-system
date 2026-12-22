@@ -22,15 +22,17 @@ Use a tooltip when a symbol or interactive element needs a brief explanation, or
 
 A tooltip consists of:
 
-- **Trigger** (required) - the focusable element that activates the tooltip on hover or focus. The trigger is wrapped in an inline-block span for anchor positioning.
-- **Label** (required) - the brief text content displayed inside the tooltip bubble
-- **Arrow** (automatic) - a directional indicator pointing toward the trigger
+- **Trigger** (required) - the focusable element that shows the tooltip on hover or focus
+- **Label** (required) - the brief text inside the tooltip bubble
+- **Arrow** (automatic) - a small tip that points at the trigger
+
+<StoryCanvas of="Tooltip/Overview" showLink />
 
 ## Guidelines
 
 ### Placement
 
-Tooltips support flexible positioning relative to their trigger element:
+The placement names the side of the trigger that the tooltip sits on:
 
 | Placement | Use Case                                     |
 | --------- | -------------------------------------------- |
@@ -39,68 +41,83 @@ Tooltips support flexible positioning relative to their trigger element:
 | Left      | Useful beside right-aligned elements         |
 | Right     | Useful beside left-aligned elements          |
 
-The `placement` prop is a preference, not a guarantee. When the preferred side does not fit in the viewport, the tooltip moves to the opposite side and then to one of the perpendicular sides, using CSS Anchor Positioning fallbacks. It is not shifted sideways along the trigger, so the arrow stays centred on the trigger whenever a side has room.
+The placement is a preference, not a guarantee. When the preferred side does not fit in the viewport, the tooltip moves to the opposite side, and then to one of the other two sides. It is not shifted sideways along the trigger, so the arrow stays centred on the trigger whenever a side has room.
 
-For triggers near the top or bottom edge, `left` or `right` are the placements most likely to be used as given. For triggers in a corner, the component picks whichever side is free.
+For triggers near the top or bottom edge, left or right are the placements most likely to be used as given. For triggers in a corner, the component picks whichever side is free.
 
 <StoryCanvas of="Tooltip/Placements" showLink />
 
 ### Text Content
 
+The tooltip is as wide as its text and keeps it on one line, so short text works best.
+
 - Keep text to a maximum of one short sentence
-- Do not repeat text that is already visible on the page
 - Provide additional help or clarification that is not immediately obvious
-- Tooltip text should never contain essential task information - use body text or help text for that
+- Never put essential task information in a tooltip - use body text or help text for that
 
-### Disabled State
+### Disabling the Tooltip
 
-The tooltip can be disabled via the `disabled` prop. When disabled, the tooltip is not rendered and the trigger element is returned unwrapped, with no additional DOM elements added.
+A tooltip can be switched off when it has nothing useful to add, for example while the same text is visible elsewhere on the page. The trigger stays as it is and keeps working.
 
 <StoryCanvas of="Tooltip/Disabled" showLink />
 
+### Density
+
+Tooltips follow the density set on a parent element, so their padding, text and arrow change together with the rest of the layout:
+
+- **Compact**: For dense views such as tables, toolbars and dashboards
+- **Comfortable**: The default, for ordinary application UI
+- **Relaxed**: For touch screens and pages with more space
+
+The [density guidelines](/docs/Next/foundation/design-tokens/spacing#density) explain how to choose between them.
+
+<StoryCanvas of="Tooltip/Density" showLink />
+
 ## Accessibility
 
-Tooltips must be attached to focusable elements so they can be reached via keyboard navigation.
+Tooltip follows the [WAI-ARIA tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/). Screen readers read its text as a description, after the name of the trigger.
 
-- **Keyboard**: Tooltip appears on focus and dismisses on blur. In browsers supporting `popover="hint"`, pressing Escape also dismisses the tooltip.
-- **Hover**: Tooltip appears on mouse enter and hides with a short delay on mouse leave. The delay allows the user to move their pointer over the tooltip itself without it disappearing.
-- **ARIA**: The component uses `role="tooltip"` and links to its trigger via `aria-describedby`, providing supplementary context to screen readers.
-
-**Disabled elements**
-
-- Avoid attaching tooltips to natively disabled buttons, as browsers handle hover and focus inconsistently on disabled elements
-- Use `aria-disabled` instead of `disabled` when a tooltip is needed on a button that should appear inactive
+- **Keyboard**: The tooltip appears when the trigger gets focus and disappears when focus moves on, so the trigger must be focusable. Escape also closes it, except in browsers without support for it, such as Safari
+- **Hover**: The tooltip stays open while users move the pointer from the trigger to the tooltip, so they have time to read it
+- **Icon-only buttons**: A tooltip describes its trigger but does not name it, so an icon-only button still needs its own accessible name
+- **Inactive buttons**: Browsers handle hover and focus inconsistently on disabled buttons. When an inactive button needs a tooltip, use `aria-disabled` instead of `disabled`, so users can still reach it
+- **Colour contrast**: The text meets WCAG 2.1 AA contrast against the tooltip background, in light and dark mode
+- **Forced colours**: In forced colours mode, such as Windows contrast themes, the tooltip and its arrow keep a visible shape
 
 ## Figma
 
 ### Components
 
-- **Tooltip [EDS]** - the tooltip component with configurable placement and label
+- **Tooltip [EDS Beta]**: The tooltip component in Figma, covering all four placements
 
 ### Using the Tooltip in Figma
 
 1. In Figma, go to the **Assets Panel** and search for **Tooltip**
 2. Drag the component into your frame
 3. Select the component to see its properties in the **Design Panel**
-4. Set the **Tip Position** to control which direction the arrow points (Top, Bottom, Left, Right)
-5. Edit the **text** property to change the tooltip label
+
+Density is not a property of the component. Set the density with a variable mode on your top-level frame, and every tooltip inside it follows.
+
+### Property Structure
+
+The Tooltip component exposes these properties:
+
+- **Placement** - Bottom, Right, Left, Top. As in code, it names the side of the trigger that the tooltip sits on, and the arrow follows
+- **Text** - The label
 
 ## Do's and Don'ts
 
 :::info **Do**
 
 - Attach tooltips to focusable, interactive elements
-- Keep tooltip text brief and supplementary
 - Use tooltips to clarify icon meanings or actions
-- Ensure tooltips are reachable via keyboard focus
-- Use `aria-disabled` instead of `disabled` when a tooltip is needed on an inactive button
-  :::
+
+:::
 
 :::danger **Don't**
 
 - Place essential information inside tooltips - users may never see it
-- Use tooltips as a replacement for alt text or title attributes
-- Add links, buttons, or other interactive content inside a tooltip - use **Popover** instead
+- Add links, buttons, or other interactive content inside a tooltip
 - Attach tooltips to natively disabled elements
-- Repeat text that is already visible on the page
-  :::
+
+:::
