@@ -13,7 +13,7 @@ Autocomplete is a text input that filters a list of options as the user types, s
 **Beta:** safe to adopt alongside the Latest components (eds-core-react 2.x). The API may still change in small ways before 3.0.0 is released. See [About the beta](?path=/docs/beta-about--docs) for what beta means.
 
 <Links
-  figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/%F0%9F%92%A0-EDS-Core-Components?node-id=5909-4001"
+  figmaUrl="https://www.figma.com/design/dz0XQdc5j7AAtjXr1gTfVR/EDS-Core-Components?node-id=5909-4001"
   documentationUrl="https://eds.equinor.com/docs/Next/components/inputs/autocomplete"
   sourceUrl="https://github.com/equinor/design-system/blob/main/packages/eds-core-react/src/components/next/Autocomplete/Autocomplete.tsx"
   npmUrl="https://www.npmjs.com/package/@equinor/eds-core-react"
@@ -121,7 +121,10 @@ Set `data-density` on a parent element to change the size. The default is comfor
 - A hidden status region announces "No results" or the number of results as the user types.
 - `label` renders a `<label>` tied to the input. Without a `label`, pass `aria-label` so the input has a name.
 - `description` and `helperMessage` are linked with `aria-describedby`. With `invalid`, the helper message is announced as an alert when it appears.
-- The clear button is named "Clear" and the loading spinner "Loading". Use `clearLabel` to translate the button name, and `loadingText` to translate the loading announcement and the text in the list. The spinner's name is not translated.
+- The arrow opens and closes the list with a pointer. It is hidden from assistive technology and is not a tab stop, because the input already opens the list on focus and with the arrow keys.
+- With `readOnly`, "Read-only" is shown next to the label and is part of the input's name. Use `readOnlyLabel` to translate it.
+- The clear button is named "Clear". Use `clearLabel` to translate it.
+- The loading spinner is named by `loadingText`, which is also the loading announcement and the text in the list. The spinner stands still when the user prefers reduced motion.
 
 ## Related components
 

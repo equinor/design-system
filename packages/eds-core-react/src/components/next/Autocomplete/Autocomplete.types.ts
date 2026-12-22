@@ -22,7 +22,7 @@ export type AutocompleteProps<T = string> = {
   noOptionsText?: string
   /**
    * Allow the user to confirm a typed value that is not in the options list.
-   * Shows an "Add: {value}" option while typing.
+   * Shows an `Add “{value}”` option while typing.
    */
   allowCustomValue?: boolean
   /** Callback fired when the user confirms a custom value not in the options list */
@@ -35,9 +35,14 @@ export type AutocompleteProps<T = string> = {
   onClear?: () => void
   /** Accessible label for the clear button. Defaults to "Clear". Override for localisation. */
   clearLabel?: string
+  /**
+   * Text shown next to the label when `readOnly` is set. Defaults to
+   * "Read-only". Override for localisation.
+   */
+  readOnlyLabel?: string
   /** Shows a loading spinner and disables option selection while data is being fetched */
   loading?: boolean
-  /** Text shown in the dropdown while loading. Defaults to "Loading…" */
+  /** Text shown in the dropdown while loading, and the name of the spinner. Defaults to "Loading…" */
   loadingText?: string
   /** Controlled value of the search input text */
   inputValue?: string

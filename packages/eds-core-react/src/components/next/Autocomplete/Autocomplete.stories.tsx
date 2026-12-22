@@ -91,6 +91,12 @@ const meta: Meta<typeof Autocomplete> = {
         'Shows error styling. Use with `helperMessage` to explain the error.',
       table: { category: 'States', defaultValue: { summary: 'false' } },
     },
+    readOnlyLabel: {
+      control: 'text',
+      description:
+        'Text shown next to the label when `readOnly` is set. Override for localisation.',
+      table: { category: 'States', defaultValue: { summary: 'Read-only' } },
+    },
     loading: {
       control: 'boolean',
       description:
@@ -99,7 +105,8 @@ const meta: Meta<typeof Autocomplete> = {
     },
     loadingText: {
       control: 'text',
-      description: 'Text shown inside the dropdown while `loading` is true.',
+      description:
+        'Text shown inside the dropdown while `loading` is true, and the name of the spinner.',
       table: { category: 'States', defaultValue: { summary: 'Loading…' } },
     },
 
@@ -124,7 +131,7 @@ const meta: Meta<typeof Autocomplete> = {
     allowCustomValue: {
       control: 'boolean',
       description:
-        'Allows the user to confirm a typed value not in the options list. Shows an "Add: {value}" option while typing. Use `onCustomValueConfirm` to handle the new value.',
+        'Allows the user to confirm a typed value not in the options list. Shows an `Add “{value}”` option while typing. Use `onCustomValueConfirm` to handle the new value.',
       table: { category: 'Selection', defaultValue: { summary: 'false' } },
     },
     clearLabel: {
@@ -428,14 +435,27 @@ export const CustomOptionRendering: StoryFn = () => {
         w.type.toLowerCase().includes(input.toLowerCase())
       }
       renderOption={(w, { isSelected }) => (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-          <span style={{ fontWeight: isSelected ? 600 : undefined }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'var(--eds-spacing-4xs)',
+          }}
+        >
+          <span
+            style={{
+              fontWeight: isSelected
+                ? 'var(--eds-font-weight-medium)'
+                : undefined,
+            }}
+          >
             {w.name}
           </span>
           <span
             style={{
-              fontSize: '0.75rem',
-              color: 'var(--eds-color-text-subtle)',
+              fontSize: 'var(--eds-typography-label-sm-font-size)',
+              lineHeight: 'var(--eds-typography-label-sm-line-height)',
+              color: 'var(--eds-text-secondary)',
             }}
           >
             {w.type}
@@ -588,14 +608,25 @@ export const Async: StoryFn = () => {
       placeholder="Type at least 2 characters…"
       noOptionsText="No countries found"
       renderOption={(c) => (
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-          <img src={c.flags.svg} alt="" style={{ width: '2rem' }} />
+        <div
+          style={{
+            display: 'flex',
+            gap: 'var(--eds-spacing-sm)',
+            alignItems: 'center',
+          }}
+        >
+          <img
+            src={c.flags.svg}
+            alt=""
+            style={{ width: 'var(--eds-spacing-3xl)' }}
+          />
           <div>
             <div>{c.name.common}</div>
             <div
               style={{
-                fontSize: '0.75rem',
-                color: 'var(--eds-color-text-subtle)',
+                fontSize: 'var(--eds-typography-label-sm-font-size)',
+                lineHeight: 'var(--eds-typography-label-sm-line-height)',
+                color: 'var(--eds-text-secondary)',
               }}
             >
               {c.capital?.[0]} · {new Intl.NumberFormat().format(c.population)}
@@ -674,7 +705,7 @@ export const WithReactHookForm: StoryFn = () => {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1rem',
+        gap: 'var(--eds-spacing-md)',
         maxWidth: '320px',
       }}
     >
@@ -725,7 +756,7 @@ WithReactHookForm.parameters = {
 }
 
 export const DensityModes: StoryFn = () => (
-  <div style={{ display: 'flex', gap: '2rem' }}>
+  <div style={{ display: 'flex', gap: 'var(--eds-spacing-3xl)' }}>
     {(['compact', 'comfortable', 'relaxed'] as const).map((density) => (
       <div key={density} data-density={density} style={{ width: '320px' }}>
         <Autocomplete

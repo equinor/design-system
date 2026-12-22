@@ -6,24 +6,73 @@
 
 @layer eds-components {
   .eds-autocomplete {
+    /* Medium for the arrow that turns when the list opens, as in Select */
+    --_indicator-duration: var(--eds-duration-medium);
+
     & .loading-icon {
       animation: eds-autocomplete-spin 1s linear infinite;
     }
 
+    /* Field does not stretch its children, so fill the width here, as Input
+     * does. Otherwise the field grows when the clear button appears. */
     & .anchor {
       anchor-name: var(--menu-anchor);
+      inline-size: 100%;
     }
 
-    & .search-icon {
-      color: var(--eds-color-text-subtle);
+    /* Figma greys the search icon when the field is read-only. Input greys
+     * it when the field is disabled. */
+    &[data-readonly] .eds-input {
+      --_adornment-icon-color: var(--eds-icon-interactive-disabled);
     }
 
-    &[data-readonly] .search-icon {
-      color: var(--eds-color-border-strong);
+    /* Input pulls a trailing button outwards to line its icon up with icon
+     * adornments. Figma keeps the arrow inside the padding, as in Select. */
+    & .eds-input > .adornment > .item:has(.arrow-button) {
+      gap: var(--eds-spacing-3xs);
+      margin-inline-end: 0;
     }
 
-    &[data-disabled] .search-icon {
-      color: var(--eds-color-text-disabled);
+    /* Menu styles the disabled state */
+    & .add-option {
+      display: flex;
+      gap: var(--eds-spacing-xs);
+      align-items: center;
+
+      & > .eds-icon {
+        width: var(--eds-spacing-md);
+        height: var(--eds-spacing-md);
+      }
+    }
+
+    & .arrow-button > .eds-icon {
+      transition: rotate var(--_indicator-duration) ease;
+    }
+
+    /* Figma binds --eds-icon-primary, one step darker than the neutral
+     * Button tone gives. The neutral hover fill stays. */
+    & :is(.clear-button, .arrow-button):not(:disabled) > .eds-icon {
+      color: var(--eds-icon-primary);
+
+      /* Forced colours set the button's text colour, so the icon inherits
+       * it there, as in other Buttons */
+      @media (forced-colors: active) {
+        color: inherit;
+      }
+    }
+
+    /* The clear button follows the disabled prop, so hide it here for
+     * disabling inherited from a fieldset (#5412) */
+    & .clear-button:disabled {
+      display: none;
+    }
+
+    &:has(input[aria-expanded='true']) .arrow-button > .eds-icon {
+      rotate: 180deg;
+    }
+
+    &[data-readonly] .arrow-button:disabled {
+      cursor: default;
     }
 
     /* Square connecting corners, suppress focus ring, and use the pressed
@@ -42,21 +91,6 @@
       border-start-end-radius: 0;
     }
 
-    & .add-option {
-      display: flex;
-      gap: var(--eds-generic-gap-horizontal);
-      align-items: center;
-
-      &[aria-disabled='true'] {
-        color: var(--eds-color-text-disabled);
-
-        &:hover,
-        &[data-active] {
-          --_bg: transparent;
-        }
-      }
-    }
-
     & .sr-only {
       position: absolute;
 
@@ -71,6 +105,17 @@
       white-space: nowrap;
 
       clip-path: inset(50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eds-autocomplete {
+      --_indicator-duration: 0s;
+
+      /* The icon and the loading text in the list still show the state */
+      & .loading-icon {
+        animation: none;
+      }
     }
   }
 }

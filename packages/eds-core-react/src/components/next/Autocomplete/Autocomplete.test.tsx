@@ -1,7 +1,7 @@
 // Note: many queries use { hidden: true } because jsdom renders the popover
 // listbox as display:none (Popover API not implemented) and getByRole would
 // otherwise throw. hidden:true bypasses the visibility filter.
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import '@testing-library/jest-dom'
 import { axe } from 'jest-axe'
@@ -323,6 +323,166 @@ describe('Autocomplete (next)', () => {
     })
   })
 
+  describe('Appearance', () => {
+    const icons = (container: HTMLElement) =>
+      /* eslint-disable-next-line testing-library/no-container, testing-library/no-node-access */
+      container.querySelectorAll('.eds-input > .adornment .eds-icon')
+
+    it.each([
+      ['default', {}],
+      ['disabled', { disabled: true }],
+      ['read-only', { readOnly: true }],
+      ['invalid', { invalid: true }],
+      ['loading', { loading: true }],
+      ['with a custom value', { allowCustomValue: true }],
+    ])('does not set the legacy foundation attributes (%s)', (_, props) => {
+      const { container } = render(
+        <Autocomplete
+          label="Fruit"
+          description="Pick one"
+          helperMessage="Required"
+          options={options}
+          defaultInputValue="Apple"
+          {...props}
+        />,
+      )
+      const legacy = [
+        'data-color-appearance',
+        'data-selectable-space',
+        'data-space-proportions',
+        'data-font-family',
+        'data-font-size',
+        'data-line-height',
+        'data-baseline',
+        'data-icon-size',
+      ]
+      /* eslint-disable-next-line testing-library/no-container, testing-library/no-node-access */
+      const all = Array.from(container.querySelectorAll('*'))
+      for (const element of all) {
+        for (const attribute of legacy) {
+          expect(element).not.toHaveAttribute(attribute)
+        }
+      }
+    })
+
+    it('replaces the search icon with the error icon when invalid', () => {
+      const { container, rerender } = render(
+        <Autocomplete label="Fruit" options={options} />,
+      )
+      /* eslint-disable-next-line testing-library/no-container, testing-library/no-node-access */
+      const errorIcon = () => container.querySelector('.error-icon')
+      // Search icon and arrow
+      expect(icons(container)).toHaveLength(2)
+      expect(errorIcon()).not.toBeInTheDocument()
+
+      rerender(<Autocomplete label="Fruit" options={options} invalid />)
+      expect(icons(container)).toHaveLength(1)
+      expect(errorIcon()).toBeInTheDocument()
+    })
+
+    it('shows the read-only marker next to the label', () => {
+      const { rerender } = render(
+        <Autocomplete label="Fruit" options={options} />,
+      )
+      expect(screen.queryByText('Read-only')).not.toBeInTheDocument()
+
+      rerender(<Autocomplete label="Fruit" options={options} readOnly />)
+      expect(screen.getByText('Read-only')).toBeInTheDocument()
+
+      rerender(
+        <Autocomplete
+          label="Fruit"
+          options={options}
+          readOnly
+          readOnlyLabel="Skrivebeskyttet"
+        />,
+      )
+      expect(screen.getByText('Skrivebeskyttet')).toBeInTheDocument()
+    })
+
+    it('names the loading spinner by loadingText', () => {
+      render(
+        <Autocomplete
+          label="Fruit"
+          options={[]}
+          loading
+          loadingText="Henter"
+        />,
+      )
+      expect(screen.getByRole('img', { name: 'Henter' })).toBeInTheDocument()
+    })
+  })
+
+  describe('Arrow', () => {
+    const arrow = (container: HTMLElement) =>
+      /* eslint-disable-next-line testing-library/no-container, testing-library/no-node-access */
+      container.querySelector<HTMLButtonElement>('.arrow-button')
+
+    it('opens the list and focuses the input', async () => {
+      const user = userEvent.setup()
+      const { container } = render(
+        <Autocomplete label="Fruit" options={options} />,
+      )
+      await user.click(arrow(container))
+      const input = screen.getByRole('combobox')
+      expect(input).toHaveFocus()
+      expect(input).toHaveAttribute('aria-expanded', 'true')
+    })
+
+    it('closes an open list and keeps focus in the input', async () => {
+      const user = userEvent.setup()
+      const { container } = render(
+        <Autocomplete label="Fruit" options={options} />,
+      )
+      await user.click(arrow(container))
+      await user.click(arrow(container))
+      const input = screen.getByRole('combobox')
+      expect(input).toHaveFocus()
+      expect(input).toHaveAttribute('aria-expanded', 'false')
+    })
+
+    it('does not reopen when light-dismiss closes the list first', async () => {
+      const user = userEvent.setup()
+      const { container } = render(
+        <Autocomplete label="Fruit" options={options} />,
+      )
+      await user.click(arrow(container))
+      // The browser closes the popover between pointerdown and click
+      await user.pointer({ keys: '[MouseLeft>]', target: arrow(container) })
+      act(() => screen.getByRole('listbox', { hidden: true }).hidePopover())
+      await user.pointer({ keys: '[/MouseLeft]', target: arrow(container) })
+      expect(screen.getByRole('combobox')).toHaveAttribute(
+        'aria-expanded',
+        'false',
+      )
+    })
+
+    it.each([
+      ['disabled', { disabled: true }],
+      ['read-only', { readOnly: true }],
+    ])('does not open the list when %s', async (_, props) => {
+      const user = userEvent.setup()
+      const { container } = render(
+        <Autocomplete label="Fruit" options={options} {...props} />,
+      )
+      expect(arrow(container)).toBeDisabled()
+      await user.click(arrow(container))
+      expect(showPopoverMock).not.toHaveBeenCalled()
+    })
+
+    it('is not a tab stop or exposed to assistive technology', async () => {
+      const user = userEvent.setup()
+      const { container } = render(
+        <Autocomplete label="Fruit" options={options} />,
+      )
+      expect(screen.queryByRole('button')).not.toBeInTheDocument()
+      await user.tab()
+      expect(screen.getByRole('combobox')).toHaveFocus()
+      await user.tab()
+      expect(arrow(container)).not.toHaveFocus()
+    })
+  })
+
   describe('Clear button', () => {
     it('shows clear button when input has a value', async () => {
       const user = userEvent.setup()
@@ -409,7 +569,7 @@ describe('Autocomplete (next)', () => {
       render(<Autocomplete label="Fruit" options={options} allowCustomValue />)
       await user.type(screen.getByRole('combobox'), 'App')
       expect(screen.getByRole('option', { name: 'Apple' })).toBeInTheDocument()
-      expect(screen.getByRole('option', { name: 'Add: App' })).toHaveAttribute(
+      expect(screen.getByRole('option', { name: 'Add “App”' })).toHaveAttribute(
         'aria-disabled',
         'false',
       )
@@ -479,7 +639,7 @@ describe('Autocomplete (next)', () => {
         />,
       )
       await user.type(screen.getByRole('combobox'), 'App')
-      await user.click(screen.getByRole('option', { name: 'Add: App' }))
+      await user.click(screen.getByRole('option', { name: 'Add “App”' }))
       expect(onCustomValueConfirm).toHaveBeenCalledWith('App')
     })
 
@@ -729,6 +889,20 @@ describe('Autocomplete (next)', () => {
     it('has no accessibility violations when disabled', async () => {
       const { container } = render(
         <Autocomplete label="Fruit" options={options} disabled />,
+      )
+      expect(await axe(container, axeOptions)).toHaveNoViolations()
+    })
+
+    it('has no accessibility violations when read-only', async () => {
+      const { container } = render(
+        <Autocomplete label="Fruit" options={options} readOnly />,
+      )
+      expect(await axe(container, axeOptions)).toHaveNoViolations()
+    })
+
+    it('has no accessibility violations when loading', async () => {
+      const { container } = render(
+        <Autocomplete label="Fruit" options={[]} loading />,
       )
       expect(await axe(container, axeOptions)).toHaveNoViolations()
     })
