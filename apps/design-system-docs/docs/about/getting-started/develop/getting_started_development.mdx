@@ -71,13 +71,13 @@ function App() {
 New components live under the `/next` export, published on the `beta` dist-tag. They use vanilla CSS with design tokens instead of styled-components:
 
 ```bash
-npm install @equinor/eds-core-react@beta
+npm install @equinor/eds-core-react@beta @equinor/eds-tokens@beta
 ```
 
 ```tsx
 import { Button } from '@equinor/eds-core-react/next'
 import '@equinor/eds-core-react/next/index.css'
-import '@equinor/eds-tokens/css/variables'
+import '@equinor/eds-tokens/next/css/variables.css'
 
 function App() {
   return <Button variant="primary">Get Started</Button>
@@ -89,19 +89,19 @@ See the [component overview](/docs/Next/components) for what's available in each
 :::note
 `/next` ships only on the `beta` dist-tag, so the plain `npm install @equinor/eds-core-react` above does not include it. Browsing the components in Storybook does not enable them either.
 
-Beta here means safe to adopt alongside the Latest components, not "wait and see": Latest stays supported until 3.0.0 is released, and mixing both in one application is expected. The API may still change in small ways, and the token setup for `/next` is being reworked. See [About the beta](https://storybook.eds.equinor.com/?path=/docs/beta-about--docs) for what beta means.
+Beta here means safe to adopt alongside the Latest components, not "wait and see": Latest stays supported until 3.0.0 is released, and mixing both in one application is expected. The API may still change in small ways, and the Beta tokens can still change before 3.0.0. See [About the beta](https://storybook.eds.equinor.com/?path=/docs/beta-about--docs) for what beta means.
 :::
 
 ### Versioning
 
 The docs and Storybook name the versions after their release status, the same as the `latest` and `beta` dist-tags on npm:
 
-|                           | Latest                                | Beta                                       |
-| ------------------------- | ------------------------------------- | ------------------------------------------ |
-| `@equinor/eds-core-react` | 2.x                                   | 3.0.0 beta, with the components in `/next` |
-| `@equinor/eds-tokens`     | 2.x                                   | 3.0.0 beta                                 |
-| Install                   | `npm install @equinor/eds-core-react` | `npm install @equinor/eds-core-react@beta` |
-| Storybook                 | The top-level sections                | The Beta section                           |
+|                           | Latest                                | Beta                                                                |
+| ------------------------- | ------------------------------------- | ------------------------------------------------------------------- |
+| `@equinor/eds-core-react` | 2.x                                   | 3.0.0 beta, with the components in `/next`                          |
+| `@equinor/eds-tokens`     | 2.x                                   | 3.0.0 beta                                                          |
+| Install                   | `npm install @equinor/eds-core-react` | `npm install @equinor/eds-core-react@beta @equinor/eds-tokens@beta` |
+| Storybook                 | The top-level sections                | The Beta section                                                    |
 
 The other packages, such as `@equinor/eds-icons`, are not split into Latest and Beta.
 
@@ -117,9 +117,13 @@ Removing the Latest components is a breaking change, so Beta becomes `eds-core-r
 
 <DocsSection title="Design tokens" tone="muted">
 
-For custom styling, use EDS design tokens to stay consistent with the system.
+For custom styling, use EDS design tokens to stay consistent with the system. The Latest and the Beta components read different token sets, so use the set that matches the components in your application.
 
-### CSS variables (recommended)
+### Latest components
+
+```bash
+npm install @equinor/eds-tokens
+```
 
 ```css
 @import '@equinor/eds-tokens/css/variables';
@@ -131,12 +135,35 @@ For custom styling, use EDS design tokens to stay consistent with the system.
 }
 ```
 
+:::note
+These variable names change in `@equinor/eds-tokens` 3.0.0, the Beta set below, so keep direct variable references few and centralised. The older `tokens` JavaScript object is deprecated and should not be used in new code. See the [package README](https://www.npmjs.com/package/@equinor/eds-tokens) for details.
+:::
+
+### Beta components
+
 ```bash
-npm install @equinor/eds-tokens
+npm install @equinor/eds-tokens@beta
+```
+
+```css
+@import '@equinor/eds-tokens/next/css/variables.css';
+
+.my-card {
+  color: var(--eds-text-primary);
+  padding: var(--eds-spacing-md);
+  border-radius: var(--eds-corner-radius-rounded);
+}
 ```
 
 :::note
-The token structure is being replaced. The CSS variables are the supported option today, but the variable names will change in the next major release of `@equinor/eds-tokens`, so keep direct variable references few and centralised. The older `tokens` JavaScript object is deprecated and should not be used in new code. See the [package README](https://www.npmjs.com/package/@equinor/eds-tokens) for details.
+The `next` path is temporary. It is removed before the 3.0.0 release, and the token names stay the same. [Colour: getting started](../../../foundation/colour/getting_started.mdx) explains how the names are built.
+
+If your application loads both sets, import the Latest set into the `eds-tokens-legacy` layer that the Beta set declares. Otherwise the Latest set wins the ten names both sets declare: the two elevation shadows and the eight header font sizes. The [package README](https://www.npmjs.com/package/@equinor/eds-tokens#loading-the-legacy-bundle-alongside) describes the import:
+
+```css
+@import '@equinor/eds-tokens/css/variables' layer(eds-tokens-legacy);
+```
+
 :::
 
 </DocsSection>
