@@ -88,19 +88,19 @@ const themeStyles = EDSStyleSheet.create((token) => ({
     stage: {
         flexDirection: "row",
         justifyContent: "space-between",
-        paddingHorizontal: token.spacing.spacing.inset.xl.horizontal,
-        paddingVertical: token.spacing.spacing.vertical.xl,
+        paddingHorizontal: token.theme.spacing.xl,
+        paddingVertical: token.theme.spacing.xl,
     },
     sampleWrap: {
         alignItems: "center",
-        gap: token.spacing.spacing.vertical.md,
+        gap: token.theme.spacing.md,
     },
     sample: {
         width: 96,
         height: 96,
-        borderRadius: token.geometry.border.elementBorderRadius,
+        borderRadius: token.theme.cornerRadius.rounded,
     },
     note: {
-        color: token.colors.text.neutral.subtle,
+        color: token.theme.text.secondary,
     },
 }));

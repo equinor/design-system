@@ -27,7 +27,7 @@ const LINKS = [
 
 export default function AboutScreen() {
     const styles = useStyles(themeStyles);
-    const { colors } = useToken();
+    const { theme } = useToken();
 
     return (
         <ScrollView
@@ -83,7 +83,7 @@ export default function AboutScreen() {
                             <Icon
                                 name="chevron-right"
                                 size={20}
-                                color={colors.text.neutral.subtle}
+                                color={theme.icon.secondary}
                             />
                         </Pressable>
                     </View>
@@ -104,38 +104,38 @@ const themeStyles = EDSStyleSheet.create((token) => ({
         flex: 1,
     },
     header: {
-        paddingHorizontal: token.spacing.spacing.horizontal.xl,
-        paddingVertical: token.spacing.spacing.vertical.xl,
-        gap: token.spacing.spacing.vertical.md,
+        paddingHorizontal: token.theme.spacing.xl,
+        paddingVertical: token.theme.spacing.xl,
+        gap: token.theme.spacing.md,
     },
     groupLabel: {
-        paddingHorizontal: token.spacing.spacing.horizontal.xl,
-        paddingTop: token.spacing.spacing.vertical.lg,
-        paddingBottom: token.spacing.spacing.vertical.xs,
+        paddingHorizontal: token.theme.spacing.xl,
+        paddingTop: token.theme.spacing.lg,
+        paddingBottom: token.theme.spacing.xs,
     },
     group: {
-        marginHorizontal: token.spacing.spacing.horizontal.xl,
-        borderRadius: token.spacing.spacing.borderRadius.rounded,
+        marginHorizontal: token.theme.spacing.xl,
+        borderRadius: token.theme.cornerRadius.rounded,
         overflow: "hidden",
-        backgroundColor: token.colors.bg.neutral.surface,
+        backgroundColor: token.theme.background.surface,
     },
     rowInner: {
-        paddingHorizontal: token.spacing.spacing.horizontal.lg,
-        paddingVertical: token.spacing.spacing.vertical.md,
+        paddingHorizontal: token.theme.spacing.lg,
+        paddingVertical: token.theme.spacing.md,
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
     },
     rowDivider: {
         height: StyleSheet.hairlineWidth,
-        backgroundColor: token.colors.border.neutral.subtle,
-        marginLeft: token.spacing.spacing.horizontal.lg,
+        backgroundColor: token.theme.border.nonInteractive.neutral.muted,
+        marginLeft: token.theme.spacing.lg,
     },
     footer: {
-        paddingVertical: token.spacing.spacing.vertical.xl,
+        paddingVertical: token.theme.spacing.xl,
         alignItems: "center",
     },
     subtleText: {
-        color: token.colors.text.neutral.subtle,
+        color: token.theme.text.secondary,
     },
 }));

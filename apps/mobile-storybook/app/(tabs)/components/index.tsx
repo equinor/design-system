@@ -8,6 +8,10 @@ import {
 import { useRouter } from "expo-router";
 import { Pressable, SectionList, View } from "react-native";
 
+// The new tokens have no stroke width, so the dividers use a plain 1, as the
+// team agreed for web and for Button.
+const STROKE_WIDTH = 1;
+
 export default function ComponentsIndex() {
     const router = useRouter();
     const styles = useStyles(tokenStyles);
@@ -52,32 +56,32 @@ export default function ComponentsIndex() {
 
 const tokenStyles = EDSStyleSheet.create((token) => ({
     contentContainer: {
-        backgroundColor: token.colors.bg.neutral.surface,
+        backgroundColor: token.theme.background.surface,
     },
     row: {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
-        paddingVertical: token.spacing.spacing.inset.md.verticalSquished,
-        paddingHorizontal: token.spacing.spacing.inset.xl.horizontal,
-        backgroundColor: token.colors.bg.neutral.surface,
+        paddingVertical: token.theme.spacing.sm,
+        paddingHorizontal: token.theme.spacing.xl,
+        backgroundColor: token.theme.background.surface,
     },
     chevron: {
-        color: token.colors.text.neutral.subtle,
+        color: token.theme.icon.secondary,
     },
     cellDivider: {
-        height: token.spacing.sizing.stroke.thin,
-        backgroundColor: token.colors.border.neutral.medium,
-        marginHorizontal: token.spacing.spacing.inset.xl.horizontal,
+        height: STROKE_WIDTH,
+        backgroundColor: token.theme.border.nonInteractive.neutral.default,
+        marginHorizontal: token.theme.spacing.xl,
     },
     sectionSeparator: {
-        height: token.spacing.sizing.stroke.thin,
-        backgroundColor: token.colors.border.neutral.medium,
+        height: STROKE_WIDTH,
+        backgroundColor: token.theme.border.nonInteractive.neutral.default,
     },
     sectionTitle: {
-        paddingVertical: token.spacing.spacing.inset.md.verticalSquished,
-        paddingHorizontal: token.spacing.spacing.inset.xl.horizontal,
-        backgroundColor: token.colors.bg.neutral.canvas,
-        color: token.colors.text.neutral.subtle,
+        paddingVertical: token.theme.spacing.sm,
+        paddingHorizontal: token.theme.spacing.xl,
+        backgroundColor: token.theme.background.canvas,
+        color: token.theme.text.secondary,
     },
 }));

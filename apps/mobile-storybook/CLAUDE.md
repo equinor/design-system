@@ -211,19 +211,21 @@ export default function MyScreen() {
 
 const themeStyles = EDSStyleSheet.create((token) => ({
     container: {
-        paddingTop: token.spacing.spacing.vertical.threeXl,
+        paddingTop: token.theme.spacing.threeXl,
     },
 }));
 ```
 
 This keeps styling separate from layout and gets full token type-safety and theme reactivity.
 
+Read `token.theme` only, which is the Tokens Studio export. It carries colour, spacing, corner radii, type and elevation, and it follows the colour scheme and the density. The old `token.colors`, `token.spacing` and `token.typography` are for the library components that have not moved yet (#5912), and the demo screens of those components still read them until each moves. `token.geometry` stays where the new tokens do not cover it.
+
 **Use `useToken()` only when the token value must be passed outside a stylesheet** — e.g. rendered as text content, or passed to a third-party API that doesn't accept a style object:
 
 ```tsx
-const { typography } = useToken();
+const { theme } = useToken();
 // OK: displaying font size as a string
-<Typography>{typography.ui.fontFamilySize.lg.fontSize}px</Typography>
+<Typography>{theme.typography.label.lg.fontSize}px</Typography>
 ```
 
 **Don't:**
@@ -269,9 +271,9 @@ Use `useToken()` only when you need a token value outside a stylesheet (e.g. to 
 ```tsx
 import { useToken } from "@equinor/eds-mobile-components";
 
-const { typography } = useToken();
+const { theme } = useToken();
 // Render the font size value as visible text
-<Typography>{typography.ui.fontFamilySize.lg.fontSize}px</Typography>
+<Typography>{theme.typography.label.lg.fontSize}px</Typography>
 ```
 
 ### Creating Reusable Section Layouts

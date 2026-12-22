@@ -9,10 +9,10 @@ export const Surface: FC<PropsWithChildren<{ style?: StyleProp<ViewStyle> }>> = 
 
 const tokenStyles = EDSStyleSheet.create((token) => ({
     container: {
-        backgroundColor: token.colors.bg.neutral.surface,
-        marginHorizontal: token.spacing.spacing.inset.xl.horizontal,
-        padding: token.spacing.spacing.inset.lg.horizontal,
-        gap: token.spacing.spacing.vertical.md,
-        borderRadius: token.spacing.spacing.borderRadius.rounded,
+        backgroundColor: token.theme.background.surface,
+        marginHorizontal: token.theme.spacing.xl,
+        padding: token.theme.spacing.lg,
+        gap: token.theme.spacing.md,
+        borderRadius: token.theme.cornerRadius.rounded,
     },
 }));

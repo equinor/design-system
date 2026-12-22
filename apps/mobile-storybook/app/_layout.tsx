@@ -37,12 +37,12 @@ function AppContent() {
                 },
                 dark: false,
                 colors: {
-                    background: token.colors.bg.neutral.canvas,
-                    primary: token.colors.bg.accent.fillEmphasis.default,
-                    text: token.colors.text.neutral.strong,
-                    border: token.colors.border.neutral.medium,
-                    notification: token.colors.bg.accent.fillEmphasis.active,
-                    card: token.colors.bg.neutral.surface,
+                    background: token.theme.background.canvas,
+                    primary: token.theme.background.interactive.accent.emphasis.default,
+                    text: token.theme.text.primary,
+                    border: token.theme.border.nonInteractive.neutral.default,
+                    notification: token.theme.background.interactive.accent.emphasis.pressed,
+                    card: token.theme.background.surface,
                 },
             }}
         >
