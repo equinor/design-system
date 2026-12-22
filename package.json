@@ -121,7 +121,7 @@
     "typescript": "^5.9.3"
   },
   "browserslist": "last 2 Chrome versions, last 2 firefox versions, last 2 safari versions, last 2 edge versions, not dead",
-  "packageManager": "pnpm@11.27.0",
+  "packageManager": "pnpm@11.29.1",
   "engines": {
     "node": ">=22.13.0"
   }

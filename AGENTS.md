@@ -78,7 +78,7 @@ Do not set `prettier.prettierPath` in `.vscode/settings.json`. It is an explicit
 
 ## Build/Lint/Test Commands
 
-Package manager: `pnpm@11.27.0`
+Package manager: `pnpm@11.29.1`
 
 ```bash
 pnpm run build                    # Build all packages
