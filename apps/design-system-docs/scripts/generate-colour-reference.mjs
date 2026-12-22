@@ -255,7 +255,7 @@ const next =
 if (process.argv.includes('--check')) {
   if (next !== current) {
     console.error(
-      `${target} is out of date with the tokens. Run \`pnpm run generate:colour-reference\`.`,
+      `${target} is out of date with the tokens. Run \`pnpm --filter design-system-docs run generate:colour-reference\`.`,
     )
     process.exit(1)
   }

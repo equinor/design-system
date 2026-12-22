@@ -89,14 +89,16 @@ pnpm --filter design-system-docs run generate:colour-reference --check   # fail 
 pnpm --filter design-system-docs run check:colour-docs           # verify the pages and components against the tokens
 ```
 
-Run the generator after any token release, and the checker before opening a PR that touches the
-colour docs.
+The token release workflow, `.github/workflows/tokens_studio_release.yaml`, runs the generators and the
+checker on every release and puts the updated pages in the release PR. When one of them fails, the PR
+body has a warning with its output, and the pages have to be fixed in that PR. Run the generator
+yourself after changing the script, and the checker before opening a PR that touches the colour docs.
 
 ### What is generated, and what is not
 
 | | |
 |---|---|
-| **Generated** | `docs/foundation/colour/reference.mdx`, the region between the `GENERATED` markers: 261 tokens in 9 groups, each with its CSS custom property and its resolved light and dark values |
+| **Generated** | `docs/foundation/colour/reference.mdx`, the region between the `GENERATED` markers: every colour token, by group, with its CSS custom property and its resolved light and dark values |
 | **Hand-written** | everything else. All prose on `intro`, `getting_started`, `usage`, `palette` and `migration`, and the frontmatter and introduction above the markers on `reference` |
 
 Do not edit inside the markers. The next run overwrites it.

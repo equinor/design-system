@@ -1101,7 +1101,7 @@ for (const [file, blocks] of Object.entries(TARGETS)) {
 
 if (stale.length) {
   console.error(
-    `Out of date with the tokens: ${stale.join(', ')}. Run \`pnpm run generate:typography-reference\`.`,
+    `Out of date with the tokens: ${stale.join(', ')}. Run \`pnpm --filter design-system-docs run generate:typography-reference\`.`,
   )
   process.exit(1)
 }

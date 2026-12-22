@@ -526,7 +526,7 @@ for (const [file, blocks] of Object.entries(TARGETS)) {
 
 if (stale.length) {
   console.error(
-    `Out of date with the tokens: ${stale.join(', ')}. Run \`pnpm run generate:spacing-reference\`.`,
+    `Out of date with the tokens: ${stale.join(', ')}. Run \`pnpm --filter design-system-docs run generate:spacing-reference\`.`,
   )
   process.exit(1)
 }
