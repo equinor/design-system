@@ -24,6 +24,12 @@
      * it when the field is disabled. */
     &[data-readonly] .eds-input {
       --_adornment-icon-color: var(--eds-icon-interactive-disabled);
+
+      /* Forced colours replace the token, so take GrayText, as the
+       * disabled arrow does */
+      @media (forced-colors: active) {
+        --_adornment-icon-color: GrayText;
+      }
     }
 
     /* Input pulls a trailing button outwards to line its icon up with icon
@@ -84,6 +90,12 @@
 
       border-end-start-radius: 0;
       border-end-end-radius: 0;
+
+      /* Input moves the outline outwards on focus in forced colours. Keep
+       * it on the edge here, so the field lines up with the list. */
+      @media (forced-colors: active) {
+        outline-offset: calc(-1 * var(--_stroke-width));
+      }
     }
 
     & .eds-menu:popover-open {
