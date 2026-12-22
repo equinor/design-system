@@ -32,7 +32,12 @@ All Accordion items support:
 - **Independent open state** by default – any combination of items can be open at once
 - **Exclusive grouping** on the root – opening one item closes the others
 - **Controlled and uncontrolled modes** at the item level – let consumers manage open state externally or let the component handle it
-- **Density** through the ancestor `data-density` attribute, keeping spacing in step with sibling components
+- **Chevron position** on the root – the chevron sits on the same side in every item
+- **Density** set on a parent element, keeping spacing and type sizes in step with the rest of the layout
+
+An accordion fills the width of its container, and a thin line above each item separates it from the one before.
+
+<StoryCanvas of="Accordion/Overview" showLink />
 
 ## Guidelines
 
@@ -50,9 +55,23 @@ Accordion items work uncontrolled out of the box – the component remembers its
 
 <StoryCanvas of="Accordion/Controlled" showLink />
 
+### Chevron Position
+
+The chevron sits before the title by default. This keeps it close to the text, so it is easy to see which title it belongs to even when the accordion is wide.
+
+Place it after the title when you want the titles to come first and the chevrons to line up along the opposite edge. The panel text lines up with the title in both positions. Use the same position for accordions that appear together.
+
+<StoryCanvas of="Accordion/ChevronPosition" showLink />
+
 ### Density
 
-Accordion follows the active density on its ancestor, so spacing and sizing stay coordinated with the rest of the layout. Use the spacious default in standalone or content-led views, and switch to comfortable density inside dense surfaces like tools, settings panes, or side panels.
+Accordions follow the density set on a parent element, so their padding and text change together with the rest of the layout:
+
+- **Compact**: For dense views such as tools, settings panes and side panels
+- **Comfortable**: The default, for ordinary application UI
+- **Relaxed**: For touch screens and pages with more space
+
+The [density guidelines](/docs/Next/foundation/design-tokens/spacing#density) explain how to choose between them.
 
 <StoryCanvas of="Accordion/Density" showLink />
 
@@ -65,28 +84,45 @@ Accordion is built on the native `<details>` and `<summary>` elements, so disclo
 - **Tab**: Move focus to and from the accordion header
 - **Enter / Space**: Toggle the focused section open or closed
 
+**Good to know:**
+
+- The title is the name of the control, so it needs to make sense when a screen reader reads it on its own
+- The chevron is decorative and hidden from screen readers, which announce whether the item is open or closed instead
+- The focus ring goes around the whole item, including the panel when it is open
+- Opening and closing is not animated for users who have asked for reduced motion
+- The text and chevron colours meet WCAG 2.1 AA contrast in every state, in light and dark mode
+
 ## Figma
 
 ### Components
 
-- **Accordion [EDS]**: A single accordion row with the chevron, title, optional content panel, and full state coverage
+- **Accordion [EDS Beta]**: A single accordion item with the chevron, title and panel, covering all states
 
 ### Using the Accordion in Figma
 
-1. In the **Assets Panel**, search for **Accordion** and drag the **Accordion [EDS]** component into your frame
-2. Stack multiple instances vertically to build a group – the top line on each row handles the shared divider
-3. Use the **Open** property to toggle a row between collapsed and expanded
-4. Use the **State** property to show **Default**, **Hover**, or **Focus** while documenting interactions
-5. Set the **Title** and **Content** text properties on each instance to match your real content
+1. In Figma, go to the **Assets Panel** and search for **Accordion**
+2. Drag the component into your frame, and stack one instance for each item – the line at the top of each one separates it from the item above
+3. Select an instance to see its properties in the **Design Panel**, and use the same **Chevron Position** for every item in the group
 
-The component reads from the active theme mode on the containing frame, so colours, typography, and spacing follow the rest of your composition without manual overrides.
+Density is not a property of the component. Set the density with a variable mode on your top-level frame, and every accordion inside it follows.
+
+### Property Structure
+
+The Accordion component exposes these properties:
+
+- **Title** – The text in the header
+- **Content** – The text in the panel
+- **Open** – Off, On
+- **State** – Default, Hover, Focus
+- **Chevron Position** – Left (before the title), Right (after the title). In code the same positions are called start and end, and they are set once for the whole accordion
+
+Figma has no property for exclusive groups, because each instance is a single item. Tell the developers whether more than one item can be open at a time.
 
 ## Do's and Don'ts
 
 :::info **Do**
 
 - Write headers that clearly describe what is inside, so readers can decide whether to open a section
-- Reach for an exclusive group when only one panel should be visible at a time
 - Use accordions to support a primary layout, not to replace it
 - Keep panel content focused – one topic per item makes the structure scannable
 
@@ -94,7 +130,6 @@ The component reads from the active theme mode on the containing frame, so colou
 
 :::danger **Don't**
 
-- Hide content people are likely to need on every visit – keep that visible in the main flow
 - Nest accordions inside accordions – the layering quickly becomes hard to follow
 - Stack a single accordion item on its own – a plain disclosure or section is clearer
 - Bury deeply nested headings inside a panel – flatten the content or split it across items
