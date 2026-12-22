@@ -133,9 +133,11 @@ Shared changes across the form components:
 
 - Value API: `selectedOptions: T[]` + `onOptionsChange({ selectedItems })` → `value?: T` + `onValueChange(value: T | undefined)`.
 - Renamed: `optionLabel` → `getOptionLabel`; `optionComponent(option, isSelected)` → `renderOption(option, { isSelected })`; `helperText` → `helperMessage`; `variant="error"` → `invalid`; `onAddNewOption` → `allowCustomValue` + `onCustomValueConfirm`.
-- Removed: `totalOptions`, `meta`, `helperIcon`, `hideClearButton`, `autoWidth`, `multiline`, `dropdownHeight`, `itemToKey`, `itemCompare`, `clearSearchOnChange`, and the exported `AutocompleteChanges` type.
-- `options` no longer accepts `readonly` arrays. `label` is optional. New: `inputValue` and `defaultInputValue` for controlling the text, `description`, `clearLabel`, `loadingText`, `readOnlyLabel`.
+- Removed: `totalOptions`, `meta`, `helperIcon`, `onClear`, `hideClearButton`, `autoWidth`, `multiline`, `dropdownHeight`, `itemToKey`, `itemCompare`, `clearSearchOnChange`, and the exported `AutocompleteChanges` type.
+- `options` no longer accepts `readonly` arrays. `label` is optional. New: `inputValue` and `defaultInputValue` for controlling the text, `description`, `loadingText`, `readOnlyLabel`.
 - `className` and `style` land on the root `<div>` and are merged with `eds-autocomplete`; use `.your-class input` to reach the native input. Event handlers already went to the input in 2.x, but `onMouseDown`, `onClick`, `onFocus`, `onBlur`, `onKeyDown` and `onKeyUp` are now blocked, as are `value`, `defaultValue`, `type`, `as`, `hideErrorIcon` and the adornment props. The remaining input props go to the `<input>`.
+
+**Clearing**: the clear button is gone. Deleting all the text clears the selection and calls `onValueChange(undefined)`.
 
 **Custom values**: the Add option's accessible name changes from `Add new option: {value}` to `Add “{value}”`. The option is disabled when the typed text matches an existing option, ignoring case. After confirming, the value stays in the input and is selected, where 2.x cleared the input.
 

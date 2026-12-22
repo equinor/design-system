@@ -14,7 +14,7 @@
     }
 
     /* Field does not stretch its children, so fill the width here, as Input
-     * does. Otherwise the field grows when the clear button appears. */
+     * does. Otherwise the field grows when the loading spinner appears. */
     & .anchor {
       anchor-name: var(--menu-anchor);
       inline-size: 100%;
@@ -57,7 +57,7 @@
 
     /* Figma binds --eds-icon-primary, one step darker than the neutral
      * Button tone gives. The neutral hover fill stays. */
-    & :is(.clear-button, .arrow-button):not(:disabled) > .eds-icon {
+    & .arrow-button:not(:disabled) > .eds-icon {
       color: var(--eds-icon-primary);
 
       /* Forced colours set the button's text colour, so the icon inherits
@@ -65,12 +65,6 @@
       @media (forced-colors: active) {
         color: inherit;
       }
-    }
-
-    /* The clear button follows the disabled prop, so hide it here for
-     * disabling inherited from a fieldset (#5412) */
-    & .clear-button:disabled {
-      display: none;
     }
 
     &:has(input[aria-expanded='true']) .arrow-button > .eds-icon {

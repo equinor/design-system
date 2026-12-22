@@ -15,7 +15,7 @@ export type AutocompleteProps<T = string> = {
   value?: T
   /**
    * Callback fired when the user selects an option from the list, or `undefined`
-   * when the user clears the selection via the clear button.
+   * when the user deletes all the text in the field.
    */
   onValueChange?: (value: T | undefined) => void
   /** Text shown when no options match the search value */
@@ -27,14 +27,6 @@ export type AutocompleteProps<T = string> = {
   allowCustomValue?: boolean
   /** Callback fired when the user confirms a custom value not in the options list */
   onCustomValueConfirm?: (value: string) => void
-  /**
-   * Callback fired when the clear button is clicked.
-   * In uncontrolled mode the input text is also cleared automatically.
-   * In controlled `inputValue` mode you must reset `inputValue` yourself.
-   */
-  onClear?: () => void
-  /** Accessible label for the clear button. Defaults to "Clear". Override for localisation. */
-  clearLabel?: string
   /**
    * Text shown next to the label when `readOnly` is set. Defaults to
    * "Read-only". Override for localisation.

@@ -14,7 +14,6 @@ import {
 } from 'react'
 import {
   search as searchIcon,
-  close,
   add_box,
   arrow_drop_down,
   refresh,
@@ -62,8 +61,6 @@ function AutocompleteInner<T = string>(
     noOptionsText = 'No options',
     allowCustomValue,
     onCustomValueConfirm,
-    onClear,
-    clearLabel = 'Clear',
     loading,
     loadingText = 'Loading\u2026',
     disabled,
@@ -222,6 +219,12 @@ function AutocompleteInner<T = string>(
     if (!isControlled) setInternalValue(newValue)
     onChange?.(e)
     onInputChange?.(newValue)
+    // An empty field means no selection. Without this the old option stays
+    // selected, and a form submits it although the field looks empty.
+    if (newValue === '' && effectiveSelected !== undefined) {
+      setInternalSelectedOption(undefined)
+      onValueChange?.(undefined)
+    }
     setIsFiltering(true)
     if (canOpen) listboxRef.current?.showPopover()
 
@@ -243,7 +246,7 @@ function AutocompleteInner<T = string>(
   // → focus → mouseup → click. handleMouseDown sets suppressNextFocusOpen so
   // that the focus handler (which fires mid-sequence) doesn't immediately reopen
   // the popover. handleClick then opens it at the correct time. The same flag is
-  // reused after programmatic focus (option select / clear) to prevent reopen.
+  // reused after programmatic focus (option select) to prevent reopen.
   const handleFocus = () => {
     const wasMouse = suppressNextFocusOpen.current
     suppressNextFocusOpen.current = false
@@ -302,17 +305,6 @@ function AutocompleteInner<T = string>(
     }
   }
 
-  const handleClear = () => {
-    if (!isControlled) setInternalValue('')
-    setInternalSelectedOption(undefined)
-    onValueChange?.(undefined)
-    setIsFiltering(false)
-    closeListbox()
-    onClear?.()
-    suppressNextFocusOpen.current = true
-    inputRef.current?.focus()
-  }
-
   // Pressing the arrow is a click outside the popover, so light-dismiss closes
   // an open list before the click event. The state is read on pointerdown, or
   // the click would open the list again.
@@ -332,7 +324,6 @@ function AutocompleteInner<T = string>(
     wasOpenOnArrowPress.current = false
   }
 
-  const showClear = inputValue !== '' && !disabled && !readOnly
   // Input shows its error icon in this case, and in Figma it replaces the
   // search icon
   const showErrorIcon = invalid && !disabled && !readOnly
@@ -552,29 +543,13 @@ function AutocompleteInner<T = string>(
             }
             endAdornment={
               <>
-                {loading ? (
+                {loading && (
                   // TODO: replace with next/Progress when available
                   <Icon
                     data={refresh}
                     className="loading-icon"
                     title={loadingText}
                   />
-                ) : (
-                  showClear && (
-                    <Button
-                      variant="ghost"
-                      icon
-                      round
-                      size="small"
-                      tone="neutral"
-                      className="clear-button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={handleClear}
-                      aria-label={clearLabel}
-                    >
-                      <Icon data={close} />
-                    </Button>
-                  )
                 )}
                 {/* For the pointer only. The input opens the list on focus,
                     click and arrow keys, and carries aria-expanded, so the

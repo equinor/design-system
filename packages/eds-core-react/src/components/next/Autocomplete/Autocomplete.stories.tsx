@@ -134,18 +134,12 @@ const meta: Meta<typeof Autocomplete> = {
         'Allows the user to confirm a typed value not in the options list. Shows an `Add “{value}”` option while typing. Use `onCustomValueConfirm` to handle the new value.',
       table: { category: 'Selection', defaultValue: { summary: 'false' } },
     },
-    clearLabel: {
-      control: 'text',
-      description:
-        'Accessible label for the clear button. Override for localisation.',
-      table: { category: 'Selection', defaultValue: { summary: 'Clear' } },
-    },
 
     // Callbacks
     onValueChange: {
       control: false,
       description:
-        'Fired when the user selects an option from the list. Receives the full option value `T`.',
+        'Fired when the user selects an option from the list, with the full option value `T`, and with `undefined` when they delete all the text.',
       table: {
         category: 'Callbacks',
         type: { summary: '(value: T | undefined) => void' },
@@ -168,11 +162,6 @@ const meta: Meta<typeof Autocomplete> = {
         category: 'Callbacks',
         type: { summary: '(value: string) => void' },
       },
-    },
-    onClear: {
-      control: false,
-      description: 'Fired when the user clicks the clear button.',
-      table: { category: 'Callbacks', type: { summary: '() => void' } },
     },
 
     // Advanced
@@ -545,7 +534,7 @@ Loading.parameters = {
   docs: {
     description: {
       story:
-        'Set `loading` while fetching async options. The spinner replaces the clear button and a loading message is shown. Combine with `onInputChange` to trigger server-side search as the user types.',
+        'Set `loading` while fetching async options. A spinner is shown in the field and a loading message in the list. Combine with `onInputChange` to trigger server-side search as the user types.',
     },
   },
 }
@@ -719,7 +708,6 @@ export const WithReactHookForm: StoryFn = () => {
             options={elements}
             value={field.value}
             onValueChange={field.onChange}
-            onClear={() => field.onChange(undefined)}
             invalid={!!errors.element}
             helperMessage={errors.element?.message}
             placeholder="Search elements"
@@ -737,7 +725,6 @@ export const WithReactHookForm: StoryFn = () => {
             getOptionValue={(w) => w.id}
             value={field.value}
             onValueChange={field.onChange}
-            onClear={() => field.onChange(undefined)}
             placeholder="Search wells"
           />
         )}
@@ -750,7 +737,7 @@ export const WithReactHookForm: StoryFn = () => {
 WithReactHookForm.parameters = {
   docs: {
     description: {
-      story: `Use \`Controller\` from react-hook-form and wire \`value\` / \`onValueChange\` to \`field.value\` / \`field.onChange\`. Pass \`onClear={() => field.onChange(undefined)}\` so clearing the field also resets the form value. \`invalid\` and \`helperMessage\` connect validation errors. A valid submit shows a success banner with a button to start over.`,
+      story: `Use \`Controller\` from react-hook-form and wire \`value\` / \`onValueChange\` to \`field.value\` / \`field.onChange\`. Deleting all the text also resets the form value. \`invalid\` and \`helperMessage\` connect validation errors. A valid submit shows a success banner with a button to start over.`,
     },
   },
 }

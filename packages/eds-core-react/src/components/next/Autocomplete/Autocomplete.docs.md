@@ -8,6 +8,7 @@ Autocomplete is a text input that filters a list of options as the user types, s
 - Filters the options as you type, with a case-insensitive substring match that `optionsFilter` can replace.
 - Accepts plain strings or objects as options, with `getOptionLabel` for objects and `renderOption` for custom rows.
 - Supports server-side search. `loading` shows a spinner, and `optionsFilter` can return true for every option when the server has already filtered.
+- Clears the selection when the user deletes all the text. `onValueChange` is then called with `undefined`.
 - Takes a `label`, `description` and `helperMessage` and links them to the input for you.
 
 ## Usage
@@ -25,7 +26,6 @@ Autocomplete is a text input that filters a list of options as the user types, s
 - `description` and `helperMessage` are linked with `aria-describedby`. With `invalid`, the helper message is announced as an alert when it appears.
 - The arrow opens and closes the list with a pointer. It is hidden from assistive technology and is not a tab stop, because the input already opens the list on focus and with the arrow keys.
 - With `readOnly`, "Read-only" is shown next to the label and is part of the input's name. Use `readOnlyLabel` to translate it.
-- The clear button is named "Clear". Use `clearLabel` to translate it.
 - The loading spinner is named by `loadingText`, which is also the loading announcement and the text in the list. The spinner stands still when the user prefers reduced motion.
 
 ## Related components

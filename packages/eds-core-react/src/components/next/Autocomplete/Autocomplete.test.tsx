@@ -1,6 +1,7 @@
 // Note: many queries use { hidden: true } because jsdom renders the popover
 // listbox as display:none (Popover API not implemented) and getByRole would
 // otherwise throw. hidden:true bypasses the visibility filter.
+import { useState } from 'react'
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import '@testing-library/jest-dom'
@@ -483,61 +484,100 @@ describe('Autocomplete (next)', () => {
     })
   })
 
-  describe('Clear button', () => {
-    it('shows clear button when input has a value', async () => {
+  describe('Clearing the selection', () => {
+    const selectedOption = () =>
+      screen.queryByRole('option', { selected: true, hidden: true })
+
+    it('resets the selection when all the text is deleted', async () => {
+      const onValueChange = jest.fn()
       const user = userEvent.setup()
-      render(<Autocomplete label="Fruit" options={options} />)
-      await user.type(screen.getByRole('combobox'), 'Apple')
-      expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument()
-    })
-
-    it('hides clear button when input is empty', () => {
-      render(<Autocomplete label="Fruit" options={options} />)
-      expect(
-        screen.queryByRole('button', { name: 'Clear' }),
-      ).not.toBeInTheDocument()
-    })
-
-    it('clears the input value when clear button is clicked', async () => {
-      const user = userEvent.setup()
-      render(<Autocomplete label="Fruit" options={options} />)
-      await user.type(screen.getByRole('combobox'), 'Apple')
-      await user.click(screen.getByRole('button', { name: 'Clear' }))
-      expect(screen.getByRole('combobox')).toHaveValue('')
-    })
-
-    it('calls onClear when clear button is clicked', async () => {
-      const onClear = jest.fn()
-      const user = userEvent.setup()
-      render(<Autocomplete label="Fruit" options={options} onClear={onClear} />)
-      await user.type(screen.getByRole('combobox'), 'Apple')
-      await user.click(screen.getByRole('button', { name: 'Clear' }))
-      expect(onClear).toHaveBeenCalled()
-    })
-
-    it('hides clear button when disabled', () => {
       render(
         <Autocomplete
           label="Fruit"
           options={options}
-          defaultInputValue="Apple"
-          disabled
+          onValueChange={onValueChange}
         />,
       )
-      expect(
-        screen.queryByRole('button', { name: 'Clear' }),
-      ).not.toBeInTheDocument()
+      await user.type(screen.getByRole('combobox'), 'Banana{Enter}')
+      expect(selectedOption()).toHaveTextContent('Banana')
+
+      await user.clear(screen.getByRole('combobox'))
+      expect(onValueChange).toHaveBeenCalledTimes(2)
+      expect(onValueChange).toHaveBeenLastCalledWith(undefined)
+      expect(selectedOption()).not.toBeInTheDocument()
     })
 
-    it('uses custom clearLabel for accessibility', async () => {
+    it('resets a controlled value when all the text is deleted', async () => {
+      const Controlled = () => {
+        const [value, setValue] = useState<string | undefined>('Banana')
+        return (
+          <>
+            <Autocomplete
+              label="Fruit"
+              options={options}
+              value={value}
+              onValueChange={setValue}
+            />
+            <output>{value ?? 'none'}</output>
+          </>
+        )
+      }
+      const user = userEvent.setup()
+      render(<Controlled />)
+      await user.type(screen.getByRole('combobox'), '{Backspace>6/}')
+      expect(screen.getByRole('combobox')).toHaveValue('')
+      expect(screen.getByText('none')).toBeInTheDocument()
+      expect(selectedOption()).not.toBeInTheDocument()
+    })
+
+    it('resets a custom value when all the text is deleted', async () => {
+      const onValueChange = jest.fn()
       const user = userEvent.setup()
       render(
-        <Autocomplete label="Fruit" options={options} clearLabel="Tøm felt" />,
+        <Autocomplete
+          label="Fruit"
+          options={options}
+          allowCustomValue
+          onValueChange={onValueChange}
+        />,
       )
-      await user.type(screen.getByRole('combobox'), 'Apple')
-      expect(
-        screen.getByRole('button', { name: 'Tøm felt' }),
-      ).toBeInTheDocument()
+      await user.type(screen.getByRole('combobox'), 'Mango{Enter}')
+      expect(selectedOption()).toHaveTextContent('Mango')
+
+      await user.clear(screen.getByRole('combobox'))
+      expect(onValueChange).toHaveBeenCalledWith(undefined)
+      expect(selectedOption()).not.toBeInTheDocument()
+    })
+
+    it('keeps the selection while some of the text is left', async () => {
+      const onValueChange = jest.fn()
+      const user = userEvent.setup()
+      render(
+        <Autocomplete
+          label="Fruit"
+          options={options}
+          onValueChange={onValueChange}
+        />,
+      )
+      await user.type(screen.getByRole('combobox'), 'Banana{Enter}')
+      await user.type(screen.getByRole('combobox'), '{Backspace}')
+      expect(onValueChange).toHaveBeenCalledTimes(1)
+      expect(selectedOption()).toHaveTextContent('Banana')
+    })
+
+    it('does not call onValueChange when nothing was selected', async () => {
+      const onValueChange = jest.fn()
+      const user = userEvent.setup()
+      render(
+        <Autocomplete
+          label="Fruit"
+          options={options}
+          onValueChange={onValueChange}
+        />,
+      )
+      await user.type(screen.getByRole('combobox'), 'Ban')
+      await user.clear(screen.getByRole('combobox'))
+      expect(onValueChange).not.toHaveBeenCalled()
     })
   })
 
