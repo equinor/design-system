@@ -9,23 +9,6 @@ import { Button } from '../Button'
 import { Icon } from '../Icon'
 import page from './Autocomplete.docs.mdx'
 
-const elements = [
-  'Aluminium',
-  'Chromium',
-  'Cobalt',
-  'Copper',
-  'Iron',
-  'Lead',
-  'Magnesium',
-  'Molybdenum',
-  'Nickel',
-  'Platinum',
-  'Silicon',
-  'Tin',
-  'Titanium',
-  'Zinc',
-]
-
 const meta: Meta<typeof Autocomplete> = {
   title: 'Beta/Inputs/Autocomplete',
   component: Autocomplete,
@@ -272,7 +255,22 @@ export const Introduction: StoryFn<AutocompleteProps> = (args) => (
 )
 
 Introduction.args = {
-  options: elements,
+  options: [
+    'Aluminium',
+    'Chromium',
+    'Cobalt',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Magnesium',
+    'Molybdenum',
+    'Nickel',
+    'Platinum',
+    'Silicon',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ],
 }
 
 Introduction.parameters = {
@@ -284,24 +282,46 @@ Introduction.parameters = {
   },
 }
 
-export const Overview: StoryFn<AutocompleteProps> = () => (
-  <Stack align="stretch" direction="column">
-    <Autocomplete
-      label="Element"
-      options={elements}
-      placeholder="Search elements"
-    />
-    <Autocomplete
-      label="Element (invalid)"
-      options={elements}
-      placeholder="Search elements"
-      invalid
-      helperMessage="Choose an element from the list"
-    />
-  </Stack>
-)
+export const Overview: StoryFn<AutocompleteProps> = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
+  return (
+    <Stack align="stretch" direction="column">
+      <Autocomplete
+        label="Element"
+        options={elements}
+        placeholder="Search elements"
+      />
+      <Autocomplete
+        label="Element (invalid)"
+        options={elements}
+        placeholder="Search elements"
+        invalid
+        helperMessage="Choose an element from the list"
+      />
+    </Stack>
+  )
+}
 
 export const Controlled: StoryFn = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
   const [value, setValue] = useState<string | undefined>()
   return (
     <Autocomplete
@@ -324,15 +344,27 @@ Controlled.parameters = {
   },
 }
 
-export const Invalid: StoryFn<AutocompleteProps> = () => (
-  <Autocomplete
-    label="Element"
-    options={elements}
-    placeholder="Search elements"
-    invalid
-    helperMessage="This field is required"
-  />
-)
+export const Invalid: StoryFn<AutocompleteProps> = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
+  return (
+    <Autocomplete
+      label="Element"
+      options={elements}
+      placeholder="Search elements"
+      invalid
+      helperMessage="This field is required"
+    />
+  )
+}
 
 Invalid.parameters = {
   docs: {
@@ -343,22 +375,39 @@ Invalid.parameters = {
   },
 }
 
-export const States: StoryFn<AutocompleteProps> = () => (
-  <Stack align="stretch" direction="column">
-    <Autocomplete
-      label="Default"
-      options={elements}
-      placeholder="Search elements"
-    />
-    <Autocomplete label="Disabled" options={elements} value="Copper" disabled />
-    <Autocomplete
-      label="Read only"
-      options={elements}
-      value="Copper"
-      readOnly
-    />
-  </Stack>
-)
+export const States: StoryFn<AutocompleteProps> = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
+  return (
+    <Stack align="stretch" direction="column">
+      <Autocomplete
+        label="Default"
+        options={elements}
+        placeholder="Search elements"
+      />
+      <Autocomplete
+        label="Disabled"
+        options={elements}
+        value="Copper"
+        disabled
+      />
+      <Autocomplete
+        label="Read only"
+        options={elements}
+        value="Copper"
+        readOnly
+      />
+    </Stack>
+  )
+}
 
 States.parameters = {
   docs: {
@@ -469,15 +518,27 @@ CustomOptionRendering.parameters = {
   },
 }
 
-export const DisabledOptions: StoryFn = () => (
-  <Autocomplete
-    label="Element"
-    options={elements}
-    placeholder="Search elements"
-    optionDisabled={(option) => ['Lead', 'Tin'].includes(option)}
-    helperMessage="Lead and Tin are disabled"
-  />
-)
+export const DisabledOptions: StoryFn = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
+  return (
+    <Autocomplete
+      label="Element"
+      options={elements}
+      placeholder="Search elements"
+      optionDisabled={(option) => ['Lead', 'Tin'].includes(option)}
+      helperMessage="Lead and Tin are disabled"
+    />
+  )
+}
 
 DisabledOptions.parameters = {
   docs: {
@@ -489,6 +550,16 @@ DisabledOptions.parameters = {
 }
 
 export const AllowCustomValue: StoryFn = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
   const [options, setOptions] = useState(elements)
   const [selected, setSelected] = useState<string | undefined>()
   return (
@@ -640,13 +711,19 @@ Async.parameters = {
   },
 }
 
-type FormValues = {
-  element: string | undefined
-  well: { id: string; name: string } | undefined
-}
-
 export const WithReactHookForm: StoryFn = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
   type Well = { id: string; name: string }
+  type FormValues = { element: string | undefined; well: Well | undefined }
   const wells: Well[] = [
     { id: 'w1', name: 'Gullfaks A' },
     { id: 'w2', name: 'Statfjord B' },
@@ -742,19 +819,31 @@ WithReactHookForm.parameters = {
   },
 }
 
-export const DensityModes: StoryFn = () => (
-  <div style={{ display: 'flex', gap: 'var(--eds-spacing-3xl)' }}>
-    {(['compact', 'comfortable', 'relaxed'] as const).map((density) => (
-      <div key={density} data-density={density} style={{ width: '320px' }}>
-        <Autocomplete
-          label={density.charAt(0).toUpperCase() + density.slice(1)}
-          options={elements}
-          placeholder="Search elements"
-        />
-      </div>
-    ))}
-  </div>
-)
+export const DensityModes: StoryFn = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
+  return (
+    <div style={{ display: 'flex', gap: 'var(--eds-spacing-3xl)' }}>
+      {(['compact', 'comfortable', 'relaxed'] as const).map((density) => (
+        <div key={density} data-density={density} style={{ width: '320px' }}>
+          <Autocomplete
+            label={density.charAt(0).toUpperCase() + density.slice(1)}
+            options={elements}
+            placeholder="Search elements"
+          />
+        </div>
+      ))}
+    </div>
+  )
+}
 
 DensityModes.parameters = {
   docs: {
