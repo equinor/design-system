@@ -1,27 +1,27 @@
 import { forwardRef } from 'react'
-import { close } from '@equinor/eds-icons'
+import {
+  check_circle_outlined,
+  close,
+  error_outlined,
+  info_circle,
+  warning_outlined,
+} from '@equinor/eds-icons'
 import { Button } from '../Button'
 import { Icon } from '../Icon'
 import type {
   BannerProps,
-  BannerIconProps,
+  BannerTone,
   BannerMessageProps,
   BannerActionsProps,
 } from './Banner.types'
 
-const BannerIcon = forwardRef<HTMLSpanElement, BannerIconProps>(
-  function BannerIcon({ className, children, ...rest }, ref) {
-    return (
-      <span
-        ref={ref}
-        className={['icon', className].filter(Boolean).join(' ')}
-        {...rest}
-      >
-        {children}
-      </span>
-    )
-  },
-)
+/* The icon of each tone, as in Figma. It is fixed: the tone decides it. */
+const toneIcons = {
+  info: info_circle,
+  success: check_circle_outlined,
+  warning: warning_outlined,
+  danger: error_outlined,
+} satisfies Record<BannerTone, unknown>
 
 const BannerMessage = forwardRef<HTMLParagraphElement, BannerMessageProps>(
   function BannerMessage({ className, children, ...rest }, ref) {
@@ -39,14 +39,14 @@ const BannerMessage = forwardRef<HTMLParagraphElement, BannerMessageProps>(
 
 const BannerActions = forwardRef<HTMLDivElement, BannerActionsProps>(
   function BannerActions(
-    { placement = 'left', className, children, ...rest },
+    { layout = 'inline', className, children, ...rest },
     ref,
   ) {
     return (
       <div
         ref={ref}
         className={['actions', className].filter(Boolean).join(' ')}
-        data-placement={placement}
+        data-layout={layout}
         {...rest}
       >
         {children}
@@ -56,25 +56,38 @@ const BannerActions = forwardRef<HTMLDivElement, BannerActionsProps>(
 )
 
 const BannerComponent = forwardRef<HTMLDivElement, BannerProps>(function Banner(
-  { tone = 'info', role = 'status', onDismiss, className, children, ...rest },
+  {
+    tone = 'info',
+    role = 'status',
+    onDismiss,
+    dismissLabel = 'Dismiss',
+    className,
+    children,
+    ...rest
+  },
   ref,
 ) {
   return (
     <div
       ref={ref}
       className={['eds-banner', className].filter(Boolean).join(' ')}
-      data-color-appearance={tone}
+      data-tone={tone}
       role={role}
       {...rest}
     >
-      {children}
+      {/* Decorative: the message says what the banner means */}
+      <span className="icon" aria-hidden="true">
+        <Icon data={toneIcons[tone]} />
+      </span>
+      {/* The message and the actions, as Figma's Container frame */}
+      <div className="content">{children}</div>
       {onDismiss && (
         <Button
           variant="ghost"
           icon
-          size="small"
+          round
           className="dismiss"
-          aria-label="Dismiss"
+          aria-label={dismissLabel}
           onClick={onDismiss}
         >
           <Icon data={close} />
@@ -84,19 +97,16 @@ const BannerComponent = forwardRef<HTMLDivElement, BannerProps>(function Banner(
   )
 })
 
-BannerIcon.displayName = 'Banner.Icon'
 BannerMessage.displayName = 'Banner.Message'
 BannerActions.displayName = 'Banner.Actions'
 BannerComponent.displayName = 'Banner'
 
 type CompoundBanner = typeof BannerComponent & {
-  Icon: typeof BannerIcon
   Message: typeof BannerMessage
   Actions: typeof BannerActions
 }
 
 export const Banner = BannerComponent as CompoundBanner
 
-Banner.Icon = BannerIcon
 Banner.Message = BannerMessage
 Banner.Actions = BannerActions

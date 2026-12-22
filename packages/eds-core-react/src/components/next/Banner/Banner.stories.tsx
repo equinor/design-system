@@ -1,15 +1,9 @@
 import { useState } from 'react'
 import type { Meta, StoryFn } from '@storybook/react-vite'
-import {
-  info_circle,
-  warning_outlined,
-  error_outlined,
-  check_circle_outlined,
-} from '@equinor/eds-icons'
 import { Banner } from '.'
 import { Button } from '../Button'
-import { Icon } from '../Icon'
 import { Link } from '../Link'
+import { ExampleLabel } from './../../../../.storybook/components'
 import page from './Banner.docs.mdx'
 
 const meta: Meta<typeof Banner> = {
@@ -31,31 +25,40 @@ const meta: Meta<typeof Banner> = {
       },
     },
   },
+  argTypes: {
+    tone: {
+      control: 'select',
+      options: ['info', 'success', 'warning', 'danger'],
+    },
+  },
+  args: {
+    tone: 'info',
+  },
 }
 
 export default meta
 
-const exampleMessage =
-  'Please make sure this banner is used correctly when used in a manner to inform, warn or advice users.'
-
 export const Introduction: StoryFn<typeof Banner> = (args) => (
   <Banner {...args}>
-    <Banner.Message>{exampleMessage}</Banner.Message>
+    <Banner.Message>
+      Please make sure this banner is used correctly when used in a manner to
+      inform, warn or advice users.
+    </Banner.Message>
   </Banner>
 )
 
 export const Overview: StoryFn<typeof Banner> = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--eds-spacing-md)',
+    }}
+  >
     <Banner>
-      <Banner.Icon>
-        <Icon data={info_circle} />
-      </Banner.Icon>
       <Banner.Message>Your changes have been saved.</Banner.Message>
     </Banner>
     <Banner tone="warning">
-      <Banner.Icon>
-        <Icon data={warning_outlined} />
-      </Banner.Icon>
       <Banner.Message>Your session ends in 5 minutes.</Banner.Message>
       <Banner.Actions>
         <Button>Stay signed in</Button>
@@ -64,26 +67,12 @@ export const Overview: StoryFn<typeof Banner> = () => (
   </div>
 )
 
-export const WithIcon: StoryFn<typeof Banner> = () => (
-  <Banner>
-    <Banner.Icon>
-      <Icon data={info_circle} />
-    </Banner.Icon>
-    <Banner.Message>{exampleMessage}</Banner.Message>
-  </Banner>
-)
-WithIcon.parameters = {
-  docs: {
-    description: {
-      story:
-        'Add `Banner.Icon` to show an icon before the message. The icon is yours to choose, because Banner does not add one for the tone.',
-    },
-  },
-}
-
 export const WithActions: StoryFn<typeof Banner> = () => (
   <Banner>
-    <Banner.Message>{exampleMessage}</Banner.Message>
+    <Banner.Message>
+      Please make sure this banner is used correctly when used in a manner to
+      inform, warn or advice users.
+    </Banner.Message>
     <Banner.Actions>
       <Button>Action</Button>
     </Banner.Actions>
@@ -98,42 +87,55 @@ WithActions.parameters = {
   },
 }
 
-export const ActionsBottom: StoryFn<typeof Banner> = () => (
+export const ActionsStacked: StoryFn<typeof Banner> = () => (
   <Banner>
-    <Banner.Message>{exampleMessage}</Banner.Message>
-    <Banner.Actions placement="bottom">
+    <Banner.Message>
+      Please make sure this banner is used correctly when used in a manner to
+      inform, warn or advice users.
+    </Banner.Message>
+    <Banner.Actions layout="stacked">
       <Button>Ok</Button>
       <Button variant="secondary">Cancel</Button>
     </Banner.Actions>
   </Banner>
 )
-ActionsBottom.parameters = {
+ActionsStacked.parameters = {
   docs: {
     description: {
       story:
-        'Set `placement="bottom"` on `Banner.Actions` to put the actions below the message, across the full width.',
+        'Set `layout="stacked"` on `Banner.Actions` to put the actions under the message.',
     },
   },
 }
 
 export const WithLink: StoryFn<typeof Banner> = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--eds-spacing-md)',
+    }}
+  >
     <Banner>
-      <Banner.Icon>
-        <Icon data={info_circle} />
-      </Banner.Icon>
-      <Banner.Message>{exampleMessage}</Banner.Message>
+      <Banner.Message>
+        Please make sure this banner is used correctly when used in a manner to
+        inform, warn or advice users.
+      </Banner.Message>
       <Banner.Actions>
-        <Link href="https://eds.equinor.com">Link</Link>
+        <Link href="https://eds.equinor.com" variant="standalone">
+          Link
+        </Link>
       </Banner.Actions>
     </Banner>
     <Banner>
-      <Banner.Icon>
-        <Icon data={info_circle} />
-      </Banner.Icon>
-      <Banner.Message>{exampleMessage}</Banner.Message>
-      <Banner.Actions placement="bottom">
-        <Link href="https://eds.equinor.com">Link</Link>
+      <Banner.Message>
+        Please make sure this banner is used correctly when used in a manner to
+        inform, warn or advice users.
+      </Banner.Message>
+      <Banner.Actions layout="stacked">
+        <Link href="https://eds.equinor.com" variant="standalone">
+          Link
+        </Link>
       </Banner.Actions>
     </Banner>
   </div>
@@ -142,7 +144,7 @@ WithLink.parameters = {
   docs: {
     description: {
       story:
-        'A link in `Banner.Actions` works like a button. It sits beside the message by default, or below it with `placement="bottom"`.',
+        'A link in `Banner.Actions` works like a button. It sits beside the message by default, or under it with `layout="stacked"`.',
     },
   },
 }
@@ -156,10 +158,10 @@ export const Dismissible: StoryFn<typeof Banner> = () => {
 
   return (
     <Banner onDismiss={() => setVisible(false)}>
-      <Banner.Icon>
-        <Icon data={info_circle} />
-      </Banner.Icon>
-      <Banner.Message>{exampleMessage}</Banner.Message>
+      <Banner.Message>
+        Please make sure this banner is used correctly when used in a manner to
+        inform, warn or advice users.
+      </Banner.Message>
     </Banner>
   )
 }
@@ -172,50 +174,168 @@ Dismissible.parameters = {
   },
 }
 
-export const AllVariants: StoryFn<typeof Banner> = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-    <Banner>
-      <Banner.Icon>
-        <Icon data={info_circle} />
-      </Banner.Icon>
-      <Banner.Message>{exampleMessage}</Banner.Message>
+export const DismissibleWithActions: StoryFn<typeof Banner> = () => (
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--eds-spacing-md)',
+    }}
+  >
+    <Banner tone="warning" onDismiss={() => {}}>
+      <Banner.Message>
+        Please make sure this banner is used correctly when used in a manner to
+        inform, warn or advice users.
+      </Banner.Message>
       <Banner.Actions>
+        <Link href="https://eds.equinor.com" variant="standalone">
+          Link
+        </Link>
+      </Banner.Actions>
+    </Banner>
+    <Banner tone="warning" onDismiss={() => {}}>
+      <Banner.Message>
+        Please make sure this banner is used correctly when used in a manner to
+        inform, warn or advice users.
+      </Banner.Message>
+      <Banner.Actions layout="stacked">
         <Button>Ok</Button>
         <Button variant="secondary">Cancel</Button>
       </Banner.Actions>
-    </Banner>
-    <Banner tone="warning">
-      <Banner.Icon>
-        <Icon data={warning_outlined} />
-      </Banner.Icon>
-      <Banner.Message>{exampleMessage}</Banner.Message>
-      <Banner.Actions>
-        <Button>Ok</Button>
-        <Button variant="secondary">Cancel</Button>
-      </Banner.Actions>
-    </Banner>
-    <Banner tone="danger">
-      <Banner.Icon>
-        <Icon data={error_outlined} />
-      </Banner.Icon>
-      <Banner.Message>{exampleMessage}</Banner.Message>
-      <Banner.Actions>
-        <Link href="https://eds.equinor.com">Link</Link>
-      </Banner.Actions>
-    </Banner>
-    <Banner tone="success" onDismiss={() => {}}>
-      <Banner.Icon>
-        <Icon data={check_circle_outlined} />
-      </Banner.Icon>
-      <Banner.Message>{exampleMessage}</Banner.Message>
     </Banner>
   </div>
 )
+DismissibleWithActions.parameters = {
+  docs: {
+    description: {
+      story:
+        'The close button works with any actions and layout. It stays in the top right corner, and the message and actions keep clear of it.',
+    },
+  },
+}
+
+export const Density: StoryFn<typeof Banner> = () => (
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--eds-spacing-xl)',
+    }}
+  >
+    {(['compact', 'comfortable', 'relaxed'] as const).map((density) => (
+      <div key={density} data-density={density}>
+        <ExampleLabel>
+          {density.charAt(0).toUpperCase() + density.slice(1)}
+        </ExampleLabel>
+        <Banner onDismiss={() => {}}>
+          <Banner.Message>
+            Please make sure this banner is used correctly when used in a manner
+            to inform, warn or advice users.
+          </Banner.Message>
+          <Banner.Actions>
+            <Button>Ok</Button>
+            <Button variant="secondary">Cancel</Button>
+          </Banner.Actions>
+        </Banner>
+      </div>
+    ))}
+  </div>
+)
+Density.parameters = {
+  docs: {
+    description: {
+      story:
+        'Set `data-density` on a parent element to change the padding, the gaps, the text, the icon and the close button. The default is comfortable.',
+    },
+  },
+}
+
+export const AllVariants: StoryFn<typeof Banner> = () => {
+  const actionVariants = [
+    { label: 'No actions' },
+    {
+      label: 'Buttons',
+      layout: 'inline',
+      actions: (
+        <>
+          <Button>Ok</Button>
+          <Button variant="secondary">Cancel</Button>
+        </>
+      ),
+    },
+    {
+      label: 'Buttons, stacked',
+      layout: 'stacked',
+      actions: (
+        <>
+          <Button>Ok</Button>
+          <Button variant="secondary">Cancel</Button>
+        </>
+      ),
+    },
+    {
+      label: 'Link',
+      layout: 'inline',
+      actions: (
+        <Link href="https://eds.equinor.com" variant="standalone">
+          Link
+        </Link>
+      ),
+    },
+    {
+      label: 'Link, stacked',
+      layout: 'stacked',
+      actions: (
+        <Link href="https://eds.equinor.com" variant="standalone">
+          Link
+        </Link>
+      ),
+    },
+  ] as const
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 'var(--eds-spacing-3xl)',
+      }}
+    >
+      {(['info', 'success', 'warning', 'danger'] as const).map((tone) => (
+        <div
+          key={tone}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'var(--eds-spacing-md)',
+          }}
+        >
+          <ExampleLabel style={{ textTransform: 'capitalize' }}>
+            {tone}
+          </ExampleLabel>
+          {actionVariants.map((variant) => (
+            <Banner key={variant.label} tone={tone}>
+              <Banner.Message>
+                Please make sure this banner is used correctly when used in a
+                manner to inform, warn or advice users.
+              </Banner.Message>
+              {'actions' in variant && (
+                <Banner.Actions layout={variant.layout}>
+                  {variant.actions}
+                </Banner.Actions>
+              )}
+            </Banner>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
 AllVariants.parameters = {
   docs: {
     description: {
       story:
-        'Every tone, with the same message. Info is the default. Use warning for something that may need attention, danger for an error and success to confirm that something went well. Info and warning have two buttons, danger has a link and success has a Dismiss button.',
+        'Every tone with no actions, with buttons and with a link, beside the message and under it. Info is the default. Use warning for something that may need attention, danger for an error and success to confirm that something went well. Each tone has its own icon.',
     },
   },
 }

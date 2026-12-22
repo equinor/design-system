@@ -5,7 +5,7 @@ hide_table_of_contents: true
 
 import '@equinor/eds-core-react/next/index.css'
 import { Badge, Button, Search, Checkbox, Radio, Input, Field, Link, Banner, Chip, Icon, Switch, Divider, Autocomplete, Accordion } from '@equinor/eds-core-react/next'
-import { favorite_filled, check, time, remove, check_circle_outlined, info_circle, warning_outlined } from '@equinor/eds-icons'
+import { favorite_filled, check, time, remove, check_circle_outlined } from '@equinor/eds-icons'
 
 <DocsLanding>
 
@@ -62,11 +62,9 @@ import { favorite_filled, check, time, remove, check_circle_outlined, info_circl
 
 <GalleryCard href="feedback/banner" title="Banner" subtitle="Important messages with optional actions for informing, warning, or alerting." mock="full">
   <Banner tone="info">
-    <Banner.Icon><Icon data={info_circle} /></Banner.Icon>
     <Banner.Message>Changes saved successfully.</Banner.Message>
   </Banner>
   <Banner tone="warning">
-    <Banner.Icon><Icon data={warning_outlined} /></Banner.Icon>
     <Banner.Message>This action cannot be undone.</Banner.Message>
   </Banner>
 </GalleryCard>
