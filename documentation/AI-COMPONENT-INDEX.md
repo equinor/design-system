@@ -9,14 +9,14 @@ This file is the canonical "what already exists" reference for AI coding assista
 
 - Source path: `packages/eds-core-react/src/components/next/<Component>/`
 - Top-level barrel: `packages/eds-core-react/src/components/next/index.ts`
-- Components: 25 • Props documented: 112 • With JSDoc description: 2
+- Components: 25 • Props documented: 111 • With JSDoc description: 2
 
 ## Components
 
 | Component | Description | Props | Sub-components | asChild | Status |
 | --- | --- | --- | --- | --- | --- |
 | Accordion | — | exclusive | Accordion.Item, Accordion.Header, Accordion.Panel | — | active |
-| Autocomplete | — | allowCustomValue, clearLabel, defaultInputValue, description, helperMessage, id, inputValue, label, loading, loadingText, noOptionsText, onClear, onCustomValueConfirm, onInputChange, onValueChange, optionsFilter, value | — | — | active |
+| Autocomplete | — | allowCustomValue, defaultInputValue, description, helperMessage, id, inputValue, label, loading, loadingText, noOptionsText, onCustomValueConfirm, onInputChange, onValueChange, optionsFilter, readOnlyLabel, value | — | — | active |
 | Avatar | — | alt, emphasis, initial, name, notification, notificationLabel, size, src | — | — | active |
 | AvatarNameLabel | AvatarNameLabel shows an avatar next to a person's name, with room for secondary text, such as a job title, and an open trailing slot that… | alt, emphasis, initial, layout, meta, name, notification, notificationLabel, size, src | — | — | active |
 | Badge | — | emphasis, tone, variant | — | — | active |

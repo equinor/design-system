@@ -15,29 +15,26 @@ export type AutocompleteProps<T = string> = {
   value?: T
   /**
    * Callback fired when the user selects an option from the list, or `undefined`
-   * when the user clears the selection via the clear button.
+   * when the user deletes all the text in the field.
    */
   onValueChange?: (value: T | undefined) => void
   /** Text shown when no options match the search value */
   noOptionsText?: string
   /**
    * Allow the user to confirm a typed value that is not in the options list.
-   * Shows an "Add: {value}" option while typing.
+   * Shows an `Add “{value}”` option while typing.
    */
   allowCustomValue?: boolean
   /** Callback fired when the user confirms a custom value not in the options list */
   onCustomValueConfirm?: (value: string) => void
   /**
-   * Callback fired when the clear button is clicked.
-   * In uncontrolled mode the input text is also cleared automatically.
-   * In controlled `inputValue` mode you must reset `inputValue` yourself.
+   * Text shown next to the label when `readOnly` is set. Defaults to
+   * "Read-only". Override for localisation.
    */
-  onClear?: () => void
-  /** Accessible label for the clear button. Defaults to "Clear". Override for localisation. */
-  clearLabel?: string
+  readOnlyLabel?: string
   /** Shows a loading spinner and disables option selection while data is being fetched */
   loading?: boolean
-  /** Text shown in the dropdown while loading. Defaults to "Loading…" */
+  /** Text shown in the dropdown while loading, and the name of the spinner. Defaults to "Loading…" */
   loadingText?: string
   /** Controlled value of the search input text */
   inputValue?: string

@@ -9,23 +9,6 @@ import { Button } from '../Button'
 import { Icon } from '../Icon'
 import page from './Autocomplete.docs.mdx'
 
-const elements = [
-  'Aluminium',
-  'Chromium',
-  'Cobalt',
-  'Copper',
-  'Iron',
-  'Lead',
-  'Magnesium',
-  'Molybdenum',
-  'Nickel',
-  'Platinum',
-  'Silicon',
-  'Tin',
-  'Titanium',
-  'Zinc',
-]
-
 const meta: Meta<typeof Autocomplete> = {
   title: 'Beta/Inputs/Autocomplete',
   component: Autocomplete,
@@ -91,6 +74,12 @@ const meta: Meta<typeof Autocomplete> = {
         'Shows error styling. Use with `helperMessage` to explain the error.',
       table: { category: 'States', defaultValue: { summary: 'false' } },
     },
+    readOnlyLabel: {
+      control: 'text',
+      description:
+        'Text shown next to the label when `readOnly` is set. Override for localisation.',
+      table: { category: 'States', defaultValue: { summary: 'Read-only' } },
+    },
     loading: {
       control: 'boolean',
       description:
@@ -99,7 +88,8 @@ const meta: Meta<typeof Autocomplete> = {
     },
     loadingText: {
       control: 'text',
-      description: 'Text shown inside the dropdown while `loading` is true.',
+      description:
+        'Text shown inside the dropdown while `loading` is true, and the name of the spinner.',
       table: { category: 'States', defaultValue: { summary: 'Loading…' } },
     },
 
@@ -124,21 +114,15 @@ const meta: Meta<typeof Autocomplete> = {
     allowCustomValue: {
       control: 'boolean',
       description:
-        'Allows the user to confirm a typed value not in the options list. Shows an "Add: {value}" option while typing. Use `onCustomValueConfirm` to handle the new value.',
+        'Allows the user to confirm a typed value not in the options list. Shows an `Add “{value}”` option while typing. Use `onCustomValueConfirm` to handle the new value.',
       table: { category: 'Selection', defaultValue: { summary: 'false' } },
-    },
-    clearLabel: {
-      control: 'text',
-      description:
-        'Accessible label for the clear button. Override for localisation.',
-      table: { category: 'Selection', defaultValue: { summary: 'Clear' } },
     },
 
     // Callbacks
     onValueChange: {
       control: false,
       description:
-        'Fired when the user selects an option from the list. Receives the full option value `T`.',
+        'Fired when the user selects an option from the list, with the full option value `T`, and with `undefined` when they delete all the text.',
       table: {
         category: 'Callbacks',
         type: { summary: '(value: T | undefined) => void' },
@@ -161,11 +145,6 @@ const meta: Meta<typeof Autocomplete> = {
         category: 'Callbacks',
         type: { summary: '(value: string) => void' },
       },
-    },
-    onClear: {
-      control: false,
-      description: 'Fired when the user clicks the clear button.',
-      table: { category: 'Callbacks', type: { summary: '() => void' } },
     },
 
     // Advanced
@@ -276,7 +255,22 @@ export const Introduction: StoryFn<AutocompleteProps> = (args) => (
 )
 
 Introduction.args = {
-  options: elements,
+  options: [
+    'Aluminium',
+    'Chromium',
+    'Cobalt',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Magnesium',
+    'Molybdenum',
+    'Nickel',
+    'Platinum',
+    'Silicon',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ],
 }
 
 Introduction.parameters = {
@@ -288,24 +282,46 @@ Introduction.parameters = {
   },
 }
 
-export const Overview: StoryFn<AutocompleteProps> = () => (
-  <Stack align="stretch" direction="column">
-    <Autocomplete
-      label="Element"
-      options={elements}
-      placeholder="Search elements"
-    />
-    <Autocomplete
-      label="Element (invalid)"
-      options={elements}
-      placeholder="Search elements"
-      invalid
-      helperMessage="Choose an element from the list"
-    />
-  </Stack>
-)
+export const Overview: StoryFn<AutocompleteProps> = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
+  return (
+    <Stack align="stretch" direction="column">
+      <Autocomplete
+        label="Element"
+        options={elements}
+        placeholder="Search elements"
+      />
+      <Autocomplete
+        label="Element (invalid)"
+        options={elements}
+        placeholder="Search elements"
+        invalid
+        helperMessage="Choose an element from the list"
+      />
+    </Stack>
+  )
+}
 
 export const Controlled: StoryFn = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
   const [value, setValue] = useState<string | undefined>()
   return (
     <Autocomplete
@@ -328,15 +344,27 @@ Controlled.parameters = {
   },
 }
 
-export const Invalid: StoryFn<AutocompleteProps> = () => (
-  <Autocomplete
-    label="Element"
-    options={elements}
-    placeholder="Search elements"
-    invalid
-    helperMessage="This field is required"
-  />
-)
+export const Invalid: StoryFn<AutocompleteProps> = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
+  return (
+    <Autocomplete
+      label="Element"
+      options={elements}
+      placeholder="Search elements"
+      invalid
+      helperMessage="This field is required"
+    />
+  )
+}
 
 Invalid.parameters = {
   docs: {
@@ -347,22 +375,39 @@ Invalid.parameters = {
   },
 }
 
-export const States: StoryFn<AutocompleteProps> = () => (
-  <Stack align="stretch" direction="column">
-    <Autocomplete
-      label="Default"
-      options={elements}
-      placeholder="Search elements"
-    />
-    <Autocomplete label="Disabled" options={elements} value="Copper" disabled />
-    <Autocomplete
-      label="Read only"
-      options={elements}
-      value="Copper"
-      readOnly
-    />
-  </Stack>
-)
+export const States: StoryFn<AutocompleteProps> = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
+  return (
+    <Stack align="stretch" direction="column">
+      <Autocomplete
+        label="Default"
+        options={elements}
+        placeholder="Search elements"
+      />
+      <Autocomplete
+        label="Disabled"
+        options={elements}
+        value="Copper"
+        disabled
+      />
+      <Autocomplete
+        label="Read only"
+        options={elements}
+        value="Copper"
+        readOnly
+      />
+    </Stack>
+  )
+}
 
 States.parameters = {
   docs: {
@@ -428,14 +473,27 @@ export const CustomOptionRendering: StoryFn = () => {
         w.type.toLowerCase().includes(input.toLowerCase())
       }
       renderOption={(w, { isSelected }) => (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-          <span style={{ fontWeight: isSelected ? 600 : undefined }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'var(--eds-spacing-4xs)',
+          }}
+        >
+          <span
+            style={{
+              fontWeight: isSelected
+                ? 'var(--eds-font-weight-medium)'
+                : undefined,
+            }}
+          >
             {w.name}
           </span>
           <span
             style={{
-              fontSize: '0.75rem',
-              color: 'var(--eds-color-text-subtle)',
+              fontSize: 'var(--eds-typography-label-sm-font-size)',
+              lineHeight: 'var(--eds-typography-label-sm-line-height)',
+              color: 'var(--eds-text-secondary)',
             }}
           >
             {w.type}
@@ -460,15 +518,27 @@ CustomOptionRendering.parameters = {
   },
 }
 
-export const DisabledOptions: StoryFn = () => (
-  <Autocomplete
-    label="Element"
-    options={elements}
-    placeholder="Search elements"
-    optionDisabled={(option) => ['Lead', 'Tin'].includes(option)}
-    helperMessage="Lead and Tin are disabled"
-  />
-)
+export const DisabledOptions: StoryFn = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
+  return (
+    <Autocomplete
+      label="Element"
+      options={elements}
+      placeholder="Search elements"
+      optionDisabled={(option) => ['Lead', 'Tin'].includes(option)}
+      helperMessage="Lead and Tin are disabled"
+    />
+  )
+}
 
 DisabledOptions.parameters = {
   docs: {
@@ -480,6 +550,16 @@ DisabledOptions.parameters = {
 }
 
 export const AllowCustomValue: StoryFn = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
   const [options, setOptions] = useState(elements)
   const [selected, setSelected] = useState<string | undefined>()
   return (
@@ -525,7 +605,7 @@ Loading.parameters = {
   docs: {
     description: {
       story:
-        'Set `loading` while fetching async options. The spinner replaces the clear button and a loading message is shown. Combine with `onInputChange` to trigger server-side search as the user types.',
+        'Set `loading` while fetching async options. A spinner is shown in the field and a loading message in the list. Combine with `onInputChange` to trigger server-side search as the user types.',
     },
   },
 }
@@ -588,14 +668,25 @@ export const Async: StoryFn = () => {
       placeholder="Type at least 2 characters…"
       noOptionsText="No countries found"
       renderOption={(c) => (
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-          <img src={c.flags.svg} alt="" style={{ width: '2rem' }} />
+        <div
+          style={{
+            display: 'flex',
+            gap: 'var(--eds-spacing-sm)',
+            alignItems: 'center',
+          }}
+        >
+          <img
+            src={c.flags.svg}
+            alt=""
+            style={{ width: 'var(--eds-spacing-3xl)' }}
+          />
           <div>
             <div>{c.name.common}</div>
             <div
               style={{
-                fontSize: '0.75rem',
-                color: 'var(--eds-color-text-subtle)',
+                fontSize: 'var(--eds-typography-label-sm-font-size)',
+                lineHeight: 'var(--eds-typography-label-sm-line-height)',
+                color: 'var(--eds-text-secondary)',
               }}
             >
               {c.capital?.[0]} · {new Intl.NumberFormat().format(c.population)}
@@ -620,13 +711,19 @@ Async.parameters = {
   },
 }
 
-type FormValues = {
-  element: string | undefined
-  well: { id: string; name: string } | undefined
-}
-
 export const WithReactHookForm: StoryFn = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
   type Well = { id: string; name: string }
+  type FormValues = { element: string | undefined; well: Well | undefined }
   const wells: Well[] = [
     { id: 'w1', name: 'Gullfaks A' },
     { id: 'w2', name: 'Statfjord B' },
@@ -674,7 +771,7 @@ export const WithReactHookForm: StoryFn = () => {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1rem',
+        gap: 'var(--eds-spacing-md)',
         maxWidth: '320px',
       }}
     >
@@ -688,7 +785,6 @@ export const WithReactHookForm: StoryFn = () => {
             options={elements}
             value={field.value}
             onValueChange={field.onChange}
-            onClear={() => field.onChange(undefined)}
             invalid={!!errors.element}
             helperMessage={errors.element?.message}
             placeholder="Search elements"
@@ -706,7 +802,6 @@ export const WithReactHookForm: StoryFn = () => {
             getOptionValue={(w) => w.id}
             value={field.value}
             onValueChange={field.onChange}
-            onClear={() => field.onChange(undefined)}
             placeholder="Search wells"
           />
         )}
@@ -719,24 +814,36 @@ export const WithReactHookForm: StoryFn = () => {
 WithReactHookForm.parameters = {
   docs: {
     description: {
-      story: `Use \`Controller\` from react-hook-form and wire \`value\` / \`onValueChange\` to \`field.value\` / \`field.onChange\`. Pass \`onClear={() => field.onChange(undefined)}\` so clearing the field also resets the form value. \`invalid\` and \`helperMessage\` connect validation errors. A valid submit shows a success banner with a button to start over.`,
+      story: `Use \`Controller\` from react-hook-form and wire \`value\` / \`onValueChange\` to \`field.value\` / \`field.onChange\`. Deleting all the text also resets the form value. \`invalid\` and \`helperMessage\` connect validation errors. A valid submit shows a success banner with a button to start over.`,
     },
   },
 }
 
-export const DensityModes: StoryFn = () => (
-  <div style={{ display: 'flex', gap: '2rem' }}>
-    {(['compact', 'comfortable', 'relaxed'] as const).map((density) => (
-      <div key={density} data-density={density} style={{ width: '320px' }}>
-        <Autocomplete
-          label={density.charAt(0).toUpperCase() + density.slice(1)}
-          options={elements}
-          placeholder="Search elements"
-        />
-      </div>
-    ))}
-  </div>
-)
+export const DensityModes: StoryFn = () => {
+  const elements = [
+    'Aluminium',
+    'Copper',
+    'Iron',
+    'Lead',
+    'Nickel',
+    'Tin',
+    'Titanium',
+    'Zinc',
+  ]
+  return (
+    <div style={{ display: 'flex', gap: 'var(--eds-spacing-3xl)' }}>
+      {(['compact', 'comfortable', 'relaxed'] as const).map((density) => (
+        <div key={density} data-density={density} style={{ width: '320px' }}>
+          <Autocomplete
+            label={density.charAt(0).toUpperCase() + density.slice(1)}
+            options={elements}
+            placeholder="Search elements"
+          />
+        </div>
+      ))}
+    </div>
+  )
+}
 
 DensityModes.parameters = {
   docs: {

@@ -14,8 +14,8 @@ import {
 } from 'react'
 import {
   search as searchIcon,
-  close,
   add_box,
+  arrow_drop_down,
   refresh,
 } from '@equinor/eds-icons'
 import type { AutocompleteProps } from './Autocomplete.types'
@@ -61,12 +61,11 @@ function AutocompleteInner<T = string>(
     noOptionsText = 'No options',
     allowCustomValue,
     onCustomValueConfirm,
-    onClear,
-    clearLabel = 'Clear',
     loading,
     loadingText = 'Loading\u2026',
     disabled,
     readOnly,
+    readOnlyLabel = 'Read-only',
     invalid,
     inputValue: inputValueProp,
     defaultInputValue,
@@ -103,6 +102,7 @@ function AutocompleteInner<T = string>(
   const [activeIndex, setActiveIndex] = useState(-1)
   const [isFiltering, setIsFiltering] = useState(false)
   const suppressNextFocusOpen = useRef(false)
+  const wasOpenOnArrowPress = useRef(false)
   const [internalSelectedOption, setInternalSelectedOption] = useState<
     T | string | undefined
   >(() => value)
@@ -219,6 +219,13 @@ function AutocompleteInner<T = string>(
     if (!isControlled) setInternalValue(newValue)
     onChange?.(e)
     onInputChange?.(newValue)
+    // An empty field, or one with only spaces, means no selection. Without
+    // this the old option stays selected, and a form submits it although the
+    // field looks empty.
+    if (newValue.trim() === '' && effectiveSelected !== undefined) {
+      setInternalSelectedOption(undefined)
+      onValueChange?.(undefined)
+    }
     setIsFiltering(true)
     if (canOpen) listboxRef.current?.showPopover()
 
@@ -240,7 +247,7 @@ function AutocompleteInner<T = string>(
   // → focus → mouseup → click. handleMouseDown sets suppressNextFocusOpen so
   // that the focus handler (which fires mid-sequence) doesn't immediately reopen
   // the popover. handleClick then opens it at the correct time. The same flag is
-  // reused after programmatic focus (option select / clear) to prevent reopen.
+  // reused after programmatic focus (option select) to prevent reopen.
   const handleFocus = () => {
     const wasMouse = suppressNextFocusOpen.current
     suppressNextFocusOpen.current = false
@@ -299,18 +306,31 @@ function AutocompleteInner<T = string>(
     }
   }
 
-  const handleClear = () => {
-    if (!isControlled) setInternalValue('')
-    setInternalSelectedOption(undefined)
-    onValueChange?.(undefined)
-    setIsFiltering(false)
-    closeListbox()
-    onClear?.()
-    suppressNextFocusOpen.current = true
-    inputRef.current?.focus()
+  // Pressing the arrow is a click outside the popover, so light-dismiss closes
+  // an open list before the click event. The state is read on pointerdown, or
+  // the click would open the list again.
+  const handleArrowPointerDown = () => {
+    wasOpenOnArrowPress.current =
+      listboxRef.current?.matches(':popover-open') ?? false
   }
 
-  const showClear = inputValue !== '' && !disabled && !readOnly
+  const handleArrowClick = () => {
+    inputRef.current?.focus()
+    if (wasOpenOnArrowPress.current) {
+      closeListbox()
+    } else {
+      setIsFiltering(false)
+      openListbox()
+    }
+    wasOpenOnArrowPress.current = false
+  }
+
+  // Input shows its error icon in this case, and in Figma it replaces the
+  // search icon
+  const showErrorIcon = invalid && !disabled && !readOnly
+  const addOptionLabel = customValueTyped
+    ? `Add \u201c${inputValue.trim()}\u201d`
+    : 'Type to add new option'
 
   const isItemSelected = (item: OptionItem<T>): boolean => {
     if (effectiveSelected === undefined) return false
@@ -475,7 +495,14 @@ function AutocompleteInner<T = string>(
       data-invalid={invalid || undefined}
     >
       <Field disabled={disabled}>
-        {label && <Field.Label htmlFor={inputId}>{label}</Field.Label>}
+        {label && (
+          <Field.Label
+            htmlFor={inputId}
+            indicator={readOnly && !disabled ? readOnlyLabel : undefined}
+          >
+            {label}
+          </Field.Label>
+        )}
         {description && (
           <Field.Description id={descriptionId}>
             {description}
@@ -511,34 +538,40 @@ function AutocompleteInner<T = string>(
               hasDescription: !!description,
               hasHelperMessage: !!helperMessage,
             })}
+            // Input sizes and colours the adornment icons
             startAdornment={
-              <Icon data={searchIcon} size="md" className="search-icon" />
+              showErrorIcon ? undefined : <Icon data={searchIcon} />
             }
             endAdornment={
-              loading ? (
-                // TODO: replace with next/Progress when available
-                <Icon
-                  data={refresh}
-                  size="md"
-                  className="loading-icon"
-                  aria-label="Loading"
-                />
-              ) : (
+              <>
+                {loading && (
+                  // TODO: replace with next/Progress when available
+                  <Icon
+                    data={refresh}
+                    className="loading-icon"
+                    title={loadingText}
+                  />
+                )}
+                {/* For the pointer only. The input opens the list on focus,
+                    click and arrow keys, and carries aria-expanded, so the
+                    arrow would only repeat it for assistive technology. */}
                 <Button
                   variant="ghost"
                   icon
                   round
                   size="small"
-                  tone={invalid ? 'neutral' : 'accent'}
+                  tone="neutral"
+                  className="arrow-button"
+                  disabled={!canOpen}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  onPointerDown={handleArrowPointerDown}
                   onMouseDown={(e) => e.preventDefault()}
-                  onClick={handleClear}
-                  aria-label={clearLabel}
-                  inert={!showClear || undefined}
-                  style={{ visibility: showClear ? 'visible' : 'hidden' }}
+                  onClick={handleArrowClick}
                 >
-                  <Icon data={close} />
+                  <Icon data={arrow_drop_down} />
                 </Button>
-              )
+              </>
             }
             {...inputProps}
           />
@@ -549,6 +582,8 @@ function AutocompleteInner<T = string>(
             // auto: top-layer + light-dismiss (click outside closes)
             popover="auto"
             aria-labelledby={inputId}
+            // A listbox without options is only valid while it is busy
+            aria-busy={loading || undefined}
             onToggle={handleToggle}
           >
             {loading ? (
@@ -567,9 +602,6 @@ function AutocompleteInner<T = string>(
                     role="option"
                     aria-selected={false}
                     aria-disabled={!customValueTyped}
-                    aria-label={
-                      customValueTyped ? `Add: ${inputValue.trim()}` : undefined
-                    }
                     aria-posinset={1}
                     aria-setsize={totalOptions}
                     active={activeIndex === 0}
@@ -587,10 +619,8 @@ function AutocompleteInner<T = string>(
                         handleCustomOptionSelect(inputValue.trim())
                     }}
                   >
-                    <Icon data={add_box} size="md" aria-hidden="true" />
-                    {customValueTyped
-                      ? `Add: ${inputValue.trim()}`
-                      : 'Type to add new option'}
+                    <Icon data={add_box} />
+                    {addOptionLabel}
                   </MenuItem>
                 )}
                 {filteredItems.map((item, index) => {
