@@ -219,9 +219,10 @@ function AutocompleteInner<T = string>(
     if (!isControlled) setInternalValue(newValue)
     onChange?.(e)
     onInputChange?.(newValue)
-    // An empty field means no selection. Without this the old option stays
-    // selected, and a form submits it although the field looks empty.
-    if (newValue === '' && effectiveSelected !== undefined) {
+    // An empty field, or one with only spaces, means no selection. Without
+    // this the old option stays selected, and a form submits it although the
+    // field looks empty.
+    if (newValue.trim() === '' && effectiveSelected !== undefined) {
       setInternalSelectedOption(undefined)
       onValueChange?.(undefined)
     }

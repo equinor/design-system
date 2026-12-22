@@ -549,6 +549,31 @@ describe('Autocomplete (next)', () => {
       expect(selectedOption()).not.toBeInTheDocument()
     })
 
+    it('resets the selection when the text is replaced with spaces', async () => {
+      const onValueChange = jest.fn()
+      const user = userEvent.setup()
+      render(
+        <Autocomplete
+          label="Fruit"
+          options={options}
+          onValueChange={onValueChange}
+        />,
+      )
+      const input = screen.getByRole<HTMLInputElement>('combobox')
+      await user.type(input, 'Banana{Enter}')
+      input.setSelectionRange(0, input.value.length)
+      await user.keyboard('  ')
+      expect(onValueChange).toHaveBeenCalledTimes(2)
+      expect(onValueChange).toHaveBeenLastCalledWith(undefined)
+
+      // Show the whole list again, so a selected option would be in it
+      await user.click(input)
+      expect(screen.getAllByRole('option', { hidden: true })).toHaveLength(
+        options.length,
+      )
+      expect(selectedOption()).not.toBeInTheDocument()
+    })
+
     it('keeps the selection while some of the text is left', async () => {
       const onValueChange = jest.fn()
       const user = userEvent.setup()
