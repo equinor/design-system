@@ -49,7 +49,7 @@ Webpack/config changes need a dev-server restart; content and CSS hot-reload.
 
 ### Checks
 
-CI splits these across three jobs in `.github/workflows/checks.yaml`: `docs` runs `format:check:docs`, `lint:css:docs`, `check:docs-stories` and `build:docs`; `tsc` runs in `types`; `lint:docs` runs in `lint` via `lint:all`. The root `pnpm run build` does **not** include this app, which is why the `docs` job exists.
+CI splits these across three jobs in `.github/workflows/checks.yaml`: `docs` runs `format:check:docs`, `lint:css:docs`, `check:docs-stories`, the token docs checks below and `build:docs`; `tsc` runs in `types`; `lint:docs` runs in `lint` via `lint:all`. The root `pnpm run build` does **not** include this app, which is why the `docs` job exists.
 
 | Command                        | What it checks                                        |
 | ------------------------------ | ----------------------------------------------------- |
@@ -59,6 +59,9 @@ CI splits these across three jobs in `.github/workflows/checks.yaml`: `docs` run
 | `pnpm run format:check:docs`   | Prettier (excludes the frozen 1.1.0 archive)          |
 | `pnpm run check:docs-stories`  | Every StoryCanvas / StorybookEmbed reference resolves |
 | `pnpm --filter design-system-docs run check:colour-docs` | The colour pages and components match the token source |
+| `pnpm --filter design-system-docs run generate:colour-reference --check` | The colour reference table matches the tokens |
+| `pnpm --filter design-system-docs run generate:typography-reference --check` | The typography tables match the tokens |
+| `pnpm --filter design-system-docs run generate:spacing-reference --check` | The spacing tables match the tokens |
 
 Two checks need a running server and are not in CI — the viewport-overflow gate (`node scripts/check-viewport-overflow.mjs [baseUrl]`) and a manual light/dark browser pass. See the verification workflow in [`AGENTS.md`](./AGENTS.md#verification-workflow).
 
@@ -82,17 +85,20 @@ authentication, no separate export step.
 
 ```bash
 pnpm --filter design-system-docs run generate:colour-reference   # rewrite the reference table
+pnpm --filter design-system-docs run generate:colour-reference --check   # fail if the table is out of date, write nothing
 pnpm --filter design-system-docs run check:colour-docs           # verify the pages and components against the tokens
 ```
 
-Run the generator after any token release, and the checker before opening a PR that touches the
-colour docs.
+The token release workflow, `.github/workflows/tokens_studio_release.yaml`, runs the generators and the
+checker on every release and puts the updated pages in the release PR. When one of them fails, the PR
+body has a warning with its output, and the pages have to be fixed in that PR. Run the generator
+yourself after changing the script, and the checker before opening a PR that touches the colour docs.
 
 ### What is generated, and what is not
 
 | | |
 |---|---|
-| **Generated** | `docs/foundation/colour/reference.mdx`, the region between the `GENERATED` markers: 263 tokens in 9 groups, each with its CSS custom property and its resolved light and dark values |
+| **Generated** | `docs/foundation/colour/reference.mdx`, the region between the `GENERATED` markers: every colour token, by group, with its CSS custom property and its resolved light and dark values |
 | **Hand-written** | everything else. All prose on `intro`, `getting_started`, `usage`, `palette` and `migration`, and the frontmatter and introduction above the markers on `reference` |
 
 Do not edit inside the markers. The next run overwrites it.

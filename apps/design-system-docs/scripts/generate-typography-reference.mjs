@@ -3,6 +3,7 @@
  * Generates every value table on the typography pages, from the token source.
  *
  *   pnpm generate:typography-reference
+ *   pnpm generate:typography-reference --check   fail if a page is out of date, write nothing (CI)
  *
  * Everything comes from the Tokens Studio output committed in packages/eds-tokens:
  *
@@ -1046,6 +1047,8 @@ const TARGETS = {
   'typography-reference.mdx': ['token-reference'],
 }
 
+const check = process.argv.includes('--check')
+const stale = []
 let written = 0
 for (const [file, blocks] of Object.entries(TARGETS)) {
   const path = join(docs, file)
@@ -1054,6 +1057,7 @@ for (const [file, blocks] of Object.entries(TARGETS)) {
     process.exit(1)
   }
   let source = readFileSync(path, 'utf8')
+  const original = source
 
   for (const block of blocks) {
     // Matched by shape rather than by exact wording: the marker text has changed before, and an
@@ -1085,13 +1089,26 @@ for (const [file, blocks] of Object.entries(TARGETS)) {
       source.slice(end.index + end[0].length)
   }
 
+  if (check) {
+    if (source !== original) stale.push(file)
+    written += blocks.length
+    continue
+  }
   writeFileSync(path, source)
   written += blocks.length
   console.log(`wrote ${file} (${blocks.join(', ')})`)
 }
 
+if (stale.length) {
+  console.error(
+    `Out of date with the tokens: ${stale.join(', ')}. Run \`pnpm --filter design-system-docs run generate:typography-reference\`.`,
+  )
+  process.exit(1)
+}
+
 console.log(
   `ok - ${written} blocks across ${Object.keys(TARGETS).length} pages` +
+    (check ? ' are up to date' : '') +
     ': ' +
     `${typography.size} typography tokens resolved at ${DENSITIES.length} densities, ` +
     `${fontTokens.size} family and weight tokens, ` +
