@@ -1,14 +1,22 @@
-import React, { ReactNode, forwardRef, useState } from "react";
+import React, {
+    ReactNode,
+    forwardRef,
+    useImperativeHandle,
+    useRef,
+    useState,
+} from "react";
 import {
     Platform,
-    Text,
+    Pressable,
     TextInput,
     TextInputProps,
     View,
 } from "react-native";
 import type { TextInputRef } from "../../utils/nativeRefs";
 import { useStyles } from "../../hooks/useStyles";
+import { useToken } from "../../hooks/useToken";
 import { Icon } from "../Icon";
+import { Typography } from "../Typography";
 import { inputTokenStyles } from "./inputStyle";
 
 export type InputProps = {
@@ -43,7 +51,7 @@ export type InputProps = {
      */
     endAdornment?: ReactNode;
     /**
-     * Whether the input is in an invalid/error state.
+     * Whether the input is in an invalid/error state. Not shown while the input is disabled or read only.
      * @default false
      */
     invalid?: boolean;
@@ -88,13 +96,20 @@ export const Input: React.ForwardRefExoticComponent<
         ref
     ) => {
         const [isSelected, setIsSelected] = useState<boolean>(false);
+        const [isPressed, setIsPressed] = useState<boolean>(false);
+        const inputRef = useRef<TextInputRef>(null);
+        useImperativeHandle(ref, () => inputRef.current!, []);
+
+        const token = useToken();
         const styles = useStyles(inputTokenStyles, {
             isSelected,
+            isPressed,
             invalid,
             readOnly,
             disabled,
         });
-        const showErrorIcon = invalid && !hideErrorIcon && !disabled;
+        const showErrorIcon =
+            invalid && !hideErrorIcon && !disabled && !readOnly;
 
         const onFocus: TextInputProps["onFocus"] = (e) => {
             setIsSelected(true);
@@ -106,23 +121,46 @@ export const Input: React.ForwardRefExoticComponent<
             rest.onBlur?.(e);
         };
 
+        const onPressIn: TextInputProps["onPressIn"] = (e) => {
+            setIsPressed(true);
+            rest.onPressIn?.(e);
+        };
+
+        const onPressOut: TextInputProps["onPressOut"] = (e) => {
+            setIsPressed(false);
+            rest.onPressOut?.(e);
+        };
+
         return (
-            <View style={styles.contentContainer}>
+            // The whole field focuses the text, not only the line of text. It is
+            // not an element of its own to screen readers, the TextInput is.
+            <Pressable
+                accessible={false}
+                focusable={false}
+                disabled={disabled}
+                hitSlop={styles.hitSlop}
+                onPress={() => inputRef.current?.focus()}
+                onPressIn={() => setIsPressed(true)}
+                onPressOut={() => setIsPressed(false)}
+                style={styles.contentContainer}
+            >
                 {showErrorIcon && (
                     <Icon
                         name="alert-circle"
-                        size={16}
+                        size={token.theme.spacing.md}
                         color={styles.errorIcon.color}
                     />
                 )}
                 {startText != null && (
-                    <Text style={styles.adornmentText}>{startText}</Text>
+                    <Typography size="xs" style={styles.adornmentText}>
+                        {startText}
+                    </Typography>
                 )}
                 {startAdornment}
                 <View style={styles.textInputWrapper}>
                     <TextInput
                         {...rest}
-                        ref={ref}
+                        ref={inputRef}
                         multiline={multiline}
                         editable={!disabled && !readOnly}
                         placeholder={placeholder}
@@ -131,6 +169,8 @@ export const Input: React.ForwardRefExoticComponent<
                         placeholderTextColor={styles.placeholder.color}
                         onFocus={onFocus}
                         onBlur={onBlur}
+                        onPressIn={onPressIn}
+                        onPressOut={onPressOut}
                         accessibilityState={{
                             ...rest.accessibilityState,
                             disabled,
@@ -145,10 +185,12 @@ export const Input: React.ForwardRefExoticComponent<
                     />
                 </View>
                 {endText != null && (
-                    <Text style={styles.adornmentText}>{endText}</Text>
+                    <Typography size="xs" style={styles.adornmentText}>
+                        {endText}
+                    </Typography>
                 )}
                 {endAdornment}
-            </View>
+            </Pressable>
         );
     }
 );

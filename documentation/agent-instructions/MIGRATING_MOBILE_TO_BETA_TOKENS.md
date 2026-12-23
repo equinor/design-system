@@ -42,6 +42,21 @@ These pairs were checked against Figma in #6020. Each migration adds rows here o
 | `weight="bolder"`                                                 | `weight="medium"`                                  |
 | `weight="lighter"`, `lineHeight`, `tracking`                      | Removed, because the new tokens have no equivalent |
 
+### What Input confirmed
+
+These pairs were checked against the Text Field in Figma, in every state.
+
+| Old                                                          | New                                                                                              |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `token.colors.bg.input`                                      | `token.theme.background.input`                                                                   |
+| `token.colors.bg.danger.canvas`                              | `token.theme.background.nonInteractive.danger.muted`                                             |
+| `token.colors.border.neutral.subtle`, `border.danger.subtle` | `token.theme.border.interactive.{neutral,danger}.muted.default`                                  |
+| `token.colors.border.neutral.strong`, `border.danger.strong` | `muted.hover` of the same group, with a focus ring in `token.theme.border.interactive.focus`     |
+| `token.colors.text.neutral.subtle`                           | `token.theme.text.secondary`                                                                     |
+| `token.colors.text.disabled`                                 | `token.theme.text.interactive.disabled`                                                          |
+| `token.colors.text.danger.subtle` (error icon)               | `token.theme.icon.onDefault.danger`                                                              |
+| `token.spacing.sizing.selectable.lg` (minimum height)        | Removed. The padding and the line height give the height, and hit slop gives the 44 point target |
+
 ## What you will see while the migration is half done
 
 - Text set through `Typography` follows all three densities and is smaller in `compact` than it used to be. The `lg` label is 14pt in `compact`, where it was 16pt.
