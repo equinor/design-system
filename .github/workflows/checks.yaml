@@ -360,6 +360,7 @@ jobs:
       # build does not catch either (#5934). One step each, so a change that
       # leaves several pages behind reports all of them.
       - name: Check colour reference against the tokens
+        if: ${{ !cancelled() }}
         run: pnpm --filter ./apps/design-system-docs run generate:colour-reference --check
       - name: Check typography tables against the tokens
         if: ${{ !cancelled() }}
