@@ -218,7 +218,7 @@ const themeStyles = EDSStyleSheet.create((token) => ({
 
 This keeps styling separate from layout and gets full token type-safety and theme reactivity.
 
-Read `token.theme` only, which is the Tokens Studio export. It carries colour, spacing, corner radii, type and elevation, and it follows the colour scheme and the density. The old `token.colors`, `token.spacing` and `token.typography` are for the library components that have not moved yet (#5912), and the demo screens of those components still read them until each moves. `token.geometry` stays where the new tokens do not cover it.
+Read colour, spacing, corner radii, type and elevation from `token.theme` only. It is the Tokens Studio export, and it follows the colour scheme and the density. The old `token.colors`, `token.spacing` and `token.typography` are for the library components that have not moved yet (#5912), and the demo screens of those components still read them until each moves. `token.geometry` stays where the new tokens do not cover it.
 
 **Use `useToken()` only when the token value must be passed outside a stylesheet** — e.g. rendered as text content, or passed to a third-party API that doesn't accept a style object:
 
