@@ -1,8 +1,10 @@
 import React from "react";
 import { theme } from "@equinor/eds-tokens/next/ts/light-compact";
 import { StyleProp, StyleSheet, TextStyle, ViewStyle } from "react-native";
+import { getAnimatedStyle } from "react-native-reanimated";
 import type { TestInstance } from "test-renderer";
-import { fireEvent, render, screen } from "test-utils";
+import { fireEvent, render, screen, waitFor } from "test-utils";
+import { ButtonBackground } from "./ButtonBackground";
 import { Button } from "./index";
 
 // test-utils renders with the `light` scheme and the `compact` density.
@@ -405,6 +407,52 @@ describe("Button background tokens", () => {
         await render(<Button label="Save" variant="secondary" disabled />);
         expect(parseColor(backgroundStyle()?.borderColor).hex).toBe(
             border.interactive.disabled
+        );
+    });
+
+    // The animated values do not reach the `style` prop in a test, so they are
+    // read with Reanimated's own helper.
+    const pressedStyle = () =>
+        getAnimatedStyle(
+            screen.getByTestId("button-background")
+        ) as ViewStyle;
+
+    // Rendered on its own, because `isPressed` comes from the Pressable's own
+    // state and a test cannot hold a press.
+    it.each([
+        ["primary", background.interactive.accent.emphasis.pressed],
+        ["secondary", background.interactive.accent.muted.pressed],
+        ["ghost", background.interactive.accent.muted.pressed],
+    ] as const)("fills a pressed %s button with its pressed fill", async (variant, expected) => {
+        await render(
+            <ButtonBackground
+                isPressed
+                tone="accent"
+                variant={variant}
+                disabled={false}
+            />
+        );
+        await waitFor(() =>
+            expect(parseColor(pressedStyle().backgroundColor)).toEqual({
+                hex: expected,
+                alpha: 1,
+            })
+        );
+    });
+
+    it("draws a pressed secondary border in the pressed border colour", async () => {
+        await render(
+            <ButtonBackground
+                isPressed
+                tone="accent"
+                variant="secondary"
+                disabled={false}
+            />
+        );
+        await waitFor(() =>
+            expect(parseColor(pressedStyle().borderColor).hex).toBe(
+                border.interactive.accent.emphasis.pressed
+            )
         );
     });
 });
