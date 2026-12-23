@@ -3,7 +3,7 @@
 ## Features
 
 - Stretches to the full width of its container.
-- Draws a thin line in the subtle border colour, so it separates content without competing with it.
+- Draws a thin line in the muted border colour, so it separates content without competing with it.
 - Has no margin of its own, so you set the space around it with `style`.
 
 ## Usage
@@ -28,14 +28,14 @@ Also accepts all React Native [`ViewProps`](https://reactnative.dev/docs/view#pr
 
 ### Settings list
 
-A Divider has no margin of its own, so pass `style` to set the space above and below it.
+A Divider has no margin of its own, so pass `style` to set the space above and below it. Take the space from `theme.spacing`, read with `useToken()`, so it follows the density.
 
 ```tsx
 <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
     <Typography>Language</Typography>
     <Typography>English</Typography>
 </View>
-<Divider style={{ marginVertical: 16 }} />
+<Divider style={{ marginVertical: theme.spacing.md }} />
 <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
     <Typography>Theme</Typography>
     <Typography>System</Typography>
@@ -48,10 +48,14 @@ Use a Divider to separate sections of a screen when the headings alone do not ma
 
 ```tsx
 <Typography weight="medium">Delivery</Typography>
-<Typography>Orders placed before 14:00 ship the same day.</Typography>
-<Divider style={{ marginVertical: 16 }} />
+<Typography.Body>
+    Orders placed before 14:00 ship the same day.
+</Typography.Body>
+<Divider style={{ marginVertical: theme.spacing.md }} />
 <Typography weight="medium">Returns</Typography>
-<Typography>You can return an item within 30 days.</Typography>
+<Typography.Body>
+    You can return an item within 30 days.
+</Typography.Body>
 ```
 
 ### Before the total
@@ -67,7 +71,7 @@ A Divider before a total shows that the last row sums up the ones above it.
     <Typography>Filter papers</Typography>
     <Typography>45 NOK</Typography>
 </View>
-<Divider style={{ marginVertical: 16 }} />
+<Divider style={{ marginVertical: theme.spacing.md }} />
 <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
     <Typography weight="medium">Total</Typography>
     <Typography weight="medium">165 NOK</Typography>

@@ -14,13 +14,20 @@ export default function DividerScreen() {
     return (
         <ScrollView contentInsetAdjustmentBehavior="automatic">
             <Section>
-                <Typography>
-                    Divider is a thin horizontal line used to separate content
-                    sections visually.
-                </Typography>
+                <Typography.Body>
+                    Divider is a thin horizontal line that separates related
+                    content, such as the rows of a list or the sections of a
+                    screen. Use it when space or headings alone do not make the
+                    break clear enough.
+                </Typography.Body>
             </Section>
 
-            <Section title="Default" />
+            <Section title="Default">
+                <Typography.Body>
+                    Divider fills the width of its container and has no margin
+                    of its own.
+                </Typography.Body>
+            </Section>
             <Surface>
                 <Typography>Above the divider</Typography>
                 <Divider />
@@ -28,23 +35,24 @@ export default function DividerScreen() {
             </Surface>
 
             <Section title="With spacing">
-                <Typography>
+                <Typography.Body>
                     Use the style prop to add vertical margin.
-                </Typography>
+                </Typography.Body>
             </Section>
             <Surface>
-                <Typography size="md">
+                <Typography.Body size="md">
                     The Equinor Design System provides a consistent visual
                     language across all digital products.
-                </Typography>
+                </Typography.Body>
                 <Divider style={styles.dividerSpacing} />
                 <Typography.Header size="md">
                     Themes and Density
                 </Typography.Header>
-                <Typography size="md">
+                <Typography.Body size="md">
                     Components are built to support both light and dark themes
-                    and adapt to the compact, comfortable and relaxed density modes.
-                </Typography>
+                    and adapt to the compact, comfortable and relaxed density
+                    modes.
+                </Typography.Body>
             </Surface>
         </ScrollView>
     );
@@ -52,6 +60,6 @@ export default function DividerScreen() {
 
 const themeStyles = EDSStyleSheet.create((token) => ({
     dividerSpacing: {
-        marginVertical: token.spacing.spacing.vertical.md,
+        marginVertical: token.theme.spacing.sm,
     },
 }));

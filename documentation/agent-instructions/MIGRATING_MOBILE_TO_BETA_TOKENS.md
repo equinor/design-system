@@ -42,6 +42,15 @@ These pairs were checked against Figma in #6020. Each migration adds rows here o
 | `weight="bolder"`                                                 | `weight="medium"`                                  |
 | `weight="lighter"`, `lineHeight`, `tracking`                      | Removed, because the new tokens have no equivalent |
 
+### What Divider confirmed
+
+These pairs were checked against the Divider in Figma.
+
+| Old                                                                 | New                                                                          |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `token.colors.border.neutral.subtle` (a line that is not a control) | `token.theme.border.nonInteractive.neutral.muted`                            |
+| `token.spacing.sizing.stroke.thin`                                  | A plain `1` in a named constant, because the new tokens have no stroke width |
+
 ## What you will see while the migration is half done
 
 - Text set through `Typography` follows all three densities and is smaller in `compact` than it used to be. The `lg` label is 14pt in `compact`, where it was 16pt.
