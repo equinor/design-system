@@ -22,12 +22,12 @@ export default function ComponentsLayout() {
                 headerLargeTitleStyle: {
                     fontFamily: "Equinor",
                     fontWeight: "700",
-                    color: token.colors.text.neutral.strong,
+                    color: token.theme.text.primary,
                 },
                 headerTitleStyle: {
                     fontFamily: "Equinor",
                     fontWeight: "700",
-                    color: token.colors.text.neutral.strong,
+                    color: token.theme.text.primary,
                 },
                 headerRight: () => <SettingsControls />,
             })}

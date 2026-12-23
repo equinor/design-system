@@ -12,6 +12,9 @@ import {
 import React from "react";
 import { ScrollView, View } from "react-native";
 
+// The new tokens have no stroke width, so the divider uses a plain 1.
+const STROKE_WIDTH = 1;
+
 type LabelSize = NonNullable<TypographyUIProps["size"]>;
 type HeaderSize = NonNullable<TypographyHeaderProps["size"]>;
 type BodySize = NonNullable<TypographyBodyProps["size"]>;
@@ -245,13 +248,13 @@ export default function TypographyScreen() {
 
 const themeStyles = EDSStyleSheet.create((token) => ({
     groupHeader: {
-        paddingTop: token.spacing.spacing.vertical.threeXl,
+        paddingTop: token.theme.spacing.threeXl,
     },
     row: {
-        gap: token.spacing.spacing.vertical.twoXs,
+        gap: token.theme.spacing.twoXs,
     },
     divider: {
-        height: token.spacing.sizing.stroke.thin,
-        backgroundColor: token.colors.border.neutral.subtle,
+        height: STROKE_WIDTH,
+        backgroundColor: token.theme.border.nonInteractive.neutral.muted,
     },
 }));

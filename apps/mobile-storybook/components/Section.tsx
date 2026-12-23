@@ -26,12 +26,12 @@ export const Section: FC<PropsWithChildren<{ title?: string; style?: StyleProp<V
 
 const tokenStyles = EDSStyleSheet.create((token) => ({
     container: {
-        paddingTop: token.spacing.spacing.vertical.xl,
-        paddingBottom: token.spacing.spacing.inset.md.verticalSquished,
-        paddingHorizontal: token.spacing.spacing.inset.xl.horizontal,
-        gap: token.spacing.spacing.vertical.lg,
+        paddingTop: token.theme.spacing.xl,
+        paddingBottom: token.theme.spacing.sm,
+        paddingHorizontal: token.theme.spacing.xl,
+        gap: token.theme.spacing.lg,
     },
     title: {
-        color: token.colors.text.neutral.subtle,
+        color: token.theme.text.secondary,
     },
 }));

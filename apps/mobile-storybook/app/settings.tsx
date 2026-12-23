@@ -167,7 +167,7 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
                             // Keep some room on a phone without a home indicator.
                             paddingBottom: Math.max(
                                 insets.bottom,
-                                token.spacing.spacing.vertical.xl,
+                                token.theme.spacing.xl,
                             ),
                         },
                     ]}
@@ -197,7 +197,7 @@ function SettingsPanel({ scheme }: { scheme: "light" | "dark" }) {
                             <Typography
                                 weight="medium"
                                 style={{
-                                    color: token.colors.text.accent.subtle,
+                                    color: token.theme.text.onDefault.accent,
                                 }}
                             >
                                 Done
@@ -267,9 +267,14 @@ function RadioGroup<TValue extends string>({
 // the same size cancels it in the layout, so the radios sit close enough to
 // share a row, the first one lines up with the title, and the rows are not
 // spaced further apart than the design needs. The touch area keeps its size.
-// The padding comes from the same token the Radio reads.
+// The padding is the one the Radio reads, which is spacing.lg across and
+// spacing.md down. Radio has not moved to the beta tokens yet (#5923), so in
+// relaxed density it still pads 4pt less than these values until it does.
 const themeStyles = EDSStyleSheet.create((token) => {
-    const radioPadding = token.spacing.spacingProportions.squished.lg;
+    const radioPadding = {
+        horizontal: token.theme.spacing.lg,
+        vertical: token.theme.spacing.md,
+    };
 
     return {
         screen: {
@@ -280,11 +285,11 @@ const themeStyles = EDSStyleSheet.create((token) => {
             ...StyleSheet.absoluteFill,
         },
         panel: {
-            borderTopLeftRadius: token.geometry.border.containerBorderRadius,
-            borderTopRightRadius: token.geometry.border.containerBorderRadius,
+            borderTopLeftRadius: token.theme.cornerRadius.rounded,
+            borderTopRightRadius: token.theme.cornerRadius.rounded,
             // A thin edge, so the panel stands out from a page of the same colour,
             // which a shadow alone does not do in dark mode.
-            borderColor: token.colors.border.neutral.subtle,
+            borderColor: token.theme.border.nonInteractive.neutral.muted,
             borderTopWidth: StyleSheet.hairlineWidth,
             borderLeftWidth: StyleSheet.hairlineWidth,
             borderRightWidth: StyleSheet.hairlineWidth,
@@ -293,8 +298,8 @@ const themeStyles = EDSStyleSheet.create((token) => {
         },
         blurClip: {
             ...StyleSheet.absoluteFill,
-            borderTopLeftRadius: token.geometry.border.containerBorderRadius,
-            borderTopRightRadius: token.geometry.border.containerBorderRadius,
+            borderTopLeftRadius: token.theme.cornerRadius.rounded,
+            borderTopRightRadius: token.theme.cornerRadius.rounded,
             overflow: "hidden",
         },
         grabber: {
@@ -302,25 +307,25 @@ const themeStyles = EDSStyleSheet.create((token) => {
             width: 36,
             height: 5,
             borderRadius: 3,
-            marginTop: token.spacing.spacing.vertical.md,
-            backgroundColor: token.colors.border.neutral.medium,
+            marginTop: token.theme.spacing.md,
+            backgroundColor: token.theme.border.nonInteractive.neutral.default,
         },
         header: {
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
-            paddingTop: token.spacing.spacing.vertical.md,
-            paddingHorizontal: token.spacing.spacing.inset.xl.horizontal,
+            paddingTop: token.theme.spacing.md,
+            paddingHorizontal: token.theme.spacing.xl,
         },
         group: {
-            paddingTop: token.spacing.spacing.vertical.md,
-            paddingHorizontal: token.spacing.spacing.inset.xl.horizontal,
-            gap: token.spacing.spacing.vertical.md,
+            paddingTop: token.theme.spacing.md,
+            paddingHorizontal: token.theme.spacing.xl,
+            gap: token.theme.spacing.md,
         },
         groupTitle: {
             // Written as "Theme" so VoiceOver reads a word, drawn in capitals.
             textTransform: "uppercase",
-            color: token.colors.text.neutral.subtle,
+            color: token.theme.text.secondary,
         },
         radios: {
             flexDirection: "row",

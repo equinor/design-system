@@ -38,19 +38,19 @@ export default function ElevationScreen() {
     return (
         <ScrollView contentInsetAdjustmentBehavior="automatic">
             <Section>
-                <Typography>
+                <Typography.Body>
                     Elevation is a design token, not a component, so there is
                     nothing to import. It lifts a surface above the page with
                     a shadow. There are two levels, low and high. Read the
                     boxShadow string from token.theme.elevation and set it in
                     a View&apos;s style, and React Native draws it as it is.
-                </Typography>
-                <Typography>
+                </Typography.Body>
+                <Typography.Body>
                     Use it for UI that floats above the page. Low is for
                     tooltips, menus, popovers and snackbars, and high is for
                     dialogs, modals and drawers. For cards and banners on the
                     canvas, use a border instead.
-                </Typography>
+                </Typography.Body>
             </Section>
 
             <Section title="Levels" />
@@ -74,11 +74,11 @@ export default function ElevationScreen() {
             </View>
 
             <Section>
-                <Typography size="sm" style={styles.note}>
+                <Typography.Body size="sm" style={styles.note}>
                     In dark mode the surface is darker than the canvas, so a
                     floating element stands out mainly by its fill. The shadow
                     adds only a faint halo.
-                </Typography>
+                </Typography.Body>
             </Section>
         </ScrollView>
     );
@@ -88,19 +88,19 @@ const themeStyles = EDSStyleSheet.create((token) => ({
     stage: {
         flexDirection: "row",
         justifyContent: "space-between",
-        paddingHorizontal: token.spacing.spacing.inset.xl.horizontal,
-        paddingVertical: token.spacing.spacing.vertical.xl,
+        paddingHorizontal: token.theme.spacing.xl,
+        paddingVertical: token.theme.spacing.xl,
     },
     sampleWrap: {
         alignItems: "center",
-        gap: token.spacing.spacing.vertical.md,
+        gap: token.theme.spacing.md,
     },
     sample: {
         width: 96,
         height: 96,
-        borderRadius: token.geometry.border.elementBorderRadius,
+        borderRadius: token.theme.cornerRadius.rounded,
     },
     note: {
-        color: token.colors.text.neutral.subtle,
+        color: token.theme.text.secondary,
     },
 }));

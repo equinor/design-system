@@ -32,8 +32,8 @@ export const SettingsControls = () => {
 
     const iconColor =
         scheme === "dark"
-            ? token.colors.text.neutral.strong
-            : token.colors.bg.accent.fillEmphasis.default;
+            ? token.theme.icon.primary
+            : token.theme.icon.interactive.accent.default;
 
     return (
         <Pressable

@@ -3,7 +3,7 @@ import { Image, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
-    const { colors, spacing } = useToken();
+    const { theme } = useToken();
     const { bottom: bottomInset } = useSafeAreaInsets();
 
     const styles = StyleSheet.create({
@@ -11,10 +11,10 @@ export default function HomeScreen() {
             flex: 1,
             justifyContent: "center",
             alignItems: "center",
-            paddingHorizontal: spacing.spacing.horizontal.threeXl,
-            paddingTop: spacing.spacing.vertical.threeXl,
+            paddingHorizontal: theme.spacing.threeXl,
+            paddingTop: theme.spacing.threeXl,
             paddingBottom: bottomInset,
-            gap: spacing.spacing.vertical.lg,
+            gap: theme.spacing.lg,
         },
         logo: {
             width: 240,
@@ -35,7 +35,7 @@ export default function HomeScreen() {
             <Typography
                 style={{
                     textAlign: "center",
-                    color: colors.text.neutral.subtle,
+                    color: theme.text.secondary,
                 }}
             >
                 Equinor Design System for React Native
