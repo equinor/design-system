@@ -5,6 +5,12 @@ import { EDSStyleSheet } from "../../styling";
 
 export type DividerProps = ViewProps;
 
+/**
+ * Height of the line. The new tokens have no stroke width, so the team agreed
+ * on a plain 1, as on web.
+ */
+const STROKE_WIDTH = 1;
+
 export const Divider = ({ style, ...rest }: DividerProps) => {
     const styles = useStyles(themeStyles);
     return (
@@ -12,15 +18,14 @@ export const Divider = ({ style, ...rest }: DividerProps) => {
             {...rest}
             style={[styles.divider, style]}
             accessible={false}
-            importantForAccessibility="no"
         />
     );
 };
 
 const themeStyles = EDSStyleSheet.create((token) => ({
     divider: {
-        height: token.spacing.sizing.stroke.thin,
-        backgroundColor: token.colors.border.neutral.subtle,
+        height: STROKE_WIDTH,
+        backgroundColor: token.theme.border.nonInteractive.neutral.muted,
         alignSelf: "stretch",
     },
 }));

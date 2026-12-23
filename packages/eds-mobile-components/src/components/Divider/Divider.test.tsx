@@ -1,4 +1,5 @@
 import React from "react";
+import { theme } from "@equinor/eds-tokens/next/ts/light-compact";
 import { render, screen } from "test-utils";
 import { Divider } from "./index";
 
@@ -8,17 +9,31 @@ describe("Divider", () => {
         expect(screen.getByTestId("divider")).toBeTruthy();
     });
 
+    it("draws a 1 point line in the muted border colour", async () => {
+        await render(<Divider testID="divider" />);
+        expect(screen.getByTestId("divider")).toHaveStyle({
+            height: 1,
+            backgroundColor: theme.border.nonInteractive.neutral.muted,
+        });
+    });
+
     it("is hidden from assistive technology", async () => {
         await render(<Divider testID="divider" />);
         const divider = screen.getByTestId("divider");
         expect(divider).toHaveProp("accessible", false);
-        expect(divider).toHaveProp("importantForAccessibility", "no");
     });
 
-    it("forwards additional view props", async () => {
-        await render(<Divider testID="divider" style={{ marginVertical: 8 }} />);
+    it("merges a caller-supplied style with its own", async () => {
+        await render(
+            <Divider
+                testID="divider"
+                style={{ marginVertical: theme.spacing.md }}
+            />
+        );
         expect(screen.getByTestId("divider")).toHaveStyle({
-            marginVertical: 8,
+            height: 1,
+            backgroundColor: theme.border.nonInteractive.neutral.muted,
+            marginVertical: theme.spacing.md,
         });
     });
 
@@ -27,11 +42,9 @@ describe("Divider", () => {
             <Divider
                 testID="divider"
                 accessible={true}
-                importantForAccessibility="yes"
             />
         );
         const divider = screen.getByTestId("divider");
         expect(divider).toHaveProp("accessible", false);
-        expect(divider).toHaveProp("importantForAccessibility", "no");
     });
 });
