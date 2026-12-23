@@ -41,16 +41,16 @@ export default function AboutScreen() {
                 <Typography.Header size="lg">
                     Equinor Design System for React Native
                 </Typography.Header>
-                <Typography>
+                <Typography.Body>
                     EDS Mobile brings the Equinor Design System to native iOS.
                     It gives teams a set of React Native components for building
                     consistent, accessible Equinor applications.
-                </Typography>
-                <Typography>
+                </Typography.Body>
+                <Typography.Body>
                     Explore the Components tab to see what&apos;s available,
                     switch themes using the controls at the top, and tap any
                     component to view its usage.
-                </Typography>
+                </Typography.Body>
             </View>
 
             <View style={styles.groupLabel}>
