@@ -110,6 +110,13 @@ describe("Search", () => {
         ).toBeFalsy();
     });
 
+    it("hides the error icon when readOnly even if invalid", async () => {
+        await render(<Search invalid readOnly placeholder="Search" />);
+        expect(
+            screen.queryByTestId("icon-alert-circle")
+        ).toBeFalsy();
+    });
+
     it("always shows the search icon", async () => {
         await render(<Search placeholder="Search" />);
         expect(screen.getByTestId("icon-magnify")).toBeTruthy();

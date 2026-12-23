@@ -194,7 +194,7 @@ export const Search = ({
                         }}
                         startAdornment={
                             <View style={styles.iconGroup}>
-                                {invalid && !disabled && (
+                                {invalid && !disabled && !readOnly && (
                                     <Icon
                                         name="alert-circle"
                                         size={iconSize}

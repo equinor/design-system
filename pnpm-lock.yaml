@@ -1030,8 +1030,8 @@ importers:
   packages/eds-mobile-components:
     dependencies:
       '@equinor/eds-tokens':
-        specifier: 3.0.0-beta.11
-        version: 3.0.0-beta.11
+        specifier: 3.0.0-beta.12
+        version: 3.0.0-beta.12
       '@expo/vector-icons':
         specifier: ^15.1.1
         version: 15.1.1(expo-font@58.0.12)(react-native@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.2.18)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
@@ -3382,8 +3382,8 @@ packages:
   '@equinor/eds-tokens@3.0.0-beta.10':
     resolution: {integrity: sha512-NADWMn8ASgcJzqAPdhnnZlwM+2wUS1zgqvYh81BHYg9UezmcunYr0dH7dU8t19BzgV9FebdxrZTcLEHo2UzMaw==}
 
-  '@equinor/eds-tokens@3.0.0-beta.11':
-    resolution: {integrity: sha512-AYxzx6oPxtSN7Xxuqsm0KYZrggjOUcTmN7qANJL7HKlIJPF+LsRGEeyCskisHxl4n0aZNEPmFs3V1xdq+LeW7Q==}
+  '@equinor/eds-tokens@3.0.0-beta.12':
+    resolution: {integrity: sha512-CfYuAGFdNv3VvVweNeETr0os6jhXJ4Qxt2QSBjV8gpaWUJOYw7QpqTQWaaDqdcaCbikr9FtjNdynKusQiz7lgQ==}
 
   '@equinor/eds-utils@2.1.0':
     resolution: {integrity: sha512-yMrqw22Rc3UXrru4tGCSSyuLNY60ikuEyhJXu54beorllB3iCxvMxD5P9tFP6tkkTl/V0tYH9tD79JfzO2w6Ew==}
@@ -17852,12 +17852,12 @@ snapshots:
 
   '@equinor/eds-tokens@3.0.0-beta.10': {}
 
-  '@equinor/eds-tokens@3.0.0-beta.11': {}
+  '@equinor/eds-tokens@3.0.0-beta.12': {}
 
   '@equinor/eds-utils@2.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(css-to-react-native@3.2.0)(react-dom@19.3.1(react@19.3.1))(react-native@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.2.18)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1))':
     dependencies:
       '@babel/runtime': 7.29.14
-      '@equinor/eds-tokens': 2.2.0
+      '@equinor/eds-tokens': 2.3.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       styled-components: 6.7.0(css-to-react-native@3.2.0)(react-dom@19.3.1(react@19.3.1))(react-native@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.2.18)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
@@ -20958,7 +20958,7 @@ snapshots:
 
   '@types/eslint@9.6.1':
     dependencies:
-      '@types/estree': 1.0.10
+      '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
     optional: true
 
@@ -23899,7 +23899,7 @@ snapshots:
       '@humanfs/node': 0.16.8
       '@humanwhocodes/module-importer': 1.0.1
       '@humanwhocodes/retry': 0.4.3
-      '@types/estree': 1.0.10
+      '@types/estree': 1.0.11
       ajv: 6.15.0
       chalk: 4.1.2
       cross-spawn: 7.1.2
@@ -31532,7 +31532,7 @@ snapshots:
 
   webpack@5.108.4(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.33)(uglify-js@3.19.3):
     dependencies:
-      '@types/estree': 1.0.10
+      '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
       '@webassemblyjs/ast': 1.14.1
       '@webassemblyjs/wasm-edit': 1.14.1
