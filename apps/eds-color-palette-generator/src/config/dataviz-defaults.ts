@@ -32,7 +32,12 @@ export const DEFAULT_CATEGORICAL: CategoricalConfig = {
   kind: 'categorical',
   count: 8,
   lightnessLight: 0.62,
-  lightnessDark: 0.72,
+  // The proposal spreads the colours over a lightness ramp around this value,
+  // clamped to 0.35–0.85. A higher value cuts the top of the ramp off at 0.85,
+  // where several colours then share nearly the same lightness and collapse
+  // under colour blindness. At 0.64 the ramp spans 0.36–0.85, close to the
+  // 0.35–0.85 of light.
+  lightnessDark: 0.64,
   chroma: 0.14,
   minContrastRatio: 3,
   minDeltaE: 0.15,
