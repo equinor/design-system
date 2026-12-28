@@ -30,17 +30,23 @@ A migration is not a redesign. Leave the props and the structure alone, apart fr
 5. **Remove the compensation for trimmed text.** Button's two negative-margin constants and TextArea's `ICON_BASELINE_OFFSET` and its 2px label gap are examples.
 6. **Update the tests, the docs and the demo screen,** then run the checks and open the PR.
 
-### What Typography confirmed
+### What earlier migrations confirmed
 
-These pairs were checked against Figma in #6020. Each migration adds rows here once its own tokens are confirmed.
+These pairs were checked against Figma, Typography's in #6020 and Badge's in #5915. Each migration adds rows here once its own tokens are confirmed.
 
-| Old                                                               | New                                                |
-| ----------------------------------------------------------------- | -------------------------------------------------- |
-| `token.colors.text.neutral.strong` (default text colour)          | `token.theme.text.primary`                         |
-| `token.typography.ui.fontFamilySize[size]` (size and line height) | `token.theme.typography.label[size]`               |
-| `token.typography.header.fontFamilySize[size]`                    | `token.theme.typography.header[size]`              |
-| `weight="bolder"`                                                 | `weight="medium"`                                  |
-| `weight="lighter"`, `lineHeight`, `tracking`                      | Removed, because the new tokens have no equivalent |
+| Old                                                               | New                                                                                                                                                                |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `token.colors.text.neutral.strong` (default text colour)          | `token.theme.text.primary`                                                                                                                                         |
+| `token.typography.ui.fontFamilySize[size]` (size and line height) | `token.theme.typography.label[size]`                                                                                                                               |
+| `token.typography.header.fontFamilySize[size]`                    | `token.theme.typography.header[size]`                                                                                                                              |
+| `weight="bolder"`                                                 | `weight="medium"`                                                                                                                                                  |
+| `weight="lighter"`, `lineHeight`, `tracking`                      | Removed, because the new tokens have no equivalent                                                                                                                 |
+| Badge: `token.colors.bg[tone].canvas` and `.fillMuted.default`    | `token.theme.background.nonInteractive[tone].muted`, `.default` or `.emphasis`, by variant and emphasis                                                            |
+| Badge: `token.colors.border[tone].subtle` and `.medium`           | `token.theme.border.nonInteractive[tone].muted`, `.default` or `.emphasis`                                                                                         |
+| Badge: `token.colors.text[tone].subtle`                           | `token.theme.text.onMuted[tone]`, `.onDefault[tone]` or `.onEmphasis[tone]`, the level that matches the fill, and `token.theme.icon` at the same level for an icon |
+| Badge: `token.spacing.sizing.stroke.thin`                         | `token.geometry.border.borderWidth`. Design uses 1pt for every border, so the new tokens have no width (#5692)                                                     |
+| Badge: `spacing.vertical.threeXs`                                 | `token.theme.spacing.fourXs` minus the border width. Figma draws the border inside, so it adds no height there                                                     |
+| Badge: `sizing.icon.lg` (minimum width)                           | Removed, because Figma has no minimum width                                                                                                                        |
 
 ## What you will see while the migration is half done
 

@@ -28,13 +28,14 @@ export const Emphasis = () => (
     <>
         <Badge tone="accent" emphasis="low">Low</Badge>
         <Badge tone="accent" emphasis="medium">Medium</Badge>
+        <Badge tone="accent" emphasis="high">High</Badge>
     </>
 );
 
 Emphasis.parameters = {
     docs: {
         description: {
-            story: "Use `low` in table cells and list rows. Switch to `medium` when the badge has to stand out, for example in a card header.",
+            story: "Use `low` in table cells and list rows. Switch to `medium` when the badge has to stand out, for example in a card header, and to `high` for a badge that has to stand out on its own.",
         },
     },
 };
@@ -43,13 +44,30 @@ export const Outlined = () => (
     <>
         <Badge tone="accent" variant="outlined" emphasis="low">Low</Badge>
         <Badge tone="accent" variant="outlined" emphasis="medium">Medium</Badge>
+        <Badge tone="accent" variant="outlined" emphasis="high">High</Badge>
     </>
 );
 
 Outlined.parameters = {
     docs: {
         description: {
-            story: "Outlined swaps the fill for a border, which keeps a badge light on rows that already have a coloured background.",
+            story: "Outlined adds a border and uses a lighter fill than solid at the same emphasis, which keeps a badge light on rows that already have a coloured background.",
+        },
+    },
+};
+
+export const Icons = () => (
+    <>
+        <Badge tone="success" leadingIcon="check">Approved</Badge>
+        <Badge tone="warning" emphasis="medium" leadingIcon="alert-outline">Pending</Badge>
+        <Badge tone="info" variant="outlined" trailingIcon="open-in-new">Docs</Badge>
+    </>
+);
+
+Icons.parameters = {
+    docs: {
+        description: {
+            story: "Use `leadingIcon` or `trailingIcon` to show an icon before or after the label. Badge sets the icon size and colour. The icon is hidden from screen readers, so the label has to say what the badge means.",
         },
     },
 };

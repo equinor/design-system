@@ -1,4 +1,5 @@
 import { ViewProps } from "react-native";
+import { IconName } from "../Icon";
 
 /**
  * Semantic colour tone.
@@ -18,16 +19,17 @@ export type BadgeTone =
     | "danger";
 
 /**
- * Fill intensity.
- * - `low`: Canvas background or light border
- * - `medium`: Muted fill or medium border
+ * Visual weight.
+ * - `low`: Light fill, or a light border (default)
+ * - `medium`: Stronger fill, or a stronger border
+ * - `high`: Strongest fill, or the strongest border
  */
-export type BadgeEmphasis = "low" | "medium";
+export type BadgeEmphasis = "low" | "medium" | "high";
 
 /**
  * Visual style.
- * - `solid`: Filled background, no border (default)
- * - `outlined`: Border with a transparent or canvas background
+ * - `solid`: Filled background (default)
+ * - `outlined`: Border, with a lighter fill than solid at the same emphasis
  */
 export type BadgeVariant = "solid" | "outlined";
 
@@ -49,4 +51,14 @@ export type BadgeProps = {
      * @default 'solid'
      */
     variant?: BadgeVariant;
+    /**
+     * Name of an icon to show before the label. The icon is decorative and
+     * hidden from screen readers, so the label has to carry the meaning.
+     */
+    leadingIcon?: IconName;
+    /**
+     * Name of an icon to show after the label. The icon is decorative and
+     * hidden from screen readers, so the label has to carry the meaning.
+     */
+    trailingIcon?: IconName;
 } & ViewProps;

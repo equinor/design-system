@@ -14,20 +14,20 @@ export default function BadgeScreen() {
     return (
         <ScrollView contentInsetAdjustmentBehavior="automatic">
             <Section>
-                <Typography>
+                <Typography.Body>
                     Badge labels content with status, category, or a numeric
                     value. Use it in table cells, list rows, and card headers.
                     It is non-interactive. For a notification indicator on top
                     of an icon or avatar, a dedicated notification badge
                     component is coming in a future release.
-                </Typography>
+                </Typography.Body>
             </Section>
 
             <Section title="Usage">
-                <Typography>
+                <Typography.Body>
                     Place a badge on the trailing edge of a row to communicate
                     status or a count at a glance.
-                </Typography>
+                </Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.listRow}>
@@ -61,10 +61,11 @@ export default function BadgeScreen() {
             </Surface>
 
             <Section title="Emphasis">
-                <Typography>
-                    Low uses the canvas background for a subtle indicator.
-                    Medium uses a muted fill for stronger visual presence.
-                </Typography>
+                <Typography.Body>
+                    Low uses a light tinted fill for a subtle indicator.
+                    Medium uses a stronger fill, and high the strongest, for a
+                    badge that has to stand out on its own.
+                </Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.emphasisGrid}>
@@ -86,30 +87,76 @@ export default function BadgeScreen() {
                         <Badge tone="warning" emphasis="medium">Warning</Badge>
                         <Badge tone="danger" emphasis="medium">Danger</Badge>
                     </View>
+                    <View style={styles.emphasisColumn}>
+                        <Typography size="sm" weight="medium">High</Typography>
+                        <Badge tone="neutral" emphasis="high">Neutral</Badge>
+                        <Badge tone="accent" emphasis="high">Accent</Badge>
+                        <Badge tone="success" emphasis="high">Success</Badge>
+                        <Badge tone="info" emphasis="high">Info</Badge>
+                        <Badge tone="warning" emphasis="high">Warning</Badge>
+                        <Badge tone="danger" emphasis="high">Danger</Badge>
+                    </View>
                 </View>
             </Surface>
 
             <Section title="Variant">
-                <Typography>
+                <Typography.Body>
                     Solid is the default variant. Use outlined when a filled badge would compete with other
                     elements on the page.
-                </Typography>
+                </Typography.Body>
+            </Section>
+            <Surface>
+                <View style={styles.emphasisGrid}>
+                    <View style={styles.emphasisColumn}>
+                        <Typography size="sm" weight="medium">Low</Typography>
+                        <Badge tone="neutral" variant="outlined" emphasis="low">Neutral</Badge>
+                        <Badge tone="accent" variant="outlined" emphasis="low">Accent</Badge>
+                        <Badge tone="success" variant="outlined" emphasis="low">Success</Badge>
+                        <Badge tone="info" variant="outlined" emphasis="low">Info</Badge>
+                        <Badge tone="warning" variant="outlined" emphasis="low">Warning</Badge>
+                        <Badge tone="danger" variant="outlined" emphasis="low">Danger</Badge>
+                    </View>
+                    <View style={styles.emphasisColumn}>
+                        <Typography size="sm" weight="medium">Medium</Typography>
+                        <Badge tone="neutral" variant="outlined" emphasis="medium">Neutral</Badge>
+                        <Badge tone="accent" variant="outlined" emphasis="medium">Accent</Badge>
+                        <Badge tone="success" variant="outlined" emphasis="medium">Success</Badge>
+                        <Badge tone="info" variant="outlined" emphasis="medium">Info</Badge>
+                        <Badge tone="warning" variant="outlined" emphasis="medium">Warning</Badge>
+                        <Badge tone="danger" variant="outlined" emphasis="medium">Danger</Badge>
+                    </View>
+                    <View style={styles.emphasisColumn}>
+                        <Typography size="sm" weight="medium">High</Typography>
+                        <Badge tone="neutral" variant="outlined" emphasis="high">Neutral</Badge>
+                        <Badge tone="accent" variant="outlined" emphasis="high">Accent</Badge>
+                        <Badge tone="success" variant="outlined" emphasis="high">Success</Badge>
+                        <Badge tone="info" variant="outlined" emphasis="high">Info</Badge>
+                        <Badge tone="warning" variant="outlined" emphasis="high">Warning</Badge>
+                        <Badge tone="danger" variant="outlined" emphasis="high">Danger</Badge>
+                    </View>
+                </View>
+            </Surface>
+
+            <Section title="Icons">
+                <Typography.Body>
+                    Add an icon before or after the label. Badge sets the
+                    icon size and colour to match the badge.
+                </Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.row}>
-                    <Badge tone="neutral" variant="outlined">Neutral</Badge>
-                    <Badge tone="accent" variant="outlined">Accent</Badge>
-                    <Badge tone="success" variant="outlined">Success</Badge>
-                    <Badge tone="info" variant="outlined">Info</Badge>
-                    <Badge tone="warning" variant="outlined">Warning</Badge>
-                    <Badge tone="danger" variant="outlined">Danger</Badge>
+                    <Badge tone="success" leadingIcon="check">Approved</Badge>
+                    <Badge tone="warning" emphasis="medium" leadingIcon="alert-outline">Pending</Badge>
+                    <Badge tone="danger" emphasis="high" leadingIcon="close">Rejected</Badge>
+                    <Badge tone="info" variant="outlined" trailingIcon="open-in-new">Docs</Badge>
+                    <Badge tone="accent" variant="outlined" emphasis="high" leadingIcon="star" trailingIcon="chevron-down">Both</Badge>
                 </View>
             </Surface>
 
             <Section title="Numbers">
-                <Typography>
+                <Typography.Body>
                     Pass a number as children for count badges.
-                </Typography>
+                </Typography.Body>
             </Section>
             <Surface>
                 <View style={styles.row}>
