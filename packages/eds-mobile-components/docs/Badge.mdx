@@ -5,6 +5,7 @@
 - Short text or a number for indicating status or a count.
 - Can sit on the trailing edge of a row or card, next to other components.
 - Truncates to a single line.
+- Can show an icon before or after the label, sized and coloured to match the badge.
 - Solid and outlined badges are the same size, so switching between them does not shift the layout.
 
 ## Usage
@@ -25,8 +26,10 @@ import { Badge } from '@equinor/eds-mobile-components'
 |---|---|---|---|
 | `children` | `string \| number` | None | The label text or number displayed inside the badge. Required. |
 | `tone` | `'neutral' \| 'accent' \| 'success' \| 'info' \| 'warning' \| 'danger'` | `'neutral'` | Semantic colour tone. |
-| `emphasis` | `'low' \| 'medium'` | `'low'` | Visual weight of the badge. |
+| `emphasis` | `'low' \| 'medium' \| 'high'` | `'low'` | Visual weight of the badge. |
 | `variant` | `'solid' \| 'outlined'` | `'solid'` | Solid fill or outlined border. |
+| `leadingIcon` | `IconName` | None | Name of an icon to show before the label. The icon is decorative and hidden from screen readers, so the label has to carry the meaning. |
+| `trailingIcon` | `IconName` | None | Name of an icon to show after the label. The icon is decorative and hidden from screen readers, so the label has to carry the meaning. |
 
 Also accepts all React Native [`ViewProps`](https://reactnative.dev/docs/view#props).
 
@@ -47,20 +50,32 @@ Pick the tone by meaning, not by colour: `success`, `warning` and `danger` for s
 
 ### Emphasis
 
-Use `low` in table cells and list rows. Switch to `medium` when the badge has to stand out, for example in a card header.
+Use `low` in table cells and list rows. Switch to `medium` when the badge has to stand out, for example in a card header, and to `high` for a badge that has to stand out on its own.
 
 ```tsx
 <Badge tone="accent" emphasis="low">Low</Badge>
 <Badge tone="accent" emphasis="medium">Medium</Badge>
+<Badge tone="accent" emphasis="high">High</Badge>
 ```
 
 ### Outlined
 
-Outlined swaps the fill for a border, which keeps a badge light on rows that already have a coloured background.
+Outlined adds a border and uses a lighter fill than solid at the same emphasis, which keeps a badge light on rows that already have a coloured background.
 
 ```tsx
 <Badge tone="accent" variant="outlined" emphasis="low">Low</Badge>
 <Badge tone="accent" variant="outlined" emphasis="medium">Medium</Badge>
+<Badge tone="accent" variant="outlined" emphasis="high">High</Badge>
+```
+
+### Icons
+
+Use `leadingIcon` or `trailingIcon` to show an icon before or after the label. Badge sets the icon size and colour. The icon is hidden from screen readers, so the label has to say what the badge means.
+
+```tsx
+<Badge tone="success" leadingIcon="check">Approved</Badge>
+<Badge tone="warning" emphasis="medium" leadingIcon="alert-outline">Pending</Badge>
+<Badge tone="info" variant="outlined" trailingIcon="open-in-new">Docs</Badge>
 ```
 
 ### Numbers
@@ -75,6 +90,7 @@ Badge accepts a number as children, which suits counts.
 ## Accessibility
 
 - Screen readers read the badge text automatically, so no extra setup is needed for basic use.
+- Icons are decorative and hidden from screen readers, so the label has to carry the meaning on its own.
 - Tone is not announced by screen readers. Avoid relying on colour alone to convey meaning, and pair the badge with a visible text label where possible.
 - When additional context is needed beyond the badge text, pass `accessibilityLabel` directly to the Badge component:
 

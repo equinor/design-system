@@ -5,6 +5,7 @@
 - Short text or a number for indicating status or a count.
 - Can sit on the trailing edge of a row or card, next to other components.
 - Truncates to a single line.
+- Can show an icon before or after the label, sized and coloured to match the badge.
 - Solid and outlined badges are the same size, so switching between them does not shift the layout.
 
 ## Usage
@@ -16,6 +17,7 @@
 ## Accessibility
 
 - Screen readers read the badge text automatically, so no extra setup is needed for basic use.
+- Icons are decorative and hidden from screen readers, so the label has to carry the meaning on its own.
 - Tone is not announced by screen readers. Avoid relying on colour alone to convey meaning, and pair the badge with a visible text label where possible.
 - When additional context is needed beyond the badge text, pass `accessibilityLabel` directly to the Badge component:
 
